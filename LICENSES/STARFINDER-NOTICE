@@ -1,0 +1,30 @@
+Parts of harwood (src/harwood/core/starfinder/ and the tasks of the starfinder package,
+src/harwood/tasks/starfinder.py) are translated, routine by routine and with its routines'
+names, from StarFinder v1.8.2b, IDL code by Emiliano Diolaiti and Laura Schreiber (INAF,
+Osservatorio di Astrofisica e Scienza dello Spazio di Bologna) and their colleagues:
+
+    https://www.ict.inaf.it/gitlab/starfinder/starfinder-legacy
+
+No StarFinder file is copied into harwood: its tests compare harwood's answers with those of
+StarFinder's own IDL code, run in GDL from a copy outside the repository
+(tests/data/gdl_starfinder/gdl_runner.py), on a stellar field made for the purpose. INAF's own
+Python port of StarFinder (https://www.ict.inaf.it/gitlab/starfinder/starfinder, MIT licence)
+is not used.
+
+StarFinder's archive carries these terms, which apply to the parts translated from it:
+
+    The Starfinder software is provided "as is" without express or implied warranty.
+    It can be used freely for research and educational purposes.
+
+    Please reference the authors in any publication resulting from
+    the use of the Starfinder code. The references are:
+
+    Diolaiti E., Bendinelli O., Bonaccini D., Close L.M., Currie D.G.,
+    Parmeggiani G., Astronomy & Astrophysics Supplement Series, 147,
+    335, 2000
+
+    Schreiber L., Diolaiti E., Beltramo-Martin O., Fiorentino G., Proc. SPIE 11448,
+    Adaptive Optics Systems VII, 114480H (14 December 2020); doi: 10.1117/12.2564105
+
+A publication that uses harwood's psf_extract, starfinder or the other tasks of its starfinder
+package should cite those two papers.

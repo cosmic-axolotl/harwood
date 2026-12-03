@@ -2866,6 +2866,10 @@ msgstr "El paquete de velocidad radial del SAO para IRAF (externo): corrimientos
 msgid "IRAF programming tools. Python does this now."
 msgstr "Herramientas de programación de IRAF. Hoy lo hace Python."
 
+#: harwood/data/packages.yaml:starfinder
+msgid "StarFinder (Diolaiti et al. 2000; IDL, not IRAF): the PSF from the image and the stars of crowded fields fitted with it."
+msgstr "StarFinder (Diolaiti et al. 2000; IDL, no IRAF): la PSF sacada de la imagen y las estrellas de campos densos ajustadas con ella."
+
 #: harwood/data/packages.yaml:system
 msgid "The IRAF system itself: directories, files, processes. The shell does this now."
 msgstr "El propio sistema de IRAF: carpetas, archivos, procesos. Hoy lo hace el shell."
@@ -5978,11 +5982,13 @@ msgid "Photometry with an effective PSF built from the frame's stars."
 msgstr "Fotometría con una PSF efectiva construida con las estrellas del cuadro."
 
 #: harwood/tasks/modern.py:251
+#: harwood/tasks/starfinder.py:215
 #, python-brace-format
 msgid "{0} has no stars"
 msgstr "{0} no tiene estrellas"
 
 #: harwood/tasks/modern.py:251
+#: harwood/tasks/starfinder.py:215
 msgid "daofind makes the list"
 msgstr "daofind hace la lista"
 
@@ -8314,6 +8320,234 @@ msgstr "Las medidas agregadas al save_file, con la fecha y el nombre del espectr
 #: harwood/tasks/splot.py:85
 msgid "Plot and measure spectra with the cursor's keys."
 msgstr "Graficar y medir espectros con las teclas del cursor."
+
+#: harwood/tasks/starfinder.py:106
+#, python-brace-format
+msgid "'{0}' does not exist"
+msgstr "'{0}' no existe"
+
+#: harwood/tasks/starfinder.py:111
+#, python-brace-format
+msgid "'{0}' holds no 2-D image"
+msgstr "'{0}' no contiene una imagen 2-D"
+
+#: harwood/tasks/starfinder.py:111
+#: harwood/tasks/starfinder.py:106
+msgid "give a FITS image"
+msgstr "dé una imagen FITS"
+
+#: harwood/tasks/starfinder.py:127
+#, python-brace-format
+msgid "'{0}' has no flux column"
+msgstr "'{0}' no tiene columna de flujo"
+
+#: harwood/tasks/starfinder.py:127
+msgid "name it flux"
+msgstr "llámela flux"
+
+#: harwood/tasks/starfinder.py:138
+#, python-brace-format
+msgid "threshold '{0}' is not a list of numbers"
+msgstr "el umbral '{0}' no es una lista de números"
+
+#: harwood/tasks/starfinder.py:138
+msgid "give one or more detection thresholds separated by commas: 3,3"
+msgstr "dé uno o más umbrales de detección separados por comas: 3,3"
+
+#: harwood/tasks/starfinder.py:189
+msgid "The PSF from stars of the image, StarFinder's way."
+msgstr "La PSF sacada de estrellas de la imagen, como lo hace StarFinder."
+
+#: harwood/tasks/starfinder.py:210
+msgid "psf_extract needs the side of the PSF"
+msgstr "psf_extract necesita el lado de la PSF"
+
+#: harwood/tasks/starfinder.py:210
+msgid "give --psf-size, in pixels: some 10 to 20 FWHM of the stars"
+msgstr "dé --psf-size, en píxeles: unos 10 a 20 FWHM de las estrellas"
+
+#: harwood/tasks/starfinder.py:223
+msgid "every star given is saturated"
+msgstr "todas las estrellas dadas están saturadas"
+
+#: harwood/tasks/starfinder.py:223
+msgid "give at least one star whose peak is below upper_level"
+msgstr "dé al menos una estrella con el pico por debajo de upper_level"
+
+#: harwood/tasks/starfinder.py:256
+#, python-brace-format
+msgid "{0} of the stars given fell on the same maximum as another"
+msgstr "{0} de las estrellas dadas cayeron en el mismo máximo que otra"
+
+#: harwood/tasks/starfinder.py:256
+msgid "each star counts once; give stars further apart"
+msgstr "cada estrella cuenta una vez; dé estrellas más separadas"
+
+#: harwood/tasks/starfinder.py:28
+msgid "Each star given moved to the brightest pixel within 11 pixels (as XPsf_Extract's clicks are), repeats dropped, the brightest first."
+msgstr "Cada estrella dada llevada al píxel más brillante a 11 píxeles (como los clics de XPsf_Extract), las repetidas descartadas, la más brillante primero."
+
+#: harwood/tasks/starfinder.py:28
+msgid "The background estimated with boxes of back_box times the FWHM (image_background) and taken out."
+msgstr "El fondo estimado con cajas de back_box veces la FWHM (image_background) y restado."
+
+#: harwood/tasks/starfinder.py:28
+msgid "The stars' boxes centred to a fraction of a pixel, normalized within norm_rad FWHM of the peak and combined pixel by pixel; the secondary sources fitted and taken out, twice."
+msgstr "Las cajas de las estrellas centradas a una fracción de píxel, normalizadas dentro de norm_rad FWHM del pico y combinadas píxel a píxel; las fuentes secundarias ajustadas y restadas, dos veces."
+
+#: harwood/tasks/starfinder.py:28
+msgid "The saturated stars' cores replaced with the PSF scaled to their wings, and the stars added to the PSF with their cores left out."
+msgstr "Los núcleos de las estrellas saturadas reemplazados por la PSF escalada a sus alas, y las estrellas sumadas a la PSF sin sus núcleos."
+
+#: harwood/tasks/starfinder.py:28
+msgid "The noise of each pixel: an image given, or the photon noise from the gain and the Gaussian noise fitted to the histogram of the image less its 3 x 3 median."
+msgstr "El ruido de cada píxel: una imagen dada, o el ruido de fotones por la ganancia y el ruido gaussiano ajustado al histograma de la imagen menos su mediana 3 x 3."
+
+#: harwood/tasks/starfinder.py:28
+msgid "The background estimated; the maxima above threshold (in noise sigmas) taken one by one from the brightest, each kept if it correlates with the PSF to min_correlation and then fitted with its neighbours, the PSF and a slanting plane in a box of 2 FWHM."
+msgstr "El fondo estimado; los máximos por encima del umbral (en sigmas del ruido) tomados uno a uno desde el más brillante, cada uno conservado si se correlaciona con la PSF hasta min_correlation y luego ajustado con sus vecinos, la PSF y un plano inclinado en una caja de 2 FWHM."
+
+#: harwood/tasks/starfinder.py:28
+msgid "The search done again on the image less the stars found, then all the stars fitted again (n_iter times)."
+msgstr "La búsqueda rehecha en la imagen menos las estrellas halladas, y luego todas las estrellas ajustadas de nuevo (n_iter veces)."
+
+#: harwood/tasks/starfinder.py:28
+msgid "The median of each box (or the image median-filtered with the box), interpolated between the boxes' centres over the whole image."
+msgstr "La mediana de cada caja (o la imagen filtrada por la mediana con la caja), interpolada entre los centros de las cajas sobre toda la imagen."
+
+#: harwood/tasks/starfinder.py:28
+msgid "Beyond the radius, each pixel replaced with the median of a box that widens with the distance from the peak, in radius and in azimuth: the noise of the wings goes and the core stays."
+msgstr "Más allá del radio, cada píxel reemplazado por la mediana de una caja que se ensancha con la distancia al pico, en radio y en azimut: el ruido de las alas se va y el núcleo queda."
+
+#: harwood/tasks/starfinder.py:28
+msgid "Each star the PSF moved to its place by a fraction of a pixel, scaled to its flux and added."
+msgstr "Cada estrella es la PSF desplazada a su lugar por una fracción de píxel, escalada a su flujo y sumada."
+
+#: harwood/tasks/starfinder.py:28
+msgid "Each bad pixel replaced with the median of the good pixels in a box about it, the box widened by 2 until it holds enough of them."
+msgstr "Cada píxel malo reemplazado por la mediana de los píxeles buenos en una caja a su alrededor, la caja ensanchada de 2 en 2 hasta contener suficientes."
+
+#: harwood/tasks/starfinder.py:28
+msgid "Each star of the first list, in its order, paired with the nearest star of the second not yet taken, when it is within max_distance."
+msgstr "Cada estrella de la primera lista, en su orden, emparejada con la estrella más cercana de la segunda aún no tomada, cuando está a menos de max_distance."
+
+#: harwood/tasks/starfinder.py:28
+msgid "The reference stars matched to the nearest star of each list; the shift and rotation that bring those of list 2 onto those of list 1 fitted by Newton-Gauss, and applied to all of list 2."
+msgstr "Las estrellas de referencia asociadas a la estrella más cercana de cada lista; el desplazamiento y la rotación que llevan las de la lista 2 a las de la lista 1 ajustados por Newton-Gauss y aplicados a toda la lista 2."
+
+#: harwood/tasks/starfinder.py:28
+msgid "The image less its median in patch x patch, the points beyond 3 sigma dropped, the histogram binned until its half width spans 5 bins, and a Gaussian fitted to it."
+msgstr "La imagen menos su mediana en patch x patch, los puntos más allá de 3 sigma descartados, el histograma dividido hasta que su media anchura abarque 5 clases, y una gaussiana ajustada a él."
+
+#: harwood/tasks/starfinder.py:301
+msgid "A PSF's halo smoothed by a median that widens outwards."
+msgstr "El halo de una PSF suavizado por una mediana que se ensancha hacia afuera."
+
+#: harwood/tasks/starfinder.py:354
+msgid "The Gaussian noise of an image, from its histogram."
+msgstr "El ruido gaussiano de una imagen, por su histograma."
+
+#: harwood/tasks/starfinder.py:373
+msgid "the Gaussian fit to the histogram did not settle"
+msgstr "el ajuste gaussiano al histograma no convergió"
+
+#: harwood/tasks/starfinder.py:373
+msgid "try a larger patch, or nterms 4 to fit a constant under it"
+msgstr "pruebe un patch mayor, o nterms 4 para ajustar una constante por debajo"
+
+#: harwood/tasks/starfinder.py:410
+msgid "The background of a stellar field, StarFinder's way."
+msgstr "El fondo de un campo estelar, como lo hace StarFinder."
+
+#: harwood/tasks/starfinder.py:484
+msgid "The stars of a crowded field, found and fitted with a PSF."
+msgstr "Las estrellas de un campo denso, halladas y ajustadas con una PSF."
+
+#: harwood/tasks/starfinder.py:508
+msgid "the PSF is larger than the image"
+msgstr "la PSF es mayor que la imagen"
+
+#: harwood/tasks/starfinder.py:508
+msgid "cut the PSF to a smaller side"
+msgstr "recorte la PSF a un lado menor"
+
+#: harwood/tasks/starfinder.py:514
+#, python-brace-format
+msgid "the noise image is {0} x {1} and the image {2} x {3}"
+msgstr "la imagen de ruido es {0} x {1} y la imagen {2} x {3}"
+
+#: harwood/tasks/starfinder.py:514
+msgid "make the noise of this image (gauss_noise_std --output)"
+msgstr "haga el ruido de esta imagen (gauss_noise_std --output)"
+
+#: harwood/tasks/starfinder.py:521
+msgid "the Gaussian fit to the image's histogram did not settle"
+msgstr "el ajuste gaussiano al histograma de la imagen no convergió"
+
+#: harwood/tasks/starfinder.py:521
+msgid "give the noise as an image (--noise)"
+msgstr "dé el ruido como una imagen (--noise)"
+
+#: harwood/tasks/starfinder.py:579
+msgid "no star was found"
+msgstr "no se halló ninguna estrella"
+
+#: harwood/tasks/starfinder.py:579
+msgid "lower the threshold or min_correlation, or check that the PSF is of this image"
+msgstr "baje el umbral o min_correlation, o compruebe que la PSF sea de esta imagen"
+
+#: harwood/tasks/starfinder.py:608
+msgid "A synthetic stellar field from a list of stars and a PSF."
+msgstr "Un campo estelar sintético a partir de una lista de estrellas y una PSF."
+
+#: harwood/tasks/starfinder.py:627
+msgid "the field has no size"
+msgstr "el campo no tiene tamaño"
+
+#: harwood/tasks/starfinder.py:627
+msgid "give --like an image, or --ncols and --nlines"
+msgstr "dé --like con una imagen, o --ncols y --nlines"
+
+#: harwood/tasks/starfinder.py:633
+msgid "the background is not of the field's size"
+msgstr "el fondo no es del tamaño del campo"
+
+#: harwood/tasks/starfinder.py:633
+#: harwood/tasks/starfinder.py:685
+msgid "give one of the same size"
+msgstr "dé uno del mismo tamaño"
+
+#: harwood/tasks/starfinder.py:664
+msgid "Bad pixels replaced by the median of the good ones about them."
+msgstr "Píxeles malos reemplazados por la mediana de los buenos a su alrededor."
+
+#: harwood/tasks/starfinder.py:685
+msgid "the mask is not of the image's size"
+msgstr "la máscara no es del tamaño de la imagen"
+
+#: harwood/tasks/starfinder.py:722
+msgid "Two lists of stars paired by distance."
+msgstr "Dos listas de estrellas emparejadas por la distancia."
+
+#: harwood/tasks/starfinder.py:781
+msgid "A list of stars brought onto another's frame, rotated and shifted."
+msgstr "Una lista de estrellas llevada al marco de otra, rotada y desplazada."
+
+#: harwood/tasks/starfinder.py:798
+msgid "match_coord needs two reference stars at least"
+msgstr "match_coord necesita al menos dos estrellas de referencia"
+
+#: harwood/tasks/starfinder.py:798
+msgid "give two or more stars seen in both lists"
+msgstr "dé dos o más estrellas vistas en ambas listas"
+
+#: harwood/tasks/starfinder.py:805
+msgid "the rotation and shift could not be found"
+msgstr "no se hallaron la rotación y el desplazamiento"
+
+#: harwood/tasks/starfinder.py:805
+msgid "the reference stars are too near one another, or the first guess too far: give reference stars far apart, or a guess"
+msgstr "las estrellas de referencia están demasiado cerca entre sí, o la primera estimación demasiado lejos: dé estrellas de referencia separadas, o una estimación"
 
 #: harwood/tasks/timeseries.py:107
 #, python-brace-format

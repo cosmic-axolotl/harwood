@@ -78,6 +78,42 @@ added:
            where RVSAO's lose what they set. archive=yes is not ported: its records
            (.ansum, .corr) are SAO's own binary (TDC) format, which only SAO's pipeline
            reads."}
+  psf_extract: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's (E. Diolaiti and L. Schreiber, INAF; IDL code, not IRAF) PSF from the
+           image: the stars moved to their maxima as XPsf_Extract's clicks, the background,
+           the stars centred to a fraction of a pixel and combined (median, minimum or mean),
+           the secondary sources fitted and taken out, the saturated stars repaired with the
+           PSF and added. Identical to the bit to StarFinder 1.8.2b's IDL run in GDL."}
+  starfinder: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's search of a crowded field: the maxima from the brightest, each kept if
+           it correlates with the PSF and fitted with its neighbours, the search done again
+           on the residual, the blends split (deblend, deblost). The same stars in the same
+           order as StarFinder 1.8.2b's IDL run in GDL, positions within 2e-5 px and fluxes
+           within 3e-7; its deblending, which since 2024 fits the brightest star where the new
+           component of a blend should be, does what it means to. A PSF varying over the
+           field (SV_PAR) is not ported yet."}
+  gauss_noise_std: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's Gaussian noise from the image's own histogram (XNoise_StDev), and the
+           noise map with the photon noise (XNoise): the histogram identical to StarFinder's,
+           the Gaussian fitted to 1e-5 (IDL's GAUSSFIT stops a little before the minimum)."}
+  image_background: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's background of a stellar field: the medians of boxes (or a median
+           filter), interpolated; identical to the bit to StarFinder's."}
+  halo_smooth: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's smoothing of a PSF's halo by a median that widens outwards
+           (XPsf_Smooth); identical to the bit to StarFinder's."}
+  image_model: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's synthetic field: each star the PSF shifted to its place and scaled."}
+  replace_pix: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's bad pixels replaced by the median of the good ones about them
+           (XReplace_Pix); identical to the bit to StarFinder's. IRAF's fixpix interpolates
+           along a line or column instead."}
+  compare_lists: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's pairing of two lists of stars, each of the first with the nearest of
+           the second not taken; the same pairs as StarFinder's."}
+  match_coord: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's rotation and shift between two lists of stars from reference stars,
+           by Newton-Gauss; the same as StarFinder's to 1e-5 px."}
   lineid: {pkg: onedspec, domain: spec-1d, status: available,
     note: "names the atom, ion or molecule behind each feature of a calibrated
            spectrum, from a curated catalogue. IRAF has no task for this -- the
