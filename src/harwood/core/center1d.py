@@ -158,9 +158,19 @@ def _pieces(c, index):
 
 @jit.jit
 def _pow(x, i):
-    out = np.float32(1.0)
-    for _ in range(i):
-        out = np.float32(out * x)
+    """f2c's pow_ri, which SPP's x ** i becomes: the real raised by squaring, in
+    double, and returned in double -- so the term it is in is a double too."""
+    out = 1.0
+    y = np.float64(x)
+    u = i
+    while True:
+        if u & 1:
+            out = out * y
+        u >>= 1
+        if u:
+            y = y * y
+        else:
+            break
     return out
 
 
@@ -195,21 +205,25 @@ def _integral(c, linear, a, b):
             db = np.float32(xb - np.float32(nearb))
             p = _pieces(c, 1 + neara)
             for i in range(1, 5):
-                accum = np.float32(accum + np.float32(1.0 / i) * p[i - 1]
-                                   * np.float32(_pow(db, i) - _pow(da, i)))
+                term = np.float32(np.float32(one / np.float32(i)) * p[i - 1])
+                accum = np.float32(np.float64(accum) + np.float64(term)
+                                   * (_pow(db, i) - _pow(da, i)))
         else:
             p = _pieces(c, 1 + neara)
             for i in range(1, 5):
-                accum = np.float32(accum + np.float32(1.0 / i) * p[i - 1]
-                                   * np.float32(one - _pow(da, i)))
+                term = np.float32(np.float32(one / np.float32(i)) * p[i - 1])
+                accum = np.float32(np.float64(accum) + np.float64(term)
+                                   * (1.0 - _pow(da, i)))
             for j in range(neara + 1, nearb):
                 p = _pieces(c, 1 + j)
                 for i in range(1, 5):
-                    accum = np.float32(accum + np.float32(1.0 / i) * p[i - 1])
+                    accum = np.float32(accum + np.float32(np.float32(one / np.float32(i))
+                                                          * p[i - 1]))
             db = np.float32(xb - np.float32(nearb))
             p = _pieces(c, 1 + nearb)
             for i in range(1, 5):
-                accum = np.float32(accum + np.float32(1.0 / i) * p[i - 1] * _pow(db, i))
+                term = np.float32(np.float32(one / np.float32(i)) * p[i - 1])
+                accum = np.float32(np.float64(accum) + np.float64(term) * _pow(db, i))
     return accum if a < b else np.float32(-accum)
 
 

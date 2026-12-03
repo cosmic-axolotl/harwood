@@ -50,6 +50,7 @@ _MODULES = (
     "harwood.tasks.specplot",
     "harwood.tasks.plot",
     "harwood.tasks.rvsao",
+    "harwood.tasks.rv",
     "harwood.tasks.modern",
     "harwood.tasks.timeseries",
 )

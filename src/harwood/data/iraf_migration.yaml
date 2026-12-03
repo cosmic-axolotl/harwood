@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 135, partial: 0, planned: 223, replaced: 94, wontport: 162
+#   available: 136, partial: 0, planned: 222, replaced: 94, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 298
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -950,7 +950,8 @@ tasks:
   fxcor: {pkg: rv, domain: radial-velocity, status: planned, milestone: later}
   rvcorrect: {pkg: astutil, domain: radial-velocity, status: available, milestone: later, harwood: rvcorrect,
     note: "t_rvcorrect.x ported with astvr, astvorbit, astvbary, astvrotate: from files, images (keywpars' names, OBSERVAT, imupdate) or the parameters -- the table, the observatory lines and the warnings IRAF 2.18's on 15 cases, the velocities it records to 5e-9 km/s (f2c's handling of SPP's real constants reproduced). --precise adds astropy's barycentric correction beside IRAF's"}
-  rvidlines: {pkg: rv, domain: radial-velocity, status: planned, milestone: later}
+  rvidlines: {pkg: rv, domain: radial-velocity, status: available, milestone: later, harwood: rvidlines,
+    note: "the fork of identify ported whole: every key and colon command, the redshift and velocity, the line list and peaks at the redshift, Gaussians and blends, the heliocentric correction from the header, the log and the database -- identical to IRAF 2.18's on 21 sessions, the graphs to its metacode. Its ways with apertures (the redshift carried, the last aperture's record) kept. Not ported: :image"}
   rvreidlines: {pkg: rv, domain: radial-velocity, status: planned, milestone: later}
 
   # --- time-observatory (core, 6 tasks) ------------------------
