@@ -1,5 +1,5 @@
 {
- "_comment": "IRAF 2.18.1 apall writing every output format: interactive=no, find, recenter, resize, trace, extract, review=no, nfind=2, extras yes unless in 'params' (harwood's names), every other parameter IRAF's default. The frames: A, tests/iraf_field.spectra_frame() with DISPAXIS=2, OBJECT 'two stars', EXPTIME 300, GAIN 2; T, its transpose with DISPAXIS=1 and no GAIN; L, A trimmed as ccdproc leaves a frame (LTV1=-10, LTV2=-20, LTM1_1=LTM2_2=1, no GAIN); W, A with a linear WCS of 4000 + 2 per pixel along the dispersion (CTYPE1/2 LINEAR, CRVAL1=1, CRPIX1=1, CDELT1=1, CRVAL2=4000, CRPIX2=1, CDELT2=2, CD1_1=1, CD2_2=2, WCSDIM=2, no EXPTIME or GAIN). 'files' is every file IRAF wrote with its header cards in order, less SIMPLE, ORIGIN, DATE and IRAF-TLM; the pixels are in iraf_apall_formats.npz as <case>__<file>. Made by iraf_apall_formats.py.",
+ "_comment": "IRAF 2.18.1 apall writing every output format: interactive=no, find, recenter, resize, trace, extract, review=no, nfind=2, extras yes unless in 'params' (harwood's names), every other parameter IRAF's default. The frames: A, tests/iraf_field.spectra_frame() with DISPAXIS=2, OBJECT 'two stars', EXPTIME 300, GAIN 2; T, its transpose with DISPAXIS=1 and no GAIN; L, A trimmed as ccdproc leaves a frame (LTV1=-10, LTV2=-20, LTM1_1=LTM2_2=1, no GAIN); W, A with a linear WCS of 4000 + 2 per pixel along the dispersion (CTYPE1/2 LINEAR, CRVAL1=1, CRPIX1=1, CDELT1=1, CRVAL2=4000, CRPIX2=1, CDELT2=2, CD1_1=1, CD2_2=2, WCSDIM=2, no EXPTIME or GAIN); V, W as transform leaves a frame (WAT0_001 system=world, WAT1_001 wtype=linear, WAT2_001 wtype=linear label=Wavelength units=angstroms, DC-FLAG=0); D, W with DC-FLAG=0 and no WAT cards). 'files' is every file IRAF wrote with its header cards in order, less SIMPLE, ORIGIN, DATE and IRAF-TLM; the pixels are in iraf_apall_formats.npz as <case>__<file>. Made by iraf_apall_formats.py.",
  "cases": {
   "ms": {
    "image": "A",
@@ -2759,6 +2759,608 @@
      [
       "WAT1_001",
       "wtype=linear label=Pixel"
+     ]
+    ]
+   }
+  },
+  "ms_label": {
+   "image": "V",
+   "params": {
+    "format": "multispec",
+    "extras": false
+   },
+   "files": {
+    "V.ms.fits": [
+     [
+      "BITPIX",
+      -32
+     ],
+     [
+      "NAXIS",
+      2
+     ],
+     [
+      "NAXIS1",
+      300
+     ],
+     [
+      "NAXIS2",
+      2
+     ],
+     [
+      "EXTEND",
+      false
+     ],
+     [
+      "OBJECT",
+      "two stars"
+     ],
+     [
+      "CTYPE1",
+      "LINEAR"
+     ],
+     [
+      "CTYPE2",
+      "LINEAR"
+     ],
+     [
+      "CRVAL1",
+      4000.0
+     ],
+     [
+      "CRPIX1",
+      1.0
+     ],
+     [
+      "CDELT1",
+      2.0
+     ],
+     [
+      "CDELT2",
+      1.0
+     ],
+     [
+      "CD1_1",
+      2.0
+     ],
+     [
+      "CD2_2",
+      1.0
+     ],
+     [
+      "WCSDIM",
+      2
+     ],
+     [
+      "WAT0_001",
+      "system=equispec"
+     ],
+     [
+      "WAT1_001",
+      "wtype=linear label=Wavelength units=angstroms"
+     ],
+     [
+      "WAT2_001",
+      "wtype=linear"
+     ],
+     [
+      "DC-FLAG",
+      0
+     ],
+     [
+      "BANDID1",
+      "spectrum - background none, weights none, clean no"
+     ],
+     [
+      "APNUM1",
+      "1 1 30.87 38.37"
+     ],
+     [
+      "APNUM2",
+      "2 2 64.16 72.33"
+     ],
+     [
+      "LTM1_1",
+      1.0
+     ],
+     [
+      "LTM2_2",
+      1.0
+     ]
+    ]
+   }
+  },
+  "onedspec_label": {
+   "image": "V",
+   "params": {
+    "format": "onedspec",
+    "extras": false
+   },
+   "files": {
+    "V.0001.fits": [
+     [
+      "BITPIX",
+      -32
+     ],
+     [
+      "NAXIS",
+      1
+     ],
+     [
+      "NAXIS1",
+      300
+     ],
+     [
+      "EXTEND",
+      false
+     ],
+     [
+      "OBJECT",
+      "two stars"
+     ],
+     [
+      "CTYPE1",
+      "LINEAR"
+     ],
+     [
+      "CRVAL1",
+      4000.0
+     ],
+     [
+      "CRPIX1",
+      1.0
+     ],
+     [
+      "CDELT1",
+      2.0
+     ],
+     [
+      "CD1_1",
+      2.0
+     ],
+     [
+      "WCSDIM",
+      1
+     ],
+     [
+      "WAT0_001",
+      "system=equispec"
+     ],
+     [
+      "WAT1_001",
+      "wtype=linear label=Wavelength units=angstroms"
+     ],
+     [
+      "DC-FLAG",
+      0
+     ],
+     [
+      "BANDID1",
+      "spectrum: background none, weights none, clean no"
+     ],
+     [
+      "APNUM1",
+      "1 1 30.87 38.37"
+     ],
+     [
+      "LTM1_1",
+      1.0
+     ]
+    ],
+    "V.0002.fits": [
+     [
+      "BITPIX",
+      -32
+     ],
+     [
+      "NAXIS",
+      1
+     ],
+     [
+      "NAXIS1",
+      300
+     ],
+     [
+      "EXTEND",
+      false
+     ],
+     [
+      "OBJECT",
+      "two stars"
+     ],
+     [
+      "CTYPE1",
+      "LINEAR"
+     ],
+     [
+      "CRVAL1",
+      4000.0
+     ],
+     [
+      "CRPIX1",
+      1.0
+     ],
+     [
+      "CDELT1",
+      2.0
+     ],
+     [
+      "CD1_1",
+      2.0
+     ],
+     [
+      "WCSDIM",
+      1
+     ],
+     [
+      "WAT0_001",
+      "system=equispec"
+     ],
+     [
+      "WAT1_001",
+      "wtype=linear label=Wavelength units=angstroms"
+     ],
+     [
+      "DC-FLAG",
+      0
+     ],
+     [
+      "BANDID1",
+      "spectrum: background none, weights none, clean no"
+     ],
+     [
+      "APNUM1",
+      "2 2 64.16 72.33"
+     ],
+     [
+      "LTM1_1",
+      1.0
+     ]
+    ]
+   }
+  },
+  "strip_label": {
+   "image": "V",
+   "params": {
+    "format": "strip",
+    "extras": false
+   },
+   "files": {
+    "V.0001.fits": [
+     [
+      "BITPIX",
+      -32
+     ],
+     [
+      "NAXIS",
+      2
+     ],
+     [
+      "NAXIS1",
+      300
+     ],
+     [
+      "NAXIS2",
+      8
+     ],
+     [
+      "EXTEND",
+      false
+     ],
+     [
+      "OBJECT",
+      "two stars - Aperture 1"
+     ],
+     [
+      "CTYPE1",
+      "LINEAR"
+     ],
+     [
+      "CTYPE2",
+      "LINEAR"
+     ],
+     [
+      "CRVAL1",
+      4000.0
+     ],
+     [
+      "CRPIX1",
+      1.0
+     ],
+     [
+      "CDELT1",
+      2.0
+     ],
+     [
+      "CDELT2",
+      1.0
+     ],
+     [
+      "CD1_1",
+      2.0
+     ],
+     [
+      "CD2_2",
+      1.0
+     ],
+     [
+      "WCSDIM",
+      2
+     ],
+     [
+      "WAT0_001",
+      "system=linear"
+     ],
+     [
+      "WAT1_001",
+      "wtype=linear label=Wavelength units=angstroms"
+     ],
+     [
+      "WAT2_001",
+      "wtype=linear"
+     ],
+     [
+      "DC-FLAG",
+      0
+     ],
+     [
+      "APNUM1",
+      "1 1 30.87 38.37"
+     ],
+     [
+      "DISPAXIS",
+      1
+     ],
+     [
+      "LTM1_1",
+      1.0
+     ],
+     [
+      "LTM2_2",
+      1.0
+     ]
+    ],
+    "V.0002.fits": [
+     [
+      "BITPIX",
+      -32
+     ],
+     [
+      "NAXIS",
+      2
+     ],
+     [
+      "NAXIS1",
+      300
+     ],
+     [
+      "NAXIS2",
+      9
+     ],
+     [
+      "EXTEND",
+      false
+     ],
+     [
+      "OBJECT",
+      "two stars - Aperture 2"
+     ],
+     [
+      "CTYPE1",
+      "LINEAR"
+     ],
+     [
+      "CTYPE2",
+      "LINEAR"
+     ],
+     [
+      "CRVAL1",
+      4000.0
+     ],
+     [
+      "CRPIX1",
+      1.0
+     ],
+     [
+      "CDELT1",
+      2.0
+     ],
+     [
+      "CDELT2",
+      1.0
+     ],
+     [
+      "CD1_1",
+      2.0
+     ],
+     [
+      "CD2_2",
+      1.0
+     ],
+     [
+      "WCSDIM",
+      2
+     ],
+     [
+      "WAT0_001",
+      "system=linear"
+     ],
+     [
+      "WAT1_001",
+      "wtype=linear label=Wavelength units=angstroms"
+     ],
+     [
+      "WAT2_001",
+      "wtype=linear"
+     ],
+     [
+      "DC-FLAG",
+      0
+     ],
+     [
+      "APNUM1",
+      "2 2 64.16 72.33"
+     ],
+     [
+      "DISPAXIS",
+      1
+     ],
+     [
+      "LTM1_1",
+      1.0
+     ],
+     [
+      "LTM2_2",
+      1.0
+     ]
+    ]
+   }
+  },
+  "onedspec_dcflag": {
+   "image": "D",
+   "params": {
+    "format": "onedspec",
+    "extras": false
+   },
+   "files": {
+    "D.0001.fits": [
+     [
+      "BITPIX",
+      -32
+     ],
+     [
+      "NAXIS",
+      1
+     ],
+     [
+      "NAXIS1",
+      300
+     ],
+     [
+      "EXTEND",
+      false
+     ],
+     [
+      "OBJECT",
+      "two stars"
+     ],
+     [
+      "CTYPE1",
+      "LINEAR"
+     ],
+     [
+      "CRVAL1",
+      4000.0
+     ],
+     [
+      "CRPIX1",
+      1.0
+     ],
+     [
+      "CDELT1",
+      2.0
+     ],
+     [
+      "CD1_1",
+      2.0
+     ],
+     [
+      "WCSDIM",
+      1
+     ],
+     [
+      "DC-FLAG",
+      0
+     ],
+     [
+      "BANDID1",
+      "spectrum: background none, weights none, clean no"
+     ],
+     [
+      "APNUM1",
+      "1 1 30.87 38.37"
+     ],
+     [
+      "LTM1_1",
+      1.0
+     ],
+     [
+      "WAT0_001",
+      "system=equispec"
+     ],
+     [
+      "WAT1_001",
+      "wtype=linear label=Wavelength units=Angstroms"
+     ]
+    ],
+    "D.0002.fits": [
+     [
+      "BITPIX",
+      -32
+     ],
+     [
+      "NAXIS",
+      1
+     ],
+     [
+      "NAXIS1",
+      300
+     ],
+     [
+      "EXTEND",
+      false
+     ],
+     [
+      "OBJECT",
+      "two stars"
+     ],
+     [
+      "CTYPE1",
+      "LINEAR"
+     ],
+     [
+      "CRVAL1",
+      4000.0
+     ],
+     [
+      "CRPIX1",
+      1.0
+     ],
+     [
+      "CDELT1",
+      2.0
+     ],
+     [
+      "CD1_1",
+      2.0
+     ],
+     [
+      "WCSDIM",
+      1
+     ],
+     [
+      "DC-FLAG",
+      0
+     ],
+     [
+      "BANDID1",
+      "spectrum: background none, weights none, clean no"
+     ],
+     [
+      "APNUM1",
+      "2 2 64.16 72.33"
+     ],
+     [
+      "LTM1_1",
+      1.0
+     ],
+     [
+      "WAT0_001",
+      "system=equispec"
+     ],
+     [
+      "WAT1_001",
+      "wtype=linear label=Wavelength units=Angstroms"
      ]
     ]
    }

@@ -276,6 +276,22 @@ class StandardTask(Task[StandardParams]):
                 f"start a separate standards file for the other site, or re-run "
                 f"with --extinction {existing.extinction_name} if that is the "
                 "right curve for all of them."))
+        if existing:
+            def key(image, aperture):
+                return image.strip().strip("[]").removesuffix(".fits"), int(aperture)
+
+            before = {key(m.image, m.aperture) for m in existing.measurements}
+            again = sorted({f"{r.obj.image}({r.obj.ap})" for r in records
+                            if key(f"[{r.obj.image}]" + (f"-[{r.sky.image}]"
+                                                         if r.sky is not None else ""),
+                                   r.obj.ap) in before})
+            if again:
+                warnings.append(advice.problem(
+                    f"'{output}' already held {', '.join(again)} from an earlier run: "
+                    "its bands are now in the file twice, and sensfunc fits both the "
+                    "old and the new measurement",
+                    f"delete {output} and run standard again on every star, or give "
+                    "another --output"))
         if params.format != kind:
             warnings.append(advice.note(
                 f"'{output}' is already in {kind}'s format, so these bands were added "

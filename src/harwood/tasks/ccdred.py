@@ -2167,6 +2167,9 @@ class CcdGroups(Task[CcdGroupsParams]):
         assignments: list[tuple[str, str]] = []
         warnings = []
         existing = set()
+        before: dict[Path, set[str]] = {}
+        again: dict[Path, list[str]] = {}
+        added: set[Path] = set()
         for spec in images.expand(params.images):
             name = str(spec)
             header = images.read_header(spec)
@@ -2202,14 +2205,30 @@ class CcdGroups(Task[CcdGroupsParams]):
                     "names in the instrument translation"))
                 continue
             target = Path(f"{params.output}{suffix}")
-            if target.exists() and target not in existing:
-                warnings.append(advice.warn(
-                    f"{target} already exists; the names are added to it, as IRAF "
-                    "does", f"delete {target} first to start the list afresh"))
+            if target not in before:
+                # What the list held before this run: IRAF appends, and a second run
+                # would list every image twice -- combined twice by whatever reads it.
+                before[target] = set(target.read_text(encoding="utf-8").split()) \
+                    if target.exists() else set()
             existing.add(target)
+            assignments.append((name, str(target)))
+            if name in before[target]:
+                again.setdefault(target, []).append(name)
+                continue
+            if before[target]:
+                added.add(target)
             with target.open("a", encoding="utf-8") as handle:
                 handle.write(name + "\n")
-            assignments.append((name, str(target)))
+        for target in sorted(added):
+            warnings.append(advice.warn(
+                f"{target} already exists; the names are added to it, as IRAF does",
+                f"delete {target} first to start the list afresh"))
+        for target, names in again.items():
+            warnings.append(advice.note(
+                f"{target} already listed {len(names)} of these images "
+                f"({', '.join(names[:3])}{', ...' if len(names) > 3 else ''}): they "
+                "were not added again, where IRAF would list them twice",
+                f"nothing, unless the list should start afresh: then delete {target}"))
         rows = [{"image": image, "group": target} for image, target in assignments]
         outputs = sorted({Path(target) for _, target in assignments})
         data: dict = {"rows": rows}

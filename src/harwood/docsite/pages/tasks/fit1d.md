@@ -17,7 +17,10 @@ weights -- and one after a rejection is fitted afresh. `--bpm` leaves masked
 pixels out.
 
 A new output is real, the size of the whole input, zeros outside a section (ones
-for a ratio); an existing one is written in place, only where the section is.
+for a ratio); an existing one is written in place, only where the section is,
+as IRAF does. Without a section (and not fitted in place) an existing output is
+made anew from the input: IRAF would keep the old file's header, and with it the
+world coordinates of whatever it was made from before.
 `--interactive` asks for the lines to look at ('Fit line =', or `--lines`) and
 fits each in the icfit window or from `--cursor`; what is set there fits the
 image. On 23 synthetic cases -- every output, function, rejection and averaging,

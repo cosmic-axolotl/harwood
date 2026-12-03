@@ -26,8 +26,9 @@ WHY = {
     "output": "The fit itself, the data minus it (a background subtracted), or the data "
               "over it (a normalization).",
     "write": "In real, a new image the size of the whole input -- zeros outside a "
-             "section (ones for a ratio); an image that already exists is written in "
-             "place, only where the section is, as IRAF writes it.",
+             "section (ones for a ratio). An image that already exists is written in "
+             "place only when a section says where, as IRAF writes it; without one it "
+             "is made anew, so that no header of an earlier run is left in it.",
 }
 
 FUNCTIONS = Literal["spline3", "legendre", "chebyshev", "spline1"]
@@ -143,7 +144,16 @@ def run_fit1d(params, kind: str, function: str, bpms: list[str], task: str):
                if inspec.section else tuple(slice(None) for _ in stored.shape))
         data = imsum.convert(imsum.ieee_in(stored), np.float32)[cut]
         opath, osect = _output(output)
-        if opath.exists():
+        # IRAF's f1d_immap opens an output that exists READ_WRITE and writes the fit
+        # into it, header and all kept: the way to build an image section by
+        # section. Without a section every pixel is written anyway, and all an old
+        # output would keep is its header -- the world coordinates of the input it
+        # was made from before (a background run again after a new transform kept
+        # the old dispersion). So harwood writes into an existing output only when
+        # a section says where, or when it is the input itself (fitted in place);
+        # otherwise it makes the output anew from the input.
+        if opath.exists() and (inspec.section or osect
+                               or opath.resolve() == Path(inspec.path).resolve()):
             hd, h = images.open_hdu(images.ImageSpec(opath, None))
             try:
                 target = np.array(h.data)
@@ -152,6 +162,14 @@ def run_fit1d(params, kind: str, function: str, bpms: list[str], task: str):
                 hd.close()
             ocut = (pixels.parse_section(osect.strip("[]"), target.shape) if osect
                     else cut)
+            stale = _other_wcs(header, theader)
+            if stale:
+                warnings.append(advice.problem(
+                    f"{output} already existed and the fit was written into its "
+                    f"section, its header kept, as IRAF does; its world coordinates "
+                    f"are not {name}'s ({stale})",
+                    f"delete {output} and run again, unless you meant to write into "
+                    f"it"))
         else:
             fill = 1.0 if kind == "ratio" else 0.0
             target = np.full(stored.shape, fill, np.float32)
@@ -186,6 +204,30 @@ def run_fit1d(params, kind: str, function: str, bpms: list[str], task: str):
         written += files
         rows.append({"input": name, "output": output, "type": kind})
     return written, warnings, rows, text
+
+
+def _other_wcs(source, target) -> str:
+    """The world coordinate cards an existing output does not share with its
+    input, as 'CRVAL2 6383.04 there, 6320.12 in the input'; empty when they agree
+    (or the input has none). f1d_immap opens an existing output READ_WRITE, so a
+    fit run again after the input changed keeps the output's old coordinates."""
+    differ = []
+    for prefix in ("CRVAL", "CD", "CDELT", "CRPIX", "LTV", "LTM"):
+        for key in [k for k in source if k.startswith(prefix) and k[len(prefix):][:1]
+                    .isdigit()]:
+            if prefix == "CDELT" and any(d.startswith(f"CD{key[5:]}_") for d in differ):
+                continue
+            mine, theirs = source[key], target.get(key)
+            try:
+                same = theirs is not None and abs(float(mine) - float(theirs)) <= \
+                    1e-6 * max(1.0, abs(float(mine)))
+                if not same:
+                    there = "none" if theirs is None else f"{float(theirs):.6g}"
+                    differ.append(f"{key} {there} there, {float(mine):.6g} in the input")
+            except (TypeError, ValueError):
+                if str(mine) != str(theirs):
+                    differ.append(f"{key} {theirs} there, {mine} in the input")
+    return "; ".join(differ[:2])
 
 
 def _answer(answers: list[str], prompt: str) -> str | None:

@@ -226,7 +226,64 @@ class Emsao(Task[EmsaoParams]):
             data["text"] = session.out.splitlines()
         if session.err:
             data["warnings"] = session.err.splitlines()
-        return TaskResult(outputs=written, steps=self.plan(params), data=data)
+        warnings = [w for r in session.results
+                    if (w := _doubtful(r, params.vel_init)) is not None]
+        return TaskResult(outputs=written, steps=self.plan(params), data=data,
+                          warnings=warnings)
+
+
+def _doubtful(r, vel_init: str):
+    """harwood's own check, not RVSAO's: a velocity the lines it rests on do not
+    bear out. emsrch takes the strongest peaks for the strongest lines of emsearch;
+    in a spectrum where [N II] 6583 outshines H-alpha (NGC 660's nucleus) the
+    search calls it H-alpha, and the lines fitted then disagree by hundreds of km/s
+    -- or only one is found."""
+    from ..core import emsao
+    from ..core.i18n import N_
+
+    if r.vel == emsao.INDEFD:
+        return None
+    name = Path(r.spectrum.name.split("[")[0]).name
+    used = [f for f in r.lines if f.params[0, 9] > 0]
+    searched = vel_init == "search"
+    if searched:
+        fix = N_("look at the lines in the graph (--displot), or give the velocity "
+                 "to start from: --vel-init guess --czguess <cz in km/s>")
+    else:
+        fix = N_("look at the lines in the graph (--displot), and check --czguess, "
+                 "or let emsao search: --vel-init search")
+    if len(used) >= 2:
+        def off(f):
+            return emsao.C0 * f.params[0, 8] + r.spectrum.hcv - r.vel
+
+        worst = max(used, key=lambda f: abs(off(f)) / max(emsao.C0 * f.params[1, 8],
+                                                        1e-9))
+        gap, err = abs(off(worst)), emsao.C0 * worst.params[1, 8]
+        line, vel = worst.name.strip(), r.vel + off(worst)
+        if gap > 100.0 and gap > 5.0 * err:
+            if searched:
+                return advice.problem(
+                    f"{name}: {line} gives {vel:.0f} km/s, {gap:.0f} km/s from the "
+                    f"combined {r.vel:.0f} (its error {err:.0f}): the search may have "
+                    f"taken one line for another", fix)
+            return advice.problem(
+                f"{name}: {line} gives {vel:.0f} km/s, {gap:.0f} km/s from the "
+                f"combined {r.vel:.0f} (its error {err:.0f}): from that czguess, one "
+                f"line may have been taken for another", fix)
+    elif not used and r.lines:
+        return advice.problem(
+            f"{name}: none of the {len(r.lines)} lines looked for was fitted, so the "
+            f"{r.vel:.2f} km/s printed is not a measurement", fix)
+    elif len(used) == 1 and len(r.lines) >= 3:
+        line = used[0].name.strip()
+        if searched:
+            return advice.warn(
+                f"{name}: the velocity rests on one line ({line}) of {len(r.lines)} "
+                f"looked for, which the search may have taken for another", fix)
+        return advice.warn(
+            f"{name}: the velocity rests on one line ({line}) of {len(r.lines)} looked "
+            f"for, which from that czguess may have been taken for another", fix)
+    return None
 
 
 # ------------------------------------------------------------- xcsao

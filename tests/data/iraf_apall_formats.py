@@ -1,6 +1,7 @@
-"""Made tests/data/iraf_apall_formats.json and .npz: python3 iraf_apall_formats.py DIR, with
-the frames A, T, L and W that the .json describes in DIR/work, under the system Python that
-has PyRAF; then the files in DIR/out were frozen."""
+"""Made tests/data/iraf_apall_formats.json and .npz: python3 iraf_apall_formats.py DIR,
+with the frames A, T, L, W, V and D that the .json describes in DIR/work, under the
+system Python that has PyRAF; then the files in DIR/out were frozen (less the blank
+cards IRAF pads the header with)."""
 
 import json
 import os
@@ -35,6 +36,10 @@ CASES = {
     "ms_ltv": ("L", {"format": "multispec", "extras": "no"}),
     "ms_wcs": ("W", {"format": "multispec", "extras": "no"}),
     "onedspec_wcs": ("W", {"format": "onedspec", "extras": "no"}),
+    "ms_label": ("V", {"format": "multispec", "extras": "no"}),
+    "onedspec_label": ("V", {"format": "onedspec", "extras": "no"}),
+    "strip_label": ("V", {"format": "strip", "extras": "no"}),
+    "onedspec_dcflag": ("D", {"format": "onedspec", "extras": "no"}),
 }
 for case, (image, params) in CASES.items():
     place = HERE / "out" / case

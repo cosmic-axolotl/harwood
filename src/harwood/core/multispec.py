@@ -84,6 +84,22 @@ def dispersion(header, dispaxis: int) -> tuple[float, float]:
     return (1.0 - float(header.get(f"LTV{n}", 0.0))) / scale, 1.0 / scale
 
 
+def axis_labels(header, dispaxis: int) -> tuple[str, str]:
+    """apmw_open's label and units: the frame's own on the dispersion axis (its
+    WATn_ cards); without them, Wavelength and Angstroms if the frame has DC-FLAG,
+    else Pixel and none."""
+    from .shdr import attributes
+
+    try:
+        dtype = int(header["DC-FLAG"]) if "DC-FLAG" in header else -1
+    except (TypeError, ValueError):
+        dtype = -1
+    found = attributes(header, dispaxis)
+    label = found.get("label", "Pixel" if dtype == -1 else "Wavelength")
+    units = found.get("units", "" if dtype == -1 else "Angstroms")
+    return label, units
+
+
 def write(fmt: str, root: Path, parts: list[Part], header, *, nsubaps: int = 1,
           extras: bool = True, background: str = "none", weights: str = "none",
           clean: bool = False, default: bool = False, dispaxis: int = 2) -> list[Path]:
@@ -93,7 +109,7 @@ def write(fmt: str, root: Path, parts: list[Part], header, *, nsubaps: int = 1,
         raise ValueError(f"format '{fmt}' is not one of {', '.join(FORMATS)}")
     paths = names(fmt, root, parts, nsubaps, default)
     yesno = "yes" if clean else "no"
-    world = dispersion(header, dispaxis)
+    world = dispersion(header, dispaxis) + axis_labels(header, dispaxis)
     if fmt == "multispec":
         _image(paths[0], parts, header, extras, background, weights, yesno, " -", None,
                world)
@@ -179,11 +195,13 @@ def _strip(path, part, header, world):
 
 def _wcs(out, ndim, system, world):
     """apmw_saveim's world coordinates: the dispersion along the first axis, the
-    lines and bands numbered. A card the frame has is changed where it stands, as
-    IRAF's header kernel does; one it has that the spectrum has not is dropped.
-    IRAF writes CDELT beside CD up to two axes, not with three."""
-    w1, dw = world
-    wanted = {"WCSDIM": ndim, "CTYPE1": "PIXEL"}
+    lines and bands numbered, its label and units the frame's (axis_labels). A card
+    the frame has is changed where it stands, as IRAF's header kernel does; one it
+    has that the spectrum has not is dropped. IRAF writes CDELT beside CD up to two
+    axes, not with three; CTYPE1 is the label when it fits a keyword (mw_saveim:
+    PIXEL), else LINEAR."""
+    w1, dw, label, units = world
+    wanted = {"WCSDIM": ndim, "CTYPE1": _ctype(label)}
     wanted.update({f"CTYPE{axis}": "LINEAR" for axis in range(2, ndim + 1)})
     wanted.update({"CRVAL1": w1, "CRPIX1": 1.0})
     if ndim < 3:
@@ -193,12 +211,27 @@ def _wcs(out, ndim, system, world):
                    for axis in range(1, ndim + 1)})
     wanted.update({f"LTM{axis}_{axis}": 1.0 for axis in range(1, ndim + 1)})
     wanted["WAT0_001"] = f"system={system}"
-    wanted["WAT1_001"] = "wtype=linear label=Pixel"
+    text = "wtype=linear"
+    for name, value in (("label", label), ("units", units)):
+        if value:
+            text += f' {name}="{value}"' if " " in value else f" {name}={value}"
+    for number, start in enumerate(range(0, len(text), 68), start=1):
+        wanted[f"WAT1_{number:03d}"] = text[start:start + 68]
     wanted.update({f"WAT{axis}_001": "wtype=linear" for axis in range(2, ndim + 1)})
     for key in [k for k in out if k.startswith(_WCS) and k not in wanted]:
         del out[key]
     for key, value in wanted.items():
         out[key] = value
+
+
+def _ctype(label: str) -> str:
+    """mw_saveim's CTYPE of a linear axis: its label, upper case and without blanks,
+    when that fits eight characters and is not a celestial or sampled type."""
+    word = "".join(label.upper().split())
+    if (not word or len(word) > 8 or word.startswith(("SAMPLED", "RA--", "DEC-"))
+            or word[1:4] in ("LON", "LAT")):
+        return "LINEAR"
+    return word
 
 
 def _save(path, data, header):

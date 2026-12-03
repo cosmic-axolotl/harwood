@@ -1013,7 +1013,7 @@ msgid "`harwood standards` lists the calibration directories and their stars; or
 msgstr "`harwood standards` lista as pastas de calibração e as estrelas delas; ou dê o caminho de um arquivo seu."
 
 #: harwood/core/flux.py:196
-#: harwood/tasks/fluxcal.py:544
+#: harwood/tasks/fluxcal.py:560
 #, python-brace-format
 msgid "'{0}' does not exist."
 msgstr "'{0}' não existe."
@@ -1417,7 +1417,7 @@ msgstr "todos os pontos de novo"
 
 #: harwood/core/igsfit.py:73
 #: harwood/core/photsession.py:30
-#: harwood/core/specplot.py:41
+#: harwood/core/rvidlines.py:77
 msgid "quit"
 msgstr "sair"
 
@@ -1949,6 +1949,60 @@ msgstr "não há modo de seleção chamado '{0}'."
 msgid "choose one of {0}. 'interp' is the one that uses both arcs of the night."
 msgstr "escolha um de {0}. 'interp' é o que usa os dois arcos da noite."
 
+#: harwood/core/rvidlines.py:77
+msgid "mark"
+msgstr "marcar"
+
+#: harwood/core/rvidlines.py:77
+#: harwood/core/splot.py:53
+msgid "velocity"
+msgstr "velocidade"
+
+#: harwood/core/rvidlines.py:77
+msgid "list"
+msgstr "lista"
+
+#: harwood/core/rvidlines.py:77
+msgid "peaks"
+msgstr "picos"
+
+#: harwood/core/rvidlines.py:77
+msgid "deblend"
+msgstr "separar"
+
+#: harwood/core/rvidlines.py:77
+msgid "centre"
+msgstr "centrar"
+
+#: harwood/core/rvidlines.py:77
+msgid "delete"
+msgstr "apagar"
+
+#: harwood/core/rvidlines.py:77
+msgid "rest"
+msgstr "repouso"
+
+#: harwood/core/rvidlines.py:77
+msgid "move"
+msgstr "mover"
+
+#: harwood/core/rvidlines.py:77
+msgid "zoom"
+msgstr "zoom"
+
+#: harwood/core/rvidlines.py:77
+#: harwood/viewer/keyguide.py:30
+msgid "pan"
+msgstr "arrastar a vista"
+
+#: harwood/core/rvidlines.py:77
+msgid "line"
+msgstr "linha"
+
+#: harwood/core/rvidlines.py:77
+msgid "window"
+msgstr "janela"
+
 #: harwood/core/sarith.py:202
 msgid "No pixels to extract"
 msgstr "No pixels to extract"
@@ -2268,10 +2322,6 @@ msgstr "ligar dois pontos"
 #: harwood/core/splot.py:53
 msgid "to f-lambda, f-nu"
 msgstr "para f-lambda, f-nu"
-
-#: harwood/core/splot.py:53
-msgid "velocity"
-msgstr "velocidade"
 
 #: harwood/core/splot.py:53
 #: harwood/viewer/implot_panel.py:27
@@ -3473,7 +3523,7 @@ msgstr "Ruído de tamanho conhecido é como distinguir o que uma tarefa consegue
 
 #: harwood/tasks/artdata.py:420
 #: harwood/tasks/artdata.py:646
-#: harwood/tasks/imfit.py:88
+#: harwood/tasks/imfit.py:89
 msgid "check the name"
 msgstr "confira o nome"
 
@@ -3917,91 +3967,101 @@ msgstr "Uma noite é mais fácil de reduzir em listas: os flats de um filtro, os
 msgid "Each file lists one group's images, one per line, for any task's @list input."
 msgstr "Cada arquivo lista as imagens de um grupo, uma por linha, para a entrada @lista de qualquer tarefa."
 
-#: harwood/tasks/ccdred.py:2199
+#: harwood/tasks/ccdred.py:2202
 #, python-brace-format
 msgid "{0}: {1} -- not grouped"
 msgstr "{0}: {1} -- não agrupada"
 
-#: harwood/tasks/ccdred.py:2199
+#: harwood/tasks/ccdred.py:2202
 msgid "check the header with 'harwood imheader', or the keyword names in the instrument translation"
 msgstr "confira o cabeçalho com 'harwood imheader', ou os nomes das palavras-chave na tradução do instrumento"
 
-#: harwood/tasks/ccdred.py:2206
+#: harwood/tasks/ccdred.py:2223
 #, python-brace-format
 msgid "{0} already exists; the names are added to it, as IRAF does"
 msgstr "{0} já existe; os nomes são acrescentados a ele, como no IRAF"
 
-#: harwood/tasks/ccdred.py:2206
+#: harwood/tasks/ccdred.py:2223
 #, python-brace-format
 msgid "delete {0} first to start the list afresh"
 msgstr "apague {0} antes para começar a lista do zero"
 
-#: harwood/tasks/ccdred.py:2271
-#: harwood/tasks/ccdred.py:2276
+#: harwood/tasks/ccdred.py:2227
+#, python-brace-format
+msgid "{0} already listed {1} of these images ({2}{3}): they were not added again, where IRAF would list them twice"
+msgstr "{0} já tinha {1} destas imagens ({2}{3}): elas não foram acrescentadas de novo, enquanto o IRAF as listaria duas vezes"
+
+#: harwood/tasks/ccdred.py:2227
+#, python-brace-format
+msgid "nothing, unless the list should start afresh: then delete {0}"
+msgstr "nada, a menos que a lista deva começar do zero: então apague {0}"
+
+#: harwood/tasks/ccdred.py:2290
+#: harwood/tasks/ccdred.py:2295
 msgid "Parameter value is not a number"
 msgstr "Parameter value is not a number"
 
-#: harwood/tasks/ccdred.py:2271
-#: harwood/tasks/ccdred.py:2276
+#: harwood/tasks/ccdred.py:2290
+#: harwood/tasks/ccdred.py:2295
 #, python-brace-format
 msgid "give a number for {0}"
 msgstr "dê um número para {0}"
 
-#: harwood/tasks/ccdred.py:2300
+#: harwood/tasks/ccdred.py:2319
 msgid "Edit CCD image headers through the instrument's translation."
 msgstr "Edita cabeçalhos de imagens CCD pela tradução do instrumento."
 
-#: harwood/tasks/ccdred.py:2306
+#: harwood/tasks/ccdred.py:2325
 msgid "ccdred's name, not the keyword: the translation says which keyword and, for an image type, how this instrument writes it."
 msgstr "O nome do ccdred, não a palavra-chave: a tradução diz qual palavra-chave e, para um tipo de imagem, como este instrumento o escreve."
 
-#: harwood/tasks/ccdred.py:2337
+#: harwood/tasks/ccdred.py:2356
 msgid "An image of the bad pixels from a bad pixel file."
 msgstr "Uma imagem dos pixels ruins a partir de um arquivo de pixels ruins."
 
-#: harwood/tasks/ccdred.py:2341
+#: harwood/tasks/ccdred.py:2360
 msgid "To see the bad pixels against the data, blink one against the other, or to carry them through arithmetic."
 msgstr "Para ver os pixels ruins contra os dados, piscar um contra o outro, ou levá-los pela aritmética."
 
-#: harwood/tasks/ccdred.py:2356
+#: harwood/tasks/ccdred.py:2375
 msgid "check the bad pixel file's name"
 msgstr "confira o nome do arquivo de pixels ruins"
 
-#: harwood/tasks/ccdred.py:2439
+#: harwood/tasks/ccdred.py:2458
 msgid "A bad pixel mask from a flat field or a ratio of flats."
 msgstr "Uma máscara de pixels ruins a partir de um flat ou de uma razão de flats."
 
-#: harwood/tasks/ccdred.py:2443
+#: harwood/tasks/ccdred.py:2462
 msgid "A ratio of two flats at different levels leaves only what does not flat field, and what stands out from it is really bad."
 msgstr "Uma razão de dois flats em níveis diferentes deixa só o que não se corrige com flat, e o que se destaca disso é ruim de verdade."
 
-#: harwood/tasks/ccdred.py:2447
+#: harwood/tasks/ccdred.py:2466
 msgid "A mask, to give to fixpix or ccdproc."
 msgstr "Uma máscara, para dar ao fixpix ou ao ccdproc."
 
-#: harwood/tasks/ccdred.py:2457
+#: harwood/tasks/ccdred.py:2476
 #, python-brace-format
 msgid "{0} is not two-dimensional"
 msgstr "{0} não é bidimensional"
 
-#: harwood/tasks/ccdred.py:2457
+#: harwood/tasks/ccdred.py:2476
 msgid "give a frame, or a section of one"
 msgstr "dê um quadro, ou uma seção de um"
 
-#: harwood/tasks/ccdred.py:2460
+#: harwood/tasks/ccdred.py:2479
 #, python-brace-format
 msgid "{0} is smaller than the box for the sigma, {1}x{2}"
 msgstr "{0} é menor que a caixa do sigma, {1}x{2}"
 
-#: harwood/tasks/ccdred.py:2460
+#: harwood/tasks/ccdred.py:2479
 msgid "use a larger frame, or a smaller --ncsig and --nlsig"
 msgstr "use um quadro maior, ou --ncsig e --nlsig menores"
 
-#: harwood/tasks/ccdred.py:2493
+#: harwood/tasks/ccdred.py:2512
 msgid "Review and edit instrument translation files."
 msgstr "Revisar e editar arquivos de tradução do instrumento."
 
-#: harwood/tasks/ccdred.py:2498
+#: harwood/tasks/ccdred.py:2517
 msgid "A wrong keyword here is a frame processed as what it is not."
 msgstr "Uma palavra-chave errada aqui é um quadro processado como o que ele não é."
 
@@ -4043,14 +4103,14 @@ msgid "write one key a line, 'x y 1 key' or ':command', each fit up to its q; or
 msgstr "escreva uma tecla por linha, 'x y 1 tecla' ou ':comando', cada ajuste até o seu q; ou use --interactive para a janela"
 
 #: harwood/tasks/ccdred.py:492
-#: harwood/tasks/longslit.py:419
-#: harwood/tasks/longslit.py:705
+#: harwood/tasks/longslit.py:425
+#: harwood/tasks/longslit.py:711
 #, python-brace-format
 msgid "answers file '{0}' does not exist"
 msgstr "o arquivo de respostas '{0}' não existe"
 
 #: harwood/tasks/ccdred.py:492
-#: harwood/tasks/longslit.py:419
+#: harwood/tasks/longslit.py:425
 #: harwood/tasks/onedtools.py:3185
 msgid "write one answer a line: no, yes, NO or YES"
 msgstr "escreva uma resposta por linha: no, yes, NO ou YES"
@@ -4371,32 +4431,33 @@ msgstr "o arquivo já usa a curva de extinção '{0}' e esta execução dá '{1}
 msgid "start a separate standards file for the other site, or re-run with --extinction {0} if that is the right curve for all of them."
 msgstr "comece um arquivo de padrões separado para o outro lugar, ou rode de novo com --extinction {0} se essa for a curva certa para todas."
 
-#: harwood/tasks/fluxcal.py:280
+#: harwood/tasks/fluxcal.py:289
+#, python-brace-format
+msgid "'{0}' already held {1} from an earlier run: its bands are now in the file twice, and sensfunc fits both the old and the new measurement"
+msgstr "'{0}' já tinha {1} de uma execução anterior: as bandas dele agora estão duas vezes no arquivo, e o sensfunc ajusta a medida antiga e a nova"
+
+#: harwood/tasks/fluxcal.py:289
+#, python-brace-format
+msgid "delete {0} and run standard again on every star, or give another --output"
+msgstr "apague {0} e rode o standard de novo em todas as estrelas, ou dê outro --output"
+
+#: harwood/tasks/fluxcal.py:296
 #, python-brace-format
 msgid "'{0}' is already in {1}'s format, so these bands were added in it rather than in {2}'s."
 msgstr "'{0}' já está no formato de {1}, então estas bandas foram acrescentadas nele e não no de {2}."
 
-#: harwood/tasks/fluxcal.py:280
+#: harwood/tasks/fluxcal.py:296
 msgid "give another --output to start a file in the other format."
 msgstr "dê outro --output para começar um arquivo no outro formato."
 
-#: harwood/tasks/fluxcal.py:286
+#: harwood/tasks/fluxcal.py:302
 #, python-brace-format
 msgid "{0} bands have no positive counts and will drop out of the fit. That is usually the ends of the spectrum, where the response has fallen to nothing."
 msgstr "{0} bandas não têm contagens positivas e vão sair do ajuste. Em geral são as pontas do espectro, onde a resposta caiu a nada."
 
-#: harwood/tasks/fluxcal.py:286
+#: harwood/tasks/fluxcal.py:302
 msgid "nothing, if they are at the ends. If they are not, trim the ends with --edge, in Angstroms, and look at the extraction."
 msgstr "nada, se estiverem nas pontas. Se não estiverem, corte as pontas com --edge, em Angstroms, e olhe a extração."
-
-#: harwood/tasks/fluxcal.py:294
-#, python-brace-format
-msgid "{0}: beam-switched data come in object and sky pairs, and this one has no partner, so it was not measured."
-msgstr "{0}: dados com troca de feixe vêm em pares objeto e céu, e este não tem par, então não foi medido."
-
-#: harwood/tasks/fluxcal.py:294
-msgid "check the OFLAG keywords (1 object, 0 sky) and that every object has its sky in the list."
-msgstr "confira as palavras-chave OFLAG (1 objeto, 0 céu) e se cada objeto tem o seu céu na lista."
 
 #: harwood/tasks/fluxcal.py:31
 msgid "The calibration star's true flux, measured by somebody else and tabulated in bands. Which table matters: the same star appears in several with different band widths and, sometimes, different fluxes, because they were calibrated against different primary standards."
@@ -4414,207 +4475,216 @@ msgstr "A massa de ar é registrada com cada banda em vez de aplicada aqui, para
 msgid "The measurements are appended, not replaced. Running standard on a second star adds to the same file, and sensfunc fits them together -- which is how the fit covers more wavelength than any single standard does."
 msgstr "As medidas são acrescentadas, não substituídas. Rodar o standard numa segunda estrela soma ao mesmo arquivo, e o sensfunc ajusta todas juntas -- é assim que o ajuste cobre mais comprimento de onda que qualquer padrão sozinha."
 
-#: harwood/tasks/fluxcal.py:320
+#: harwood/tasks/fluxcal.py:310
+#, python-brace-format
+msgid "{0}: beam-switched data come in object and sky pairs, and this one has no partner, so it was not measured."
+msgstr "{0}: dados com troca de feixe vêm em pares objeto e céu, e este não tem par, então não foi medido."
+
+#: harwood/tasks/fluxcal.py:310
+msgid "check the OFLAG keywords (1 object, 0 sky) and that every object has its sky in the list."
+msgstr "confira as palavras-chave OFLAG (1 objeto, 0 céu) e se cada objeto tem o seu céu na lista."
+
+#: harwood/tasks/fluxcal.py:336
 #, python-brace-format
 msgid "unknown observatory '{0}'."
 msgstr "observatório desconhecido '{0}'."
 
-#: harwood/tasks/fluxcal.py:320
+#: harwood/tasks/fluxcal.py:336
 msgid "'harwood observatory list' shows the sites harwood knows."
 msgstr "'harwood observatory list' mostra os lugares que o harwood conhece."
 
-#: harwood/tasks/fluxcal.py:362
+#: harwood/tasks/fluxcal.py:378
 #, python-brace-format
 msgid "'{0}' is still in pixels. A flux standard has to be wavelength-calibrated first, or there is no way to know which band each count belongs to."
 msgstr "'{0}' ainda está em pixels. Uma padrão de fluxo tem de ser calibrada em comprimento de onda antes, senão não há como saber a que banda pertence cada contagem."
 
-#: harwood/tasks/fluxcal.py:362
+#: harwood/tasks/fluxcal.py:378
 msgid "run dispcor on it. That needs a dispersion solution, so identify on an arc comes before it."
 msgstr "rode o dispcor nela. Isso precisa de uma solução de dispersão, então o identify num arco vem antes."
 
-#: harwood/tasks/fluxcal.py:374
+#: harwood/tasks/fluxcal.py:390
 #, python-brace-format
 msgid "{0}: no exposure time. Counts per second is the only form that can be compared between exposures."
 msgstr "{0}: sem tempo de exposição. Contagens por segundo é a única forma comparável entre exposições."
 
-#: harwood/tasks/fluxcal.py:374
+#: harwood/tasks/fluxcal.py:390
 msgid "give --exptime (it is then written into the header), or put EXPTIME there with hedit."
 msgstr "dê --exptime (ele é então gravado no cabeçalho), ou ponha EXPTIME lá com o hedit."
 
-#: harwood/tasks/fluxcal.py:395
+#: harwood/tasks/fluxcal.py:411
 #, python-brace-format
 msgid "{0}: no airmass, and no RA, DEC and HA (or ST) to work one out. Without it the extinction cannot be removed, and a standard observed at 1.8 airmasses looks like an instrument 30 per cent less sensitive than it is."
 msgstr "{0}: sem massa de ar, e sem RA, DEC e HA (ou ST) para calculá-la. Sem ela a extinção não pode ser tirada, e uma padrão observada a 1,8 massas de ar parece um instrumento 30 por cento menos sensível do que é."
 
-#: harwood/tasks/fluxcal.py:395
+#: harwood/tasks/fluxcal.py:411
 msgid "give --airmass (it is then written into the header), or run setairmass to put the effective one there."
 msgstr "dê --airmass (ela é então gravada no cabeçalho), ou rode o setairmass para pôr a efetiva lá."
 
-#: harwood/tasks/fluxcal.py:441
+#: harwood/tasks/fluxcal.py:457
 msgid "Every band that standard measured, from every star it was run on. One fit over all of them covers more wavelength than any single standard does."
 msgstr "Todas as bandas que o standard mediu, de todas as estrelas em que rodou. Um ajuste sobre todas cobre mais comprimento de onda que qualquer padrão sozinha."
 
-#: harwood/tasks/fluxcal.py:441
+#: harwood/tasks/fluxcal.py:457
 msgid "The extinction is removed band by band, using the airmass of the exposure that band came from. This is what makes stars observed at different airmasses comparable: what is left after the atmosphere is taken out belongs to the instrument, and the instrument did not change between exposures."
 msgstr "A extinção é tirada banda a banda, usando a massa de ar da exposição de que veio a banda. É isso que torna comparáveis estrelas observadas em massas de ar diferentes: o que sobra depois de tirada a atmosfera pertence ao instrumento, e o instrumento não mudou entre as exposições."
 
-#: harwood/tasks/fluxcal.py:441
+#: harwood/tasks/fluxcal.py:457
 msgid "A smooth curve through the response, one per aperture: the instrument's sensitivity varies with wavelength because the grating, the coatings and the detector all do, and all of those are smooth -- so a low order is right and a high one is fitting the errors in the standard star's own calibration. It is IRAF's curfit, in IRAF's single precision, so the curve is IRAF's to the bit."
 msgstr "Uma curva suave pela resposta, uma por abertura: a sensibilidade do instrumento varia com o comprimento de onda porque a rede, os revestimentos e o detector variam, e tudo isso é suave -- então uma ordem baixa é a certa e uma alta está ajustando os erros da calibração da própria estrela padrão. É o curfit do IRAF, na precisão simples do IRAF, então a curva é a do IRAF até o bit."
 
-#: harwood/tasks/fluxcal.py:441
+#: harwood/tasks/fluxcal.py:457
 msgid "The fit is sampled from the standards' first to last wavelength at their finest dispersion, as IRAF's sensfunc writes it: <name>.0001.fits for aperture 1 and so on (<name>.fits with ignoreaps), which calibrate finds by itself. The statistics go to the logfile, as IRAF writes them."
 msgstr "O ajuste é amostrado do primeiro ao último comprimento de onda das padrões na dispersão mais fina delas, como o sensfunc do IRAF o grava: <nome>.0001.fits para a abertura 1 e assim por diante (<nome>.fits com ignoreaps), que o calibrate acha sozinho. As estatísticas vão para o logfile, como o IRAF as grava."
 
-#: harwood/tasks/fluxcal.py:520
+#: harwood/tasks/fluxcal.py:536
 msgid "Fit the instrument's response from the measured standards."
 msgstr "Ajustar a resposta do instrumento a partir das padrões medidas."
 
-#: harwood/tasks/fluxcal.py:544
+#: harwood/tasks/fluxcal.py:560
 msgid "it is written by the standard task; run that on a flux standard first."
 msgstr "ele é gravado pela tarefa standard; rode-a antes numa padrão de fluxo."
 
-#: harwood/tasks/fluxcal.py:558
+#: harwood/tasks/fluxcal.py:574
 #, python-brace-format
 msgid "'{0}' holds no bands to fit{1}."
 msgstr "'{0}' não tem bandas para ajustar{1}."
 
-#: harwood/tasks/fluxcal.py:558
+#: harwood/tasks/fluxcal.py:574
 msgid "run standard again -- on another star, or with a smaller --edge if the spectrum was being trimmed too hard."
 msgstr "rode o standard de novo -- em outra estrela, ou com um --edge menor se o espectro estava sendo cortado demais."
 
-#: harwood/tasks/fluxcal.py:566
+#: harwood/tasks/fluxcal.py:582
 msgid "no extinction curve: the standards file does not name one and --extinction was not given."
 msgstr "sem curva de extinção: o arquivo de padrões não nomeia uma e --extinction não foi dado."
 
-#: harwood/tasks/fluxcal.py:566
+#: harwood/tasks/fluxcal.py:582
 msgid "give --extinction onedstds$kpnoextinct.dat, or the curve for your own site."
 msgstr "dê --extinction onedstds$kpnoextinct.dat, ou a curva do seu lugar."
 
-#: harwood/tasks/fluxcal.py:581
+#: harwood/tasks/fluxcal.py:597
 msgid "write 'x y graph key' lines, or leave --cursor out for the window."
 msgstr "escreva linhas 'x y gráfico tecla', ou deixe --cursor de fora para a janela."
 
-#: harwood/tasks/fluxcal.py:682
+#: harwood/tasks/fluxcal.py:698
 #, python-brace-format
 msgid "the response scatters by {0} mag about the fit, which is {1} per cent in flux. That is the systematic floor on every spectrum calibrated with this solution -- it is not reduced by observing the object for longer."
 msgstr "a resposta se espalha {0} mag em torno do ajuste, o que é {1} por cento em fluxo. Esse é o piso sistemático de todo espectro calibrado com esta solução -- e não diminui observando o objeto por mais tempo."
 
-#: harwood/tasks/fluxcal.py:682
+#: harwood/tasks/fluxcal.py:698
 #, python-brace-format
 msgid "quote {0} per cent as the systematic uncertainty on every flux from this solution. To make it smaller, observe more standards, not longer ones."
 msgstr "dê {0} por cento como a incerteza sistemática de todo fluxo desta solução. Para diminuí-la, observe mais padrões, não padrões mais longas."
 
-#: harwood/tasks/fluxcal.py:692
+#: harwood/tasks/fluxcal.py:708
 msgid "give standard the exposure time (--exptime) and run it again."
 msgstr "dê ao standard o tempo de exposição (--exptime) e rode de novo."
 
-#: harwood/tasks/fluxcal.py:712
+#: harwood/tasks/fluxcal.py:728
 msgid "The extracted spectrum, in counts, and the sensitivity solution that says what this instrument does to flux at each wavelength."
 msgstr "O espectro extraído, em contagens, e a solução de sensibilidade que diz o que este instrumento faz com o fluxo em cada comprimento de onda."
 
-#: harwood/tasks/fluxcal.py:712
+#: harwood/tasks/fluxcal.py:728
 msgid "The counts are corrected to what they would have been above the atmosphere, using this exposure's own airmass. This is where an airmass from the middle of the exposure matters rather than one from the shutter opening: at 1.8 airmasses in the blue the difference between them is a few per cent."
 msgstr "As contagens são corrigidas para o que seriam acima da atmosfera, usando a massa de ar desta exposição. É aqui que importa uma massa de ar do meio da exposição em vez de uma da abertura do obturador: a 1,8 massas de ar no azul a diferença entre elas é de alguns por cento."
 
-#: harwood/tasks/fluxcal.py:712
+#: harwood/tasks/fluxcal.py:728
 msgid "Sensitivity is in magnitudes, so applying it is a division: F = counts / (exptime * 10^(0.4 S)). What comes out is a flux density in erg/cm2/s/Angstrom, which is a property of the star and not of the night it was observed on."
 msgstr "A sensibilidade está em magnitudes, então aplicá-la é uma divisão: F = contagens / (exptime * 10^(0.4 S)). O que sai é uma densidade de fluxo em erg/cm2/s/Angstrom, que é uma propriedade da estrela e não da noite em que foi observada."
 
-#: harwood/tasks/fluxcal.py:712
+#: harwood/tasks/fluxcal.py:728
 msgid "The same file shape as before, with the flux now physical. BUNIT says so, and the counts are not recoverable from it -- which is why the calibrated spectrum is a new file rather than an overwrite."
 msgstr "O mesmo formato de arquivo de antes, com o fluxo agora físico. BUNIT diz isso, e as contagens não são recuperáveis dele -- por isso o espectro calibrado é um arquivo novo e não uma sobrescrita."
 
-#: harwood/tasks/fluxcal.py:783
+#: harwood/tasks/fluxcal.py:799
 msgid "Apply the sensitivity function and extinction to a spectrum."
 msgstr "Aplicar a função de sensibilidade e a extinção a um espectro."
 
-#: harwood/tasks/fluxcal.py:806
+#: harwood/tasks/fluxcal.py:822
 #, python-brace-format
 msgid "'{0}' holds no extracted spectra."
 msgstr "'{0}' não tem espectros extraídos."
 
-#: harwood/tasks/fluxcal.py:806
+#: harwood/tasks/fluxcal.py:822
 msgid "run apall on the frame first; calibrate works on an extracted spectrum, not on a 2-D image."
 msgstr "rode o apall no quadro antes; o calibrate trabalha num espectro extraído, não numa imagem 2-D."
 
-#: harwood/tasks/fluxcal.py:810
+#: harwood/tasks/fluxcal.py:826
 #, python-brace-format
 msgid "'{0}' is still in pixels. Flux calibration needs wavelengths -- both the sensitivity function and the extinction are functions of wavelength."
 msgstr "'{0}' ainda está em pixels. A calibração de fluxo precisa de comprimentos de onda -- tanto a função de sensibilidade quanto a extinção são funções do comprimento de onda."
 
-#: harwood/tasks/fluxcal.py:810
+#: harwood/tasks/fluxcal.py:826
 #: harwood/tasks/onedtools.py:1290
 msgid "run dispcor on it first."
 msgstr "rode o dispcor nele antes."
 
-#: harwood/tasks/fluxcal.py:821
+#: harwood/tasks/fluxcal.py:837
 #, python-brace-format
 msgid "[{0}] is already calibrated: its header has EX-FLAG and CA-FLAG 0."
 msgstr "[{0}] já está calibrado: o cabeçalho dele tem EX-FLAG e CA-FLAG 0."
 
-#: harwood/tasks/fluxcal.py:821
+#: harwood/tasks/fluxcal.py:837
 msgid "calibrate the spectrum before calibration, or set the flag back with hedit if it is wrong."
 msgstr "calibre o espectro de antes da calibração, ou volte a marca com o hedit se ela estiver errada."
 
-#: harwood/tasks/fluxcal.py:832
+#: harwood/tasks/fluxcal.py:848
 msgid "no exposure time, and a flux per second cannot be computed without one."
 msgstr "sem tempo de exposição, e um fluxo por segundo não pode ser calculado sem ele."
 
-#: harwood/tasks/fluxcal.py:832
+#: harwood/tasks/fluxcal.py:848
 msgid "give --exptime, or put EXPTIME in the header with hedit."
 msgstr "dê --exptime, ou ponha EXPTIME no cabeçalho com o hedit."
 
-#: harwood/tasks/fluxcal.py:837
+#: harwood/tasks/fluxcal.py:853
 msgid "no airmass, and the extinction correction needs one."
 msgstr "sem massa de ar, e a correção de extinção precisa de uma."
 
-#: harwood/tasks/fluxcal.py:837
+#: harwood/tasks/fluxcal.py:853
 msgid "give --airmass, or run setairmass. --no-extinct turns the correction off, but then the flux is only right for a star at the zenith."
 msgstr "dê --airmass, ou rode o setairmass. --no-extinct desliga a correção, mas aí o fluxo só fica certo para uma estrela no zênite."
 
-#: harwood/tasks/fluxcal.py:858
+#: harwood/tasks/fluxcal.py:874
 #, python-brace-format
 msgid "no sensitivity function '{0}' (nor {1}.0001 and on, one per aperture)."
 msgstr "não há função de sensibilidade '{0}' (nem {1}.0001 em diante, uma por abertura)."
 
-#: harwood/tasks/fluxcal.py:858
+#: harwood/tasks/fluxcal.py:874
 msgid "run standard on a flux standard and then sensfunc; sensfunc writes <name>.fits."
 msgstr "rode o standard numa padrão de fluxo e depois o sensfunc; o sensfunc grava <nome>.fits."
 
-#: harwood/tasks/fluxcal.py:914
+#: harwood/tasks/fluxcal.py:930
 #, python-brace-format
 msgid "{0} pixels lie outside the extinction table ({1} to {2} A). As in IRAF, the curve's end parabola is continued there, which can run away quickly."
 msgstr "{0} pixels ficam fora da tabela de extinção ({1} a {2} A). Como no IRAF, a parábola da ponta da curva é continuada ali, o que pode disparar rápido."
 
-#: harwood/tasks/fluxcal.py:914
+#: harwood/tasks/fluxcal.py:930
 msgid "use an extinction table covering the whole spectrum, or trust only the part inside it."
 msgstr "use uma tabela de extinção que cubra o espectro inteiro, ou confie só na parte dentro dela."
 
-#: harwood/tasks/fluxcal.py:922
+#: harwood/tasks/fluxcal.py:938
 #, python-brace-format
 msgid "{0} of {1} pixels fall outside the {2} to {3} A the sensitivity function covers. As in IRAF, they get the sensitivity at its nearer end, which is a guess."
 msgstr "{0} de {1} pixels caem fora dos {2} a {3} A que a função de sensibilidade cobre. Como no IRAF, eles recebem a sensibilidade da ponta mais próxima, o que é um chute."
 
-#: harwood/tasks/fluxcal.py:922
+#: harwood/tasks/fluxcal.py:938
 #, python-brace-format
 msgid "trust the spectrum only between {0} and {1} A, or run standard on a calibration star whose spectrum reaches further."
 msgstr "confie no espectro só entre {0} e {1} A, ou rode o standard numa estrela de calibração cujo espectro vá mais longe."
 
-#: harwood/tasks/fluxcal.py:931
+#: harwood/tasks/fluxcal.py:947
 #, python-brace-format
 msgid "the {0} correction was already applied (the header's flags say so), so it was not applied again."
 msgstr "a correção {0} já tinha sido aplicada (as marcas do cabeçalho dizem), então não foi aplicada de novo."
 
-#: harwood/tasks/fluxcal.py:931
+#: harwood/tasks/fluxcal.py:947
 msgid "nothing, unless the flag is wrong; hedit can set it."
 msgstr "nada, a menos que a marca esteja errada; o hedit pode defini-la."
 
-#: harwood/tasks/fluxcal.py:936
+#: harwood/tasks/fluxcal.py:952
 msgid "--no-flux was given, so this spectrum is extinction-corrected counts, not flux. It is comparable between exposures of the same night and with nothing else."
 msgstr "--no-flux foi dado, então este espectro são contagens corrigidas da extinção, não fluxo. Ele é comparável entre exposições da mesma noite e com nada mais."
 
-#: harwood/tasks/fluxcal.py:936
+#: harwood/tasks/fluxcal.py:952
 msgid "run standard and sensfunc on a flux standard, then drop --no-flux, to get a physical flux."
 msgstr "rode o standard e o sensfunc numa padrão de fluxo, depois tire o --no-flux, para ter um fluxo físico."
 
@@ -4834,44 +4904,50 @@ msgstr "Error smoothing image: {0}: {1}"
 msgid "Median filter images over a rectangular window."
 msgstr "Filtro de mediana em imagens, sobre uma janela retangular."
 
-#: harwood/tasks/imfit.py:118
+#: harwood/tasks/imfit.py:119
 msgid "Input and mask lists do not match"
 msgstr "Input and mask lists do not match"
 
-#: harwood/tasks/imfit.py:118
+#: harwood/tasks/imfit.py:119
 msgid "give one mask, or one each"
 msgstr "dê uma máscara, ou uma para cada"
 
-#: harwood/tasks/imfit.py:135
+#: harwood/tasks/imfit.py:136
 #, python-brace-format
 msgid "{0}: Image dimensions > 2 are not implemented"
 msgstr "{0}: Image dimensions > 2 are not implemented"
 
-#: harwood/tasks/imfit.py:135
+#: harwood/tasks/imfit.py:136
 msgid "fit a 1-D or 2-D image"
 msgstr "ajuste uma imagem 1-D ou 2-D"
 
-#: harwood/tasks/imfit.py:139
+#: harwood/tasks/imfit.py:140
 #, python-brace-format
 msgid "{0}: Axis exceeds image dimension"
 msgstr "{0}: Axis exceeds image dimension"
 
-#: harwood/tasks/imfit.py:139
+#: harwood/tasks/imfit.py:140
 msgid "use --axis 1 for a 1-D image"
 msgstr "use --axis 1 para uma imagem 1-D"
 
-#: harwood/tasks/imfit.py:162
+#: harwood/tasks/imfit.py:167
+#, python-brace-format
+msgid "{0} already existed and the fit was written into its section, its header kept, as IRAF does; its world coordinates are not {1}'s ({2})"
+msgstr "{0} já existia e o ajuste foi gravado na seção dela, mantendo o cabeçalho, como faz o IRAF; as coordenadas do mundo dela não são as de {1} ({2})"
+
+#: harwood/tasks/imfit.py:167
+#, python-brace-format
+msgid "delete {0} and run again, unless you meant to write into it"
+msgstr "apague {0} e rode de novo, a menos que a intenção fosse gravar dentro dela"
+
+#: harwood/tasks/imfit.py:180
 #, python-brace-format
 msgid "{0}: Input and output images have different sizes"
 msgstr "{0}: Input and output images have different sizes"
 
-#: harwood/tasks/imfit.py:162
+#: harwood/tasks/imfit.py:180
 msgid "give an output section the size of the input's"
 msgstr "dê uma seção de saída do tamanho da entrada"
-
-#: harwood/tasks/imfit.py:204
-msgid "a line, or two for their average (275, or 270 280); empty or Cancel fits every line with what was set"
-msgstr "uma linha, ou duas para a média entre elas (275, ou 270 280); vazio ou Cancelar ajusta todas as linhas com o que foi definido"
 
 #: harwood/tasks/imfit.py:22
 msgid "Each line (axis 1) or column (axis 2) fitted with ICFIT on the sample points -- for a sky, the columns off the object -- with rejection of what stands out."
@@ -4882,29 +4958,33 @@ msgid "The fit itself, the data minus it (a background subtracted), or the data 
 msgstr "O próprio ajuste, os dados menos ele (um fundo subtraído), ou os dados divididos por ele (uma normalização)."
 
 #: harwood/tasks/imfit.py:22
-msgid "In real, a new image the size of the whole input -- zeros outside a section (ones for a ratio); an image that already exists is written in place, only where the section is, as IRAF writes it."
-msgstr "Em real, uma imagem nova do tamanho da entrada inteira -- zeros fora de uma seção (uns para uma razão); uma imagem que já existe é gravada no lugar, só onde está a seção, como o IRAF grava."
+msgid "In real, a new image the size of the whole input -- zeros outside a section (ones for a ratio). An image that already exists is written in place only when a section says where, as IRAF writes it; without one it is made anew, so that no header of an earlier run is left in it."
+msgstr "Em real, uma imagem nova do tamanho da entrada inteira -- zeros fora de uma seção (uns para uma razão). Uma imagem que já existe só é gravada no lugar quando uma seção diz onde, como o IRAF grava; sem seção ela é feita de novo, para que nenhum cabeçalho de uma execução anterior fique nela."
 
-#: harwood/tasks/imfit.py:268
+#: harwood/tasks/imfit.py:246
+msgid "a line, or two for their average (275, or 270 280); empty or Cancel fits every line with what was set"
+msgstr "uma linha, ou duas para a média entre elas (275, ou 270 280); vazio ou Cancelar ajusta todas as linhas com o que foi definido"
+
+#: harwood/tasks/imfit.py:310
 msgid "Fit a function to each line or column of images."
 msgstr "Ajustar uma função a cada linha ou coluna de imagens."
 
-#: harwood/tasks/imfit.py:298
+#: harwood/tasks/imfit.py:340
 msgid "Subtract a background fitted along the lines or columns."
 msgstr "Subtrair um fundo ajustado ao longo das linhas ou colunas."
 
-#: harwood/tasks/imfit.py:88
+#: harwood/tasks/imfit.py:89
 #, python-brace-format
 msgid "{0} matches no image"
 msgstr "{0} não casa com nenhuma imagem"
 
-#: harwood/tasks/imfit.py:94
+#: harwood/tasks/imfit.py:95
 #: harwood/tasks/onedtools.py:2432
 msgid "Input and output image lists do not match"
 msgstr "Input and output image lists do not match"
 
-#: harwood/tasks/imfit.py:94
-#: harwood/tasks/longslit.py:897
+#: harwood/tasks/imfit.py:95
+#: harwood/tasks/longslit.py:903
 #, python-brace-format
 msgid "{0} inputs and {1} outputs: give one each"
 msgstr "{0} entradas e {1} saídas: dê uma de cada"
@@ -5445,40 +5525,40 @@ msgstr "No lugar. Não há cópia de saída, porque uma edição de cabeçalho e
 msgid "Print image headers, or selected keywords."
 msgstr "Imprimir cabeçalhos de imagens, ou palavras-chave escolhidas."
 
-#: harwood/tasks/longslit.py:128
-#: harwood/tasks/longslit.py:939
+#: harwood/tasks/longslit.py:129
+#: harwood/tasks/longslit.py:945
 #, python-brace-format
 msgid "{0} is not a 2-D image"
 msgstr "{0} não é uma imagem 2-D"
 
-#: harwood/tasks/longslit.py:128
+#: harwood/tasks/longslit.py:129
 msgid "response and illumination calibrate long-slit frames"
 msgstr "response e illumination calibram quadros de fenda longa"
 
-#: harwood/tasks/longslit.py:142
+#: harwood/tasks/longslit.py:143
 msgid "an image list matches nothing"
 msgstr "uma lista de imagens não casa com nada"
 
-#: harwood/tasks/longslit.py:142
+#: harwood/tasks/longslit.py:143
 msgid "check the names"
 msgstr "confira os nomes"
 
-#: harwood/tasks/longslit.py:153
-#: harwood/tasks/longslit.py:989
+#: harwood/tasks/longslit.py:154
+#: harwood/tasks/longslit.py:995
 #, python-brace-format
 msgid "{0} has no DISPAXIS keyword"
 msgstr "{0} não tem a palavra-chave DISPAXIS"
 
-#: harwood/tasks/longslit.py:153
+#: harwood/tasks/longslit.py:154
 msgid "give --dispaxis 1 (dispersion along the lines) or 2 (along the columns), or add DISPAXIS with hedit"
 msgstr "dê --dispaxis 1 (dispersão ao longo das linhas) ou 2 (ao longo das colunas), ou acrescente DISPAXIS com o hedit"
 
-#: harwood/tasks/longslit.py:169
+#: harwood/tasks/longslit.py:175
 #, python-brace-format
 msgid "{0} existed: written where {1} is, the rest left as it was"
 msgstr "{0} existia: gravado onde {1} está, o resto ficou como estava"
 
-#: harwood/tasks/longslit.py:169
+#: harwood/tasks/longslit.py:175
 msgid "remove it first for a new image, ones outside the section"
 msgstr "tire-a antes para ter uma imagem nova, com uns fora da seção"
 
@@ -5503,180 +5583,180 @@ msgid "Each bin's profile fitted, normalized near the middle of the slit, and in
 msgstr "O perfil de cada faixa ajustado, normalizado perto do meio da fenda, e interpolado entre as faixas na imagem inteira."
 
 #: harwood/tasks/longslit.py:24
-msgid "In real, a new image the size of the whole input, ones outside a section; an image that already exists is written only where the section is, as IRAF writes it."
-msgstr "Em real, uma imagem nova do tamanho da entrada inteira, com uns fora de uma seção; uma imagem que já existe só é gravada onde está a seção, como o IRAF grava."
+msgid "In real, a new image the size of the whole input, ones outside a section. An image that already exists is written only where the section is, as IRAF writes it, when there is a section; without one it is made anew, so that no header of an earlier run is left in it."
+msgstr "Em real, uma imagem nova do tamanho da entrada inteira, uns fora de uma seção. Uma imagem que já existe é gravada só onde está a seção, como o IRAF grava, quando há seção; sem ela a imagem é feita de novo, para que nenhum cabeçalho de uma execução anterior fique nela."
 
-#: harwood/tasks/longslit.py:258
+#: harwood/tasks/longslit.py:264
 msgid "The response of a long-slit flat: the flat over a fit to its spectrum."
 msgstr "A resposta de um flat de fenda longa: o flat dividido por um ajuste ao espectro dele."
 
-#: harwood/tasks/longslit.py:280
+#: harwood/tasks/longslit.py:286
 #: harwood/tasks/onedtools.py:3070
 msgid "Image lists do not match"
 msgstr "Image lists do not match"
 
-#: harwood/tasks/longslit.py:280
+#: harwood/tasks/longslit.py:286
 #, python-brace-format
 msgid "{0} calibration, {1} normalization and {2} response images: give one of each for each flat"
 msgstr "{0} imagens de calibração, {1} de normalização e {2} de resposta: dê uma de cada para cada flat"
 
-#: harwood/tasks/longslit.py:315
+#: harwood/tasks/longslit.py:321
 msgid "The illumination along the slit of a long-slit sky flat."
 msgstr "A iluminação ao longo da fenda de um flat de céu de fenda longa."
 
-#: harwood/tasks/longslit.py:335
+#: harwood/tasks/longslit.py:341
 msgid "The number of input and output images are not the same."
 msgstr "The number of input and output images are not the same."
 
-#: harwood/tasks/longslit.py:335
+#: harwood/tasks/longslit.py:341
 #, python-brace-format
 msgid "{0} images and {1} illuminations: give one each"
 msgstr "{0} imagens e {1} iluminações: dê uma de cada"
 
-#: harwood/tasks/longslit.py:355
+#: harwood/tasks/longslit.py:361
 msgid "give ranges along the dispersion, '1:200 400:600'"
 msgstr "dê intervalos ao longo da dispersão, '1:200 400:600'"
 
-#: harwood/tasks/longslit.py:358
-#: harwood/tasks/longslit.py:355
+#: harwood/tasks/longslit.py:364
+#: harwood/tasks/longslit.py:361
 msgid "Bad range string for parameter bins"
 msgstr "Bad range string for parameter bins"
 
-#: harwood/tasks/longslit.py:358
+#: harwood/tasks/longslit.py:364
 #, python-brace-format
 msgid "the bins are outside 1..{0}, the dispersion axis"
 msgstr "as faixas estão fora de 1..{0}, o eixo de dispersão"
 
-#: harwood/tasks/longslit.py:364
+#: harwood/tasks/longslit.py:370
 msgid "set the bins as ranges along the dispersion: ':bins 1:200 400:600', or s at each end"
 msgstr "defina os bins como intervalos ao longo da dispersão: ':bins 1:200 400:600', ou s em cada ponta"
 
-#: harwood/tasks/longslit.py:367
+#: harwood/tasks/longslit.py:373
 msgid "No bins: none of the ranges is on the image"
 msgstr "Nenhum bin: nenhum dos intervalos está na imagem"
 
-#: harwood/tasks/longslit.py:367
+#: harwood/tasks/longslit.py:373
 #, python-brace-format
 msgid "mark bins within 1..{0}, the dispersion axis"
 msgstr "marque bins dentro de 1..{0}, o eixo de dispersão"
 
-#: harwood/tasks/longslit.py:383
+#: harwood/tasks/longslit.py:389
 msgid "use more bins, or a lower --interpolator"
 msgstr "use mais faixas, ou um --interpolator menor"
 
-#: harwood/tasks/longslit.py:400
+#: harwood/tasks/longslit.py:406
 msgid "mark fewer bins, or give them with --bins"
 msgstr "marque menos bins, ou passe-os em --bins"
 
-#: harwood/tasks/longslit.py:478
+#: harwood/tasks/longslit.py:484
 msgid "The features identify and reidentify measured on the arc's lines or columns: the pixel each lamp line fell on and its wavelength, from database/id<image>."
 msgstr "As feições que o identify e o reidentify mediram nas linhas ou colunas do arco: o pixel em que cada linha da lâmpada caiu e o comprimento de onda dela, de database/id<imagem>."
 
-#: harwood/tasks/longslit.py:478
+#: harwood/tasks/longslit.py:484
 msgid "One surface through all of them, the wavelength as a function of the column and the line: a low-order fit first, then the full orders with cross terms on what it leaves, the two added (gsurfit, in double precision)."
 msgstr "Uma superfície por todas elas, o comprimento de onda como função da coluna e da linha: um ajuste de ordem baixa primeiro, depois as ordens completas com termos cruzados no que ele deixa, os dois somados (gsurfit, em dupla precisão)."
 
-#: harwood/tasks/longslit.py:478
+#: harwood/tasks/longslit.py:484
 msgid "Appended to database/fc<fitname>, the surface as gsurfit saves it: what transform reads."
 msgstr "Acrescentado a database/fc<fitname>, a superfície como o gsurfit a guarda: o que o transform lê."
 
-#: harwood/tasks/longslit.py:570
+#: harwood/tasks/longslit.py:576
 msgid "Fit a surface to the wavelengths measured along a long-slit arc."
 msgstr "Ajustar uma superfície aos comprimentos de onda medidos ao longo de um arco de fenda longa."
 
-#: harwood/tasks/longslit.py:587
+#: harwood/tasks/longslit.py:593
 msgid "Fit name not specified"
 msgstr "Fit name not specified"
 
-#: harwood/tasks/longslit.py:587
+#: harwood/tasks/longslit.py:593
 msgid "give --fitname for the combined fit"
 msgstr "dê --fitname para o ajuste combinado"
 
-#: harwood/tasks/longslit.py:608
-#: harwood/tasks/longslit.py:610
+#: harwood/tasks/longslit.py:614
+#: harwood/tasks/longslit.py:616
 msgid "identify and reidentify the arc first: the features are read from database/id<image>"
 msgstr "rode o identify e o reidentify no arco antes: as feições são lidas de database/id<imagem>"
 
-#: harwood/tasks/longslit.py:622
+#: harwood/tasks/longslit.py:628
 msgid "delete fewer points or lower the orders: a surface needs more points than coefficients"
 msgstr "apague menos pontos ou baixe as ordens: uma superfície precisa de mais pontos que coeficientes"
 
-#: harwood/tasks/longslit.py:626
-#: harwood/tasks/longslit.py:773
+#: harwood/tasks/longslit.py:632
+#: harwood/tasks/longslit.py:779
 msgid "check the database's records"
 msgstr "confira os registros do database"
 
-#: harwood/tasks/longslit.py:676
+#: harwood/tasks/longslit.py:682
 #, python-brace-format
 msgid "only {0} different lines along the dispersion, for {1} {2}: the surface passes through them and is free between and beyond them, so the wavelengths at the corners are not to be trusted"
 msgstr "só {0} linhas diferentes ao longo da dispersão, para {1} {2}: a superfície passa por elas e fica livre entre elas e além delas, então os comprimentos de onda nos cantos não são confiáveis"
 
-#: harwood/tasks/longslit.py:676
+#: harwood/tasks/longslit.py:682
 msgid "identify more lines in the arc (in identify, l finds the rest of the line list; f fits), reidentify and run fitcoords again -- or lower the order along the dispersion below the number of lines"
 msgstr "identifique mais linhas no arco (no identify, l acha as outras linhas da lista; f ajusta), rode o reidentify e o fitcoords de novo -- ou baixe a ordem ao longo da dispersão para menos que o número de linhas"
 
-#: harwood/tasks/longslit.py:705
+#: harwood/tasks/longslit.py:711
 msgid "write one answer a line: yes or no"
 msgstr "escreva uma resposta por linha: yes ou no"
 
-#: harwood/tasks/longslit.py:712
+#: harwood/tasks/longslit.py:718
 #: harwood/tasks/onedtools.py:3179
 msgid "write one key a line, 'x y 1 key' or ':command', or use --interactive for the window"
 msgstr "escreva uma tecla por linha, 'x y 1 tecla' ou ':comando', ou use --interactive para a janela"
 
-#: harwood/tasks/longslit.py:792
+#: harwood/tasks/longslit.py:798
 msgid "The surfaces fitcoords wrote, database/fc<fitname>: the wavelength (and, with a fit of the other axis, the position along the slit) of every input pixel."
 msgstr "As superfícies que o fitcoords gravou, database/fc<fitname>: o comprimento de onda (e, com um ajuste do outro eixo, a posição ao longo da fenda) de cada pixel de entrada."
 
-#: harwood/tasks/longslit.py:792
+#: harwood/tasks/longslit.py:798
 msgid "The surfaces inverted on every tenth output pixel by Newton's method, and interpolated bilinearly in between: where each output pixel falls on the input."
 msgstr "As superfícies invertidas a cada décimo pixel de saída pelo método de Newton, e interpoladas bilinearmente entre eles: onde cada pixel de saída cai na entrada."
 
-#: harwood/tasks/longslit.py:792
+#: harwood/tasks/longslit.py:798
 msgid "The input interpolated there; with flux on, multiplied by the input area the output pixel covers, so that counts are kept."
 msgstr "A entrada interpolada ali; com flux ligado, multiplicada pela área da entrada que o pixel de saída cobre, para que as contagens se conservem."
 
-#: harwood/tasks/longslit.py:792
+#: harwood/tasks/longslit.py:798
 msgid "A new image on straight lines of constant wavelength, with a linear world system for onedspec."
 msgstr "Uma imagem nova em linhas retas de comprimento de onda constante, com um sistema de coordenadas linear para o onedspec."
 
-#: harwood/tasks/longslit.py:872
+#: harwood/tasks/longslit.py:878
 msgid "Resample a long-slit frame onto straight lines of constant wavelength."
 msgstr "Reamostrar um quadro de fenda longa em linhas retas de comprimento de onda constante."
 
-#: harwood/tasks/longslit.py:897
+#: harwood/tasks/longslit.py:903
 msgid "Number of input and output images differ"
 msgstr "Number of input and output images differ"
 
-#: harwood/tasks/longslit.py:902
+#: harwood/tasks/longslit.py:908
 msgid "Can't associate input masks with input images"
 msgstr "Can't associate input masks with input images"
 
-#: harwood/tasks/longslit.py:902
+#: harwood/tasks/longslit.py:908
 msgid "give one mask, or one for each input"
 msgstr "dê uma máscara, ou uma para cada entrada"
 
-#: harwood/tasks/longslit.py:905
+#: harwood/tasks/longslit.py:911
 msgid "Number output masks differ from input"
 msgstr "Number output masks differ from input"
 
-#: harwood/tasks/longslit.py:905
+#: harwood/tasks/longslit.py:911
 msgid "give one output mask for each input"
 msgstr "dê uma máscara de saída para cada entrada"
 
-#: harwood/tasks/longslit.py:919
+#: harwood/tasks/longslit.py:925
 msgid "run fitcoords first: transform reads database/fc<fitname>"
 msgstr "rode o fitcoords antes: o transform lê database/fc<fitname>"
 
-#: harwood/tasks/longslit.py:939
+#: harwood/tasks/longslit.py:945
 msgid "transform resamples long-slit frames"
 msgstr "o transform reamostra quadros de fenda longa"
 
-#: harwood/tasks/longslit.py:947
+#: harwood/tasks/longslit.py:953
 msgid "the image's world system has to be linear and invertible to transform by it"
 msgstr "o sistema de coordenadas da imagem tem de ser linear e inversível para transformar por ele"
 
-#: harwood/tasks/longslit.py:989
+#: harwood/tasks/longslit.py:995
 msgid "give --dispaxis 2 (the dispersion along the columns) or 1 (along the lines), as IRAF's longslit.dispaxis, or add DISPAXIS with hedit"
 msgstr "dê --dispaxis 2 (a dispersão ao longo das colunas) ou 1 (ao longo das linhas), como o longslit.dispaxis do IRAF, ou acrescente DISPAXIS com o hedit"
 
@@ -7986,6 +8066,56 @@ msgstr "uma máscara guarda inteiros, não textos"
 msgid "Replace bad pixels by interpolating across them, as IRAF's fixpix."
 msgstr "Substituir pixels ruins interpolando através deles, como o fixpix do IRAF."
 
+#: harwood/tasks/rv.py:106
+msgid "write one key a line, 'x y 1 key', or leave --cursor out for the window"
+msgstr "escreva uma tecla por linha, 'x y 1 tecla', ou tire o --cursor para usar a janela"
+
+#: harwood/tasks/rv.py:116
+msgid "check the name and the section"
+msgstr "confira o nome e a seção"
+
+#: harwood/tasks/rv.py:136
+msgid "check the header's keywords, the observatory and the database"
+msgstr "confira as palavras-chave do cabeçalho, o observatório e o banco de dados"
+
+#: harwood/tasks/rv.py:21
+msgid "Each line marked by hand (m), centred on the data (a weighted centroid, or a Gaussian for gemission and gabsorption), and given its rest wavelength: typed, or the line list's nearest."
+msgstr "Cada linha marcada à mão (m), centrada nos dados (um centroide ponderado, ou uma gaussiana para gemission e gabsorption), e com seu comprimento de onda de repouso: digitado, ou o mais próximo da lista de linhas."
+
+#: harwood/tasks/rv.py:21
+msgid "z = (observed - rest) / rest for each line, their mean weighted by the lines' weights; Vobs = c z, its error the rms over sqrt(n - 1)."
+msgstr "z = (observado - repouso) / repouso para cada linha, a média ponderada pelos pesos das linhas; Vobs = c z, o erro é o rms dividido por sqrt(n - 1)."
+
+#: harwood/tasks/rv.py:21
+msgid "The Earth's rotation, its orbit and the barycentre's motion toward the star (DATE-OBS, UT, RA, DEC, EPOCH, at the observatory) added: Vhelio."
+msgstr "A rotação da Terra, sua órbita e o movimento do baricentro na direção da estrela (DATE-OBS, UT, RA, DEC, EPOCH, no observatório) somados: Vhelio."
+
+#: harwood/tasks/rv.py:21
+msgid "The lines and the redshift to database/id<image>, and the table of lines and velocities to the log file."
+msgstr "As linhas e o redshift em database/id<imagem>, e a tabela de linhas e velocidades no arquivo de log."
+
+#: harwood/tasks/rv.py:71
+#, python-brace-format
+msgid "keywpars entry '{0}' is not name=KEYWORD"
+msgstr "a entrada '{0}' de keywpars não é nome=PALAVRA"
+
+#: harwood/tasks/rv.py:71
+msgid "write them as 'date_obs=DATE ut=UTSTART'"
+msgstr "escreva assim: 'date_obs=DATE ut=UTSTART'"
+
+#: harwood/tasks/rv.py:75
+#, python-brace-format
+msgid "keywpars has no '{0}'"
+msgstr "keywpars não tem '{0}'"
+
+#: harwood/tasks/rv.py:75
+msgid "the names are date_obs, ut, ra, dec and epoch"
+msgstr "os nomes são date_obs, ut, ra, dec e epoch"
+
+#: harwood/tasks/rv.py:91
+msgid "Radial velocities from lines marked by hand (IRAF's rvidlines)."
+msgstr "Velocidades radiais de linhas marcadas à mão (rvidlines do IRAF)."
+
 #: harwood/tasks/rvsao.py:134
 msgid "write one key a line, 'x y 1 key', or use --displot for the window"
 msgstr "escreva uma tecla por linha, 'x y 1 tecla', ou use --displot para a janela"
@@ -8019,60 +8149,93 @@ msgstr "Cada linha da lista onde esse redshift a põe, se ela fica linesig vezes
 msgid "The lines' redshifts weighted by their centres' errors; a line too near an end, or with too small an equivalent width, left out."
 msgstr "Os redshifts das linhas pesados pelos erros dos centros delas; uma linha perto demais de uma ponta, ou com largura equivalente pequena demais, fica de fora."
 
-#: harwood/tasks/rvsao.py:234
+#: harwood/tasks/rvsao.py:250
+msgid "look at the lines in the graph (--displot), or give the velocity to start from: --vel-init guess --czguess <cz in km/s>"
+msgstr "olhe as linhas no gráfico (--displot), ou dê a velocidade de partida: --vel-init guess --czguess <cz em km/s>"
+
+#: harwood/tasks/rvsao.py:253
+msgid "look at the lines in the graph (--displot), and check --czguess, or let emsao search: --vel-init search"
+msgstr "olhe as linhas no gráfico (--displot) e confira o --czguess, ou deixe o emsao procurar: --vel-init search"
+
+#: harwood/tasks/rvsao.py:265
+#, python-brace-format
+msgid "{0}: {1} gives {2} km/s, {3} km/s from the combined {4} (its error {5}): the search may have taken one line for another"
+msgstr "{0}: {1} dá {2} km/s, a {3} km/s da combinada {4} (erro dela {5}): a busca pode ter confundido uma linha com outra"
+
+#: harwood/tasks/rvsao.py:269
+#, python-brace-format
+msgid "{0}: {1} gives {2} km/s, {3} km/s from the combined {4} (its error {5}): from that czguess, one line may have been taken for another"
+msgstr "{0}: {1} dá {2} km/s, a {3} km/s da combinada {4} (erro dela {5}): a partir desse czguess, uma linha pode ter sido confundida com outra"
+
+#: harwood/tasks/rvsao.py:274
+#, python-brace-format
+msgid "{0}: none of the {1} lines looked for was fitted, so the {2} km/s printed is not a measurement"
+msgstr "{0}: nenhuma das {1} linhas procuradas foi ajustada, então os {2} km/s impressos não são uma medida"
+
+#: harwood/tasks/rvsao.py:280
+#, python-brace-format
+msgid "{0}: the velocity rests on one line ({1}) of {2} looked for, which the search may have taken for another"
+msgstr "{0}: a velocidade depende de uma só linha ({1}) das {2} procuradas, e a busca pode tê-la confundido com outra"
+
+#: harwood/tasks/rvsao.py:283
+#, python-brace-format
+msgid "{0}: the velocity rests on one line ({1}) of {2} looked for, which from that czguess may have been taken for another"
+msgstr "{0}: a velocidade depende de uma só linha ({1}) das {2} procuradas, que a partir desse czguess pode ter sido confundida com outra"
+
+#: harwood/tasks/rvsao.py:291
 msgid "The spectrum and each template rebinned onto one grid even in log wavelength (ncols points) over the range they share, so that a velocity is a shift by the same number of bins everywhere."
 msgstr "O espectro e cada template rebinados numa grade só, uniforme em log do comprimento de onda (ncols pontos), sobre a faixa em comum, para que uma velocidade seja o mesmo deslocamento em bins em toda parte."
 
-#: harwood/tasks/rvsao.py:234
+#: harwood/tasks/rvsao.py:291
 msgid "The spectrum and each template rebinned onto one grid even in wavelength (or in pixels), so that the peak gives a shift in Angstroms (or pixels) rather than a velocity."
 msgstr "O espectro e cada modelo reamostrados numa grade só, uniforme em comprimento de onda (ou em pixels), para que o pico dê um deslocamento em angstroms (ou pixels) em vez de uma velocidade."
 
-#: harwood/tasks/rvsao.py:234
+#: harwood/tasks/rvsao.py:291
 msgid "Each one's continuum fit and taken off (contpars), its ends tapered (bell_window), and -- if asked -- its emission or absorption lines clipped, so that the lines alone correlate."
 msgstr "O contínuo de cada um ajustado e retirado (contpars), as pontas atenuadas (bell_window) e, se pedido, as linhas de emissão ou absorção cortadas, para que só as linhas se correlacionem."
 
-#: harwood/tasks/rvsao.py:234
+#: harwood/tasks/rvsao.py:291
 msgid "Their transforms filtered (low_bin..nrun: the slow wiggles of the continuum and the pixel noise out) and multiplied: the cross-correlation, normalised by their rms."
 msgstr "As transformadas filtradas (low_bin..nrun: fora as ondulações lentas do contínuo e o ruído de pixel) e multiplicadas: a correlação cruzada, normalizada pelos rms."
 
-#: harwood/tasks/rvsao.py:234
+#: harwood/tasks/rvsao.py:291
 msgid "The highest peak inside minvel..maxvel fit by a parabola: its centre is the velocity; R, its height over twice the rms of the correlation's antisymmetric part (Tonry & Davis 1979); the error 3w/8(1+R)."
 msgstr "O pico mais alto dentro de minvel..maxvel ajustado por uma parábola: o centro é a velocidade; R, a altura sobre duas vezes o rms da parte antissimétrica da correlação (Tonry & Davis 1979); o erro, 3w/8(1+R)."
 
-#: harwood/tasks/rvsao.py:234
+#: harwood/tasks/rvsao.py:291
 msgid "The velocity written into each spectrum's header, as RVSAO writes it: joined with emsao's (CZEM) when the header has it -- their mean weighted by the errors, or the better one when they disagree -- and each template's correlation on a card of its own."
 msgstr "A velocidade gravada no cabeçalho de cada espectro, como o RVSAO a grava: combinada com a do emsao (CZEM) quando o cabeçalho a tem -- a média ponderada pelos erros, ou a melhor das duas quando discordam -- e a correlação de cada modelo num cartão próprio."
 
-#: harwood/tasks/rvsao.py:404
+#: harwood/tasks/rvsao.py:461
 msgid "RVSAO's templates, shipped with harwood"
 msgstr "Os modelos do RVSAO, que vêm com o harwood"
 
-#: harwood/tasks/rvsao.py:421
+#: harwood/tasks/rvsao.py:478
 msgid "Radial velocity by cross-correlation (RVSAO's xcsao)."
 msgstr "Velocidade radial por correlação cruzada (xcsao do RVSAO)."
 
-#: harwood/tasks/rvsao.py:439
+#: harwood/tasks/rvsao.py:496
 msgid "xcsao needs templates to correlate with"
 msgstr "o xcsao precisa de templates para correlacionar"
 
-#: harwood/tasks/rvsao.py:439
+#: harwood/tasks/rvsao.py:496
 msgid "give --templates star.fits (several by commas), and --tempdir for their folder. RVSAO's own templates come with harwood: --templates fallstars,femtemp97 (the list: harwood xcsao --list-templates)"
 msgstr "dê --templates estrela.fits (vários separados por vírgula) e --tempdir para a pasta deles. Os modelos do próprio RVSAO vêm com o harwood: --templates fallstars,femtemp97 (a lista: harwood xcsao --list-templates)"
 
-#: harwood/tasks/rvsao.py:454
+#: harwood/tasks/rvsao.py:511
 #, python-brace-format
 msgid "xcsao stopped: {0}"
 msgstr "o xcsao parou: {0}"
 
-#: harwood/tasks/rvsao.py:454
+#: harwood/tasks/rvsao.py:511
 msgid "check the templates and tempdir"
 msgstr "confira os templates e o tempdir"
 
-#: harwood/tasks/rvsao.py:485
+#: harwood/tasks/rvsao.py:542
 msgid "check the name and the directory"
 msgstr "confira o nome e a pasta"
 
-#: harwood/tasks/rvsao.py:488
+#: harwood/tasks/rvsao.py:545
 msgid "the file is read-only: copy it, or give yourself write permission, and run again"
 msgstr "o arquivo é somente leitura: copie-o, ou dê a você permissão de escrita, e rode de novo"
 
@@ -8895,10 +9058,6 @@ msgstr "comandos de dois-pontos, no prompt"
 #: harwood/viewer/keyguide.py:30
 msgid "zoom about the cursor"
 msgstr "zoom em volta do cursor"
-
-#: harwood/viewer/keyguide.py:30
-msgid "pan"
-msgstr "arrastar a vista"
 
 #: harwood/viewer/keyguide.py:30
 msgid "stretch one axis"

@@ -33,9 +33,10 @@ WHY = {
             "at a few wavelengths.",
     "fits": "Each bin's profile fitted, normalized near the middle of the slit, and "
             "interpolated between the bins over the whole image.",
-    "write": "In real, a new image the size of the whole input, ones outside a section; an "
+    "write": "In real, a new image the size of the whole input, ones outside a section. An "
              "image that already exists is written only where the section is, as IRAF "
-             "writes it.",
+             "writes it, when there is a section; without one it is made anew, so that "
+             "no header of an earlier run is left in it.",
 }
 
 
@@ -163,7 +164,12 @@ def _write(target: Path, image: _Image, values, cards: dict, history: str,
 
     from ..core import images, mef
 
-    if target.exists():
+    # ls_immap opens an output that exists READ_WRITE and writes only the section.
+    # Without a section every pixel is written anyway and all the old file would
+    # keep is its header (a response made again from a new flat carried the old
+    # flat's cards): harwood then makes it anew, as for a new output.
+    if target.exists() and (image.spec.section or
+                            target.resolve() == Path(image.spec.path).resolve()):
         current, header = images.read(str(target))
         out = np.array(current, dtype=np.float32)
         warnings.append(advice.note(

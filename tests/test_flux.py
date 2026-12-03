@@ -480,3 +480,19 @@ def test_the_standards_file_says_what_it_is(night):
     assert "kpnoextinct" in text
     # The formula it is all for, written down where somebody will find it.
     assert "2.5 log10(" in text
+
+
+def test_a_spectrum_measured_again_into_the_same_file_is_flagged(night):
+    """The std file accumulates (stars at other airmasses), but the same spectrum run
+    again is there twice, old and new, and sensfunc fits both."""
+    from harwood.core.registry import get_task
+
+    work, _, _ = night
+    first = get_task("standard").run(input="std.ms.fits", output=work / "std",
+                                     caldir=CALDIR)
+    assert not any("earlier run" in w.message for w in first.warnings)
+    again = get_task("standard").run(input="std.ms.fits", output=work / "std",
+                                     caldir=CALDIR)
+    flagged = [w for w in again.warnings if "earlier run" in w.message]
+    assert len(flagged) == 1 and flagged[0].level == "problem"
+    assert "std.ms" in flagged[0].message

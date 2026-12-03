@@ -22,7 +22,9 @@ its `q`. The dispersion axis is the DISPAXIS keyword, or `--dispaxis`.
 below it -- the unlit ends of a slit. A calibration given as a section is fitted
 and divided as a section: a new response image is the size of the whole image,
 ones outside the section, and one that already exists is written only where the
-section is, as IRAF builds a response from several parts of a slit.
+section is, as IRAF builds a response from several parts of a slit. Without a
+section an existing response is made anew: IRAF would write every pixel and keep
+the old file's header, cards of the flat it was made from before.
 
 The response carries CCDMEAN = 1, as IRAF's does, with the CCDMEANT it copied
 from its input -- older than itself, so that [ccdproc](task:ccdproc) computes

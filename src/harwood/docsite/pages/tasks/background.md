@@ -15,6 +15,12 @@ window: `s` twice on each side of the object marks the sky, `f` fits, `t` starts
 the sample over, `q` goes back to ask for another line, and an empty answer
 fits the image with what was set. `--cursor` reads the same keys from a file.
 
+Run again into an output that already exists, the output is made anew from the
+input. IRAF writes into it and keeps its header: after a new transform, the old
+wavelength scale stayed in the background-subtracted frame and went on to every
+spectrum extracted from it. harwood writes into an existing output only through
+an image section, and says so when its coordinates are not the input's.
+
 On the 7.2 frame (her ngc660_master, transformed) and on synthetic frames --
 both axes, every function, rejection, growing, averaging, and by hand from cursor
 files -- the output is IRAF 2.18's pixel for pixel.

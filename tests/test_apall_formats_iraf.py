@@ -37,10 +37,17 @@ def _frame(name):
     if name == "L":
         return data, {"DISPAXIS": 2, "OBJECT": "two stars", "EXPTIME": 300.0,
                       "LTV1": -10.0, "LTV2": -20.0, "LTM1_1": 1.0, "LTM2_2": 1.0}
-    return data, {"DISPAXIS": 2, "OBJECT": "two stars", "CTYPE1": "LINEAR",
-                  "CTYPE2": "LINEAR", "CRVAL1": 1.0, "CRPIX1": 1.0, "CDELT1": 1.0,
-                  "CRVAL2": 4000.0, "CRPIX2": 1.0, "CDELT2": 2.0, "CD1_1": 1.0,
-                  "CD2_2": 2.0, "WCSDIM": 2}
+    wcs = {"DISPAXIS": 2, "OBJECT": "two stars", "CTYPE1": "LINEAR",
+           "CTYPE2": "LINEAR", "CRVAL1": 1.0, "CRPIX1": 1.0, "CDELT1": 1.0,
+           "CRVAL2": 4000.0, "CRPIX2": 1.0, "CDELT2": 2.0, "CD1_1": 1.0,
+           "CD2_2": 2.0, "WCSDIM": 2}
+    if name == "V":     # as transform leaves a frame: labelled, and DC-FLAG
+        wcs.update({"WAT0_001": "system=world", "WAT1_001": "wtype=linear",
+                    "WAT2_001": "wtype=linear label=Wavelength units=angstroms",
+                    "DC-FLAG": 0})
+    elif name == "D":   # DC-FLAG without a label
+        wcs["DC-FLAG"] = 0
+    return data, wcs
 
 
 @pytest.mark.parametrize("case", list(REFERENCE["cases"]))

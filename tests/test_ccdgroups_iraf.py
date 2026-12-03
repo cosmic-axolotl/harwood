@@ -58,11 +58,23 @@ def test_ccdtype_selects_before_grouping(night):
         name: names for name, names in REFERENCE.items() if name.startswith("sel_")}
 
 
-def test_a_second_run_appends_and_says_so(night):
+def test_a_second_run_does_not_list_an_image_twice(night):
+    """IRAF appends, so a second run lists every image twice and whatever combines the
+    list takes each twice; harwood adds only the names the list lacks, and says so."""
     run = dict(images=["a*.fits"], output="t_", group="ccdtype", instrument="inst.dat")
     get_task("ccdgroups").run(**run)
     result = get_task("ccdgroups").run(**run)
     assert Path("t_object").read_text(
-            encoding="utf-8").split() == ["a1.fits", "a2.fits", "a3.fits",
-                                                    "a6.fits"] * 2
+            encoding="utf-8").split() == ["a1.fits", "a2.fits", "a3.fits", "a6.fits"]
+    said = [w for w in result.warnings if "not added again" in w.message]
+    assert len(said) >= 1 and any("t_object" in w.message for w in said)
+    assert not any("the names are added" in w.message for w in result.warnings)
+
+
+def test_new_images_are_added_to_a_list_that_exists(night):
+    Path("t_object").write_text("old.fits\n", encoding="utf-8")
+    result = get_task("ccdgroups").run(images=["a*.fits"], output="t_", group="ccdtype",
+                                       instrument="inst.dat")
+    assert Path("t_object").read_text(encoding="utf-8").split() == [
+        "old.fits", "a1.fits", "a2.fits", "a3.fits", "a6.fits"]
     assert any("already exists" in w.message for w in result.warnings)

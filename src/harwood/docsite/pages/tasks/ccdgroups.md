@@ -20,8 +20,9 @@ output: |
 @nightobject ...` processes them. Groups by number (`night1`, `night2`, …)
 are numbered in the order their first image is met.
 
-```warning
-As in IRAF, the group files are appended to: run it twice and every name is
-listed twice. harwood says so when it finds the files already there; delete
-them to start over.
+```note
+As in IRAF, the group files are appended to: an image not yet in a list is
+added at its end. Unlike IRAF, a name the list already has is not added again --
+run IRAF's twice and every image is listed, and combined, twice. harwood says
+which it left out; delete the files to start over.
 ```
