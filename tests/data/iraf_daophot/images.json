@@ -1,0 +1,26 @@
+{
+ "s_g2.fits": {
+  "dtype": ">f4",
+  "shape": [
+   509,
+   318
+  ],
+  "sha256": "ef4c7de0ec2d1c0d11682e49ae81a572c4c038a90d0f2a435bd6147c487cecce"
+ },
+ "a_g2.sub.fits": {
+  "dtype": ">f4",
+  "shape": [
+   509,
+   318
+  ],
+  "sha256": "2f597d00da2e8c89d2412958a8e9de149109147c255e3fdb557746018426fa30"
+ },
+ "d_r0.fits": {
+  "dtype": ">f4",
+  "shape": [
+   509,
+   318
+  ],
+  "sha256": "0d9f42e62a68f797c1d9599d299ea7cd1728aedc9a12f7ec3e6ba8e993ab97c2"
+ }
+}

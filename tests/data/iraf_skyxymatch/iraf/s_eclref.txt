@@ -1,0 +1,24 @@
+
+# Reference image: recl.fits  Input image: iappt.fits
+#     Coords: grid Wcs: logical
+# Refsystem: recl.fits logical  Projection: TAN  Elong/Elat axes: 1/2
+#     Coordinates: ecliptic
+#     MJD: 49100.00000  Epoch: J1993.30732375 B1993.30845832
+# Insystem: iappt.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial GAPPT
+#     MJD: 48695.00000 Epoch: J1992.19849418 B1992.19960506
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+     1.000       1.000        41.638     237.179    145:01:52.4    7:17:00.5      9:59:35.20   20:01:45.9
+    30.500       1.000        69.306     247.416    145:01:22.4    7:17:00.5      9:59:33.22   20:01:56.2
+    60.000       1.000        96.975     257.653    145:00:52.4    7:17:00.5      9:59:31.25   20:02:06.5
+     1.000      50.000        24.635     283.137    145:01:52.4    7:17:49.9      9:59:36.42   20:02:32.2
+    30.500      50.000        52.303     293.374    145:01:22.4    7:17:49.9      9:59:34.44   20:02:42.5
+    60.000      50.000        79.972     303.611    145:00:52.4    7:17:49.9      9:59:32.46   20:02:52.8

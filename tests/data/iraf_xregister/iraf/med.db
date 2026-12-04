@@ -1,0 +1,9 @@
+
+# Fri 10:33:07 04-Dec-2026
+begin	inp.fits
+	input		inp.fits
+	reference	refp.fits
+	nregions	1
+	[20:108,20:108]	[20:108,20:108]	-1.458075	-3.345438
+	xshift		-1.458075
+	yshift		-3.345438

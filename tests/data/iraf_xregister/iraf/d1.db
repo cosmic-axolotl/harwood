@@ -1,0 +1,18 @@
+
+# Fri 10:33:07 04-Dec-2026
+begin	i1d.fits
+	input		i1d.fits
+	reference	r1d.fits
+	nregions	1
+	[30:270,1:1]	[30:270,1:1]	-3.436666	0.
+	xshift		-3.436666
+	yshift		0.
+
+# Fri 10:33:07 04-Dec-2026
+begin	j1d.fits
+	input		j1d.fits
+	reference	r1d.fits
+	nregions	1
+	[30:270,1:1]	[30:270,1:1]	2.212646	0.
+	xshift		2.212646
+	yshift		0.

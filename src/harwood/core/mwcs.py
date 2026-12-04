@@ -2,6 +2,11 @@
 
 Logical is the pixel of the image or section as read; physical undoes the
 section (LTV, LTM: logical = LTM physical + LTV); world is the header's WCS.
+IRAF's LTMi_j is not FITS's: iw_cardtype reads CDi_j with its indices swapped and
+LTMi_j as written, so logical axis j is the sum over i of LTMi_j times physical
+axis i -- the transpose of what the FITS convention would say. The matrices here
+are the mathematical ones, so they take LTMj_i into [i, j]. Only a rotated frame
+(geotran's output) tells the two apart.
 A FITS image's CRPIX and CD are logical in IRAF, so world goes straight from
 logical, and core.pixels.section_header has already moved them with a section.
 An axis the header says nothing about has no world: IRAF gives its physical.
@@ -37,7 +42,7 @@ def transform(header, system: str, logical: np.ndarray) -> np.ndarray:
 def logical_of_physical(header, physical: np.ndarray) -> np.ndarray:
     """physical[axis] in logical: LTM times it, plus LTV."""
     n = physical.shape[0]
-    ltm = np.array([[_number(header, f"LTM{i + 1}_{j + 1}", float(i == j)) for j in range(n)]
+    ltm = np.array([[_number(header, f"LTM{j + 1}_{i + 1}", float(i == j)) for j in range(n)]
                     for i in range(n)])
     ltv = np.array([_number(header, f"LTV{i + 1}", 0.0) for i in range(n)])
     return _vmul(ltm, physical) + ltv
@@ -89,7 +94,7 @@ def _physical(header, logical: np.ndarray) -> np.ndarray:
     ltm = np.eye(n)
     for i in range(n):
         for j in range(n):
-            ltm[i, j] = _number(header, f"LTM{i + 1}_{j + 1}", ltm[i, j])
+            ltm[i, j] = _number(header, f"LTM{j + 1}_{i + 1}", ltm[i, j])
     ltv = np.array([_number(header, f"LTV{i + 1}", 0.0) for i in range(n)])
     offset = logical - ltv[:, None]
     if np.array_equal(ltm, np.diag(np.diag(ltm))):
@@ -138,7 +143,7 @@ def _compiled(header, n: int, projected=()) -> tuple[np.ndarray, np.ndarray, np.
     crval = np.array([_number(header, f"CRVAL{i + 1}", 0.0) for i in range(n)])
     # mw_sctran's order: IRAF keeps these in physical pixels, and its compiled
     # transform is M times the pixel, plus LTV; the last digits depend on it.
-    ltm = np.array([[_number(header, f"LTM{i + 1}_{j + 1}", float(i == j)) for j in range(n)]
+    ltm = np.array([[_number(header, f"LTM{j + 1}_{i + 1}", float(i == j)) for j in range(n)]
                     for i in range(n)])
     ltv = np.array([_number(header, f"LTV{i + 1}", 0.0) for i in range(n)])
     inverse = np.linalg.inv(ltm)

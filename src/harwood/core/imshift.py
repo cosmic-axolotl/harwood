@@ -141,8 +141,9 @@ def _start(c: float, frac_abs: float) -> int:
     return int(c) - 1 if (c <= 0 and not _fp_equal(frac_abs, 0.0)) else int(c)
 
 
-def _fractional(data, xshift, yshift, interp, boundary, constant):
-    """ish_gshiftxy."""
+def _fractional(data, xshift, yshift, interp, boundary, constant, single=False):
+    """ish_gshiftxy. single: the offsets formed in real, every step rounded,
+    as xregister's rg_xfshiftim (whose shifts are reals) forms them."""
     ny, nx = data.shape
     if not (-nx <= xshift <= nx) or not (-ny <= yshift <= ny):
         raise ValueError("the shift is larger than the image")
@@ -161,10 +162,28 @@ def _fractional(data, xshift, yshift, interp, boundary, constant):
                             np.float32(fy - _nint(fy)))
     deltax = _delta(dx, xs) + margin
     deltay = _delta(dy, ys) + margin
+    if single:
+        f = np.float32
+        xs, ys = f(xs), f(ys)
+        dx, dy = f(abs(f(xs - f(int(xs))))), f(abs(f(ys - f(int(ys)))))
+        fx = f(0) if dx == 0 else (f(f(1) - dx) if xs > 0 else dx)
+        fy = f(0) if dy == 0 else (f(f(1) - dy) if ys > 0 else dy)
+        if interp in ("sinc", "lsinc"):
+            table = _sinc_table(2 * nsinc + 1, f(fx - f(_nint(fx))), f(fy - f(_nint(fy))))
+        deltax, deltay = f(fx + f(margin)), f(fy + f(margin))
 
     # The buffer coordinates, single precision as IRAF stores them; drizzle
     # takes each pixel's two edges.
-    if interp == "drizzle":
+    if single:
+        f = np.float32
+        xi = np.arange(1, nx + 1, dtype=f) + deltax
+        yi = np.arange(1, NYOUT + 1, dtype=f) + deltay
+        if interp == "drizzle":
+            xb = np.ravel(np.column_stack((xi - f(0.5), xi + f(0.5)))).astype(f)
+            yb = np.ravel(np.column_stack((yi - f(0.5), yi + f(0.5)))).astype(f)
+        else:
+            xb, yb = xi.astype(f), yi.astype(f)
+    elif interp == "drizzle":
         xb = np.ravel(np.column_stack((np.arange(1, nx + 1) + deltax - 0.5,
                                        np.arange(1, nx + 1) + deltax + 0.5))
                       ).astype(np.float32)
@@ -175,9 +194,15 @@ def _fractional(data, xshift, yshift, interp, boundary, constant):
         xb = (np.arange(1, nx + 1) + deltax).astype(np.float32)
         yb = (np.arange(1, NYOUT + 1) + deltay).astype(np.float32)
 
-    cin1 = _start(1.0 - margin - xs, dx)
-    cin2 = int(nx - xs + margin + 1)
-    nbpix = max(int(abs(xs) + 1.0), int(abs(ys) + 1.0)) + margin
+    if single:
+        f = np.float32
+        cin1 = _start(f(f(f(1) - f(margin)) - xs), dx)
+        cin2 = int(f(f(f(f(nx) - xs) + f(margin)) + f(1)))
+        nbpix = max(int(f(abs(xs) + f(1))), int(f(abs(ys) + f(1)))) + margin
+    else:
+        cin1 = _start(1.0 - margin - xs, dx)
+        cin2 = int(nx - xs + margin + 1)
+        nbpix = max(int(abs(xs) + 1.0), int(abs(ys) + 1.0)) + margin
     pad = nbpix + 8
     ext = _extended(data, pad, boundary, constant)
 
@@ -189,10 +214,17 @@ def _fractional(data, xshift, yshift, interp, boundary, constant):
     for lout1 in range(1, ny + 1, NYOUT):
         lout2 = min(lout1 + NYOUT - 1, ny)
         nyout = lout2 - lout1 + 1
-        lin1 = _start(lout1 - margin - ys, dy)
-        lin2 = int(lout2 - ys + margin + 1)
+        if single:
+            f = np.float32
+            lin1 = _start(f(f(f(lout1) - f(margin)) - ys), dy)
+            lin2 = int(f(f(f(f(lout2) - ys) + f(margin)) + f(1)))
+        else:
+            lin1 = _start(lout1 - margin - ys, dy)
+            lin2 = int(lout2 - ys + margin + 1)
         buf = window(cin1, cin2, lin1, lin2)
-        if interp in ("sinc", "lsinc"):
+        if single and interp == "sinc":
+            out[lout1 - 1:lout2] = _grsinc(buf, xb, yb[:nyout], nsinc)
+        elif interp in ("sinc", "lsinc"):
             out[lout1 - 1:lout2] = _lsinc(buf, xb, yb[:nyout], table, nsinc)
         elif interp == "drizzle":
             frac = max(MIN_PIXFRAC, min(pixfrac, 1.0))
@@ -233,6 +265,62 @@ def _sinc_1d(nconv: int, dx) -> np.ndarray:
         x = f32(x + f32(1.0))
         sign = f32(-sign)
     return (out / total).astype(f32)
+
+
+def _nint_r(v):
+    """nint of reals, rounded in double (f2c's i_nint)."""
+    v = np.asarray(v, dtype=np.float64)
+    return np.where(v >= 0, np.floor(v + 0.5), -np.floor(0.5 - v)).astype(np.int64)
+
+
+def _sinc_weights(v, nsinc, taper):
+    """ii_grsinc's interpolants: one row of 2 nsinc + 1 weights per point,
+    normalized to unit sum, and the nearest pixels."""
+    f32 = np.float32
+    iv = _nint_r(v)
+    d = (v.astype(f32) - iv.astype(f32)).astype(f32)
+    dn = (f32(1 + nsinc) + d).astype(f32)
+    nconv = 2 * nsinc + 1
+    ac = np.zeros((v.size, nconv), dtype=f32)
+    total = np.zeros(v.size, dtype=f32)
+    for j in range(1, nconv + 1):
+        a = (dn - f32(j)).astype(f32)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            p = np.where(a == 0, f32(1), np.where(d == 0, f32(0), taper[j - 1] / a))
+        p = p.astype(f32)
+        ac[:, j - 1] = p
+        total = (total + p).astype(f32)
+    return (ac / total[:, None]).astype(f32), iv
+
+
+def _grsinc(buf, x, y, nsinc):
+    """ii_grsinc: the tapered sinc evaluated at each point (msigrid with
+    II_BISINC, which xregister's sinc is): x first, line by line over the
+    lines the points need, then y; past the edges in x the edge pixel, in y
+    the window held inside the lines."""
+    from .asi import _sinc_taper
+
+    f32 = np.float32
+    buf = buf.astype(f32)
+    len_array, len_coeff = buf.shape
+    nconv = 2 * nsinc + 1
+    taper = _sinc_taper(nsinc)
+    nymin = max(1, int(_nint_r(y[0])) - nsinc)
+    nymax = min(len_array, int(_nint_r(y[-1])) + nsinc)
+    nylines = nymax - nymin + 1
+    acx, ixn = _sinc_weights(x, nsinc, taper)
+    work = np.zeros((nylines, x.size), dtype=f32)
+    rows = buf[nymin - 1:nymax]
+    for jj in range(nconv):
+        cols = np.clip(ixn - nsinc + jj, 1, len_coeff) - 1
+        work = (work + acx[:, jj][None, :] * rows[:, cols]).astype(f32)
+    acy, iyn = _sinc_weights(y, nsinc, taper)
+    start = np.clip(iyn - nsinc - nymin + 1, 1, nylines) - 1
+    out = np.zeros((y.size, x.size), dtype=f32)
+    for jj in range(nconv):
+        r = np.minimum(start + jj, nylines - 1)
+        out = (out + acy[:, jj][:, None] * work[r]).astype(f32)
+    return out
 
 
 def _lsinc(buf, x, y, table, nsinc):

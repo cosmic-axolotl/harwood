@@ -14,6 +14,10 @@ installed -- or available anywhere -- to run.
                obsection.key, transection.key, from photcal$mkconfig/
   scr/         the help gtools pages (:/help, and ? after w): gtools.key and
                gtwindow.key, from lib$scr/
+  daophot/     daophot's psets (datapars.par ... daopars.par): the order, types and
+               defaults setimpars writes an image's .pars file with
+  daotest/     fits3.fits and cmds.dat, daophot$test/: the image daotest makes
+               its test frame from, and the cursor file psf reads there
   lib/         units.dat, the abbreviations of IRAF's dispersion units (nm,
                Hz, wn...), from noao$lib/
 

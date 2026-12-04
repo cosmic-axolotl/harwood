@@ -1,0 +1,16 @@
+
+# Reference image: rfmt.fits  Input image: rlin.fits
+# 	Coords: grid
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+
+     1.000       1.000     -1594.800      20.250      10.500       20.25
+    30.500       1.000     -1588.900      20.250      25.250       20.25
+    60.000       1.000     -1583.000      20.250      40.000       20.25
+     1.000      50.000     -1594.800      32.500      10.500        32.5
+    30.500      50.000     -1588.900      32.500      25.250        32.5
+    60.000      50.000     -1583.000      32.500      40.000        32.5

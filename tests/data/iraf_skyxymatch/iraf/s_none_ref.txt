@@ -1,0 +1,23 @@
+
+# Reference image: inone.fits  Input image: rfk5.fits
+#     Coords: grid Wcs: logical
+# Error decoding the reference coordinate system
+# Insystem: rfk5.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK5 Equinox: J2000.000
+#     Epoch: J2000.00000000 MJD: 51544.50000
+# 	Warning: error decoding reference image wcs
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+     1.000       1.000         1.000       1.000            1.          1.      0:04:00.00    1:00:00.0
+    30.500       1.000        30.500       1.000          30.5          1.      0:04:00.00   30:30:00.0
+    60.000       1.000        60.000       1.000           60.          1.      0:04:00.00   60:00:00.0
+     1.000      50.000         1.000      50.000            1.         50.      3:20:00.00    1:00:00.0
+    30.500      50.000        30.500      50.000          30.5         50.      3:20:00.00   30:30:00.0
+    60.000      50.000        60.000      50.000           60.         50.      3:20:00.00   60:00:00.0

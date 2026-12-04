@@ -1,0 +1,12 @@
+
+Coordinate list: line.xy  Transform: line.xy
+    Results file: iraf/t_line.res
+Coordinate mapping status
+    Warning singular X fit.  Warning singular Y fit.
+    Xin and Yin fit rms: 47.10414  203.9736
+Coordinate mapping parameters
+    Mean Xref and Yref: 291.5267  100.
+    Mean Xin and Yin: 234.0739  391.1254
+    X and Y shift: -29.92534  206.4986  (xin  yin)
+    X and Y scale: 1.105055  0.  (xin / xref  yin / yref)
+    X and Y axis rotation: 325.03314  0.00000  (degrees  degrees)

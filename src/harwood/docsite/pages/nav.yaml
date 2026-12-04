@@ -6,8 +6,8 @@
 - section: The window
   pages: [app/tour.md, app/clicks.md, app/command-line.md, app/files.md]
 - section: How harwood works
-  pages: [concepts/commands.md, concepts/parameters.md, concepts/outputs.md,
-          concepts/notices.md, concepts/python.md]
+  pages: [concepts/commands.md, concepts/formats.md, concepts/parameters.md,
+          concepts/outputs.md, concepts/notices.md, concepts/python.md]
 - section: Coming from IRAF
   pages: [iraf/migration.md]
 - section: Recipes

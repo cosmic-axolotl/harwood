@@ -1,0 +1,69 @@
+
+Computing PSF for image: m92010.fits
+405 stars read from m.mag
+
+Star 65 has been added to the PSF star list
+	X:  192.11 Y:   82.94  Mag:  12.816  Dmin: 39.73086  Dmax: 8039.88
+Star 11 has been added to the PSF star list
+	X:   63.65 Y:   19.14  Mag:  13.129  Dmin: 36.76162  Dmax: 5778.253
+Star 205 has been added to the PSF star list
+	X:   20.89 Y:  258.25  Mag:  13.144  Dmin: 28.79949  Dmax: 5470.466
+Star 118 has been added to the PSF star list
+	X:  234.35 Y:  134.21  Mag:  13.590  Dmin: 31.35478  Dmax: 3776.654
+Star 186 has been added to the PSF star list
+	X:  298.82 Y:  228.17  Mag:  13.647  Dmin: 25.81654  Dmax: 3530.604
+Star 266 has been added to the PSF star list
+	X:  208.91 Y:  323.84  Mag:  14.404  Dmin: 21.09084  Dmax: 1737.12
+Star 265 has been added to the PSF star list
+	X:   44.46 Y:  322.61  Mag:  14.574  Dmin: 26.25954  Dmax: 1296.657
+Star 339 has been added to the PSF star list
+	X:  104.39 Y:  425.70  Mag:  14.807  Dmin: 26.04502  Dmax: 1072.601
+Star 233 has been added to the PSF star list
+	X:  149.72 Y:  286.06  Mag:  14.913  Dmin: 25.30687  Dmax: 1083.934
+Star 192 has been added to the PSF star list
+	X:  165.46 Y:  235.99  Mag:  15.284  Dmin: 25.90394  Dmax: 778.1219
+Star 293 has been added to the PSF star list
+	X:  129.40 Y:  362.60  Mag:  15.434  Dmin: 24.60462  Dmax: 631.0197
+Star 143 has been added to the PSF star list
+	X:  311.90 Y:  171.84  Mag:  15.582  Dmin: 22.65429  Dmax: 636.8137
+Star 46 has been added to the PSF star list
+	X:   81.92 Y:   69.36  Mag:  15.598  Dmin: 23.42202  Dmax: 622.8694
+Star 239 has been added to the PSF star list
+	X:  187.36 Y:  295.75  Mag:  15.890  Dmin: 26.13398  Dmax: 468.6882
+Star 206 has been added to the PSF star list
+	X:  142.95 Y:  258.61  Mag:  16.073  Dmin: 24.35025  Dmax: 367.4232
+Star 175 has been added to the PSF star list
+	X:  185.09 Y:  212.39  Mag:  16.077  Dmin: 23.76069  Dmax: 388.784
+Star 329 has been added to the PSF star list
+	X:   42.76 Y:  412.41  Mag:  16.307  Dmin: 26.80438  Dmax: 336.0782
+Star 140 has been added to the PSF star list
+	X:   83.08 Y:  163.16  Mag:  16.406  Dmin: 24.20013  Dmax: 333.9009
+Star 385 has been added to the PSF star list
+	X:  294.43 Y:  479.30  Mag:  16.484  Dmin: 26.68075  Dmax: 268.3134
+Star 223 has been added to the PSF star list
+	X:  291.63 Y:  273.49  Mag:  16.492  Dmin: 26.57128  Dmax: 283.8034
+Star 312 has been added to the PSF star list
+	X:  294.83 Y:  396.65  Mag:  16.566  Dmin: 27.39596  Dmax: 268.5797
+Star 79 has been added to the PSF star list
+	X:   20.92 Y:  102.67  Mag:  16.591  Dmin: 19.13409  Dmax: 268.7244
+Star 342 has been added to the PSF star list
+	X:  271.34 Y:  427.68  Mag:  16.651  Dmin: 18.25883  Dmax: 235.556
+Star 85 has been added to the PSF star list
+	X:  176.39 Y:  106.46  Mag:  16.741  Dmin: 25.51748  Dmax: 220.6381
+Star 193 has been added to the PSF star list
+	X:  205.69 Y:  236.02  Mag:  16.765  Dmin: 22.10385  Dmax: 227.7531
+
+25 PSF stars read from m.pst
+
+
+Fitting function gauss    norm scatter: 0.04170906
+
+Analytic PSF fit 
+    Function: gauss  X: 158.5  Y: 254.  Height: 17459.7  Psfmag: 12.816
+    Par1: 1.347297  Par2: 1.587537
+
+Computed 6 lookup table(s)
+
+Writing PSF image q_g2.psf.fits
+Writing output PSF star list q_g2.pso
+Writing output PSF star group file q_g2.psg

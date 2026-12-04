@@ -604,7 +604,7 @@ def _header_dispaxis(header) -> int | None:
     return axis if axis in (1, 2) else None
 
 
-IMAGE_EXTENSIONS = (".fits", ".fit", ".fts", ".pl", ".imh")
+IMAGE_EXTENSIONS = (".fits", ".fit", ".fts", ".fz", ".pl", ".imh")
 
 
 def _named(where: str, frames, mask: bool = False) -> dict:
@@ -618,12 +618,11 @@ def _named(where: str, frames, mask: bool = False) -> dict:
     if not where:
         return {}
     listed = where.startswith("@") or "," in where or "%" in where
-    if not listed and not (len(frames) == 1 and Path(where).suffix.lower()
-                           in IMAGE_EXTENSIONS):
+    if not listed and not (len(frames) == 1 and images.is_image_name(where)):
         return {}
     names = images.outputs_for(frames, where)
     if mask:
-        names = [n if n.suffix.lower() in IMAGE_EXTENSIONS else n.with_name(n.name + ".pl")
+        names = [n if images.is_image_name(n) else n.with_name(n.name + ".pl")
                  for n in names]
     return {str(f.path): n for f, n in zip(frames, names, strict=True)}
 

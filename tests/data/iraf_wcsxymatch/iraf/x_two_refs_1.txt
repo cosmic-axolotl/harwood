@@ -1,0 +1,15 @@
+
+# Reference image: rdelt.fits  Input image: rarc.fits
+# 	Coords: grid
+# 	Warning: Reference and image wtype attributes are different
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+
+     1.000       1.000    404404.854  -262392.84      0:40:03.0  -30:00:46.8
+    60.000       1.000    404375.358  -262746.30      0:39:46.7  -30:00:46.8
+     1.000      50.000    404761.450  -262054.83      0:40:03.0  -29:57:50.4
+    60.000      50.000    404732.543  -262408.18      0:39:46.7  -29:57:50.4

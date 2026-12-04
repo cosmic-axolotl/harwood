@@ -1,0 +1,312 @@
+#K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
+#K HOST       = costa.mands             computer   %-23s     
+#K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
+#K TIME       = 20:20:56                hh:mm:ss   %-23s     
+#K PACKAGE    = daophot                 name       %-23s     
+#K TASK       = allstar                 name       %-23s     
+#K IMAGE      = m92010.fits             imagename  %-23s     
+#K PHOTFILE   = m.mag                   filename   %-23s     
+#K PSFIMAGE   = q_g2.psf                imagename  %-23s     
+#K ALLSTARFIL = a_g2.als                filename   %-23s     
+#K REJFILE    = a_g2.arj                filename   %-23s     
+#K SUBIMAGE   = a_g2.sub                imagename  %-23s     
+#K SCALE      = 1.                      units/pix  %-23.7g   
+#K DATAMIN    = INDEF                   counts     %-23.7g   
+#K DATAMAX    = INDEF                   counts     %-23.7g   
+#K GAIN       = 1.                      e-/adu     %-23.7g   
+#K READNOISE  = 0.                      electrons  %-23.7g   
+#K OTIME      = INDEF                   timeunit   %-23s     
+#K XAIRMASS   = INDEF                   number     %-23.7g   
+#K IFILTER    = INDEF                   filter     %-23s     
+#K RECENTER   = yes                     switch     %-23b     
+#K GRPSKY     = yes                     switch     %-23b     
+#K FITSKY     = no                      switch     %-23b     
+#K PSFMAG     = 12.816                  magnitude  %-23.7g   
+#K PSFRAD     = 9.                      scaleunit  %-23.7g   
+#K FITRAD     = 2.5                     scaleunit  %-23.7g   
+#K ANNULUS    = 0.                      scaleunit  %-23.7g   
+#K DANNULUS   = 11.                     scaleunit  %-23.7g   
+#K MAXITER    = 50                      number     %-23d     
+#K MAXGROUP   = 60                      number     %-23d     
+#K FLATERROR  = 0.75                    percentage %-23.7g   
+#K PROFERROR  = 5.                      percentage %-23.7g   
+#K CLIPEXP    = 6                       number     %-23d     
+#K CLIPRANGE  = 2.5                     sigma      %-23.7g   
+#K MERGERAD   = INDEF                   scaleunit  %-23.7g   
+#
+#N ID    XCENTER   YCENTER   MAG         MERR          MSKY           NITER    \
+#U ##    pixels    pixels    magnitudes  magnitudes    counts         ##       \
+#F %-9d  %-10.3f   %-10.3f   %-12.3f     %-14.3f       %-15.7g        %-6d      
+#
+#N         SHARPNESS   CHI         PIER  PERROR                                \
+#U         ##          ##          ##    perrors                               \
+#F         %-23.3f     %-12.3f     %-6d  %-13s                                  
+#
+1        38.461    2.042     INDEF       INDEF         42.54894       0        \
+           INDEF       INDEF       5     Too_faint                              
+7        196.115   13.998    INDEF       INDEF         42.13124       0        \
+           INDEF       INDEF       5     Too_faint                              
+9        151.061   18.085    INDEF       INDEF         42.49598       0        \
+           INDEF       INDEF       5     Too_faint                              
+15       43.624    23.697    INDEF       INDEF         42.53279       0        \
+           INDEF       INDEF       5     Too_faint                              
+22       59.539    34.280    INDEF       INDEF         43.6042        0        \
+           INDEF       INDEF       5     Too_faint                              
+24       134.266   38.129    INDEF       INDEF         41.15324       0        \
+           INDEF       INDEF       5     Too_faint                              
+26       94.997    39.710    INDEF       INDEF         40.457         0        \
+           INDEF       INDEF       5     Too_faint                              
+27       11.273    42.786    INDEF       INDEF         41.33565       0        \
+           INDEF       INDEF       5     Too_faint                              
+32       215.866   45.434    INDEF       INDEF         41.95122       0        \
+           INDEF       INDEF       5     Too_faint                              
+40       111.139   62.024    INDEF       INDEF         41.35293       0        \
+           INDEF       INDEF       5     Too_faint                              
+41       299.691   62.827    INDEF       INDEF         41.48601       0        \
+           INDEF       INDEF       5     Too_faint                              
+58       212.105   75.913    INDEF       INDEF         43.17943       0        \
+           INDEF       INDEF       5     Too_faint                              
+74       212.027   94.603    INDEF       INDEF         43.33302       0        \
+           INDEF       INDEF       5     Too_faint                              
+77       239.805   99.283    INDEF       INDEF         41.8561        0        \
+           INDEF       INDEF       5     Too_faint                              
+80       105.417   103.189   INDEF       INDEF         42.01247       0        \
+           INDEF       INDEF       5     Too_faint                              
+83       302.932   104.118   INDEF       INDEF         42.89609       0        \
+           INDEF       INDEF       5     Too_faint                              
+86       84.642    107.185   INDEF       INDEF         41.29405       0        \
+           INDEF       INDEF       5     Too_faint                              
+94       35.214    115.346   INDEF       INDEF         41.75585       0        \
+           INDEF       INDEF       5     Too_faint                              
+103      205.189   120.766   INDEF       INDEF         43.75469       0        \
+           INDEF       INDEF       5     Too_faint                              
+107      277.286   125.069   INDEF       INDEF         43.57648       0        \
+           INDEF       INDEF       5     Too_faint                              
+112      290.105   128.006   INDEF       INDEF         43.10629       0        \
+           INDEF       INDEF       5     Too_faint                              
+115      296.224   129.916   INDEF       INDEF         41.59159       0        \
+           INDEF       INDEF       6     Merged                                 
+134      193.142   157.976   INDEF       INDEF         42.4381        0        \
+           INDEF       INDEF       5     Too_faint                              
+157      228.074   185.001   INDEF       INDEF         41.62498       0        \
+           INDEF       INDEF       5     Too_faint                              
+169      269.015   198.042   INDEF       INDEF         42.3044        0        \
+           INDEF       INDEF       5     Too_faint                              
+182      148.191   220.485   INDEF       INDEF         41.76281       0        \
+           INDEF       INDEF       5     Too_faint                              
+181      50.632    220.896   INDEF       INDEF         40.77004       0        \
+           INDEF       INDEF       5     Too_faint                              
+183      160.623   222.100   INDEF       INDEF         42.17461       0        \
+           INDEF       INDEF       5     Too_faint                              
+195      8.488     238.103   INDEF       INDEF         43.06847       0        \
+           INDEF       INDEF       5     Too_faint                              
+200      5.360     249.908   INDEF       INDEF         45.09097       0        \
+           INDEF       INDEF       5     Too_faint                              
+211      155.353   262.407   INDEF       INDEF         42.36816       0        \
+           INDEF       INDEF       5     Too_faint                              
+221      130.251   270.904   INDEF       INDEF         42.21564       0        \
+           INDEF       INDEF       5     Too_faint                              
+229      153.466   280.089   INDEF       INDEF         42.28488       0        \
+           INDEF       INDEF       5     Too_faint                              
+238      289.663   294.425   INDEF       INDEF         43.30206       0        \
+           INDEF       INDEF       5     Too_faint                              
+244      105.065   300.245   INDEF       INDEF         41.6908        0        \
+           INDEF       INDEF       5     Too_faint                              
+246      213.036   302.768   INDEF       INDEF         42.80096       0        \
+           INDEF       INDEF       5     Too_faint                              
+247      158.378   303.080   INDEF       INDEF         41.50648       0        \
+           INDEF       INDEF       5     Too_faint                              
+249      238.521   303.811   INDEF       INDEF         42.30565       0        \
+           INDEF       INDEF       5     Too_faint                              
+250      269.819   304.216   INDEF       INDEF         41.71626       0        \
+           INDEF       INDEF       5     Too_faint                              
+261      8.490     317.178   INDEF       INDEF         42.2634        0        \
+           INDEF       INDEF       5     Too_faint                              
+270      257.772   326.647   INDEF       INDEF         42.07788       0        \
+           INDEF       INDEF       5     Too_faint                              
+271      26.271    329.831   INDEF       INDEF         42.2263        0        \
+           INDEF       INDEF       5     Too_faint                              
+277      175.682   336.703   INDEF       INDEF         41.71896       0        \
+           INDEF       INDEF       5     Too_faint                              
+288      273.040   355.912   INDEF       INDEF         43.43636       0        \
+           INDEF       INDEF       5     Too_faint                              
+300      313.231   371.725   INDEF       INDEF         43.39381       0        \
+           INDEF       INDEF       5     Too_faint                              
+303      57.986    379.356   INDEF       INDEF         42.54543       0        \
+           INDEF       INDEF       5     Too_faint                              
+306      40.044    384.851   INDEF       INDEF         42.95722       0        \
+           INDEF       INDEF       5     Too_faint                              
+311      112.060   398.224   INDEF       INDEF         41.74565       0        \
+           INDEF       INDEF       5     Too_faint                              
+326      11.524    411.119   INDEF       INDEF         41.08718       0        \
+           INDEF       INDEF       5     Too_faint                              
+341      241.190   428.026   INDEF       INDEF         41.72396       0        \
+           INDEF       INDEF       5     Too_faint                              
+345      307.538   431.963   INDEF       INDEF         42.84913       0        \
+           INDEF       INDEF       6     Merged                                 
+357      128.851   445.498   INDEF       INDEF         41.20837       0        \
+           INDEF       INDEF       5     Too_faint                              
+375      93.042    468.705   INDEF       INDEF         40.93731       0        \
+           INDEF       INDEF       5     Too_faint                              
+378      76.737    471.222   INDEF       INDEF         40.75307       0        \
+           INDEF       INDEF       5     Too_faint                              
+386      8.410     480.150   INDEF       INDEF         40.97791       0        \
+           INDEF       INDEF       5     Too_faint                              
+391      279.750   483.085   INDEF       INDEF         43.65829       0        \
+           INDEF       INDEF       5     Too_faint                              
+392      288.648   488.077   INDEF       INDEF         44.77605       0        \
+           INDEF       INDEF       5     Too_faint                              
+12       128.583   18.599    INDEF       INDEF         41.37533       0        \
+           INDEF       INDEF       5     Too_faint                              
+88       302.938   108.130   INDEF       INDEF         42.56272       0        \
+           INDEF       INDEF       5     Too_faint                              
+242      291.610   297.649   INDEF       INDEF         43.54971       0        \
+           INDEF       INDEF       5     Too_faint                              
+259      86.060    315.099   INDEF       INDEF         41.00972       0        \
+           INDEF       INDEF       5     Too_faint                              
+313      274.507   399.352   INDEF       INDEF         42.61224       0        \
+           INDEF       INDEF       5     Too_faint                              
+318      311.040   403.132   INDEF       INDEF         42.94209       0        \
+           INDEF       INDEF       5     Too_faint                              
+5        282.873   6.571     INDEF       INDEF         42.26009       0        \
+           INDEF       INDEF       5     Too_faint                              
+25       14.221    39.727    INDEF       INDEF         42.42099       0        \
+           INDEF       INDEF       5     Too_faint                              
+286      69.745    352.486   INDEF       INDEF         41.5991        0        \
+           INDEF       INDEF       5     Too_faint                              
+328      15.211    412.446   INDEF       INDEF         41.70178       0        \
+           INDEF       INDEF       5     Too_faint                              
+10       252.646   17.541    INDEF       INDEF         41.91785       0        \
+           INDEF       INDEF       5     Too_faint                              
+14       122.139   21.428    INDEF       INDEF         40.12083       0        \
+           INDEF       INDEF       5     Too_faint                              
+16       283.476   23.948    INDEF       INDEF         42.76408       0        \
+           INDEF       INDEF       5     Too_faint                              
+54       316.576   73.130    INDEF       INDEF         43.1645        0        \
+           INDEF       INDEF       5     Too_faint                              
+61       177.548   79.394    INDEF       INDEF         41.51055       0        \
+           INDEF       INDEF       5     Too_faint                              
+71       100.055   92.953    INDEF       INDEF         41.21072       0        \
+           INDEF       INDEF       5     Too_faint                              
+73       207.918   93.822    INDEF       INDEF         42.989         0        \
+           INDEF       INDEF       5     Too_faint                              
+98       159.818   117.714   INDEF       INDEF         42.40705       0        \
+           INDEF       INDEF       5     Too_faint                              
+101      112.324   119.866   INDEF       INDEF         41.26752       0        \
+           INDEF       INDEF       5     Too_faint                              
+106      180.438   124.483   INDEF       INDEF         43.17831       0        \
+           INDEF       INDEF       5     Too_faint                              
+119      88.315    135.340   INDEF       INDEF         41.53936       0        \
+           INDEF       INDEF       5     Too_faint                              
+131      5.563     154.331   INDEF       INDEF         41.37501       0        \
+           INDEF       INDEF       5     Too_faint                              
+136      59.221    160.239   INDEF       INDEF         41.11411       0        \
+           INDEF       INDEF       5     Too_faint                              
+162      125.226   190.785   INDEF       INDEF         41.69875       0        \
+           INDEF       INDEF       5     Too_faint                              
+173      20.183    207.152   INDEF       INDEF         40.81605       0        \
+           INDEF       INDEF       5     Too_faint                              
+178      279.480   217.008   INDEF       INDEF         41.99807       0        \
+           INDEF       INDEF       5     Too_faint                              
+190      65.403    234.412   INDEF       INDEF         40.27475       0        \
+           INDEF       INDEF       5     Too_faint                              
+201      71.861    249.909   INDEF       INDEF         41.51859       0        \
+           INDEF       INDEF       5     Too_faint                              
+208      189.538   259.300   INDEF       INDEF         41.34442       0        \
+           INDEF       INDEF       5     Too_faint                              
+224      54.128    273.958   INDEF       INDEF         41.65518       0        \
+           INDEF       INDEF       5     Too_faint                              
+226      214.686   276.504   INDEF       INDEF         42.88591       0        \
+           INDEF       INDEF       5     Too_faint                              
+275      64.750    332.837   INDEF       INDEF         41.21928       0        \
+           INDEF       INDEF       5     Too_faint                              
+281      7.298     345.504   INDEF       INDEF         42.15739       0        \
+           INDEF       INDEF       5     Too_faint                              
+290      45.602    357.239   INDEF       INDEF         41.5503        0        \
+           INDEF       INDEF       5     Too_faint                              
+297      146.927   369.807   INDEF       INDEF         41.71992       0        \
+           INDEF       INDEF       5     Too_faint                              
+299      245.311   370.017   INDEF       INDEF         42.32594       0        \
+           INDEF       INDEF       5     Too_faint                              
+340      142.201   425.137   INDEF       INDEF         41.47379       0        \
+           INDEF       INDEF       5     Too_faint                              
+338      154.680   425.325   INDEF       INDEF         40.06551       0        \
+           INDEF       INDEF       5     Too_faint                              
+347      85.546    433.448   INDEF       INDEF         42.63997       0        \
+           INDEF       INDEF       5     Too_faint                              
+346      305.697   433.624   INDEF       INDEF         43.6483        0        \
+           INDEF       INDEF       5     Too_faint                              
+356      107.352   445.341   INDEF       INDEF         41.68109       0        \
+           INDEF       INDEF       5     Too_faint                              
+361      103.415   451.143   INDEF       INDEF         40.46468       0        \
+           INDEF       INDEF       5     Too_faint                              
+368      289.997   453.608   INDEF       INDEF         42.38589       0        \
+           INDEF       INDEF       5     Too_faint                              
+367      284.082   453.802   INDEF       INDEF         42.21075       0        \
+           INDEF       INDEF       5     Too_faint                              
+380      266.948   474.420   INDEF       INDEF         42.70028       0        \
+           INDEF       INDEF       5     Too_faint                              
+379      34.215    474.597   INDEF       INDEF         41.11897       0        \
+           INDEF       INDEF       5     Too_faint                              
+388      230.412   479.412   INDEF       INDEF         40.73855       0        \
+           INDEF       INDEF       5     Too_faint                              
+400      160.617   500.297   INDEF       INDEF         40.86326       0        \
+           INDEF       INDEF       5     Too_faint                              
+401      284.888   501.293   INDEF       INDEF         44.64509       0        \
+           INDEF       INDEF       5     Too_faint                              
+29       176.275   42.230    INDEF       INDEF         42.23687       0        \
+           INDEF       INDEF       5     Too_faint                              
+36       92.572    54.364    INDEF       INDEF         40.50608       0        \
+           INDEF       INDEF       5     Too_faint                              
+42       38.630    65.196    INDEF       INDEF         41.03125       0        \
+           INDEF       INDEF       5     Too_faint                              
+49       308.328   70.209    INDEF       INDEF         40.51402       0        \
+           INDEF       INDEF       5     Too_faint                              
+52       118.823   73.860    INDEF       INDEF         41.46836       0        \
+           INDEF       INDEF       5     Too_faint                              
+72       304.641   93.970    INDEF       INDEF         41.3515        0        \
+           INDEF       INDEF       5     Too_faint                              
+75       278.744   97.100    INDEF       INDEF         41.75698       0        \
+           INDEF       INDEF       5     Too_faint                              
+76       50.820    99.377    INDEF       INDEF         41.76924       0        \
+           INDEF       INDEF       5     Too_faint                              
+87       243.507   108.441   INDEF       INDEF         40.92574       0        \
+           INDEF       INDEF       5     Too_faint                              
+135      221.878   156.993   INDEF       INDEF         40.20332       0        \
+           INDEF       INDEF       5     Too_faint                              
+153      50.824    182.673   INDEF       INDEF         42.23008       0        \
+           INDEF       INDEF       5     Too_faint                              
+171      150.098   201.747   INDEF       INDEF         41.71034       0        \
+           INDEF       INDEF       5     Too_faint                              
+177      213.959   215.543   INDEF       INDEF         41.40553       0        \
+           INDEF       INDEF       5     Too_faint                              
+179      225.111   219.447   INDEF       INDEF         41.90723       0        \
+           INDEF       INDEF       5     Too_faint                              
+196      93.769    238.276   INDEF       INDEF         41.14249       0        \
+           INDEF       INDEF       5     Too_faint                              
+207      182.807   258.365   INDEF       INDEF         41.73647       0        \
+           INDEF       INDEF       5     Too_faint                              
+209      204.460   259.439   INDEF       INDEF         40.19524       0        \
+           INDEF       INDEF       5     Too_faint                              
+222      97.144    272.960   INDEF       INDEF         40.37711       0        \
+           INDEF       INDEF       5     Too_faint                              
+257      60.454    312.716   INDEF       INDEF         40.83894       0        \
+           INDEF       INDEF       5     Too_faint                              
+291      114.248   358.198   INDEF       INDEF         41.54946       0        \
+           INDEF       INDEF       5     Too_faint                              
+319      273.527   404.211   INDEF       INDEF         42.06412       0        \
+           INDEF       INDEF       5     Too_faint                              
+349      224.438   438.146   INDEF       INDEF         40.997         0        \
+           INDEF       INDEF       5     Too_faint                              
+351      191.670   441.469   INDEF       INDEF         39.68665       0        \
+           INDEF       INDEF       5     Too_faint                              
+364      28.283    454.458   INDEF       INDEF         41.36659       0        \
+           INDEF       INDEF       5     Too_faint                              
+370      54.222    458.384   INDEF       INDEF         40.743         0        \
+           INDEF       INDEF       5     Too_faint                              
+376      175.890   469.042   INDEF       INDEF         41.3399        0        \
+           INDEF       INDEF       5     Too_faint                              
+381      195.911   475.156   INDEF       INDEF         40.52287       0        \
+           INDEF       INDEF       5     Too_faint                              
+404      55.685    506.651   INDEF       INDEF         39.49686       0        \
+           INDEF       INDEF       5     Too_faint                              

@@ -74,8 +74,8 @@ def from_scene(sx, sy) -> Position:
 _RANGE = re.compile(r"^\s*(\*|-?\d+)\s*(?::\s*(-?\d+)\s*)?(?::\s*(-?\d+)\s*)?$")
 
 
-def parse_section(section: str, shape: tuple[int, ...]) -> tuple[slice, ...]:
-    """Parse an IRAF image section into numpy slices.
+def parse_section(section: str, shape: tuple[int, ...]) -> tuple[slice | int, ...]:
+    """Parse an IRAF image section into numpy slices or integer indices.
 
     Accepts what IRAF accepts, in IRAF's own order and origin::
 
@@ -85,10 +85,12 @@ def parse_section(section: str, shape: tuple[int, ...]) -> tuple[slice, ...]:
         [*:2,*]         every other column of the whole width
         [-*,*]          reversed along x
         [400:100,*]     columns 400 down to 100, reversed
+        [*,*,1]         plane 1 of a 3-D cube, reduced to 2-D (use [*,*,1:1] to keep 3-D)
 
     The section is written (x, y) and 1-based and *inclusive on both ends*;
     what comes back is (row, col) and 0-based and exclusive on the stop, so
-    that ``data[parse_section(...)]`` just works.
+    that ``data[parse_section(...)]`` just works. A bare index without ``:``
+    returns an integer so numpy drops that axis, matching IRAF's IMIO.
     """
     text = section.strip()
     if text.startswith("[") and text.endswith("]"):
@@ -99,7 +101,7 @@ def parse_section(section: str, shape: tuple[int, ...]) -> tuple[slice, ...]:
             f"section '{section}' has {len(parts)} axes but the image has {len(shape)}"
         )
 
-    slices: list[slice] = []
+    slices: list[slice | int] = []
     # A section is written x first; numpy indexes y first.
     for axis, part in enumerate(parts):
         length = shape[len(shape) - 1 - axis]
@@ -109,7 +111,7 @@ def parse_section(section: str, shape: tuple[int, ...]) -> tuple[slice, ...]:
     return tuple(reversed(slices))
 
 
-def _one_axis(part: str, length: int, whole: str) -> slice:
+def _one_axis(part: str, length: int, whole: str) -> slice | int:
     reverse = part.startswith("-")
     if reverse:
         part = part[1:]
@@ -130,6 +132,12 @@ def _one_axis(part: str, length: int, whole: str) -> slice:
         return slice(None, None, stride)
 
     start = int(first)
+    if last is None and step is None:
+        if not (1 <= start <= length):
+            raise ValueError(
+                f"section '{whole}' asks for {start} but the axis has {length} pixels"
+            )
+        return start - 1
     stop = int(last) if last is not None else start
     stride = abs(int(step)) if step is not None else 1
     if stride == 0:
@@ -144,14 +152,17 @@ def _one_axis(part: str, length: int, whole: str) -> slice:
     return slice(start - 1, stop, stride)
 
 
-def section_geometry(slices: tuple[slice, ...], shape: tuple[int, ...]):
+def section_geometry(slices: tuple[slice | int, ...], shape: tuple[int, ...]):
     """(first pixel, step) along x, y, ... of a parsed section, 1-based; a
     negative step reads the axis backwards."""
     out = []
     for axis in range(len(shape)):
         slc = slices[len(shape) - 1 - axis]
-        picked = range(shape[len(shape) - 1 - axis])[slc]
-        out.append((picked[0] + 1 if len(picked) else 1, picked.step))
+        if isinstance(slc, int):
+            out.append((slc + 1, 1))
+        else:
+            picked = range(shape[len(shape) - 1 - axis])[slc]
+            out.append((picked[0] + 1 if len(picked) else 1, picked.step))
     return out
 
 
@@ -180,7 +191,7 @@ def section_header(header, geometry) -> None:
             header[f"LTM{axis}_{axis}"] = ltm
 
 
-def section_slices(section: str | None, shape: tuple[int, ...]) -> tuple[slice, ...]:
+def section_slices(section: str | None, shape: tuple[int, ...]) -> tuple[slice | int, ...]:
     """Like :func:`parse_section`, but ``None`` means the whole image."""
     if section is None:
         return tuple(slice(None) for _ in shape)

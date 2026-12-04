@@ -1,0 +1,2100 @@
+#K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
+#K USER       = costamands              name       %-23s     
+#K HOST       = costa.mands             computer   %-23s     
+#K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
+#K TIME       = 19:58:49                hh:mm:ss   %-23s     
+#K PACKAGE    = apphot                  name       %-23s     
+#K TASK       = phot                    name       %-23s     
+#
+#K SCALE      = 1.                      units      %-23.7g   
+#K FWHMPSF    = 2.5                     scaleunit  %-23.7g   
+#K EMISSION   = yes                     switch     %-23b     
+#K DATAMIN    = 10.                     counts     %-23.7g   
+#K DATAMAX    = 9000.                   counts     %-23.7g   
+#K EXPOSURE   = ""                      keyword    %-23s     
+#K AIRMASS    = ""                      keyword    %-23s     
+#K FILTER     = ""                      keyword    %-23s     
+#K OBSTIME    = ""                      keyword    %-23s     
+#
+#K NOISE      = poisson                 model      %-23s     
+#K SIGMA      = 3.5                     counts     %-23.7g   
+#K GAIN       = ""                      keyword    %-23s     
+#K EPADU      = 14.                     e-/adu     %-23.7g   
+#K CCDREAD    = ""                      keyword    %-23s     
+#K READNOISE  = 6.5                     e-         %-23.7g   
+#
+#K CALGORITHM = none                    algorithm  %-23s     
+#K CBOXWIDTH  = 5.                      scaleunit  %-23.7g   
+#K CTHRESHOLD = 0.                      sigma      %-23.7g   
+#K MINSNRATIO = 1.                      number     %-23.7g   
+#K CMAXITER   = 10                      number     %-23d     
+#K MAXSHIFT   = 1.                      scaleunit  %-23.7g   
+#K CLEAN      = no                      switch     %-23b     
+#K RCLEAN     = 1.                      scaleunit  %-23.7g   
+#K RCLIP      = 2.                      scaleunit  %-23.7g   
+#K KCLEAN     = 3.                      sigma      %-23.7g   
+#
+#K SALGORITHM = mode                    algorithm  %-23s     
+#K ANNULUS    = 10.                     scaleunit  %-23.7g   
+#K DANNULUS   = 5.                      scaleunit  %-23.7g   
+#K SKYVALUE   = 0.                      counts     %-23.7g   
+#K KHIST      = 3.                      sigma      %-23.7g   
+#K BINSIZE    = 0.1                     sigma      %-23.7g   
+#K SMOOTH     = no                      switch     %-23b     
+#K SMAXITER   = 10                      number     %-23d     
+#K SLOCLIP    = 0.                      percent    %-23.7g   
+#K SHICLIP    = 0.                      percent    %-23.7g   
+#K SNREJECT   = 50                      number     %-23d     
+#K SLOREJECT  = 3.                      sigma      %-23.7g   
+#K SHIREJECT  = 3.                      sigma      %-23.7g   
+#K RGROW      = 0.                      scaleunit  %-23.7g   
+#
+#K WEIGHTING  = constant                model      %-23s     
+#K APERTURES  = 3                       scaleunit  %-23s     
+#K ZMAG       = 25.                     zeropoint  %-23.7g   
+#
+#N IMAGE               XINIT     YINIT     ID    COORDS                 LID    \
+#U imagename           pixels    pixels    ##    filename               ##     \
+#F %-23s               %-10.3f   %-10.3f   %-6d  %-23s                  %-6d    
+#
+#N XCENTER    YCENTER    XSHIFT  YSHIFT  XERR    YERR            CIER CERROR   \
+#U pixels     pixels     pixels  pixels  pixels  pixels          ##   cerrors  \
+#F %-14.3f    %-11.3f    %-8.3f  %-8.3f  %-8.3f  %-15.3f         %-5d %-9s      
+#
+#N MSKY           STDEV          SSKEW          NSKY   NSREJ     SIER SERROR   \
+#U counts         counts         counts         npix   npix      ##   serrors  \
+#F %-18.7g        %-15.7g        %-15.7g        %-7d   %-9d      %-5d %-9s      
+#
+#N ITIME          XAIRMASS       IFILTER                OTIME                  \
+#U timeunit       number         name                   timeunit               \
+#F %-18.7g        %-15.7g        %-23s                  %-23s                   
+#
+#N RAPERT   SUM           AREA       FLUX          MAG    MERR   PIER PERROR   \
+#U scale    counts        pixels     counts        mag    mag    ##   perrors  \
+#F %-12.2f  %-14.7g       %-11.7g    %-14.7g       %-7.3f %-6.3f %-5d %-9s      
+#
+m92010.fits            38.416    2.256     1     m.coo                  1      \
+   38.416     2.256      0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.54894       7.004831       -2.774287      213    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     0.            0.         0.            INDEF  INDEF 301  OffImage   
+m92010.fits            202.920   2.793     2     m.coo                  2      \
+   202.920    2.793      0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.60197       7.938742       4.424078       193    27       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     0.            0.         0.            INDEF  INDEF 301  OffImage   
+m92010.fits            186.930   5.076     3     m.coo                  3      \
+   186.930    5.076      0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.48728       7.302946       -3.569326      239    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     23443.45      28.37398   22237.92      14.132 0.003 0    NoError    
+m92010.fits            279.285   7.078     4     m.coo                  4      \
+   279.285    7.078      0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.61565       7.245044       3.740693       255    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1242.995      28.61277   52.25585      20.705 0.850 0    NoError    
+m92010.fits            282.683   5.902     5     m.coo                  5      \
+   282.683    5.902      0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.26009       7.986963       5.220304       244    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1237.577      28.62933   27.69819      21.394 1.772 0    NoError    
+m92010.fits            312.980   8.055     6     m.coo                  6      \
+   312.980    8.055      0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.12295       8.045284       3.515796       166    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1635.259      28.38355   439.6601      18.392 0.115 0    NoError    
+m92010.fits            196.162   14.124    7     m.coo                  7      \
+   196.162    14.124     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.13124       8.066113       4.142406       337    48       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1180.536      28.51798   -20.96229     INDEF  INDEF 0    NoError    
+m92010.fits            217.552   16.788    8     m.coo                  8      \
+   217.552    16.788     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.43186       6.820565       -2.376029      387    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1728.479      28.5148    547.0575      18.155 0.076 0    NoError    
+m92010.fits            151.001   18.137    9     m.coo                  9      \
+   151.001    18.137     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.49598       6.978074       3.711763       388    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1131.576      28.37853   -74.39717     INDEF  INDEF 0    NoError    
+m92010.fits            252.487   17.513    10    m.coo                  10     \
+   252.487    17.513     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.91785       7.387003       -2.893385      396    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1188.296      28.27962   2.875496      23.853 15.3540    NoError    
+m92010.fits            63.645    19.141    11    m.coo                  11     \
+   63.645     19.141     0.000   0.000   INDEF   INDEF          0    NoError   \
+   45.21335       7.463446       2.904717       390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     57314.39      28.6297    56019.95      13.129 0.001 0    NoError    
+m92010.fits            128.449   18.409    12    m.coo                  12     \
+   128.449    18.409     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.37533       7.238647       -1.814655      395    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1163.047      28.36936   -10.74474     INDEF  INDEF 0    NoError    
+m92010.fits            288.703   20.866    13    m.coo                  13     \
+   288.703    20.866     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.9598        7.123327       -3.637235      390    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2803.937      28.62404   1602.878      16.988 0.028 0    NoError    
+m92010.fits            121.983   21.118    14    m.coo                  14     \
+   121.983    21.118     0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.12083       7.045199       3.313895       389    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1150.063      28.371     11.79501      22.321 3.579 0    NoError    
+m92010.fits            43.621    23.661    15    m.coo                  15     \
+   43.621     23.661     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.53279       7.678308       3.037          386    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1155.392      28.45017   -54.67337     INDEF  INDEF 0    NoError    
+m92010.fits            283.339   23.700    16    m.coo                  16     \
+   283.339    23.700     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.76408       7.810344       3.796714       389    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1254.971      28.47335   37.33424      21.070 1.256 0    NoError    
+m92010.fits            18.101    26.528    17    m.coo                  17     \
+   18.101     26.528     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.77131       7.062818       2.534799       391    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1913.237      28.66182   715.995       17.863 0.060 0    NoError    
+m92010.fits            220.120   28.802    18    m.coo                  18     \
+   220.120    28.802     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.48833       8.049733       4.081363       380    12       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1363.962      28.54576   179.6461      19.364 0.270 0    NoError    
+m92010.fits            162.095   28.130    19    m.coo                  19     \
+   162.095    28.130     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.63396       7.048562       3.057366       387    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1658.917      28.45432   474.2509      18.310 0.090 0    NoError    
+m92010.fits            307.424   29.241    20    m.coo                  20     \
+   307.424    29.241     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.72787       6.467671       2.446952       337    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1298.031      28.49507   80.4977       20.236 0.486 0    NoError    
+m92010.fits            301.128   32.744    21    m.coo                  21     \
+   301.128    32.744     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.93716       6.719466       2.566602       391    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1687.389      28.6034    487.844       18.279 0.084 0    NoError    
+m92010.fits            59.507    33.962    22    m.coo                  22     \
+   59.507     33.962     0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.6042        8.287594       4.130078       335    53       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1278.27       28.77823   23.41854      21.576 2.149 0    NoError    
+m92010.fits            285.864   36.028    23    m.coo                  23     \
+   285.864    36.028     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.72577       7.623527       -3.734634      381    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1397.427      28.38537   184.64        19.334 0.248 0    NoError    
+m92010.fits            134.725   38.251    24    m.coo                  24     \
+   134.725    38.251     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.15324       7.135664       3.753207       390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1182.145      28.50061   9.252935      22.584 4.631 0    NoError    
+m92010.fits            14.286    39.676    25    m.coo                  25     \
+   14.286     39.676     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.42099       7.889153       4.334197       374    9        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1174.567      28.4798    -33.57432     INDEF  INDEF 0    NoError    
+m92010.fits            94.775    39.700    26    m.coo                  26     \
+   94.775     39.700     0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.457         7.342938       2.670199       390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1153.769      28.5131    0.2146251     26.671 INDEF 0    NoError    
+m92010.fits            10.976    43.015    27    m.coo                  27     \
+   10.976     43.015     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.33565       7.360456       2.505166       324    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1179.176      28.38701   5.780348      23.095 7.683 0    NoError    
+m92010.fits            168.955   40.913    28    m.coo                  28     \
+   168.955    40.913     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.2239        7.232444       2.492929       379    14       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1410.702      28.37541   212.5812      19.181 0.205 0    NoError    
+m92010.fits            176.144   42.127    29    m.coo                  29     \
+   176.144    42.127     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.23687       7.111955       -2.308537      388    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1258.989      28.50367   55.08322      20.647 0.776 0    NoError    
+m92010.fits            184.232   42.330    30    m.coo                  30     \
+   184.232    42.330     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.57033       7.771182       2.225535       390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2114.621      28.50671   929.5875      17.579 0.051 0    NoError    
+m92010.fits            68.826    42.402    31    m.coo                  31     \
+   68.826     42.402     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.68618       7.846387       -2.914463      389    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1347.48       28.55066   128.7617      19.726 0.367 0    NoError    
+m92010.fits            215.999   45.959    32    m.coo                  32     \
+   215.999    45.959     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.95122       8.091254       4.261755       372    22       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1168.365      28.38585   -22.45638     INDEF  INDEF 0    NoError    
+m92010.fits            227.025   45.384    33    m.coo                  33     \
+   227.025    45.384     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.35912       8.471676       4.956507       389    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2399.983      28.67822   1185.199      17.316 0.044 0    NoError    
+m92010.fits            248.756   49.501    34    m.coo                  34     \
+   248.756    49.501     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.07088       7.934969       4.007021       391    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1908.913      28.4984    709.9605      17.872 0.068 0    NoError    
+m92010.fits            309.661   49.881    35    m.coo                  35     \
+   309.661    49.881     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.17874       6.753531       2.251893       297    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1489.619      28.6538    281.0378      18.878 0.147 0    NoError    
+m92010.fits            94.668    54.649    36    m.coo                  36     \
+   94.668     54.649     0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.50608       7.42797        2.510038       390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1198.916      28.46238   46.01678      20.843 0.969 0    NoError    
+m92010.fits            238.895   53.601    37    m.coo                  37     \
+   238.895    53.601     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.5641        8.037592       -2.343289      371    24       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1490.801      28.6379    300.492       18.805 0.162 0    NoError    
+m92010.fits            269.112   58.553    38    m.coo                  38     \
+   269.112    58.553     0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.77257       7.348913       3.193424       384    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1635.723      28.63691   468.1223      18.324 0.095 0    NoError    
+m92010.fits            58.077    61.042    39    m.coo                  39     \
+   58.077     61.042     0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.26669       6.911          3.755923       392    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1493.026      28.37792   350.3417      18.639 0.119 0    NoError    
+m92010.fits            111.240   61.471    40    m.coo                  40     \
+   111.240    61.471     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.35293       7.205056       -3.732208      393    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1127.457      28.50289   -51.22073     INDEF  INDEF 0    NoError    
+m92010.fits            299.779   62.673    41    m.coo                  41     \
+   299.779    62.673     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.48601       7.344045       3.766636       386    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1190.03       28.52329   6.712927      22.933 6.575 0    NoError    
+m92010.fits            39.051    65.111    42    m.coo                  42     \
+   39.051     65.111     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.03125       6.512768       3.27389        387    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1167.573      28.38342   2.966054      23.820 13.1590    NoError    
+m92010.fits            214.693   64.685    43    m.coo                  43     \
+   214.693    64.685     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.68821       7.643541       -0.1945125     387    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2570.531      28.47834   1383.32       17.148 0.034 0    NoError    
+m92010.fits            132.897   66.875    44    m.coo                  44     \
+   132.897    66.875     0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.98159       7.204636       -3.490588      390    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1755.028      28.45817   588.767       18.075 0.074 0    NoError    
+m92010.fits            277.730   66.610    45    m.coo                  45     \
+   277.730    66.610     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.16869       7.619455       2.714211       384    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1176.088      28.49919   2.813683      23.877 16.2680    NoError    
+m92010.fits            81.915    69.363    46    m.coo                  46     \
+   81.915     69.363     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.22109       7.39742        2.785898       390    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     6946.38       28.64778   5765.487      15.598 0.009 0    NoError    
+m92010.fits            189.794   68.397    47    m.coo                  47     \
+   189.794    68.397     0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.8293        7.934104       4.33116        333    61       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2038.613      28.52022   788.5922      17.758 0.062 0    NoError    
+m92010.fits            230.199   69.587    48    m.coo                  48     \
+   230.199    69.587     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.35244       7.433477       -2.67436       382    9        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2014.288      28.5164    806.5494      17.733 0.056 0    NoError    
+m92010.fits            308.432   70.143    49    m.coo                  49     \
+   308.432    70.143     0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.51402       7.504359       3.731842       297    16       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1186.484      28.58369   28.44406      21.365 1.604 0    NoError    
+m92010.fits            152.282   70.303    50    m.coo                  50     \
+   152.282    70.303     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.62225       7.072518       -2.406662      387    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1291.363      28.48518   105.746       19.939 0.403 0    NoError    
+m92010.fits            295.826   70.809    51    m.coo                  51     \
+   295.826    70.809     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.1482        7.342294       2.964186       391    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2019.96       28.59421   843.3598      17.685 0.053 0    NoError    
+m92010.fits            119.779   72.483    52    m.coo                  52     \
+   119.779    72.483     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.46836       7.248998       -4.103101      386    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1187.406      28.5139    4.981963      23.256 8.743 0    NoError    
+m92010.fits            196.442   72.461    53    m.coo                  53     \
+   196.442    72.461     0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.675         9.451879       7.511488       324    73       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2060.056      28.3453    822.075       17.713 0.070 0    NoError    
+m92010.fits            316.460   73.043    54    m.coo                  54     \
+   316.460    73.043     0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.1645        6.791068       -3.5523        212    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     0.            0.         0.            INDEF  INDEF 301  OffImage   
+m92010.fits            99.036    74.730    55    m.coo                  55     \
+   99.036     74.730     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.43272       7.229833       2.976493       387    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1417.973      28.59522   233.1955      19.081 0.187 0    NoError    
+m92010.fits            167.365   74.514    56    m.coo                  56     \
+   167.365    74.514     0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.28482       7.581891       3.435557       393    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1707.989      28.40088   563.8647      18.122 0.081 0    NoError    
+m92010.fits            252.012   73.838    57    m.coo                  57     \
+   252.012    73.838     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.1635        7.452681       3.692268       392    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1478.174      28.40938   308.7442      18.776 0.146 0    NoError    
+m92010.fits            212.069   75.876    58    m.coo                  58     \
+   212.069    75.876     0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.17943       9.064759       6.057795       363    27       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1164.619      28.41742   -62.42849     INDEF  INDEF 0    NoError    
+m92010.fits            183.678   76.868    59    m.coo                  59     \
+   183.678    76.868     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.94176       9.627463       5.932458       307    88       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1340.679      28.63491   139.6807      19.637 0.419 0    NoError    
+m92010.fits            223.711   78.629    60    m.coo                  60     \
+   223.711    78.629     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.82063       7.45483        2.953904       379    15       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1446.104      28.47821   226.6492      19.112 0.199 0    NoError    
+m92010.fits            177.798   79.243    61    m.coo                  61     \
+   177.798    79.243     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.51055       8.809699       5.849367       321    72       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1222.255      28.58744   35.57485      21.122 1.501 0    NoError    
+m92010.fits            207.630   82.644    62    m.coo                  62     \
+   207.630    82.644     0.000   0.000   INDEF   INDEF          0    NoError   \
+   45.36885       9.585393       5.845264       338    51       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1722.792      28.44843   432.1195      18.411 0.134 0    NoError    
+m92010.fits            217.891   82.375    63    m.coo                  63     \
+   217.891    82.375     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.46783       7.967854       4.639472       386    8        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1290.096      28.63821   73.89317      20.328 0.650 0    NoError    
+m92010.fits            304.296   81.697    64    m.coo                  64     \
+   304.296    81.697     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.04821       7.918264       3.589924       373    14       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1178.417      28.483     9.240633      22.586 5.152 0    NoError    
+m92010.fits            192.108   82.940    65    m.coo                  65     \
+   192.108    82.940     0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.31918       8.023688       4.409008       363    31       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     76007.07      28.38933   74777.27      12.816 0.001 0    NoError    
+m92010.fits            32.619    83.617    66    m.coo                  66     \
+   32.619     83.617     0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.70899       6.812491       3.92216        388    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1871.483      28.43407   713.9603      17.866 0.058 0    NoError    
+m92010.fits            144.054   84.823    67    m.coo                  67     \
+   144.054    84.823     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.34244       7.45582        -2.099077      392    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1320.223      28.45855   143.6773      19.607 0.312 0    NoError    
+m92010.fits            238.848   86.676    68    m.coo                  68     \
+   238.848    86.676     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.12244       6.657771       0.6758898      391    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1828.936      28.62058   651.9882      17.964 0.062 0    NoError    
+m92010.fits            110.527   88.721    69    m.coo                  69     \
+   110.527    88.721     0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.77799       6.673304       -2.987175      394    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1758.913      28.47856   597.6149      18.059 0.068 0    NoError    
+m92010.fits            65.485    93.696    70    m.coo                  70     \
+   65.485     93.696     0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.91057       6.684939       2.808647       392    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1457.5        28.45754   321.7435      18.731 0.126 0    NoError    
+m92010.fits            99.939    92.667    71    m.coo                  71     \
+   99.939     92.667     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.21072       7.416531       5.017384       379    14       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1171.571      28.62672   -8.157081     INDEF  INDEF 0    NoError    
+m92010.fits            304.952   94.906    72    m.coo                  72     \
+   304.952    94.906     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.3515        7.085939       -1.208984      379    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1250.173      28.37337   76.89143      20.285 0.554 0    NoError    
+m92010.fits            207.746   93.999    73    m.coo                  73     \
+   207.746    93.999     0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.989         7.859255       4.440773       349    43       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1177.94       28.56646   -50.10331     INDEF  INDEF 0    NoError    
+m92010.fits            211.987   94.700    74    m.coo                  74     \
+   211.987    94.700     0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.33302       7.49883        4.467297       377    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1182.378      28.63649   -58.52773     INDEF  INDEF 0    NoError    
+m92010.fits            278.678   97.098    75    m.coo                  75     \
+   278.678    97.098     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.75698       6.69897        -1.309176      388    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1214.069      28.63112   18.52025      21.831 2.179 0    NoError    
+m92010.fits            50.759    99.107    76    m.coo                  76     \
+   50.759     99.107     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.76924       7.092939       2.077501       391    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1172.113      28.59301   -22.19479     INDEF  INDEF 0    NoError    
+m92010.fits            239.877   99.358    77    m.coo                  77     \
+   239.877    99.358     0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.8561        7.02697        -2.764868      379    15       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1198.105      28.64299   -0.7784581    INDEF  INDEF 0    NoError    
+m92010.fits            154.890   102.201   78    m.coo                  78     \
+   154.890    102.201    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.75535       6.759093       -2.446256      386    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2911.163      28.53723   1719.581      16.911 0.025 0    NoError    
+m92010.fits            20.915    102.673   79    m.coo                  79     \
+   20.915     102.673    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.09476       6.921511       0.770627       392    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3515.693      28.63025   2310.509      16.591 0.019 0    NoError    
+m92010.fits            105.398   103.170   80    m.coo                  80     \
+   105.398    103.170    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.01247       7.223768       3.096746       387    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1170.459      28.55827   -29.34473     INDEF  INDEF 0    NoError    
+m92010.fits            87.889    103.995   81    m.coo                  81     \
+   87.889     103.995    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.51199       7.290165       -1.727969      390    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1508.363      28.37178   358.9661      18.612 0.123 0    NoError    
+m92010.fits            182.505   104.102   82    m.coo                  82     \
+   182.505    104.102    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.68846       6.924532       -2.75018       386    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1855.735      28.66118   603.5724      18.048 0.070 0    NoError    
+m92010.fits            302.913   104.209   83    m.coo                  83     \
+   302.913    104.209    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.89609       7.060744       1.576285       381    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1123.969      28.53222   -99.95179     INDEF  INDEF 0    NoError    
+m92010.fits            138.876   105.016   84    m.coo                  84     \
+   138.876    105.016    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.04117       7.7964         3.259948       377    15       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1424.732      28.3735    203.503       19.229 0.231 0    NoError    
+m92010.fits            176.386   106.461   85    m.coo                  85     \
+   176.386    106.461    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.85788       6.769635       2.44769        394    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3227.785      28.38583   2011.229      16.741 0.021 0    NoError    
+m92010.fits            85.475    106.534   86    m.coo                  86     \
+   85.475     106.534    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.29405       7.276345       -2.319755      394    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1311.599      28.28527   143.586       19.607 0.304 0    NoError    
+m92010.fits            243.507   108.453   87    m.coo                  87     \
+   243.507    108.453    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.92574       7.459172       4.06134        377    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1127.426      28.30129   -30.82487     INDEF  INDEF 0    NoError    
+m92010.fits            302.785   108.060   88    m.coo                  88     \
+   302.785    108.060    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.56272       7.477824       4.22993        378    15       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1152.659      28.52469   -61.42985     INDEF  INDEF 0    NoError    
+m92010.fits            206.812   110.926   89    m.coo                  89     \
+   206.812    110.926    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.92155       7.368836       3.002166       390    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1749.486      28.49012   555.1367      18.139 0.081 0    NoError    
+m92010.fits            111.834   111.354   90    m.coo                  90     \
+   111.834    111.354    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.06725       7.127196       -1.166533      387    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1194.945      28.60377   48.86996      20.777 0.879 0    NoError    
+m92010.fits            138.342   112.606   91    m.coo                  91     \
+   138.342    112.606    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.43457       6.983985       3.362186       390    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1703.788      28.4429    525.269       18.199 0.081 0    NoError    
+m92010.fits            256.066   111.672   92    m.coo                  92     \
+   256.066    111.672    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.76449       7.096771       -3.019277      390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2359.922      28.62618   1192.99       17.308 0.037 0    NoError    
+m92010.fits            242.494   112.401   93    m.coo                  93     \
+   242.494    112.401    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.40986       7.312369       3.916479       376    19       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1228.023      28.36308   81.87543      20.217 0.536 0    NoError    
+m92010.fits            35.165    115.395   94    m.coo                  94     \
+   35.165     115.395    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.75585       7.08681        -2.407898      390    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1122.686      28.56656   -70.13478     INDEF  INDEF 0    NoError    
+m92010.fits            169.263   114.820   95    m.coo                  95     \
+   169.263    114.820    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.91081       7.267871       3.756119       370    23       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1279.488      28.58435   52.9108       20.691 0.829 0    NoError    
+m92010.fits            210.851   115.170   96    m.coo                  96     \
+   210.851    115.170    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.60006       7.493251       4.203863       377    17       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1827.381      28.55125   668.1981      17.938 0.068 0    NoError    
+m92010.fits            141.793   116.490   97    m.coo                  97     \
+   141.793    116.490    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.54436       7.045323       -1.598335      387    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1690.413      28.52097   534.0486      18.181 0.080 0    NoError    
+m92010.fits            159.925   117.024   98    m.coo                  98     \
+   159.925    117.024    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.40705       7.016232       -2.894709      378    14       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1188.288      28.37989   -15.21975     INDEF  INDEF 0    NoError    
+m92010.fits            316.094   117.387   99    m.coo                  99     \
+   316.094    117.387    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.14218       7.112164       3.798158       217    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     0.            0.         0.            INDEF  INDEF 301  OffImage   
+m92010.fits            192.962   118.753   100   m.coo                  100    \
+   192.962    118.753    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.4657        7.220353       3.754866       382    8        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1806.629      28.55791   622.4557      18.015 0.071 0    NoError    
+m92010.fits            112.223   119.826   101   m.coo                  101    \
+   112.223    119.826    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.26752       7.704432       -2.54942       385    9        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1198.251      28.60666   17.72484      21.879 2.617 0    NoError    
+m92010.fits            287.549   120.029   102   m.coo                  102    \
+   287.549    120.029    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.58659       8.009531       4.031906       375    16       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2537.615      28.77717   1312.094      17.205 0.038 0    NoError    
+m92010.fits            205.747   120.674   103   m.coo                  103    \
+   205.747    120.674    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.75469       7.65921        3.369041       379    16       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1198.872      28.48583   -47.51683     INDEF  INDEF 0    NoError    
+m92010.fits            297.508   121.219   104   m.coo                  104    \
+   297.508    121.219    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.33286       7.547661       3.592766       381    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2188.953      28.51362   953.3771      17.552 0.049 0    NoError    
+m92010.fits            241.126   122.102   105   m.coo                  105    \
+   241.126    122.102    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.05882       8.032078       4.922207       340    51       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1233.499      28.4581    36.58456      21.092 1.325 0    NoError    
+m92010.fits            180.748   124.836   106   m.coo                  106    \
+   180.748    124.836    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.17831       7.204497       3.166709       381    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1230.345      28.59949   -4.533096     INDEF  INDEF 0    NoError    
+m92010.fits            277.415   125.104   107   m.coo                  107    \
+   277.415    125.104    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.57648       7.892484       -1.382505      378    16       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1204.765      28.64496   -43.48097     INDEF  INDEF 0    NoError    
+m92010.fits            93.126    126.579   108   m.coo                  108    \
+   93.126     126.579    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.25715       7.513784       -3.927298      379    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1742.094      28.60533   533.3143      18.183 0.086 0    NoError    
+m92010.fits            31.604    127.691   109   m.coo                  109    \
+   31.604     127.691    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.60074       6.822993       1.771124       392    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1220.885      28.46975   64.99197      20.468 0.631 0    NoError    
+m92010.fits            101.578   128.188   110   m.coo                  110    \
+   101.578    128.188    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.43387       7.72692        3.071027       388    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1593.8        28.52963   411.707       18.464 0.114 0    NoError    
+m92010.fits            141.866   128.060   111   m.coo                  111    \
+   141.866    128.060    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.49597       7.711514       4.234937       378    14       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1206.098      28.41659   55.34028      20.642 0.837 0    NoError    
+m92010.fits            289.960   127.967   112   m.coo                  112    \
+   289.960    127.967    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.10629       7.633001       2.806087       385    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1195.09       28.38452   -28.46131     INDEF  INDEF 0    NoError    
+m92010.fits            297.442   128.172   113   m.coo                  113    \
+   297.442    128.172    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.84164       7.902325       3.78061        367    23       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1599.407      28.5461    347.8997      18.646 0.138 0    NoError    
+m92010.fits            206.642   128.540   114   m.coo                  114    \
+   206.642    128.540    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.80627       7.005263       3.28868        380    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2926.86       28.41314   1739.012      16.899 0.025 0    NoError    
+m92010.fits            297.386   130.088   115   m.coo                  115    \
+   297.386    130.088    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.59159       8.034728       4.670586       375    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1544.426      28.6635    352.2653      18.633 0.138 0    NoError    
+m92010.fits            307.010   131.832   116   m.coo                  116    \
+   307.010    131.832    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.17956       7.286223       3.444477       321    29       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1417.32       28.41664   218.7185      19.150 0.202 0    NoError    
+m92010.fits            182.704   133.254   117   m.coo                  117    \
+   182.704    133.254    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.71778       6.798684       -4.439903      391    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1429.93       28.48924   241.4219      19.043 0.170 0    NoError    
+m92010.fits            234.347   134.205   118   m.coo                  118    \
+   234.347    134.205    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.77058       7.224088       2.010744       385    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     37848.81      28.5487    36627.77      13.590 0.002 0    NoError    
+m92010.fits            88.255    135.290   119   m.coo                  119    \
+   88.255     135.290    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.53936       7.310061       -3.252517      372    21       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1174.366      28.49025   -9.100739     INDEF  INDEF 0    NoError    
+m92010.fits            104.135   134.620   120   m.coo                  120    \
+   104.135    134.620    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.45162       7.256824       -2.98459       379    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1940.562      28.61081   754.5973      17.806 0.059 0    NoError    
+m92010.fits            263.317   135.760   121   m.coo                  121    \
+   263.317    135.760    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.92627       7.247609       2.084433       377    16       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1247.909      28.49258   81.81441      20.218 0.533 0    NoError    
+m92010.fits            282.307   147.035   122   m.coo                  122    \
+   282.307    147.035    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.62852       7.613219       1.287232       371    21       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1351.888      28.63414   131.2568      19.705 0.351 0    NoError    
+m92010.fits            308.473   146.384   123   m.coo                  123    \
+   308.473    146.384    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.15511       7.263907       4.379102       311    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2008.872      28.38636   840.6278      17.688 0.053 0    NoError    
+m92010.fits            192.931   148.244   124   m.coo                  124    \
+   192.931    148.244    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.42245       6.741173       -3.891144      389    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1456.103      28.57509   272.4526      18.912 0.150 0    NoError    
+m92010.fits            270.444   148.176   125   m.coo                  125    \
+   270.444    148.176    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.92896       7.140834       3.870754       386    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2393.128      28.54052   1224.994      17.280 0.036 0    NoError    
+m92010.fits            231.319   149.187   126   m.coo                  126    \
+   231.319    149.187    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.50843       8.214057       6.160431       349    44       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2079.763      28.5723    865.199       17.657 0.058 0    NoError    
+m92010.fits            115.511   149.645   127   m.coo                  127    \
+   115.511    149.645    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.9522        7.768118       -3.033115      389    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1536.545      28.41083   373.0589      18.571 0.126 0    NoError    
+m92010.fits            220.140   150.526   128   m.coo                  128    \
+   220.140    150.526    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.75175       6.8491         3.124935       369    21       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1283.763      28.58422   61.73728      20.524 0.669 0    NoError    
+m92010.fits            123.359   152.967   129   m.coo                  129    \
+   123.359    152.967    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.45889       7.556835       -3.253868      375    17       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1564.99       28.64106   377.5634      18.558 0.122 0    NoError    
+m92010.fits            184.712   152.846   130   m.coo                  130    \
+   184.712    152.846    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.61296       6.718897       -2.849036      390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1367.186      28.60974   176.6501      19.382 0.230 0    NoError    
+m92010.fits            5.468     154.255   131   m.coo                  131    \
+   5.468      154.255    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.37501       6.377268       -3.483887      245    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1164.944      28.49377   -13.98571     INDEF  INDEF 0    NoError    
+m92010.fits            25.226    153.368   132   m.coo                  132    \
+   25.226     153.368    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.05723       6.549317       1.36516        394    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1203.968      28.52149   61.47609      20.528 0.641 0    NoError    
+m92010.fits            116.952   155.402   133   m.coo                  133    \
+   116.952    155.402    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.8073        7.629884       0.7401012      389    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1521.367      28.70362   321.3462      18.733 0.144 0    NoError    
+m92010.fits            193.001   158.283   134   m.coo                  134    \
+   193.001    158.283    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.4381        7.751912       4.802354       375    15       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1112.05       28.6217    -102.6002     INDEF  INDEF 0    NoError    
+m92010.fits            221.941   156.917   135   m.coo                  135    \
+   221.941    156.917    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.20332       7.201208       3.422261       370    22       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1204.545      28.37439   63.80052      20.488 0.678 0    NoError    
+m92010.fits            59.331    160.182   136   m.coo                  136    \
+   59.331     160.182    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.11411       7.048234       2.75091        374    19       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1157.107      28.58063   -17.95975     INDEF  INDEF 0    NoError    
+m92010.fits            69.431    160.942   137   m.coo                  137    \
+   69.431     160.942    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.41761       7.802435       -2.441966      366    26       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2657.979      28.73499   1496.58       17.062 0.032 0    NoError    
+m92010.fits            8.133     161.747   138   m.coo                  138    \
+   8.133      161.747    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.63168       6.591691       -2.131938      275    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1436.635      28.60175   274.4978      18.904 0.148 0    NoError    
+m92010.fits            132.116   162.344   139   m.coo                  139    \
+   132.116    162.344    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.89482       7.131092       2.010291       385    9        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2082.936      28.65352   853.8478      17.672 0.051 0    NoError    
+m92010.fits            83.077    163.158   140   m.coo                  140    \
+   83.077     163.158    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.90594       7.595046       4.592649       371    22       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3932.496      28.46087   2739.817      16.406 0.018 0    NoError    
+m92010.fits            305.042   166.102   141   m.coo                  141    \
+   305.042    166.102    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.90393       7.589122       5.021134       360    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1644.781      28.37456   455.7753      18.353 0.101 0    NoError    
+m92010.fits            199.713   170.136   142   m.coo                  142    \
+   199.713    170.136    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.94122       7.593926       2.513859       389    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2368.032      28.61952   1167.694      17.332 0.040 0    NoError    
+m92010.fits            311.899   171.844   143   m.coo                  143    \
+   311.899    171.844    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.00872       8.296591       4.980091       261    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     7019.276      28.48701   5851.06       15.582 0.009 0    NoError    
+m92010.fits            204.521   173.708   144   m.coo                  144    \
+   204.521    173.708    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.77848       7.934201       4.499536       378    17       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1417.818      28.46974   199.9261      19.248 0.239 0    NoError    
+m92010.fits            251.302   174.028   145   m.coo                  145    \
+   251.302    174.028    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.52739       7.146808       0.7515014      389    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2135.926      28.63403   918.1949      17.593 0.048 0    NoError    
+m92010.fits            194.095   175.624   146   m.coo                  146    \
+   194.095    175.624    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.61604       8.562707       6.265063       314    82       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2111.464      28.6498    890.5233      17.626 0.059 0    NoError    
+m92010.fits            84.407    177.984   147   m.coo                  147    \
+   84.407     177.984    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.74136       6.956478       -0.6354428     376    18       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1581.695      28.71464   383.1064      18.542 0.111 0    NoError    
+m92010.fits            41.616    178.763   148   m.coo                  148    \
+   41.616     178.763    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.98191       7.262519       3.985133       394    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3675.382      28.517     2506.701      16.502 0.018 0    NoError    
+m92010.fits            297.644   178.487   149   m.coo                  149    \
+   297.644    178.487    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.02953       8.175626       5.24039        365    28       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1681.063      28.4098    458.6029      18.346 0.108 0    NoError    
+m92010.fits            175.036   180.067   150   m.coo                  150    \
+   175.036    180.067    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.09142       7.793419       4.711301       317    76       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1284.869      28.38044   61.91615      20.520 0.761 0    NoError    
+m92010.fits            183.124   180.636   151   m.coo                  151    \
+   183.124    180.636    0.000   0.000   INDEF   INDEF          0    NoError   \
+   45.38683       11.95123       9.469197       323    71       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3232.979      28.63641   1933.263      16.784 0.038 0    NoError    
+m92010.fits            15.125    182.581   152   m.coo                  152    \
+   15.125     182.581    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.32943       6.394936       2.211628       379    14       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2183.517      28.6068    1029.821      17.468 0.038 0    NoError    
+m92010.fits            50.880    182.593   153   m.coo                  153    \
+   50.880     182.593    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.23008       7.566425       1.897089       375    19       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1150.529      28.6142    -57.85042     INDEF  INDEF 0    NoError    
+m92010.fits            168.133   184.182   154   m.coo                  154    \
+   168.133    184.182    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.52232       7.79704        5.247176       332    61       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1464.263      28.54582   250.4283      19.003 0.189 0    NoError    
+m92010.fits            196.861   184.911   155   m.coo                  155    \
+   196.861    184.911    0.000   0.000   INDEF   INDEF          0    NoError   \
+   46.288         10.19305       6.420084       310    82       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1707.05       28.45657   389.8517      18.523 0.159 0    NoError    
+m92010.fits            242.864   183.898   156   m.coo                  156    \
+   242.864    183.898    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.2918        7.478412       4.048178       370    21       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1369.126      28.46841   165.1459      19.455 0.273 0    NoError    
+m92010.fits            228.084   184.793   157   m.coo                  157    \
+   228.084    184.793    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.62498       7.29808        3.492486       381    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1167.868      28.52723   -19.57747     INDEF  INDEF 0    NoError    
+m92010.fits            287.036   187.223   158   m.coo                  158    \
+   287.036    187.223    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.22117       7.686287       4.154614       369    22       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1556.963      28.52015   352.8087      18.631 0.132 0    NoError    
+m92010.fits            297.521   186.638   159   m.coo                  159    \
+   297.521    186.638    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.92554       8.018262       3.480893       380    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1532.52       28.40572   313.1895      18.760 0.154 0    NoError    
+m92010.fits            183.791   189.143   160   m.coo                  160    \
+   183.791    189.143    0.000   0.000   INDEF   INDEF          0    NoError   \
+   45.39114       8.373138       5.52739        371    21       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     98499.09      28.57912   97201.84      INDEF  INDEF 305  BadPixels  
+m92010.fits            70.825    191.516   161   m.coo                  161    \
+   70.825     191.516    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.42905       6.934051       2.187711       386    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1600.337      28.53398   446.7353      18.375 0.094 0    NoError    
+m92010.fits            125.144   190.656   162   m.coo                  162    \
+   125.144    190.656    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.69875       6.864689       -2.427171      390    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1184.398      28.6324    -9.537435     INDEF  INDEF 0    NoError    
+m92010.fits            193.410   192.470   163   m.coo                  163    \
+   193.410    192.470    0.000   0.000   INDEF   INDEF          0    NoError   \
+   45.38132       8.891803       5.406073       323    74       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2068.99       28.35747   782.0903      17.767 0.069 0    NoError    
+m92010.fits            290.510   192.698   164   m.coo                  164    \
+   290.510    192.698    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.928         7.791067       1.869393       395    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2334.301      28.45756   1112.675      17.384 0.043 0    NoError    
+m92010.fits            211.462   193.938   165   m.coo                  165    \
+   211.462    193.938    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.5419        7.547698       3.063539       388    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3053.72       28.73351   1831.342      16.843 0.026 0    NoError    
+m92010.fits            250.901   196.421   166   m.coo                  166    \
+   250.901    196.421    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.07524       7.203992       -2.103271      393    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1471.267      28.65631   265.5465      18.940 0.164 0    NoError    
+m92010.fits            285.103   197.318   167   m.coo                  167    \
+   285.103    197.318    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.95398       7.648326       3.148314       382    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1682.971      28.63036   453.1831      18.359 0.103 0    NoError    
+m92010.fits            233.419   197.352   168   m.coo                  168    \
+   233.419    197.352    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.85864       7.343183       -3.776412      386    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1574.03       28.43158   383.9229      18.539 0.116 0    NoError    
+m92010.fits            269.263   198.037   169   m.coo                  169    \
+   269.263    198.037    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.3044        7.574949       2.962883       387    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1106.748      28.58173   -102.3849     INDEF  INDEF 0    NoError    
+m92010.fits            214.656   199.602   170   m.coo                  170    \
+   214.656    199.602    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.25369       7.591427       -3.045969      390    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1277.817      28.4405    76.10079      20.297 0.599 0    NoError    
+m92010.fits            150.342   201.631   171   m.coo                  171    \
+   150.342    201.631    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.71034       7.072537       -1.242568      388    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1210.504      28.45322   23.71102      21.563 1.791 0    NoError    
+m92010.fits            164.298   203.884   172   m.coo                  172    \
+   164.298    203.884    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.37723       7.262217       2.741862       388    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1222.844      28.62372   38.4738       21.037 1.137 0    NoError    
+m92010.fits            19.871    207.493   173   m.coo                  173    \
+   19.871     207.493    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.81605       6.541975       1.79752        384    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1213.686      28.60773   46.03162      20.842 0.857 0    NoError    
+m92010.fits            298.662   209.426   174   m.coo                  174    \
+   298.662    209.426    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.75153       7.313245       3.438565       371    19       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1823.502      28.43619   607.8116      18.041 0.073 0    NoError    
+m92010.fits            185.088   212.390   175   m.coo                  175    \
+   185.088    212.390    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.51994       6.844299       3.65071        393    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4927.856      28.6672    3708.928      16.077 0.012 0    NoError    
+m92010.fits            274.536   214.544   176   m.coo                  176    \
+   274.536    214.544    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.41379       6.840683       2.425657       394    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1891.158      28.31765   718.4166      17.859 0.058 0    NoError    
+m92010.fits            214.131   215.878   177   m.coo                  177    \
+   214.131    215.878    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.40553       7.489821       3.12967        388    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1172.685      28.48514   -6.757661     INDEF  INDEF 0    NoError    
+m92010.fits            279.359   216.887   178   m.coo                  178    \
+   279.359    216.887    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.99807       7.053594       2.325102       393    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1243.526      28.64978   40.29053      20.987 1.055 0    NoError    
+m92010.fits            225.198   219.824   179   m.coo                  179    \
+   225.198    219.824    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.90723       7.620963       -1.153742      384    9        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1194.276      28.60208   -4.358225     INDEF  INDEF 0    NoError    
+m92010.fits            255.910   219.305   180   m.coo                  180    \
+   255.910    219.305    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.33068       6.741588       2.513545       390    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2273.527      28.62354   1119.12       17.378 0.037 0    NoError    
+m92010.fits            51.014    220.950   181   m.coo                  181    \
+   51.014     220.950    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.77004       7.789113       4.013025       366    27       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1143.181      28.38451   -14.05667     INDEF  INDEF 0    NoError    
+m92010.fits            148.346   220.643   182   m.coo                  182    \
+   148.346    220.643    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.76281       7.69066        -0.9877981     391    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1198.165      28.45633   9.749258      22.528 4.733 0    NoError    
+m92010.fits            160.532   222.051   183   m.coo                  183    \
+   160.532    222.051    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.17461       7.475619       3.724331       361    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1178.207      28.75387   -34.47581     INDEF  INDEF 0    NoError    
+m92010.fits            172.976   221.859   184   m.coo                  184    \
+   172.976    221.859    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.16369       7.930991       5.031221       360    34       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1242.661      28.38567   17.43035      21.897 2.735 0    NoError    
+m92010.fits            63.472    227.360   185   m.coo                  185    \
+   63.472     227.360    0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.94773       6.507332       2.524349       388    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2788.549      28.41242   1653.537      16.954 0.025 0    NoError    
+m92010.fits            298.816   228.170   186   m.coo                  186    \
+   298.816    228.170    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.72227       7.186296       3.954186       376    16       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     35982.76      28.58428   34761.57      13.647 0.002 0    NoError    
+m92010.fits            316.551   226.478   187   m.coo                  187    \
+   316.551    226.478    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.66524       7.759065       5.088737       197    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     0.            0.         0.            INDEF  INDEF 301  OffImage   
+m92010.fits            311.018   228.828   188   m.coo                  188    \
+   311.018    228.828    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.30069       7.408652       3.512899       218    60       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1968.541      28.42334   766.2147      17.789 0.060 0    NoError    
+m92010.fits            180.417   233.188   189   m.coo                  189    \
+   180.417    233.188    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.14578       7.240262       3.657473       366    24       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1274.178      28.53047   71.73938      20.361 0.609 0    NoError    
+m92010.fits            65.344    234.272   190   m.coo                  190    \
+   65.344     234.272    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.27475       7.109017       2.790936       380    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1190.196      28.48054   43.14963      20.913 0.991 0    NoError    
+m92010.fits            234.799   234.130   191   m.coo                  191    \
+   234.799    234.130    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.51219       6.727156       2.543885       390    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1873.307      28.55902   687.7593      17.906 0.060 0    NoError    
+m92010.fits            165.461   235.992   192   m.coo                  192    \
+   165.461    235.992    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.66734       7.306224       3.485354       389    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     8895.297      28.79197   7695.612      15.284 0.007 0    NoError    
+m92010.fits            205.690   236.025   193   m.coo                  193    \
+   205.690    236.025    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.4995        7.395175       1.675072       388    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3185.222      28.63511   1968.244      16.765 0.024 0    NoError    
+m92010.fits            304.145   234.915   194   m.coo                  194    \
+   304.145    234.915    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.94021       8.289348       5.33345        339    49       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1424.758      28.45784   174.3143      19.397 0.288 0    NoError    
+m92010.fits            8.529     238.335   195   m.coo                  195    \
+   8.529      238.335    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.06847       6.938621       -3.290409      280    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1188.678      28.43491   -35.97031     INDEF  INDEF 0    NoError    
+m92010.fits            93.840    238.133   196   m.coo                  196    \
+   93.840     238.133    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.14249       7.028471       -2.170841      389    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1209.291      28.52556   35.67855      21.119 1.184 0    NoError    
+m92010.fits            277.762   240.457   197   m.coo                  197    \
+   277.762    240.457    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.54704       7.27312        3.576708       384    8        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2490.627      28.50254   1249.425      17.258 0.036 0    NoError    
+m92010.fits            90.433    247.993   198   m.coo                  198    \
+   90.433     247.993    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.61169       7.307702       -2.895643      391    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1408.326      28.75331   211.8527      19.185 0.209 0    NoError    
+m92010.fits            264.860   248.436   199   m.coo                  199    \
+   264.860    248.436    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.63052       7.770314       -3.440233      367    23       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1675.798      28.5863    428.5627      18.420 0.110 0    NoError    
+m92010.fits            4.362     249.925   200   m.coo                  200    \
+   4.362      249.925    0.000   0.000   INDEF   INDEF          0    NoError   \
+   45.09097       8.649916       6.574595       220    17       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1202.888      28.64708   -88.83736     INDEF  INDEF 0    NoError    
+m92010.fits            71.824    250.246   201   m.coo                  201    \
+   71.824     250.246    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.51859       7.882136       -3.176766      381    12       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1212.047      28.59689   24.74465      21.516 1.918 0    NoError    
+m92010.fits            56.999    253.403   202   m.coo                  202    \
+   56.999     253.403    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.70205       7.429222       -1.831897      391    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1559.068      28.70897   361.8454      18.604 0.125 0    NoError    
+m92010.fits            296.314   254.428   203   m.coo                  203    \
+   296.314    254.428    0.000   0.000   INDEF   INDEF          0    NoError   \
+   44.1964        7.887094       2.291353       381    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1682.818      28.45008   425.4269      18.428 0.112 0    NoError    
+m92010.fits            272.127   255.660   204   m.coo                  204    \
+   272.127    255.660    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.85809       7.557438       1.450404       382    12       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2511.331      28.65078   1254.763      17.254 0.037 0    NoError    
+m92010.fits            20.887    258.253   205   m.coo                  205    \
+   20.887     258.253    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.12185       7.084803       4.01865        392    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     56470.81      28.60102   55237.48      13.144 0.001 0    NoError    
+m92010.fits            142.947   258.612   206   m.coo                  206    \
+   142.947    258.612    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.85905       7.4996         3.544927       381    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4923.795      28.68097   3723.237      16.073 0.013 0    NoError    
+m92010.fits            182.826   258.276   207   m.coo                  207    \
+   182.826    258.276    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.73647       7.888978       3.715858       388    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1230.319      28.59082   37.03898      21.078 1.282 0    NoError    
+m92010.fits            189.870   259.658   208   m.coo                  208    \
+   189.870    259.658    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.34442       7.259623       3.061939       388    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1223.27       28.64992   38.7557       21.029 1.129 0    NoError    
+m92010.fits            204.826   259.493   209   m.coo                  209    \
+   204.826    259.493    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.19524       6.900249       3.009118       381    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1173.811      28.53464   26.85415      21.427 1.546 0    NoError    
+m92010.fits            309.998   259.779   210   m.coo                  210    \
+   309.998    259.779    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.28791       6.818649       -2.224075      282    8        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2479.88       28.50028   1246.162      17.261 0.034 0    NoError    
+m92010.fits            156.695   262.117   211   m.coo                  211    \
+   156.695    262.117    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.36816       7.62691        3.815609       360    33       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1170.68       28.62671   -42.18172     INDEF  INDEF 0    NoError    
+m92010.fits            74.730    263.809   212   m.coo                  212    \
+   74.730     263.809    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.05079       7.332318       2.834622       391    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1629.299      28.57372   484.8988      18.286 0.092 0    NoError    
+m92010.fits            220.398   266.178   213   m.coo                  213    \
+   220.398    266.178    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.86166       7.21801        2.563493       388    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1531.318      28.54996   364.7189      18.595 0.120 0    NoError    
+m92010.fits            185.310   267.083   214   m.coo                  214    \
+   185.310    267.083    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.30334       7.272132       -2.389408      387    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1529.435      28.62426   347.1575      18.649 0.127 0    NoError    
+m92010.fits            219.475   268.331   215   m.coo                  215    \
+   219.475    268.331    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.74517       7.087693       2.537405       388    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1509.243      28.43866   322.0667      18.730 0.133 0    NoError    
+m92010.fits            246.538   267.608   216   m.coo                  216    \
+   246.538    267.608    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.27676       6.891865       3.740169       394    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1665.545      28.37976   522.5002      18.205 0.080 0    NoError    
+m92010.fits            307.172   267.370   217   m.coo                  217    \
+   307.172    267.370    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.78497       7.44152        4.296573       335    8        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1442.528      28.58498   190.9358      19.298 0.237 0    NoError    
+m92010.fits            254.081   268.398   218   m.coo                  218    \
+   254.081    268.398    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.27251       6.87359        2.589433       391    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1218.947      28.68326   63.80013      20.488 0.650 0    NoError    
+m92010.fits            147.192   269.827   219   m.coo                  219    \
+   147.192    269.827    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.93182       8.110143       4.679017       346    47       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1664.705      28.59414   494.2945      18.265 0.100 0    NoError    
+m92010.fits            284.473   269.483   220   m.coo                  220    \
+   284.473    269.483    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.51571       8.314861       3.836533       391    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1532.944      28.27862   330.6589      18.702 0.151 0    NoError    
+m92010.fits            130.217   271.018   221   m.coo                  221    \
+   130.217    271.018    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.21564       7.509812       4.009182       384    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1170.752      28.49682   -32.2599      INDEF  INDEF 0    NoError    
+m92010.fits            97.122    272.814   222   m.coo                  222    \
+   97.122     272.814    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.37711       6.838716       -2.198337      391    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1171.795      28.53767   19.52634      21.773 2.105 0    NoError    
+m92010.fits            291.629   273.487   223   m.coo                  223    \
+   291.629    273.487    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.47747       7.460446       2.897504       388    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3765.644      28.39487   2531.107      16.492 0.019 0    NoError    
+m92010.fits            54.074    273.765   224   m.coo                  224    \
+   54.074     273.765    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.65518       7.159277       -3.048133      391    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1179.745      28.56474   -10.12434     INDEF  INDEF 0    NoError    
+m92010.fits            228.082   275.686   225   m.coo                  225    \
+   228.082    275.686    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.97368       7.40288        3.58613        385    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1375.322      28.62557   145.1757      19.595 0.308 0    NoError    
+m92010.fits            214.748   276.200   226   m.coo                  226    \
+   214.748    276.200    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.88591       7.161738       1.784795       381    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1195.279      28.58243   -30.50504     INDEF  INDEF 0    NoError    
+m92010.fits            126.044   278.853   227   m.coo                  227    \
+   126.044    278.853    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.99502       7.729039       -2.227099      391    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1356.886      28.4091    192.2545      19.290 0.242 0    NoError    
+m92010.fits            197.823   278.381   228   m.coo                  228    \
+   197.823    278.381    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.71486       7.276234       1.98516        367    26       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1639.085      28.56876   418.7747      18.445 0.106 0    NoError    
+m92010.fits            153.773   281.075   229   m.coo                  229    \
+   153.773    281.075    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.28488       7.69057        4.474269       380    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1338.73       28.55318   131.3625      19.704 0.353 0    NoError    
+m92010.fits            30.045    284.510   230   m.coo                  230    \
+   30.045     284.510    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.24888       7.415775       3.785105       387    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2416.951      28.76599   1230.386      17.275 0.037 0    NoError    
+m92010.fits            43.731    284.705   231   m.coo                  231    \
+   43.731     284.705    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.69267       7.135533       -1.639495      372    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1231.993      28.48824   72.73031      20.346 0.591 0    NoError    
+m92010.fits            277.354   285.363   232   m.coo                  232    \
+   277.354    285.363    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.03957       7.683128       3.529547       388    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1982.191      28.45166   814.5471      17.723 0.057 0    NoError    
+m92010.fits            149.719   286.059   233   m.coo                  233    \
+   149.719    286.059    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.27761       7.209578       -3.082327      390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     12048.63      28.60652   10839.21      14.913 0.005 0    NoError    
+m92010.fits            244.171   289.050   234   m.coo                  234    \
+   244.171    289.050    0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.96069       7.096929       3.786596       364    29       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1466.528      28.44558   329.823       18.704 0.130 0    NoError    
+m92010.fits            196.838   291.680   235   m.coo                  235    \
+   196.838    291.680    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.51529       7.963135       4.488906       361    33       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2590.889      28.60688   1346.052      17.177 0.037 0    NoError    
+m92010.fits            270.814   293.825   236   m.coo                  236    \
+   270.814    293.825    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.15367       8.123455       3.920231       377    16       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1362.313      28.59071   157.1099      19.509 0.312 0    NoError    
+m92010.fits            10.196    294.756   237   m.coo                  237    \
+   10.196     294.756    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.6408        7.308583       1.882183       302    8        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1414.02       28.58964   223.5245      19.127 0.200 0    NoError    
+m92010.fits            289.658   294.379   238   m.coo                  238    \
+   289.658    294.379    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.30206       8.163759       4.152042       381    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1156.025      28.4493    -75.88831     INDEF  INDEF 0    NoError    
+m92010.fits            187.358   295.748   239   m.coo                  239    \
+   187.358    295.748    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.33834       7.734907       4.271362       378    17       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     5613.189      28.50079   4406.513      15.890 0.011 0    NoError    
+m92010.fits            225.191   295.558   240   m.coo                  240    \
+   225.191    295.558    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.48944       7.495033       2.563437       382    9        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1997.387      28.52319   813.976       17.723 0.056 0    NoError    
+m92010.fits            254.770   296.598   241   m.coo                  241    \
+   254.770    296.598    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.1446        7.598289       -1.42342       385    8        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2394.97       28.50742   1193.536      17.308 0.039 0    NoError    
+m92010.fits            291.705   297.436   242   m.coo                  242    \
+   291.705    297.436    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.54971       8.170183       2.659214       389    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1201.481      28.46222   -38.03992     INDEF  INDEF 0    NoError    
+m92010.fits            298.314   299.085   243   m.coo                  243    \
+   298.314    299.085    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.88259       7.098599       -2.183807      388    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1548.53       28.62613   349.5932      18.641 0.123 0    NoError    
+m92010.fits            104.951   300.059   244   m.coo                  244    \
+   104.951    300.059    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.6908        7.266284       4.344024       388    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1149.106      28.38031   -34.09181     INDEF  INDEF 0    NoError    
+m92010.fits            21.623    302.098   245   m.coo                  245    \
+   21.623     302.098    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.5658        7.212643       -2.309427      393    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1565.644      28.64722   374.8996      18.565 0.117 0    NoError    
+m92010.fits            212.503   302.932   246   m.coo                  246    \
+   212.503    302.932    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.80096       7.075416       -2.756463      369    21       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1299.049      28.72509   69.58776      20.394 0.615 0    NoError    
+m92010.fits            158.494   303.100   247   m.coo                  247    \
+   158.494    303.100    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.50648       7.523488       3.09918        388    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1180.359      28.66501   -9.424399     INDEF  INDEF 0    NoError    
+m92010.fits            208.289   303.293   248   m.coo                  248    \
+   208.289    303.293    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.16503       7.151766       3.491956       386    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1639.451      28.48601   438.3377      18.395 0.099 0    NoError    
+m92010.fits            238.762   303.613   249   m.coo                  249    \
+   238.762    303.613    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.30565       8.120425       4.945361       382    15       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1201.736      28.51475   -4.598808     INDEF  INDEF 0    NoError    
+m92010.fits            269.340   304.588   250   m.coo                  250    \
+   269.340    304.588    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.71626       7.833958       4.938741       372    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1135.375      28.44525   -51.25465     INDEF  INDEF 0    NoError    
+m92010.fits            284.535   305.475   251   m.coo                  251    \
+   284.535    305.475    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.65079       7.308314       -2.89327       391    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1508.144      28.28687   301.6864      18.801 0.146 0    NoError    
+m92010.fits            252.565   307.483   252   m.coo                  252    \
+   252.565    307.483    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.61212       6.984807       2.818588       375    22       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1335.074      28.325     156.4111      19.514 0.269 0    NoError    
+m92010.fits            44.109    310.014   253   m.coo                  253    \
+   44.109     310.014    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.2095        7.766716       1.257054       350    42       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1246.692      28.37214   77.49007      20.277 0.604 0    NoError    
+m92010.fits            211.820   309.950   254   m.coo                  254    \
+   211.820    309.950    0.000   0.000   INDEF   INDEF          0    NoError   \
+   44.20615       7.945698       2.580357       349    44       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1559.238      28.46081   301.0954      18.803 0.160 0    NoError    
+m92010.fits            226.741   310.414   255   m.coo                  255    \
+   226.741    310.414    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.78156       7.559507       1.802897       382    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2049.486      28.48842   802.2187      17.739 0.058 0    NoError    
+m92010.fits            281.609   310.064   256   m.coo                  256    \
+   281.609    310.064    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.316         6.902563       2.411006       383    8        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1853.437      28.68357   668.3463      17.937 0.063 0    NoError    
+m92010.fits            60.886    312.412   257   m.coo                  257    \
+   60.886     312.412    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.83894       7.047558       -0.3320855     390    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1235.664      28.62449   66.66985      20.440 0.637 0    NoError    
+m92010.fits            142.615   312.130   258   m.coo                  258    \
+   142.615    312.130    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.17396       7.282672       1.923985       391    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1605.805      28.61018   399.2         18.497 0.111 0    NoError    
+m92010.fits            86.036    314.277   259   m.coo                  259    \
+   86.036     314.277    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.00972       7.003269       -0.6698216     387    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1238.119      28.60684   64.96037      20.468 0.650 0    NoError    
+m92010.fits            316.795   316.504   260   m.coo                  260    \
+   316.795    316.504    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.74883       7.213784       -2.343526      203    9        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     0.            0.         0.            INDEF  INDEF 301  OffImage   
+m92010.fits            8.618     317.475   261   m.coo                  261    \
+   8.618      317.475    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.2634        6.501032       3.838512       286    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1173.135      28.38686   -26.59014     INDEF  INDEF 0    NoError    
+m92010.fits            14.518    318.356   262   m.coo                  262    \
+   14.518     318.356    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.92833       6.634487       -3.053514      376    9        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1230.24       28.40957   10.6649       22.430 3.734 0    NoError    
+m92010.fits            312.901   319.253   263   m.coo                  263    \
+   312.901    319.253    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.52084       7.001961       -2.395921      252    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2074.061      28.5997    857.9781      17.666 0.051 0    NoError    
+m92010.fits            258.213   320.737   264   m.coo                  264    \
+   258.213    320.737    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.65399       6.995664       -1.755177      382    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1227.442      28.56053   37.7822       21.057 1.115 0    NoError    
+m92010.fits            44.456    322.607   265   m.coo                  265    \
+   44.456     322.607    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.87303       7.279616       -2.083477      394    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     15990.84      28.378     14802.57      14.574 0.004 0    NoError    
+m92010.fits            208.909   323.838   266   m.coo                  266    \
+   208.909    323.838    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.29533       6.700229       2.530124       385    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     18542.04      28.48118   17308.93      14.404 0.003 0    NoError    
+m92010.fits            286.866   323.720   267   m.coo                  267    \
+   286.866    323.720    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.09844       6.968991       2.720372       382    12       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1495.695      28.61615   290.9995      18.840 0.145 0    NoError    
+m92010.fits            24.706    324.594   268   m.coo                  268    \
+   24.706     324.594    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.90777       7.087215       -1.883124      389    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1479.42       28.47757   257.5108      18.973 0.166 0    NoError    
+m92010.fits            119.895   324.962   269   m.coo                  269    \
+   119.895    324.962    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.18817       6.930615       3.69085        391    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2165.611      28.37441   1025.295      17.473 0.041 0    NoError    
+m92010.fits            257.928   326.501   270   m.coo                  270    \
+   257.928    326.501    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.07788       6.819537       2.346144       381    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1173.611      28.71776   -34.77132     INDEF  INDEF 0    NoError    
+m92010.fits            25.907    329.630   271   m.coo                  271    \
+   25.907     329.630    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.2263        6.91365        2.867336       391    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1191.249      28.65085   -18.57023     INDEF  INDEF 0    NoError    
+m92010.fits            138.089   328.506   272   m.coo                  272    \
+   138.089    328.506    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.57034       6.695247       3.185763       385    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1647.666      28.68602   483.8639      18.288 0.084 0    NoError    
+m92010.fits            309.096   328.895   273   m.coo                  273    \
+   309.096    328.895    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.33471       6.984097       3.357504       282    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1496.889      28.42878   264.936       18.942 0.161 0    NoError    
+m92010.fits            267.272   331.033   274   m.coo                  274    \
+   267.272    331.033    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.43658       7.222194       3.999711       378    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1221.081      28.59935   64.62121      20.474 0.674 0    NoError    
+m92010.fits            64.773    332.710   275   m.coo                  275    \
+   64.773     332.710    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.21928       7.081209       4.198309       390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1164.005      28.51556   -11.38562     INDEF  INDEF 0    NoError    
+m92010.fits            186.903   332.161   276   m.coo                  276    \
+   186.903    332.161    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.58172       6.982826       -3.796265      391    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1484.009      28.48719   270.9754      18.918 0.156 0    NoError    
+m92010.fits            175.586   336.638   277   m.coo                  277    \
+   175.586    336.638    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.71896       7.449729       4.42434        372    18       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1201.263      28.42705   15.31622      22.037 2.922 0    NoError    
+m92010.fits            263.318   340.146   278   m.coo                  278    \
+   263.318    340.146    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.20719       7.290993       2.870354       382    12       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1291.924      28.62439   83.76866      20.192 0.525 0    NoError    
+m92010.fits            276.153   339.679   279   m.coo                  279    \
+   276.153    339.679    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.15938       7.320019       2.255506       391    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1805.714      28.61891   570.5396      18.109 0.078 0    NoError    
+m92010.fits            243.817   343.601   280   m.coo                  280    \
+   243.817    343.601    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.28825       6.661996       -3.524895      378    14       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2399.456      28.5436    1192.397      17.309 0.035 0    NoError    
+m92010.fits            6.606     344.988   281   m.coo                  281    \
+   6.606      344.988    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.15739       6.955001       -2.153789      258    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1222.188      28.69481   12.49039      22.259 3.415 0    NoError    
+m92010.fits            170.930   346.631   282   m.coo                  282    \
+   170.930    346.631    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.47154       7.32053        3.381128       381    12       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1352.521      28.65181   135.6346      19.669 0.326 0    NoError    
+m92010.fits            242.128   347.789   283   m.coo                  283    \
+   242.128    347.789    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.03817       6.834242       3.412615       386    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1670.754      28.56506   469.9311      18.320 0.088 0    NoError    
+m92010.fits            181.921   349.286   284   m.coo                  284    \
+   181.921    349.286    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.61087       6.691464       1.435581       388    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1748.231      28.61343   528.9881      18.191 0.077 0    NoError    
+m92010.fits            85.216    349.979   285   m.coo                  285    \
+   85.216     349.979    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.20668       7.112106       2.301548       391    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1745.742      28.49766   571.4481      18.108 0.076 0    NoError    
+m92010.fits            69.938    352.412   286   m.coo                  286    \
+   69.938     352.412    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.5991        7.345059       3.532129       385    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1185.288      28.71626   -9.282934     INDEF  INDEF 0    NoError    
+m92010.fits            250.254   354.105   287   m.coo                  287    \
+   250.254    354.105    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.06539       7.804887       5.196152       370    24       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1573.068      28.60092   398.5598      18.499 0.119 0    NoError    
+m92010.fits            273.259   355.865   288   m.coo                  288    \
+   273.259    355.865    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.43636       7.53928        3.161397       384    8        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1338.162      28.60515   95.6589       20.048 0.475 0    NoError    
+m92010.fits            115.147   355.603   289   m.coo                  289    \
+   115.147    355.603    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.72334       7.54659        2.951742       373    19       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1269.718      28.58445   77.07919      20.283 0.591 0    NoError    
+m92010.fits            45.590    357.068   290   m.coo                  290    \
+   45.590     357.068    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.5503        6.624839       2.27366        389    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1219.8        28.70904   26.93053      21.424 1.484 0    NoError    
+m92010.fits            114.489   357.702   291   m.coo                  291    \
+   114.489    357.702    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.54946       7.818691       3.220639       376    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1257.205      28.46068   74.67905      20.317 0.630 0    NoError    
+m92010.fits            270.619   360.470   292   m.coo                  292    \
+   270.619    360.470    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.1481        6.94254        -1.675735      390    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3123.389      28.39178   1898.337      16.804 0.023 0    NoError    
+m92010.fits            129.404   362.600   293   m.coo                  293    \
+   129.404    362.600    0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.97424       7.155527       3.074719       389    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     7838.288      28.41671   6702.352      15.434 0.007 0    NoError    
+m92010.fits            306.299   362.763   294   m.coo                  294    \
+   306.299    362.763    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.70377       7.422122       -2.881675      357    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1358.369      28.5013    169.7576      19.425 0.264 0    NoError    
+m92010.fits            154.281   366.328   295   m.coo                  295    \
+   154.281    366.328    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.89945       7.488631       3.302876       388    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1335.782      28.47942   142.5097      19.615 0.316 0    NoError    
+m92010.fits            251.377   367.201   296   m.coo                  296    \
+   251.377    367.201    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.35772       7.216398       1.040434       384    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1314.039      28.54665   76.32188      20.293 0.569 0    NoError    
+m92010.fits            146.826   369.787   297   m.coo                  297    \
+   146.826    369.787    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.71992       7.531245       3.170252       389    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1228.178      28.60756   34.67278      21.150 1.308 0    NoError    
+m92010.fits            156.696   369.951   298   m.coo                  298    \
+   156.696    369.951    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.94578       7.365077       -0.3321697     389    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1433.163      28.62459   261.1069      18.958 0.171 0    NoError    
+m92010.fits            245.384   369.925   299   m.coo                  299    \
+   245.384    369.925    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.32594       6.703332       2.560248       387    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1215.224      28.66996   1.740667      24.398 23.2030    NoError    
+m92010.fits            313.854   371.520   300   m.coo                  300    \
+   313.854    371.520    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.39381       7.541934       -2.930677      240    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1173.712      28.5723    -66.14909     INDEF  INDEF 0    NoError    
+m92010.fits            190.432   372.230   301   m.coo                  301    \
+   190.432    372.230    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.3589        6.88643        -2.184932      388    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2611.122      28.50284   1432.276      17.110 0.030 0    NoError    
+m92010.fits            34.907    374.397   302   m.coo                  302    \
+   34.907     374.397    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.22534       7.126226       3.612437       392    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1298.472      28.66028   88.2818       20.135 0.487 0    NoError    
+m92010.fits            58.010    380.044   303   m.coo                  303    \
+   58.010     380.044    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.54543       7.101003       -1.288321      390    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1195.676      28.38538   -11.99233     INDEF  INDEF 0    NoError    
+m92010.fits            229.346   381.538   304   m.coo                  304    \
+   229.346    381.538    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.06139       7.043889       3.543904       390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1683.805      28.42437   488.2369      18.278 0.087 0    NoError    
+m92010.fits            265.706   381.605   305   m.coo                  305    \
+   265.706    381.605    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.52575       7.180933       -3.154958      390    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1904.825      28.48199   693.6067      17.897 0.063 0    NoError    
+m92010.fits            40.037    384.473   306   m.coo                  306    \
+   40.037     384.473    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.95722       7.646389       -3.090546      387    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1190.438      28.77879   -45.81889     INDEF  INDEF 0    NoError    
+m92010.fits            121.252   391.849   307   m.coo                  307    \
+   121.252    391.849    0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.67371       7.296062       -2.271219      390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1687.047      28.60064   552.3536      18.144 0.080 0    NoError    
+m92010.fits            134.496   393.665   308   m.coo                  308    \
+   134.496    393.665    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.03662       7.22232        2.668626       381    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1236.036      28.42968   69.37831      20.397 0.626 0    NoError    
+m92010.fits            202.056   394.833   309   m.coo                  309    \
+   202.056    394.833    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.66906       7.280319       2.85765        379    14       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1710.509      28.44328   496.8612      18.259 0.089 0    NoError    
+m92010.fits            61.077    395.566   310   m.coo                  310    \
+   61.077     395.566    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.24192       7.225739       4.357357       388    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1605.771      28.70108   393.382       18.513 0.112 0    NoError    
+m92010.fits            111.846   397.212   311   m.coo                  311    \
+   111.846    397.212    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.74565       7.49515        2.912804       377    14       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1169.532      28.59263   -24.08627     INDEF  INDEF 0    NoError    
+m92010.fits            294.832   396.654   312   m.coo                  312    \
+   294.832    396.654    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.29441       7.575339       4.76749        379    15       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3600.991      28.60087   2362.733      16.566 0.020 0    NoError    
+m92010.fits            274.380   399.182   313   m.coo                  313    \
+   274.380    399.182    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.61224       7.257625       3.034315       372    21       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1198.473      28.56448   -18.72389     INDEF  INDEF 0    NoError    
+m92010.fits            237.046   399.887   314   m.coo                  314    \
+   237.046    399.887    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.10559       6.887695       2.895922       388    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1187.594      28.38234   49.30352      20.768 0.838 0    NoError    
+m92010.fits            34.120    401.834   315   m.coo                  315    \
+   34.120     401.834    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.89741       7.540899       4.4115         352    42       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1243.505      28.51743   48.69841      20.781 0.934 0    NoError    
+m92010.fits            104.401   402.151   316   m.coo                  316    \
+   104.401    402.151    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.80616       7.260693       -2.39332       391    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2003.166      28.57925   808.3773      17.731 0.055 0    NoError    
+m92010.fits            203.902   402.934   317   m.coo                  317    \
+   203.902    402.934    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.53741       6.986167       3.682089       390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1816.236      28.38571   637.1673      17.989 0.067 0    NoError    
+m92010.fits            311.333   403.001   318   m.coo                  318    \
+   311.333    403.001    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.94209       7.554132       3.440452       251    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1291.279      28.63385   61.68121      20.525 0.752 0    NoError    
+m92010.fits            273.073   403.860   319   m.coo                  319    \
+   273.073    403.860    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.06412       7.098065       -2.844718      389    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1209.273      28.43859   13.02831      22.213 3.269 0    NoError    
+m92010.fits            314.701   403.492   320   m.coo                  320    \
+   314.701    403.492    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.85469       7.096137       -2.679533      226    12       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1443.404      28.45998   223.7605      19.126 0.196 0    NoError    
+m92010.fits            209.943   404.871   321   m.coo                  321    \
+   209.943    404.871    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.82347       7.093638       -3.130664      382    12       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1791.752      28.40776   603.6407      18.048 0.071 0    NoError    
+m92010.fits            295.088   406.283   322   m.coo                  322    \
+   295.088    406.283    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.20522       7.384406       4.55225        369    23       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2503.48       28.61366   1324.448      17.195 0.035 0    NoError    
+m92010.fits            26.311    406.684   323   m.coo                  323    \
+   26.311     406.684    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.36269       6.905112       3.951647       387    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3916.81       28.47727   2738.914      16.406 0.016 0    NoError    
+m92010.fits            267.397   408.337   324   m.coo                  324    \
+   267.397    408.337    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.84872       7.430465       3.637421       367    25       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2258.697      28.44478   1068.319      17.428 0.043 0    NoError    
+m92010.fits            66.326    410.614   325   m.coo                  325    \
+   66.326     410.614    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.98417       6.437039       3.192255       387    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2221.665      28.45166   1027.146      17.471 0.039 0    NoError    
+m92010.fits            11.818    411.239   326   m.coo                  326    \
+   11.818     411.239    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.08718       7.039151       4.15324        322    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1147.031      28.59905   -28.02292     INDEF  INDEF 0    NoError    
+m92010.fits            68.695    411.120   327   m.coo                  327    \
+   68.695     411.120    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.05298       6.479968       2.009414       389    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2257.026      28.62692   1053.179      17.444 0.038 0    NoError    
+m92010.fits            15.280    412.103   328   m.coo                  328    \
+   15.280     412.103    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.70178       7.146354       -3.181267      362    31       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1173.105      28.61431   -20.16274     INDEF  INDEF 0    NoError    
+m92010.fits            42.758    412.413   329   m.coo                  329    \
+   42.758     412.413    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.79292       6.977353       2.872449       388    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4192.131      28.49569   3001.213      16.307 0.015 0    NoError    
+m92010.fits            233.437   413.287   330   m.coo                  330    \
+   233.437    413.287    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.85128       7.162128       2.972482       383    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1394.685      28.46823   203.2533      19.230 0.213 0    NoError    
+m92010.fits            257.253   416.018   331   m.coo                  331    \
+   257.253    416.018    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.4261        9.008239       6.550497       367    24       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2161.186      28.56398   920.7639      17.590 0.060 0    NoError    
+m92010.fits            307.978   416.388   332   m.coo                  332    \
+   307.978    416.388    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.06806       6.906871       3.463835       317    12       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2317.943      28.68481   1111.229      17.385 0.039 0    NoError    
+m92010.fits            125.584   418.326   333   m.coo                  333    \
+   125.584    418.326    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.66226       6.906163       3.129711       392    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1207.77       28.45164   50.86167      20.734 0.815 0    NoError    
+m92010.fits            187.325   416.699   334   m.coo                  334    \
+   187.325    416.699    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.11676       6.759521       2.79633        392    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1247.825      28.47707   76.94005      20.285 0.528 0    NoError    
+m92010.fits            241.526   417.410   335   m.coo                  335    \
+   241.526    417.410    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.86401       7.1709         2.262162       387    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2488.317      28.35383   1301.311      17.214 0.034 0    NoError    
+m92010.fits            169.078   422.268   336   m.coo                  336    \
+   169.078    422.268    0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.59717       6.213244       1.426059       390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1194.112      28.60451   61.45407      20.529 0.609 0    NoError    
+m92010.fits            269.114   422.466   337   m.coo                  337    \
+   269.114    422.466    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.06642       7.640736       4.920075       348    43       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1750.538      28.63578   545.9333      18.157 0.085 0    NoError    
+m92010.fits            154.505   425.340   338   m.coo                  338    \
+   154.505    425.340    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.06551       7.167953       1.179196       390    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1141.086      28.42511   2.219009      24.135 19.3680    NoError    
+m92010.fits            104.388   425.701   339   m.coo                  339    \
+   104.388    425.701    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.39392       7.08908        2.050844       390    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     13120.68      28.47578   11941.96      14.807 0.004 0    NoError    
+m92010.fits            142.450   424.718   340   m.coo                  340    \
+   142.450    424.718    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.47379       7.097765       2.17025        393    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1218.884      28.47389   37.96356      21.052 1.123 0    NoError    
+m92010.fits            241.221   427.829   341   m.coo                  341    \
+   241.221    427.829    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.72396       7.231834       3.647497       380    13       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1208.323      28.60544   14.79099      22.075 2.945 0    NoError    
+m92010.fits            271.344   427.681   342   m.coo                  342    \
+   271.344    427.681    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.25404       7.413213       -4.069716      392    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3359.209      28.46789   2184.794      16.651 0.021 0    NoError    
+m92010.fits            278.951   429.519   343   m.coo                  343    \
+   278.951    429.519    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.99712       9.028335       6.406253       379    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1855.226      28.7585    589.9346      18.073 0.093 0    NoError    
+m92010.fits            56.865    432.674   344   m.coo                  344    \
+   56.865     432.674    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.16991       6.673828       2.612393       394    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1719.873      28.63646   569.5485      18.111 0.072 0    NoError    
+m92010.fits            307.220   431.965   345   m.coo                  345    \
+   307.220    431.965    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.84913       8.210367       4.967071       321    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1221.552      28.51473   -0.2790748    INDEF  INDEF 0    NoError    
+m92010.fits            305.899   433.434   346   m.coo                  346    \
+   305.899    433.434    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.6483        7.71454        4.968828       349    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1263.503      28.65566   12.73169      22.238 3.664 0    NoError    
+m92010.fits            85.700    433.386   347   m.coo                  347    \
+   85.700     433.386    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.63997       7.466503       1.272382       388    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1200.674      28.47432   -13.47047     INDEF  INDEF 0    NoError    
+m92010.fits            286.855   438.708   348   m.coo                  348    \
+   286.855    438.708    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.78381       7.332429       3.727933       379    16       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1559.158      28.61767   363.4023      18.599 0.122 0    NoError    
+m92010.fits            224.069   438.147   349   m.coo                  349    \
+   224.069    438.147    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.997         6.755773       -3.113998      387    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1160.141      28.44061   -5.838964     INDEF  INDEF 0    NoError    
+m92010.fits            129.234   440.037   350   m.coo                  350    \
+   129.234    440.037    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.71478       7.566679       4.334039       371    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1404.888      28.53771   214.4436      19.172 0.213 0    NoError    
+m92010.fits            191.650   441.146   351   m.coo                  351    \
+   191.650    441.146    0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.68665       6.877809       -2.228642      391    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1175.974      28.62966   39.75861      21.001 1.042 0    NoError    
+m92010.fits            28.277    442.610   352   m.coo                  352    \
+   28.277     442.610    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.40234       6.861439       -1.82518       389    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1454.22       28.49392   274.5053      18.904 0.151 0    NoError    
+m92010.fits            250.560   443.523   353   m.coo                  353    \
+   250.560    443.523    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.67141       6.928553       3.922574       396    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1883.515      28.32627   703.1198      17.882 0.060 0    NoError    
+m92010.fits            94.796    444.227   354   m.coo                  354    \
+   94.796     444.227    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.8392        7.751525       3.232931       391    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1241.124      28.59635   73.27144      20.338 0.637 0    NoError    
+m92010.fits            315.504   444.122   355   m.coo                  355    \
+   315.504    444.122    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.47963       8.477881       1.349883       224    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     0.            0.         0.            INDEF  INDEF 301  OffImage   
+m92010.fits            107.604   445.773   356   m.coo                  356    \
+   107.604    445.773    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.68109       7.144633       3.875981       385    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1203.897      28.51241   15.46841      22.026 2.776 0    NoError    
+m92010.fits            128.835   445.500   357   m.coo                  357    \
+   128.835    445.500    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.20837       7.148963       3.796995       391    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1188.733      28.53627   12.79934      22.232 3.357 0    NoError    
+m92010.fits            313.392   448.639   358   m.coo                  358    \
+   313.392    448.639    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.30333       7.646825       3.722593       243    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2790.3        28.43775   1558.851      17.018 0.031 0    NoError    
+m92010.fits            4.187     449.640   359   m.coo                  359    \
+   4.187      449.640    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.86993       6.38109        -2.681583      232    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1393.701      28.57485   225.8484      19.115 0.175 0    NoError    
+m92010.fits            74.780    449.996   360   m.coo                  360    \
+   74.780     449.996    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.51304       7.057144       3.403565       365    25       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1700.755      28.49818   517.7086      18.215 0.083 0    NoError    
+m92010.fits            103.001   451.293   361   m.coo                  361    \
+   103.001    451.293    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.46468       7.099393       3.702216       385    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1105.059      28.63696   -53.72593     INDEF  INDEF 0    NoError    
+m92010.fits            124.635   450.965   362   m.coo                  362    \
+   124.635    450.965    0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.97432       6.144899       2.765605       381    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2152.565      28.64628   1007.45       17.492 0.038 0    NoError    
+m92010.fits            118.141   452.673   363   m.coo                  363    \
+   118.141    452.673    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.41576       7.207683       -1.0204        392    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1229.084      28.63411   71.81474      20.359 0.605 0    NoError    
+m92010.fits            28.294    454.522   364   m.coo                  364    \
+   28.294     454.522    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.36659       7.345464       -2.854068      390    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1204.388      28.46822   26.75513      21.431 1.648 0    NoError    
+m92010.fits            170.149   453.556   365   m.coo                  365    \
+   170.149    453.556    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.09125       6.919813       3.681834       388    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1893.292      28.57382   690.5844      17.902 0.061 0    NoError    
+m92010.fits            217.837   454.251   366   m.coo                  366    \
+   217.837    454.251    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.26392       7.218017       -3.404433      391    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1291.416      28.59909   82.70609      20.206 0.526 0    NoError    
+m92010.fits            284.215   453.670   367   m.coo                  367    \
+   284.215    453.670    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.21075       7.407879       3.165483       389    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1173.407      28.53268   -30.97919     INDEF  INDEF 0    NoError    
+m92010.fits            289.871   453.578   368   m.coo                  368    \
+   289.871    453.578    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.38589       7.174226       3.273155       384    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1230.076      28.60178   17.76404      21.876 2.432 0    NoError    
+m92010.fits            68.102    455.697   369   m.coo                  369    \
+   68.102     455.697    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.45754       7.173282       2.738135       392    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2568.603      28.62445   1410.528      17.127 0.032 0    NoError    
+m92010.fits            54.080    458.431   370   m.coo                  370    \
+   54.080     458.431    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.743         6.945097       3.142393       371    23       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1207.731      28.69481   38.61839      21.033 1.087 0    NoError    
+m92010.fits            309.036   458.262   371   m.coo                  371    \
+   309.036    458.262    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.94814       7.894353       2.151966       284    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1531.629      28.57991   275.595       18.899 0.175 0    NoError    
+m92010.fits            69.619    460.561   372   m.coo                  372    \
+   69.619     460.561    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.74088       7.219313       2.171335       379    15       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1874.082      28.39348   688.9138      17.905 0.064 0    NoError    
+m92010.fits            257.821   462.291   373   m.coo                  373    \
+   257.821    462.291    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.7979        7.803545       3.131602       381    12       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2643.021      28.58296   1419.731      17.119 0.034 0    NoError    
+m92010.fits            37.831    465.216   374   m.coo                  374    \
+   37.831     465.216    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.84174       6.825556       -2.633174      388    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1251.015      28.60495   82.73889      20.206 0.497 0    NoError    
+m92010.fits            93.053    468.566   375   m.coo                  375    \
+   93.053     468.566    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.93731       6.200073       -1.857064      387    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1130.061      28.74459   -46.66463     INDEF  INDEF 0    NoError    
+m92010.fits            175.937   469.066   376   m.coo                  376    \
+   175.937    469.066    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.3399        7.420416       2.467677       381    11       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1179.481      28.37708   6.37473       22.989 6.979 0    NoError    
+m92010.fits            164.357   469.624   377   m.coo                  377    \
+   164.357    469.624    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.66219       7.375122       3.45746        386    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1726.867      28.44578   570.1993      18.110 0.079 0    NoError    
+m92010.fits            76.809    471.536   378   m.coo                  378    \
+   76.809     471.536    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.75307       7.648573       3.954783       375    15       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1163.344      28.52624   0.8123825     25.226 56.6340    NoError    
+m92010.fits            34.272    474.467   379   m.coo                  379    \
+   34.272     474.467    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.11897       6.652308       -2.229314      390    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1127.202      28.48279   -43.98051     INDEF  INDEF 0    NoError    
+m92010.fits            266.795   474.252   380   m.coo                  380    \
+   266.795    474.252    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.70028       8.230429       4.560503       368    24       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1261.661      28.58003   41.28522      20.961 1.202 0    NoError    
+m92010.fits            195.904   475.151   381   m.coo                  381    \
+   195.904    475.151    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.52287       6.663787       -3.009198      390    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1195.253      28.47647   41.30435      20.960 0.969 0    NoError    
+m92010.fits            254.074   475.262   382   m.coo                  382    \
+   254.074    475.262    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.31993       7.621895       -3.013226      374    18       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2027.905      28.60057   817.5314      17.719 0.057 0    NoError    
+m92010.fits            307.065   475.864   383   m.coo                  383    \
+   307.065    475.864    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.99284       7.88895        -2.394386      314    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1605.8        28.42479   355.3127      18.623 0.135 0    NoError    
+m92010.fits            304.276   477.593   384   m.coo                  384    \
+   304.276    477.593    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.99774       7.975005       4.552926       367    22       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1500.449      28.48589   275.6197      18.899 0.175 0    NoError    
+m92010.fits            294.432   479.303   385   m.coo                  385    \
+   294.432    479.303    0.000   0.000   INDEF   INDEF          0    NoError   \
+   44.15388       7.49964        2.711342       385    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3806.407      28.45544   2549.989      16.484 0.019 0    NoError    
+m92010.fits            8.796     479.895   386   m.coo                  386    \
+   8.796      479.895    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.97791       6.854743       -3.093779      283    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1143.512      28.53427   -25.76277     INDEF  INDEF 0    NoError    
+m92010.fits            73.956    480.185   387   m.coo                  387    \
+   73.956     480.185    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.03632       7.016486       3.51035        392    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1346.266      28.46494   178.1697      19.373 0.237 0    NoError    
+m92010.fits            230.039   479.422   388   m.coo                  388    \
+   230.039    479.422    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.73855       6.79926        1.951012       381    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1151.378      28.73495   -19.24182     INDEF  INDEF 0    NoError    
+m92010.fits            219.802   481.021   389   m.coo                  389    \
+   219.802    481.021    0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.97185       6.899309       -2.717385      390    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1477.871      28.46893   339.9148      18.672 0.123 0    NoError    
+m92010.fits            57.153    482.689   390   m.coo                  390    \
+   57.153     482.689    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.53004       6.827155       2.817513       392    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1254.117      28.61479   65.74321      20.455 0.626 0    NoError    
+m92010.fits            279.729   482.953   391   m.coo                  391    \
+   279.729    482.953    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.65829       7.581875       3.112431       370    20       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1230.119      28.59832   -18.43437     INDEF  INDEF 0    NoError    
+m92010.fits            288.508   487.876   392   m.coo                  392    \
+   288.508    487.876    0.000   0.000   INDEF   INDEF          0    NoError   \
+   44.77605       8.2367         3.806698       358    31       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1290.99       28.61779   9.597926      22.545 5.181 0    NoError    
+m92010.fits            276.703   488.406   393   m.coo                  393    \
+   276.703    488.406    0.000   0.000   INDEF   INDEF          0    NoError   \
+   42.69933       7.369093       -3.495045      388    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1835.315      28.47596   619.4106      18.020 0.072 0    NoError    
+m92010.fits            245.390   489.521   394   m.coo                  394    \
+   245.390    489.521    0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.68915       7.686017       4.212878       375    19       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1531.418      28.37454   405.2571      18.481 0.115 0    NoError    
+m92010.fits            259.961   493.262   395   m.coo                  395    \
+   259.961    493.262    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.99971       7.308632       1.396726       383    7        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2790.94       28.58044   1590.57       16.996 0.029 0    NoError    
+m92010.fits            307.108   492.580   396   m.coo                  396    \
+   307.108    492.580    0.000   0.000   INDEF   INDEF          0    NoError   \
+   44.70441       7.951357       3.229094       340    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1646.791      28.63858   366.5204      18.590 0.132 0    NoError    
+m92010.fits            178.536   498.403   397   m.coo                  397    \
+   178.536    498.403    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.80676       7.354535       2.191928       341    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2123.627      28.3683    937.6396      17.570 0.048 0    NoError    
+m92010.fits            223.091   499.389   398   m.coo                  398    \
+   223.091    499.389    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.74482       6.811803       -2.972283      316    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1549.986      28.66114   353.5323      18.629 0.118 0    NoError    
+m92010.fits            308.885   499.926   399   m.coo                  399    \
+   308.885    499.926    0.000   0.000   INDEF   INDEF          0    NoError   \
+   43.44945       7.034039       2.21458        217    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1380.853      28.41395   146.2827      19.587 0.297 0    NoError    
+m92010.fits            160.562   499.989   400   m.coo                  400    \
+   160.562    499.989    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.86326       6.961376       1.404155       305    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1175.544      28.7603    0.304445      26.291 INDEF 0    NoError    
+m92010.fits            284.936   501.217   401   m.coo                  401    \
+   284.936    501.217    0.000   0.000   INDEF   INDEF          0    NoError   \
+   44.64509       8.865443       3.821165       278    9        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1242.716      28.53053   -31.03244     INDEF  INDEF 0    NoError    
+m92010.fits            117.077   504.188   402   m.coo                  402    \
+   117.077    504.188    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.6957        7.563291       2.31213        246    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1179.841      28.49196   20.34029      21.729 2.277 0    NoError    
+m92010.fits            101.681   505.884   403   m.coo                  403    \
+   101.681    505.884    0.000   0.000   INDEF   INDEF          0    NoError   \
+   40.4724        6.416599       2.97863        229    6        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1993.544      28.63363   834.6718      17.696 0.048 0    NoError    
+m92010.fits            55.871    506.864   404   m.coo                  404    \
+   55.871     506.864    0.000   0.000   INDEF   INDEF          0    NoError   \
+   39.49686       6.201881       1.827834       222    1        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     0.            0.         0.            INDEF  INDEF 301  OffImage   
+m92010.fits            86.425    505.952   405   m.coo                  405    \
+   86.425     505.952    0.000   0.000   INDEF   INDEF          0    NoError   \
+   41.55013       7.455965       -2.316301      224    8        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1215.177      28.73805   21.10708      21.689 2.185 0    NoError    

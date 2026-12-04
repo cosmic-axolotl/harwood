@@ -1,0 +1,29 @@
+# Fri 09:27:46 04-Dec-2026
+begin	lin.xy
+	xrefmean	58.35555267333985
+	yrefmean	55.52519607543945
+	xmean		58.77714920043945
+	ymean		56.21819305419921
+	geometry	rotate
+	function	legendre
+	xshift		3.546477
+	yshift		-2.416183
+	xmag		1.
+	ymag		1.
+	xrotation	356.8641
+	yrotation	356.8641
+	xrms		0.6851162
+	yrms		0.284099
+	surface1	11
+			2.	2.
+			2.	2.
+			2.	2.
+			0.	0.
+			1.	1.
+			120.	120.
+			1.	1.
+			100.	100.
+			61.19329	51.31784
+			59.4109	3.254934
+			-2.707886	49.42588
+	surface2	0

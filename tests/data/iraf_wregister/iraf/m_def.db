@@ -1,0 +1,29 @@
+# Fri 09:52:38 04-Dec-2026
+begin	in1.fits
+	xrefmean	30.5
+	yrefmean	25.5
+	xmean		30.17841148376465
+	ymean		28.01750755310059
+	geometry	general
+	function	polynomial
+	xshift		-4.286452
+	yshift		8.201414
+	xmag		1.000007
+	ymag		0.9999912
+	xrotation	9.999947
+	yrotation	10.00006
+	xrms		3.667027E-4
+	yrms		3.843360E-4
+	surface1	11
+			3.	3.
+			2.	2.
+			2.	2.
+			0.	0.
+			1.	1.
+			60.	60.
+			1.	1.
+			50.	50.
+			-4.286452	8.201414
+			0.9848147	-0.1736485
+			0.1736476	0.9847989
+	surface2	0

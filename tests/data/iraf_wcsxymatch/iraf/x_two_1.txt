@@ -1,0 +1,15 @@
+
+# Reference image:   Input image: rarc.fits
+# 	Coords: grid
+# 	Warning: Reference and image wtype attributes are different
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+
+     1.000       1.000      -346.280    -202.542     10:00:25.9    2:11:34.0
+    60.000       1.000      -285.943    -194.903     10:00:22.0    2:11:36.6
+     1.000      50.000      -353.281    -155.835     10:00:26.0    2:12:23.4
+    60.000      50.000      -292.944    -148.196     10:00:22.1    2:12:26.0

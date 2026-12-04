@@ -40,58 +40,58 @@ msgstr "nada depois de '{0}'"
 msgid "add the command to run after '{0}', or drop it"
 msgstr "acrescente o comando a rodar depois de '{0}', ou tire-o"
 
-#: harwood/cli/main.py:1001
+#: harwood/cli/main.py:1056
+msgid "harwood ends with the command, so a directory changed here would be forgotten at once"
+msgstr "o harwood termina junto com o comando, então uma pasta trocada aqui seria esquecida na hora"
+
+#: harwood/cli/main.py:1056
+msgid "cd in your shell, or start the session with harwood and cd at hw>"
+msgstr "faça cd no seu shell, ou abra a sessão com harwood e faça cd no hw>"
+
+#: harwood/cli/main.py:1066
+msgid "there is no directory to go back to yet"
+msgstr "ainda não há pasta para onde voltar"
+
+#: harwood/cli/main.py:1066
+msgid "cd somewhere first"
+msgstr "faça cd para algum lugar antes"
+
+#: harwood/cli/main.py:1078
 msgid "Tab completes the directories that are here; pwd says where you are"
 msgstr "Tab completa as pastas que estão aqui; pwd diz onde você está"
 
-#: harwood/cli/main.py:1110
+#: harwood/cli/main.py:1187
 #, python-brace-format
 msgid "using {0}, from a directory above this one"
 msgstr "usando {0}, de uma pasta acima desta"
 
-#: harwood/cli/main.py:1110
+#: harwood/cli/main.py:1187
 #, python-brace-format
 msgid "harwood lpar {0} shows what it sets; harwood init starts a project of this directory's own"
 msgstr "harwood lpar {0} mostra o que ele define; harwood init começa um projeto próprio desta pasta"
-
-#: harwood/cli/main.py:1130
-#, python-brace-format
-msgid "'{0}' is an IRAF package, and none of its tasks is in harwood yet"
-msgstr "'{0}' é um pacote do IRAF, e nenhuma das tarefas dele está no harwood ainda"
-
-#: harwood/cli/main.py:1130
-msgid "harwood list --iraf says what became of each"
-msgstr "harwood list --iraf diz o que foi feito de cada uma"
-
-#: harwood/cli/main.py:1133
-#, python-brace-format
-msgid "'{0}' is an IRAF package, and there is nothing to load here: every task is always there"
-msgstr "'{0}' é um pacote do IRAF, e aqui não há nada a carregar: toda tarefa está sempre disponível"
-
-#: harwood/cli/main.py:1133
-#, python-brace-format
-msgid "harwood list {0} shows its tasks"
-msgstr "harwood list {0} mostra as tarefas dele"
-
-#: harwood/cli/main.py:1175
-msgid "{0} would do this and nothing else:"
-msgstr "{0} faria isto e nada mais:"
-
-#: harwood/cli/main.py:1188
-msgid "{0} interrupted."
-msgstr "{0} interrompido."
 
 #: harwood/cli/main.py:119
 msgid "[green]ok[/green] language: {0}  (saved in {1})"
 msgstr "[green]ok[/green] idioma: {0}  (salvo em {1})"
 
-#: harwood/cli/main.py:1211
-msgid "{0} stopped"
-msgstr "{0} parou"
+#: harwood/cli/main.py:1207
+#, python-brace-format
+msgid "'{0}' is an IRAF package, and none of its tasks is in harwood yet"
+msgstr "'{0}' é um pacote do IRAF, e nenhuma das tarefas dele está no harwood ainda"
 
-#: harwood/cli/main.py:1215
-msgid "HARWOOD_TRACEBACK=1 shows where."
-msgstr "HARWOOD_TRACEBACK=1 mostra onde."
+#: harwood/cli/main.py:1207
+msgid "harwood list --iraf says what became of each"
+msgstr "harwood list --iraf diz o que foi feito de cada uma"
+
+#: harwood/cli/main.py:1210
+#, python-brace-format
+msgid "'{0}' is an IRAF package, and there is nothing to load here: every task is always there"
+msgstr "'{0}' é um pacote do IRAF, e aqui não há nada a carregar: toda tarefa está sempre disponível"
+
+#: harwood/cli/main.py:1210
+#, python-brace-format
+msgid "harwood list {0} shows its tasks"
+msgstr "harwood list {0} mostra as tarefas dele"
 
 #: harwood/cli/main.py:124
 msgid "Now: {0}. Saved: {1}. The system's: {2}."
@@ -103,65 +103,81 @@ msgstr "Agora: {0}. Salvo: {1}. O do sistema: {2}."
 msgid "the system's"
 msgstr "o do sistema"
 
-#: harwood/cli/main.py:1276
-#, python-brace-format
-msgid "no output named, so it went to {0}, and the next task will not look for it there"
-msgstr "nenhuma saída foi nomeada, então ela foi para {0}, e a próxima tarefa não vai procurá-la lá"
+#: harwood/cli/main.py:1252
+msgid "{0} would do this and nothing else:"
+msgstr "{0} faria isto e nada mais:"
 
-#: harwood/cli/main.py:1276
-#, python-brace-format
-msgid "name it, with its extension: {0}"
-msgstr "dê um nome, com a extensão: {0}"
+#: harwood/cli/main.py:1265
+msgid "{0} interrupted."
+msgstr "{0} interrompido."
 
 #: harwood/cli/main.py:128
 msgid "HARWOOD_LANG is set, and wins over what is saved."
 msgstr "HARWOOD_LANG está definida, e vale mais que o que está salvo."
 
-#: harwood/cli/main.py:1282
+#: harwood/cli/main.py:1288
+msgid "{0} stopped"
+msgstr "{0} parou"
+
+#: harwood/cli/main.py:1292
+msgid "HARWOOD_TRACEBACK=1 shows where."
+msgstr "HARWOOD_TRACEBACK=1 mostra onde."
+
+#: harwood/cli/main.py:1353
+#, python-brace-format
+msgid "no output named, so it went to {0}, and the next task will not look for it there"
+msgstr "nenhuma saída foi nomeada, então ela foi para {0}, e a próxima tarefa não vai procurá-la lá"
+
+#: harwood/cli/main.py:1353
+#, python-brace-format
+msgid "name it, with its extension: {0}"
+msgstr "dê um nome, com a extensão: {0}"
+
+#: harwood/cli/main.py:1359
 #, python-brace-format
 msgid "no output named, so the {0} results went to {1}, under the names of their frames, and the next task has to be told that directory"
 msgstr "nenhuma saída foi nomeada, então os {0} resultados foram para {1}, com os nomes dos quadros, e a próxima tarefa precisa saber dessa pasta"
 
-#: harwood/cli/main.py:1282
+#: harwood/cli/main.py:1359
 #, python-brace-format
 msgid "read them from {0}/, or name the output: harwood help {1}"
 msgstr "leia-os de {0}/, ou nomeie a saída: harwood help {1}"
 
-#: harwood/cli/main.py:1294
+#: harwood/cli/main.py:1371
 #, python-brace-format
 msgid "{0}: a FITS image written as named, with no extension, so '*.fits' and {1}.fits will not find it"
 msgstr "{0}: uma imagem FITS gravada com o nome dado, sem extensão, então '*.fits' e {1}.fits não a encontram"
 
-#: harwood/cli/main.py:1294
+#: harwood/cli/main.py:1371
 #, python-brace-format
 msgid "write the extension when you name an image; for this one, imrename {0} {1}.fits"
 msgstr "escreva a extensão ao nomear uma imagem; para esta, imrename {0} {1}.fits"
 
-#: harwood/cli/main.py:1323
-#: harwood/cli/main.py:1095
+#: harwood/cli/main.py:1400
+#: harwood/cli/main.py:1172
 #: harwood/docsite/builder.py:708
 msgid "note"
 msgstr "nota"
 
-#: harwood/cli/main.py:1323
+#: harwood/cli/main.py:1400
 msgid "warning"
 msgstr "aviso"
 
-#: harwood/cli/main.py:1323
+#: harwood/cli/main.py:1400
 msgid "problem"
 msgstr "problema"
-
-#: harwood/cli/main.py:1363
-msgid "try:"
-msgstr "o que fazer:"
-
-#: harwood/cli/main.py:1409
-msgid "(no explanation written for this step yet)"
-msgstr "(ainda não há explicação escrita para este passo)"
 
 #: harwood/cli/main.py:144
 msgid "On Windows and macOS the window shows harwood's icon by itself; there is no launcher to install."
 msgstr "No Windows e no macOS a janela mostra o ícone do harwood sozinha; não há atalho para instalar."
+
+#: harwood/cli/main.py:1440
+msgid "try:"
+msgstr "o que fazer:"
+
+#: harwood/cli/main.py:1486
+msgid "(no explanation written for this step yet)"
+msgstr "(ainda não há explicação escrita para este passo)"
 
 #: harwood/cli/main.py:149
 msgid "launcher file removed: {0}"
@@ -174,22 +190,6 @@ msgstr "[green]ok[/green] arquivo do atalho: {0}"
 #: harwood/cli/main.py:159
 msgid "harwood is in the applications menu; pin it to the dock from there. Its icon follows the theme you choose in the window."
 msgstr "O harwood está no menu de aplicativos; fixe-o no dock a partir de lá. O ícone acompanha o tema que você escolher na janela."
-
-#: harwood/cli/main.py:979
-msgid "harwood ends with the command, so a directory changed here would be forgotten at once"
-msgstr "o harwood termina junto com o comando, então uma pasta trocada aqui seria esquecida na hora"
-
-#: harwood/cli/main.py:979
-msgid "cd in your shell, or start the session with harwood and cd at hw>"
-msgstr "faça cd no seu shell, ou abra a sessão com harwood e faça cd no hw>"
-
-#: harwood/cli/main.py:989
-msgid "there is no directory to go back to yet"
-msgstr "ainda não há pasta para onde voltar"
-
-#: harwood/cli/main.py:989
-msgid "cd somewhere first"
-msgstr "faça cd para algum lugar antes"
 
 #: harwood/core/apeditsession.py:46
 msgid "a new aperture, centred on the line at the cursor"
@@ -1425,21 +1425,21 @@ msgstr "sair"
 msgid "show corners function xorder yorder, and /gtools"
 msgstr "show corners function xorder yorder, e /gtools"
 
-#: harwood/core/images.py:166
+#: harwood/core/images.py:244
 #, python-brace-format
 msgid "no file matches '{0}'"
 msgstr "nenhum arquivo casa com '{0}'"
 
-#: harwood/core/images.py:166
+#: harwood/core/images.py:244
 msgid "check the name and the pattern; 'harwood sections' shows what a template expands to"
 msgstr "confira o nome e o padrão; 'harwood sections' mostra no que um modelo se expande"
 
-#: harwood/core/images.py:280
+#: harwood/core/images.py:358
 #, python-brace-format
 msgid "'{0}' is an IRAF pixel list, which harwood reads but does not change in place"
 msgstr "'{0}' é uma pixel list do IRAF, que o harwood lê mas não altera no lugar"
 
-#: harwood/core/images.py:280
+#: harwood/core/images.py:358
 #, python-brace-format
 msgid "write a copy first (imcopy {0} {1}.fits) and work on that"
 msgstr "faça uma cópia antes (imcopy {0} {1}.fits) e trabalhe nela"
@@ -1605,21 +1605,21 @@ msgstr "--format '{0}' não é um que o harwood grave."
 msgid "give harwood (SCI, VAR and DQ) or iraf (one HDU, as IRAF reads)."
 msgstr "dê harwood (SCI, VAR e DQ) ou iraf (um HDU, como o IRAF lê)."
 
-#: harwood/core/mef.py:329
+#: harwood/core/mef.py:339
 #, python-brace-format
 msgid "IRAF keeps one image per file, and this has {0} planes."
 msgstr "o IRAF guarda uma imagem por arquivo, e esta tem {0} planos."
 
-#: harwood/core/mef.py:329
+#: harwood/core/mef.py:339
 msgid "write each plane on its own -- image.fits[SCI,1], [SCI,2] -- or keep harwood's format, which holds them all."
 msgstr "grave cada plano separado -- imagem.fits[SCI,1], [SCI,2] -- ou mantenha o formato do harwood, que guarda todos."
 
-#: harwood/core/mef.py:367
+#: harwood/core/mef.py:383
 #, python-brace-format
 msgid "--format iraf wrote {0} as IRAF reads it, without {1}: IRAF has nowhere to keep it."
 msgstr "--format iraf gravou {0} como o IRAF lê, sem {1}: o IRAF não tem onde guardá-lo."
 
-#: harwood/core/mef.py:367
+#: harwood/core/mef.py:383
 msgid "keep a copy in harwood's format (leave --format out) if the uncertainties will be needed again."
 msgstr "guarde uma cópia no formato do harwood (sem --format) se as incertezas forem necessárias de novo."
 
@@ -1640,11 +1640,11 @@ msgstr "Unknown Function type"
 msgid "function is 1 (flat), 2 (a ramp) or 3 (a blackbody)."
 msgstr "function é 1 (plano), 2 (uma rampa) ou 3 (um corpo negro)."
 
-#: harwood/core/mwcs.py:107
+#: harwood/core/mwcs.py:112
 msgid "the world system of a multispec image is not read here"
 msgstr "o sistema de coordenadas de uma imagem multispec não é lido aqui"
 
-#: harwood/core/mwcs.py:107
+#: harwood/core/mwcs.py:112
 msgid "use --wcs physical, or take the wavelengths from `wspectext`"
 msgstr "use --wcs physical, ou tire os comprimentos de onda do `wspectext`"
 
@@ -1838,52 +1838,52 @@ msgstr "ir até a estrela N, medi-la"
 msgid "set a parameter: :annulus 12, :apertures 3,5"
 msgstr "definir um parâmetro: :annulus 12, :apertures 3,5"
 
-#: harwood/core/pixmask.py:133
+#: harwood/core/pixmask.py:135
 msgid "a section mask is only allowed for 1-D and 2-D images"
 msgstr "uma máscara de seção só é permitida em imagens 1-D e 2-D"
 
-#: harwood/core/pixmask.py:133
+#: harwood/core/pixmask.py:135
 msgid "use a mask image instead"
 msgstr "use uma imagem de máscara"
 
-#: harwood/core/pixmask.py:139
-#: harwood/core/pixmask.py:161
+#: harwood/core/pixmask.py:141
+#: harwood/core/pixmask.py:163
 #, python-brace-format
 msgid "error in image section specification '{0}'"
 msgstr "erro na especificação da seção de imagem '{0}'"
 
-#: harwood/core/pixmask.py:139
+#: harwood/core/pixmask.py:141
 msgid "write one range per axis, e.g. [*:4,*:4] or [100:200,*]"
 msgstr "escreva um intervalo por eixo, p. ex. [*:4,*:4] ou [100:200,*]"
 
-#: harwood/core/pixmask.py:161
+#: harwood/core/pixmask.py:163
 msgid "ranges are first:last, first:last:step, *, -* or *:step"
 msgstr "os intervalos são primeiro:último, primeiro:último:passo, *, -* ou *:passo"
 
-#: harwood/core/pixmask.py:194
+#: harwood/core/pixmask.py:196
 #, python-brace-format
 msgid "the mask is {0}-dimensional and the image {1}"
 msgstr "a máscara tem {0} dimensões e a imagem {1}"
 
-#: harwood/core/pixmask.py:194
+#: harwood/core/pixmask.py:196
 msgid "use a mask made for this image"
 msgstr "use uma máscara feita para esta imagem"
 
-#: harwood/core/pixmask.py:71
+#: harwood/core/pixmask.py:72
 #, python-brace-format
 msgid "pixel mask '{0}' not found"
 msgstr "máscara de pixels '{0}' não encontrada"
 
-#: harwood/core/pixmask.py:71
+#: harwood/core/pixmask.py:72
 msgid "give the mask's file name, or an empty value for no mask"
 msgstr "dê o nome do arquivo da máscara, ou um valor vazio para nenhuma máscara"
 
-#: harwood/core/pixmask.py:86
+#: harwood/core/pixmask.py:87
 #, python-brace-format
 msgid "pixel mask '{0}' holds no image"
 msgstr "a máscara de pixels '{0}' não tem imagem"
 
-#: harwood/core/pixmask.py:86
+#: harwood/core/pixmask.py:87
 msgid "name the extension with the mask, e.g. mask.fits[1]"
 msgstr "dê o nome da extensão com a máscara, p. ex. mascara.fits[1]"
 
@@ -3067,7 +3067,7 @@ msgstr "Todos os pacotes"
 
 #: harwood/docsite/builder.py:649
 #: harwood/docsite/builder.py:661
-#: harwood/viewer/browser.py:629
+#: harwood/viewer/browser.py:630
 msgid "Packages"
 msgstr "Pacotes"
 
@@ -3080,7 +3080,7 @@ msgid "{0} of {1} tasks in harwood"
 msgstr "{0} de {1} tarefas no harwood"
 
 #: harwood/docsite/builder.py:674
-#: harwood/viewer/browser.py:657
+#: harwood/viewer/browser.py:658
 msgid "partial"
 msgstr "parcial"
 
@@ -3098,13 +3098,13 @@ msgstr "no harwood, com lacunas"
 
 #: harwood/docsite/builder.py:691
 #: harwood/docsite/builder.py:673
-#: harwood/viewer/browser.py:657
+#: harwood/viewer/browser.py:658
 msgid "planned"
 msgstr "planejada"
 
 #: harwood/docsite/builder.py:691
 #: harwood/docsite/builder.py:673
-#: harwood/viewer/browser.py:658
+#: harwood/viewer/browser.py:659
 msgid "replaced"
 msgstr "substituída"
 
@@ -3132,7 +3132,7 @@ msgstr "Idioma"
 
 #: harwood/docsite/builder.py:738
 #: harwood/docsite/builder.py:428
-#: harwood/viewer/browser.py:475
+#: harwood/viewer/browser.py:476
 msgid "Copy"
 msgstr "Copiar"
 
@@ -3527,7 +3527,7 @@ msgstr "Ruído de tamanho conhecido é como distinguir o que uma tarefa consegue
 
 #: harwood/tasks/artdata.py:420
 #: harwood/tasks/artdata.py:646
-#: harwood/tasks/imfit.py:89
+#: harwood/tasks/daophot.py:304
 msgid "check the name"
 msgstr "confira o nome"
 
@@ -3901,171 +3901,172 @@ msgstr "a época '{0}' não foi entendida"
 msgid "a year such as 2000, J2000 or B1950"
 msgstr "um ano como 2000, J2000 ou B1950"
 
-#: harwood/tasks/ccdred.py:1145
+#: harwood/tasks/ccdred.py:1148
 #, python-brace-format
 msgid "{0} flag missing from the {1} image {2}, so it was not used."
 msgstr "a marca {0} falta na imagem de {1} {2}, então ela não foi usada."
 
-#: harwood/tasks/ccdred.py:1145
+#: harwood/tasks/ccdred.py:1148
 #, python-brace-format
 msgid "mark it with `hedit {0} {1} yes` if it is what mk{2}cor makes."
 msgstr "marque-a com `hedit {0} {1} yes` se ela for o que o mk{2}cor faz."
 
-#: harwood/tasks/ccdred.py:1565
+#: harwood/tasks/ccdred.py:1568
 #, python-brace-format
 msgid "graphics '{0}': harwood fits the overscan by hand in its window, stdgraph"
 msgstr "graphics '{0}': o harwood ajusta o overscan à mão na sua janela, stdgraph"
 
-#: harwood/tasks/ccdred.py:1565
+#: harwood/tasks/ccdred.py:1568
 msgid "give --graphics stdgraph, or --cursor with a file of keys to fit without the window"
 msgstr "dê --graphics stdgraph, ou --cursor com um arquivo de teclas para ajustar sem a janela"
 
-#: harwood/tasks/ccdred.py:1777
+#: harwood/tasks/ccdred.py:1780
 msgid "Choose the header translation this reduction uses."
 msgstr "Escolher a tradução de cabeçalho que esta redução usa."
 
-#: harwood/tasks/ccdred.py:1784
+#: harwood/tasks/ccdred.py:1787
 msgid "A translation file says which keyword holds the filter, and what each IMAGETYP value means. Without one, harwood reads the common keywords and reports anything else as unknown."
 msgstr "Um arquivo de tradução diz qual palavra-chave guarda o filtro, e o que significa cada valor de IMAGETYP. Sem um, o harwood lê as palavras-chave comuns e informa qualquer outra coisa como desconhecida."
 
-#: harwood/tasks/ccdred.py:1788
+#: harwood/tasks/ccdred.py:1791
 msgid "It goes in the project file rather than a setting on the machine, so the reduction carries its own conventions and someone else can repeat it."
 msgstr "Ele vai no arquivo do projeto em vez de num ajuste da máquina, para que a redução leve as próprias convenções e outra pessoa possa repeti-la."
 
-#: harwood/tasks/ccdred.py:1847
+#: harwood/tasks/ccdred.py:1850
 #, python-brace-format
 msgid "{0} of the instrument's settings have no harwood counterpart and were not applied; the table says why"
 msgstr "{0} dos ajustes do instrumento não têm equivalente no harwood e não foram aplicados; a tabela diz por quê"
 
-#: harwood/tasks/ccdred.py:1847
+#: harwood/tasks/ccdred.py:1850
 msgid "nothing to do for the reduction: the table says what each was for"
 msgstr "nada a fazer para a redução: a tabela diz para que servia cada um"
 
-#: harwood/tasks/ccdred.py:1994
+#: harwood/tasks/ccdred.py:1997
 msgid "List images as the reduction sees them: type, subset, what is done."
 msgstr "Listar imagens como a redução as vê: tipo, subconjunto, o que já foi feito."
 
-#: harwood/tasks/ccdred.py:1998
+#: harwood/tasks/ccdred.py:2001
 msgid "This is the check to run before ccdproc: if a frame comes back 'unknown', ccdproc will not know what to do with it either, and the translation file is what to fix."
 msgstr "Esta é a verificação a fazer antes do ccdproc: se um quadro volta 'unknown', o ccdproc também não vai saber o que fazer com ele, e é o arquivo de tradução que se conserta."
 
-#: harwood/tasks/ccdred.py:2050
+#: harwood/tasks/ccdred.py:2053
 #, python-brace-format
 msgid "{0} image(s) came back 'unknown'. ccdproc will refuse them too, so they would drop out of the reduction silently."
 msgstr "{0} imagem(ns) voltaram 'unknown'. O ccdproc também vai recusá-las, então elas sairiam da redução em silêncio."
 
-#: harwood/tasks/ccdred.py:2050
+#: harwood/tasks/ccdred.py:2053
 #, python-brace-format
 msgid "add the missing IMAGETYP value to the '{0}' translation, or pick another with 'harwood setinstrument'. 'harwood imheader <image> IMAGETYP' shows what the frames actually say."
 msgstr "acrescente o valor de IMAGETYP que falta à tradução '{0}', ou escolha outra com 'harwood setinstrument'. 'harwood imheader <imagem> IMAGETYP' mostra o que os quadros dizem de fato."
 
-#: harwood/tasks/ccdred.py:2140
+#: harwood/tasks/ccdred.py:2143
 msgid "Group CCD images into lists by position, title, date, type or subset."
 msgstr "Agrupar imagens de CCD em listas por posição, título, data, tipo ou subconjunto."
 
-#: harwood/tasks/ccdred.py:2148
+#: harwood/tasks/ccdred.py:2151
 msgid "A night is easier to reduce as lists: the flats of one filter, the frames of one field, one date at a time."
 msgstr "Uma noite é mais fácil de reduzir em listas: os flats de um filtro, os quadros de um campo, uma data de cada vez."
 
-#: harwood/tasks/ccdred.py:2151
+#: harwood/tasks/ccdred.py:2154
 msgid "Each file lists one group's images, one per line, for any task's @list input."
 msgstr "Cada arquivo lista as imagens de um grupo, uma por linha, para a entrada @lista de qualquer tarefa."
 
-#: harwood/tasks/ccdred.py:2202
+#: harwood/tasks/ccdred.py:2205
 #, python-brace-format
 msgid "{0}: {1} -- not grouped"
 msgstr "{0}: {1} -- não agrupada"
 
-#: harwood/tasks/ccdred.py:2202
+#: harwood/tasks/ccdred.py:2205
 msgid "check the header with 'harwood imheader', or the keyword names in the instrument translation"
 msgstr "confira o cabeçalho com 'harwood imheader', ou os nomes das palavras-chave na tradução do instrumento"
 
-#: harwood/tasks/ccdred.py:2223
+#: harwood/tasks/ccdred.py:2226
 #, python-brace-format
 msgid "{0} already exists; the names are added to it, as IRAF does"
 msgstr "{0} já existe; os nomes são acrescentados a ele, como no IRAF"
 
-#: harwood/tasks/ccdred.py:2223
+#: harwood/tasks/ccdred.py:2226
 #, python-brace-format
 msgid "delete {0} first to start the list afresh"
 msgstr "apague {0} antes para começar a lista do zero"
 
-#: harwood/tasks/ccdred.py:2227
+#: harwood/tasks/ccdred.py:2230
 #, python-brace-format
 msgid "{0} already listed {1} of these images ({2}{3}): they were not added again, where IRAF would list them twice"
 msgstr "{0} já tinha {1} destas imagens ({2}{3}): elas não foram acrescentadas de novo, enquanto o IRAF as listaria duas vezes"
 
-#: harwood/tasks/ccdred.py:2227
+#: harwood/tasks/ccdred.py:2230
 #, python-brace-format
 msgid "nothing, unless the list should start afresh: then delete {0}"
 msgstr "nada, a menos que a lista deva começar do zero: então apague {0}"
 
-#: harwood/tasks/ccdred.py:2290
-#: harwood/tasks/ccdred.py:2295
+#: harwood/tasks/ccdred.py:2293
+#: harwood/tasks/ccdred.py:2298
 msgid "Parameter value is not a number"
 msgstr "Parameter value is not a number"
 
-#: harwood/tasks/ccdred.py:2290
-#: harwood/tasks/ccdred.py:2295
+#: harwood/tasks/ccdred.py:2293
+#: harwood/tasks/ccdred.py:2298
 #, python-brace-format
 msgid "give a number for {0}"
 msgstr "dê um número para {0}"
 
-#: harwood/tasks/ccdred.py:2319
+#: harwood/tasks/ccdred.py:2322
 msgid "Edit CCD image headers through the instrument's translation."
 msgstr "Edita cabeçalhos de imagens CCD pela tradução do instrumento."
 
-#: harwood/tasks/ccdred.py:2325
+#: harwood/tasks/ccdred.py:2328
 msgid "ccdred's name, not the keyword: the translation says which keyword and, for an image type, how this instrument writes it."
 msgstr "O nome do ccdred, não a palavra-chave: a tradução diz qual palavra-chave e, para um tipo de imagem, como este instrumento o escreve."
 
-#: harwood/tasks/ccdred.py:2356
+#: harwood/tasks/ccdred.py:2359
 msgid "An image of the bad pixels from a bad pixel file."
 msgstr "Uma imagem dos pixels ruins a partir de um arquivo de pixels ruins."
 
-#: harwood/tasks/ccdred.py:2360
+#: harwood/tasks/ccdred.py:2363
 msgid "To see the bad pixels against the data, blink one against the other, or to carry them through arithmetic."
 msgstr "Para ver os pixels ruins contra os dados, piscar um contra o outro, ou levá-los pela aritmética."
 
-#: harwood/tasks/ccdred.py:2375
+#: harwood/tasks/ccdred.py:2378
 msgid "check the bad pixel file's name"
 msgstr "confira o nome do arquivo de pixels ruins"
 
-#: harwood/tasks/ccdred.py:2458
+#: harwood/tasks/ccdred.py:2461
 msgid "A bad pixel mask from a flat field or a ratio of flats."
 msgstr "Uma máscara de pixels ruins a partir de um flat ou de uma razão de flats."
 
-#: harwood/tasks/ccdred.py:2462
+#: harwood/tasks/ccdred.py:2465
 msgid "A ratio of two flats at different levels leaves only what does not flat field, and what stands out from it is really bad."
 msgstr "Uma razão de dois flats em níveis diferentes deixa só o que não se corrige com flat, e o que se destaca disso é ruim de verdade."
 
-#: harwood/tasks/ccdred.py:2466
+#: harwood/tasks/ccdred.py:2469
 msgid "A mask, to give to fixpix or ccdproc."
 msgstr "Uma máscara, para dar ao fixpix ou ao ccdproc."
 
-#: harwood/tasks/ccdred.py:2476
+#: harwood/tasks/ccdred.py:2479
+#: harwood/tasks/immatch.py:913
 #, python-brace-format
 msgid "{0} is not two-dimensional"
 msgstr "{0} não é bidimensional"
 
-#: harwood/tasks/ccdred.py:2476
+#: harwood/tasks/ccdred.py:2479
 msgid "give a frame, or a section of one"
 msgstr "dê um quadro, ou uma seção de um"
 
-#: harwood/tasks/ccdred.py:2479
+#: harwood/tasks/ccdred.py:2482
 #, python-brace-format
 msgid "{0} is smaller than the box for the sigma, {1}x{2}"
 msgstr "{0} é menor que a caixa do sigma, {1}x{2}"
 
-#: harwood/tasks/ccdred.py:2479
+#: harwood/tasks/ccdred.py:2482
 msgid "use a larger frame, or a smaller --ncsig and --nlsig"
 msgstr "use um quadro maior, ou --ncsig e --nlsig menores"
 
-#: harwood/tasks/ccdred.py:2512
+#: harwood/tasks/ccdred.py:2515
 msgid "Review and edit instrument translation files."
 msgstr "Revisar e editar arquivos de tradução do instrumento."
 
-#: harwood/tasks/ccdred.py:2517
+#: harwood/tasks/ccdred.py:2520
 msgid "A wrong keyword here is a frame processed as what it is not."
 msgstr "Uma palavra-chave errada aqui é um quadro processado como o que ele não é."
 
@@ -4137,64 +4138,64 @@ msgstr "{0} imagem(ns) foram corrigidas no lugar. As marcas no cabeçalho fazem 
 msgid "give --output next time so the raw frames survive. To get them back now you would have to copy them from the archive again."
 msgstr "dê --output da próxima vez para os quadros crus sobreviverem. Para recuperá-los agora seria preciso copiá-los do arquivo de novo."
 
-#: harwood/tasks/ccdred.py:662
+#: harwood/tasks/ccdred.py:665
 #, python-brace-format
 msgid "Can't delete or make backup of original image {0}: {1} is not a directory"
 msgstr "Can't delete or make backup of original image {0}: {1} não é um diretório"
 
-#: harwood/tasks/ccdred.py:662
+#: harwood/tasks/ccdred.py:665
 msgid "make the directory the backup prefix names, or give a prefix such as B for Bobj001.fits"
 msgstr "crie o diretório que o prefixo do backup nomeia, ou dê um prefixo como B para Bobj001.fits"
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "Bad columns and hot pixels carry no information, and a bad column running through a star ruins its photometry silently. Each bad region is replaced by interpolating across its narrowest side, as IRAF does -- a bad column along the rows, a bad row along the columns -- which makes the image look right without making the data real, so the mask travels with the frame."
 msgstr "Colunas ruins e pixels quentes não carregam informação, e uma coluna ruim passando por uma estrela estraga a fotometria dela em silêncio. Cada região ruim é substituída interpolando pelo lado mais estreito, como o IRAF faz -- uma coluna ruim ao longo das linhas, uma linha ruim ao longo das colunas --, o que deixa a imagem com cara certa sem tornar os dados reais, então a máscara viaja com o quadro."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "The overscan is a strip of pixels the detector reads out without exposing them, so it carries the electronic offset the amplifier adds to every pixel and nothing else. That offset drifts during a readout, so it is fitted as a function of row rather than averaged to one number, and the fit is subtracted from the whole frame."
 msgstr "O overscan é uma faixa de pixels que o detector lê sem expor, então carrega o deslocamento eletrônico que o amplificador soma a todo pixel e nada mais. Esse deslocamento deriva durante a leitura, então ele é ajustado como função da linha em vez de reduzido a um número, e o ajuste é subtraído do quadro inteiro."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "The edges of a CCD are not illuminated: the overscan strip, and usually a row or two at each border that the shutter or the mask clips. Keeping them means every later statistic is computed over pixels that never saw sky."
 msgstr "As bordas de um CCD não são iluminadas: a faixa de overscan, e em geral uma ou duas linhas em cada borda que o obturador ou a máscara corta. Mantê-las faz toda estatística posterior ser calculada sobre pixels que nunca viram céu."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "Even with the overscan removed, the bias has structure that varies from pixel to pixel and not from row to row -- fixed pattern in the amplifier and the clocking. A bias frame is a zero-second exposure, so it holds that pattern and nothing else; subtracting it removes what the overscan fit could not see."
 msgstr "Mesmo sem o overscan, o bias tem estrutura que varia de pixel a pixel e não de linha a linha -- padrão fixo do amplificador e do clock. Um quadro de bias é uma exposição de zero segundos, então guarda esse padrão e nada mais; subtraí-lo tira o que o ajuste do overscan não conseguia ver."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "Thermal electrons accumulate in each pixel whether or not light falls on it, at a rate that depends on the temperature and varies across the chip. The dark frame measures that rate, and is scaled to this exposure's time before subtraction -- twice the exposure, twice the dark."
 msgstr "Elétrons térmicos se acumulam em cada pixel caia luz nele ou não, num ritmo que depende da temperatura e varia pelo chip. O quadro de dark mede esse ritmo, e é escalado ao tempo desta exposição antes de subtrair -- o dobro da exposição, o dobro do dark."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "Above its full well a pixel stops counting, and its value is a floor, not a measurement. It is flagged in the DQ while the frame is raw -- after the bias and the flat are off, the level it hit is no longer the number the detector reported."
 msgstr "Acima do poço cheio um pixel para de contar, e o valor dele é um piso, não uma medida. Ele é marcado no DQ enquanto o quadro está cru -- depois de tirados o bias e o flat, o nível que ele atingiu não é mais o número que o detector informou."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "With the overscan and the bias subtracted, what is left in a pixel counts the electrons it collected -- star, sky and dark current. Their number fluctuates as Poisson says, and the amplifier adds its read noise, so the variance is data/gain + (readnoise/gain)^2, in ADU^2. From here on it travels with the data: the dark and the flat add their own."
 msgstr "Com o overscan e o bias subtraídos, o que resta num pixel conta os elétrons que ele coletou -- estrela, céu e corrente de escuro. O número deles flutua como Poisson diz, e o amplificador soma o ruído de leitura, então a variância é data/gain + (readnoise/gain)^2, em ADU^2. Daqui em diante ela viaja com os dados: o dark e o flat somam as suas."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "A flat is about to be divided into every frame of the night, so a pixel near zero in it -- a dead column, a vignetted corner -- would turn into an enormous value in each of them. IRAF raises anything below minreplace to it when it processes a flat, and so does harwood."
 msgstr "Um flat vai ser dividido em cada quadro da noite, então um pixel perto de zero nele -- uma coluna morta, um canto com vinhetagem -- viraria um valor enorme em cada um deles. O IRAF sobe tudo o que está abaixo de minreplace até ele quando processa um flat, e o harwood também."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "Pixels do not respond equally: quantum efficiency varies across the chip, dust on the window shadows it, and the optics vignette the corners. A flat field is a uniformly lit exposure, so it measures the response of every pixel relative to the rest. Dividing by it, normalised to one, turns counts into a quantity proportional to the light that arrived."
 msgstr "Os pixels não respondem por igual: a eficiência quântica varia pelo chip, poeira na janela faz sombra, e a óptica vinheta os cantos. Um flat é uma exposição iluminada por igual, então mede a resposta de cada pixel em relação ao resto. Dividir por ele, normalizado a um, transforma contagens numa grandeza proporcional à luz que chegou."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "A dome flat is lit differently from the sky, by a pattern that is smooth across the chip. An illumination image holds that pattern, usually from dark-sky flats, and dividing by it, normalised by its mean, flattens the sky."
 msgstr "Um flat de cúpula é iluminado de modo diferente do céu, por um padrão suave pelo chip. Uma imagem de iluminação guarda esse padrão, em geral de flats de céu escuro, e dividir por ela, normalizada pela média, aplaina o céu."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "In the red, night-sky lines interfere in the thin chip and print a pattern that adds to the sky and does not divide. A fringe image holds it for some exposure, and it is subtracted scaled by the exposure times."
 msgstr "No vermelho, linhas do céu noturno interferem no chip fino e imprimem um padrão que se soma ao céu e não divide. Uma imagem de franjas o guarda para alguma exposição, e ele é subtraído escalado pelos tempos de exposição."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "A zero's structure can run only along the readout, the same for every line. Averaging across that axis leaves the structure and removes the noise of all those pixels."
 msgstr "A estrutura de um zero só pode correr ao longo da leitura, a mesma em cada linha. Fazer a média nesse eixo deixa a estrutura e tira o ruído de todos aqueles pixels."
 
-#: harwood/tasks/ccdred.py:673
+#: harwood/tasks/ccdred.py:676
 msgid "A scanned detector moves the charge while it exposes, so each pixel of the image was seen by several real pixels, and the calibrations have to be made the same way: a moving average over the scan, or a single line for a scan as long as the exposure."
 msgstr "Um detector em varredura move a carga enquanto expõe, então cada pixel da imagem foi visto por vários pixels reais, e as calibrações têm de ser feitas do mesmo jeito: uma média móvel sobre a varredura, ou uma só linha para uma varredura tão longa quanto a exposição."
 
@@ -4385,6 +4386,308 @@ msgstr "nenhum {0} no cabeçalho e nenhum dado, então foi usado {1}. O modelo d
 #, python-brace-format
 msgid "give --{0}, from the detector's sheet."
 msgstr "dê --{0}, da ficha do detector."
+
+#: harwood/tasks/daophot.py:1057
+msgid "Run the daophot package on IRAF's test image."
+msgstr "Roda o pacote daophot na imagem de teste do IRAF."
+
+#: harwood/tasks/daophot.py:1076
+#, python-brace-format
+msgid "the image {0} already exists"
+msgstr "a imagem {0} já existe"
+
+#: harwood/tasks/daophot.py:1076
+msgid "give another --imname, or delete it"
+msgstr "dê outro --imname, ou apague-a"
+
+#: harwood/tasks/daophot.py:1079
+#, python-brace-format
+msgid "the log file {0} already exists"
+msgstr "o arquivo de log {0} já existe"
+
+#: harwood/tasks/daophot.py:1079
+msgid "give another log name"
+msgstr "dê outro nome de log"
+
+#: harwood/tasks/daophot.py:1166
+#, python-brace-format
+msgid "no plot file written ({0})"
+msgstr "nenhum arquivo de gráficos escrito ({0})"
+
+#: harwood/tasks/daophot.py:1166
+msgid "look at the PSF with seepsf, or at the stars in the window"
+msgstr "veja a PSF com o seepsf, ou as estrelas na janela"
+
+#: harwood/tasks/daophot.py:1386
+msgid "Save and restore an image's photometry parameters."
+msgstr "Guarda e restaura os parâmetros de fotometria de uma imagem."
+
+#: harwood/tasks/daophot.py:1390
+msgid "One set of parameters per image, kept beside it: the FWHM, the sky, the noise and the PSF radii of one frame are not those of the next, and a reduction picked up later starts where it stopped. The file is IRAF's: written by either, read by both."
+msgstr "Um conjunto de parâmetros por imagem, guardado ao lado dela: a FWHM, o céu, o ruído e os raios da PSF de um quadro não são os do próximo, e uma redução retomada depois recomeça de onde parou. O arquivo é o do IRAF: escrito por qualquer um, lido pelos dois."
+
+#: harwood/tasks/daophot.py:1445
+#: harwood/tasks/daophot.py:1555
+#, python-brace-format
+msgid "not kept, no harwood task has them: {0}"
+msgstr "não guardados, nenhuma tarefa do harwood os tem: {0}"
+
+#: harwood/tasks/daophot.py:1445
+#: harwood/tasks/daophot.py:1555
+msgid "harwood's phot weights the aperture uniformly (weighting = constant); the magnitudes will differ from IRAF's with cone or gauss"
+msgstr "o phot do harwood pesa a abertura por igual (weighting = constant); as magnitudes vão diferir das do IRAF com cone ou gauss"
+
+#: harwood/tasks/daophot.py:1484
+msgid "Measure star profiles and set the photometry parameters."
+msgstr "Mede perfis de estrelas e ajusta os parâmetros de fotometria."
+
+#: harwood/tasks/daophot.py:1524
+#, python-brace-format
+msgid "the cursor at {0}, {1} is off the image ({2} x {3}); IRAF stops here with 'Pixel subscript out of bounds'"
+msgstr "o cursor em {0}, {1} está fora da imagem ({2} x {3}); o IRAF para aqui com 'Pixel subscript out of bounds'"
+
+#: harwood/tasks/daophot.py:1524
+msgid "check the cursor file's coordinates"
+msgstr "confira as coordenadas do arquivo de cursor"
+
+#: harwood/tasks/daophot.py:174
+#, python-brace-format
+msgid "{0} is not a two-dimensional image"
+msgstr "{0} não é uma imagem bidimensional"
+
+#: harwood/tasks/daophot.py:174
+msgid "give one image, or a section of one: image[*,*,1]"
+msgstr "dê uma imagem, ou uma seção de uma: imagem[*,*,1]"
+
+#: harwood/tasks/daophot.py:213
+msgid "Select candidate PSF stars from a photometry list."
+msgstr "Escolhe estrelas candidatas à PSF de uma lista de fotometria."
+
+#: harwood/tasks/daophot.py:238
+msgid "no star was fit to be a PSF star"
+msgstr "nenhuma estrela serviu para a PSF"
+
+#: harwood/tasks/daophot.py:238
+msgid "look at the reasons above; lower --psfrad or --fitrad, or check datamin and datamax against the image"
+msgstr "veja os motivos acima; diminua --psfrad ou --fitrad, ou confira datamin e datamax contra a imagem"
+
+#: harwood/tasks/daophot.py:25
+msgid "The photometry list gives each star's position, sky and magnitude: the PSF starts from phot's aperture measurement, and the sky is not fitted again."
+msgstr "A lista de fotometria dá a posição, o céu e a magnitude de cada estrela: a PSF parte da medida de abertura do phot, e o céu não é ajustado de novo."
+
+#: harwood/tasks/daophot.py:25
+msgid "The brightest stars first, each kept only if no star brighter than it lies within psfrad + fitrad + 2 pixels, none of its pixels within fitrad is below datamin (or above datamax, unless saturated stars are allowed), and it is not too near the edge. A neighbour inside the PSF radius would be averaged into the PSF as if it were wing."
+msgstr "As estrelas mais brilhantes primeiro, cada uma mantida só se nenhuma mais brilhante estiver a menos de psfrad + fitrad + 2 pixels, nenhum pixel seu dentro de fitrad estiver abaixo de datamin (ou acima de datamax, a menos que estrelas saturadas sejam permitidas) e ela não estiver perto demais da borda. Uma vizinha dentro do raio da PSF entraria na média da PSF como se fosse asa."
+
+#: harwood/tasks/daophot.py:25
+msgid "Each star named in the PSF star list (by id, or the nearest within matchrad of its position) is checked as pstselect checks it: a star with a low bad pixel within fitrad cannot be a PSF star."
+msgstr "Cada estrela da lista de estrelas da PSF (pelo id, ou a mais próxima dentro de matchrad da posição) é conferida como o pstselect confere: uma estrela com um pixel ruim baixo dentro de fitrad não pode ser estrela da PSF."
+
+#: harwood/tasks/daophot.py:25
+msgid "An analytic function -- gauss, lorentz, moffat15, moffat25, penny1, penny2 -- fitted to all the PSF stars at once within fitrad: each star's position and height, and the function's widths, then its other parameters freed one by one as the scatter settles. With a list or auto, each is tried and the smallest scatter kept."
+msgstr "Uma função analítica -- gauss, lorentz, moffat15, moffat25, penny1, penny2 -- ajustada a todas as estrelas da PSF de uma vez dentro de fitrad: a posição e a altura de cada estrela e as larguras da função, depois os outros parâmetros soltos um a um conforme a dispersão assenta. Com uma lista ou auto, cada uma é tentada e fica a de menor dispersão."
+
+#: harwood/tasks/daophot.py:25
+msgid "What the function leaves is averaged, star by star, onto a grid twice as fine as the pixels and out to psfrad: one table for a PSF constant over the frame (varorder 0), three for one varying linearly (1), six quadratically (2). nclean passes down-weight the pixels a star's neighbours spoil."
+msgstr "O que a função deixa é tirado em média, estrela a estrela, numa grade duas vezes mais fina que os pixels e até psfrad: uma tabela para uma PSF constante no quadro (varorder 0), três para uma que varia linearmente (1), seis quadraticamente (2). As passadas de nclean dão menos peso aos pixels que as vizinhas de uma estrela estragam."
+
+#: harwood/tasks/daophot.py:25
+msgid "The .psg file lists each PSF star with the stars near enough to affect its fit, group by group, for nstar to fit them together and substar to take the neighbours out: the way to a cleaner PSF."
+msgstr "O arquivo .psg lista cada estrela da PSF com as estrelas perto o bastante para afetar seu ajuste, grupo a grupo, para o nstar ajustá-las juntas e o substar tirar as vizinhas: o caminho para uma PSF mais limpa."
+
+#: harwood/tasks/daophot.py:25
+msgid "With saturated = yes, the saturated PSF stars are fitted with the PSF made without them -- by their wings, the saturated pixels left out -- and the tables made again with them at half weight."
+msgstr "Com saturated = yes, as estrelas saturadas da PSF são ajustadas com a PSF feita sem elas -- pelas asas, deixando de fora os pixels saturados -- e as tabelas feitas de novo com elas a meio peso."
+
+#: harwood/tasks/daophot.py:25
+msgid "Each star alone fitted with the PSF within fitrad: its brightness and, with recenter, its position, and with fitsky its sky; the pixels weighted by their expected noise (photons, read noise, flaterr and proferr) and, once the fit settles, down-weighted the more they stray (clipexp, cliprange). Neighbours are not fitted: for a crowded field, nstar or allstar."
+msgstr "Cada estrela sozinha ajustada com a PSF dentro de fitrad: o brilho e, com recenter, a posição, e com fitsky o céu; os pixels pesados pelo ruído esperado (fótons, ruído de leitura, flaterr e proferr) e, quando o ajuste assenta, com menos peso quanto mais se desviam (clipexp, cliprange). As vizinhas não são ajustadas: para um campo cheio, nstar ou allstar."
+
+#: harwood/tasks/daophot.py:25
+msgid "The PSF evaluated on an image: the analytic function integrated over each pixel plus the tables interpolated, at the star's place on the frame for a variable PSF, scaled to the magnitude asked for."
+msgstr "A PSF calculada numa imagem: a função analítica integrada em cada pixel mais as tabelas interpoladas, no lugar da estrela no quadro para uma PSF variável, escalada para a magnitude pedida."
+
+#: harwood/tasks/daophot.py:25
+msgid "The PSF is an image whose header carries the function and whose planes are the tables, written with the figures IRAF writes, so that IRAF's tasks read it and harwood's read what IRAF's would."
+msgstr "A PSF é uma imagem cujo cabeçalho leva a função e cujos planos são as tabelas, escrita com os algarismos que o IRAF escreve, para que as tarefas do IRAF a leiam e as do harwood leiam o que as do IRAF leriam."
+
+#: harwood/tasks/daophot.py:25
+msgid "Stars are tied into one group when the light of one, at the other's fitting radius, exceeds critsnratio times the noise there: the stars of a group must be fitted together, and those of different groups can be fitted apart. A star with no magnitude is given one from its peak, as IRAF does."
+msgstr "Estrelas entram num mesmo grupo quando a luz de uma, no raio de ajuste da outra, passa de critsnratio vezes o ruído ali: as estrelas de um grupo têm de ser ajustadas juntas, e as de grupos diferentes podem ser ajustadas separadas. Uma estrela sem magnitude ganha uma a partir do pico, como no IRAF."
+
+#: harwood/tasks/daophot.py:25
+msgid "Only the groups with between min_group and max_group stars are kept, renumbered in order: to send the big groups to another pass (or to allstar), and the small ones to nstar."
+msgstr "Ficam só os grupos com entre min_group e max_group estrelas, renumerados em ordem: para mandar os grupos grandes a outra passada (ou ao allstar), e os pequenos ao nstar."
+
+#: harwood/tasks/daophot.py:25
+msgid "The lists are concatenated as they are, the first file's header kept: to fit, in one pass, stars found in several."
+msgstr "As listas são emendadas como estão, mantido o cabeçalho do primeiro arquivo: para ajustar, numa passada só, estrelas achadas em várias."
+
+#: harwood/tasks/daophot.py:25
+msgid "Each group fitted at once: every star's brightness and, with recenter, its position, the pixels weighted by their noise and, after the third iteration, by how far they stray. Stars that fade below the noise or merge with a neighbour are dropped, and the group fitted again without them."
+msgstr "Cada grupo ajustado de uma vez: o brilho de cada estrela e, com recenter, a posição, os pixels pesados pelo ruído e, depois da terceira iteração, pelo quanto se desviam. Estrelas que somem abaixo do ruído ou se fundem com uma vizinha saem, e o grupo é ajustado de novo sem elas."
+
+#: harwood/tasks/daophot.py:25
+msgid "All the stars fitted together, regrouped at every iteration: a star whose fit has settled is subtracted from the image and leaves, so the groups shrink as the fit goes. The sky can be measured again (fitsky) on the image with the stars removed. What is left is the subtracted image."
+msgstr "Todas as estrelas ajustadas juntas, reagrupadas a cada iteração: uma estrela cujo ajuste assentou é subtraída da imagem e sai, e os grupos encolhem conforme o ajuste anda. O céu pode ser medido de novo (fitsky) na imagem sem as estrelas. O que sobra é a imagem subtraída."
+
+#: harwood/tasks/daophot.py:25
+msgid "The PSF, scaled to each star's magnitude and placed at its position, is subtracted out to psfrad: what is left shows how good the PSF and the fits were, and the neighbours of PSF stars can be removed before the PSF is made again."
+msgstr "A PSF, escalada para a magnitude de cada estrela e posta na sua posição, é subtraída até psfrad: o que sobra mostra quão boas foram a PSF e os ajustes, e as vizinhas das estrelas da PSF podem ser tiradas antes de refazer a PSF."
+
+#: harwood/tasks/daophot.py:25
+msgid "The PSF is added at each position, scaled to its magnitude, with Poisson noise from the gain: artificial stars, found and measured again, tell how complete the photometry is and how biased."
+msgstr "A PSF é somada em cada posição, escalada para a sua magnitude, com ruído de Poisson a partir do ganho: estrelas artificiais, achadas e medidas de novo, dizem quão completa e quão enviesada é a fotometria."
+
+#: harwood/tasks/daophot.py:25
+msgid "IRAF's daotest, on the same frame (daophot$test/fits3.fits) with the same parameters: daofind, phot, pstselect, psf (star 10 by the cursor file IRAF uses), peak, group, grpselect, nstar, allstar, substar and addstar one after the other, each file put in the log. The numbers can be held line by line to the log IRAF's daotest writes."
+msgstr "O daotest do IRAF, no mesmo quadro (daophot$test/fits3.fits) com os mesmos parâmetros: daofind, phot, pstselect, psf (a estrela 10 pelo arquivo de cursor que o IRAF usa), peak, group, grpselect, nstar, allstar, substar e addstar um depois do outro, cada arquivo posto no log. Os números podem ser comparados linha a linha com o log que o daotest do IRAF escreve."
+
+#: harwood/tasks/daophot.py:25
+msgid "At each star the cursor names: the marginal centroid in a box of cbox, the radial profile out to annulus + dannulus + 1, the sky as the median of the annulus clipped once at 3 sigma, the FWHM where the binned profile falls to half its peak, and the counts within the largest aperture. A few bright, isolated stars give fwhmpsf; the sky sigma gives datapars' sigma; the profile shows where the sky starts."
+msgstr "Em cada estrela que o cursor aponta: o centroide marginal numa caixa de cbox, o perfil radial até annulus + dannulus + 1, o céu como a mediana do anel cortada uma vez a 3 sigma, a FWHM onde o perfil em faixas cai à metade do pico, e as contagens dentro da maior abertura. Umas poucas estrelas brilhantes e isoladas dão o fwhmpsf; o sigma do céu dá o sigma do datapars; o perfil mostra onde o céu começa."
+
+#: harwood/tasks/daophot.py:277
+msgid "Build the point spread function from stars of the image."
+msgstr "Constrói a função de espalhamento pontual a partir de estrelas da imagem."
+
+#: harwood/tasks/daophot.py:300
+msgid "no PSF stars named"
+msgstr "nenhuma estrela da PSF indicada"
+
+#: harwood/tasks/daophot.py:300
+msgid "run pstselect for a .pst file and give it, or name the stars in a cursor file (--icommands, ':a 65' for star 65)"
+msgstr "rode o pstselect para ter um arquivo .pst e dê-o, ou indique as estrelas num arquivo de cursor (--icommands, ':a 65' para a estrela 65)"
+
+#: harwood/tasks/daophot.py:304
+#: harwood/tasks/daophot.py:1495
+#, python-brace-format
+msgid "no cursor file {0}"
+msgstr "não há arquivo de cursor {0}"
+
+#: harwood/tasks/daophot.py:332
+#, python-brace-format
+msgid "no PSF was made: {0}"
+msgstr "nenhuma PSF foi feita: {0}"
+
+#: harwood/tasks/daophot.py:379
+msgid "Evaluate a daophot PSF on an image."
+msgstr "Calcula uma PSF do daophot numa imagem."
+
+#: harwood/tasks/daophot.py:430
+msgid "Fit the PSF to single stars."
+msgstr "Ajusta a PSF a estrelas isoladas."
+
+#: harwood/tasks/daophot.py:507
+#: harwood/tasks/daophot.py:391
+#: harwood/tasks/daophot.py:447
+#, python-brace-format
+msgid "no PSF image {0}"
+msgstr "não há imagem de PSF {0}"
+
+#: harwood/tasks/daophot.py:507
+#: harwood/tasks/daophot.py:391
+#: harwood/tasks/daophot.py:447
+msgid "give the image psf wrote"
+msgstr "dê a imagem que o psf escreveu"
+
+#: harwood/tasks/daophot.py:513
+#: harwood/tasks/daophot.py:329
+#: harwood/tasks/daophot.py:473
+msgid "name the keyword the headers use, or give the value (xairmass, ifilter, otime)."
+msgstr "dê o nome da palavra-chave que os cabeçalhos usam, ou dê o valor (xairmass, ifilter, otime)."
+
+#: harwood/tasks/daophot.py:536
+msgid "Group stars whose light overlaps, for nstar."
+msgstr "Agrupa estrelas cuja luz se sobrepõe, para o nstar."
+
+#: harwood/tasks/daophot.py:574
+#, python-brace-format
+msgid "{0} group(s) larger than maxgroup {1}: nstar will not fit them"
+msgstr "{0} grupo(s) maior(es) que maxgroup {1}: o nstar não vai ajustá-los"
+
+#: harwood/tasks/daophot.py:574
+msgid "raise --critsnratio, split them off with grpselect for allstar, or use allstar, which regroups as it goes"
+msgstr "aumente --critsnratio, separe-os com o grpselect para o allstar, ou use o allstar, que reagrupa conforme anda"
+
+#: harwood/tasks/daophot.py:607
+msgid "Select groups of a group file by their number of stars."
+msgstr "Escolhe grupos de um arquivo de grupos pelo número de estrelas."
+
+#: harwood/tasks/daophot.py:619
+#: harwood/tasks/daophot.py:708
+#, python-brace-format
+msgid "no group file {0}"
+msgstr "não há arquivo de grupos {0}"
+
+#: harwood/tasks/daophot.py:619
+msgid "give group's .grp"
+msgstr "dê o .grp do group"
+
+#: harwood/tasks/daophot.py:642
+msgid "Merge photometry lists into one."
+msgstr "Junta listas de fotometria numa só."
+
+#: harwood/tasks/daophot.py:655
+#, python-brace-format
+msgid "no such list: {0}"
+msgstr "não há essa lista: {0}"
+
+#: harwood/tasks/daophot.py:655
+#: harwood/tasks/longslit.py:143
+msgid "check the names"
+msgstr "confira os nomes"
+
+#: harwood/tasks/daophot.py:691
+msgid "Fit the PSF to groups of stars."
+msgstr "Ajusta a PSF a grupos de estrelas."
+
+#: harwood/tasks/daophot.py:708
+msgid "run group for one"
+msgstr "rode o group para ter um"
+
+#: harwood/tasks/daophot.py:772
+msgid "Fit the PSF to all the stars of an image at once."
+msgstr "Ajusta a PSF a todas as estrelas de uma imagem de uma vez."
+
+#: harwood/tasks/daophot.py:832
+#, python-brace-format
+msgid "{0} stars in the list, more than maxnstar {1}"
+msgstr "{0} estrelas na lista, mais que maxnstar {1}"
+
+#: harwood/tasks/daophot.py:832
+msgid "raise --maxnstar: IRAF reads only the first maxnstar"
+msgstr "aumente --maxnstar: o IRAF lê só as primeiras maxnstar"
+
+#: harwood/tasks/daophot.py:865
+msgid "Subtract the fitted stars from an image."
+msgstr "Subtrai as estrelas ajustadas de uma imagem."
+
+#: harwood/tasks/daophot.py:887
+#, python-brace-format
+msgid "no exclude file {0}"
+msgstr "não há arquivo de exclusão {0}"
+
+#: harwood/tasks/daophot.py:887
+msgid "give a .pst, or leave it out"
+msgstr "dê um .pst, ou deixe de fora"
+
+#: harwood/tasks/daophot.py:934
+msgid "Add artificial stars to an image with the PSF."
+msgstr "Soma estrelas artificiais a uma imagem com a PSF."
+
+#: harwood/tasks/daophot.py:952
+#, python-brace-format
+msgid "no star list {0}"
+msgstr "não há lista de estrelas {0}"
+
+#: harwood/tasks/daophot.py:959
+msgid "random stars need a magnitude range"
+msgstr "estrelas aleatórias precisam de uma faixa de magnitudes"
+
+#: harwood/tasks/daophot.py:959
+msgid "give --minmag and --maxmag, or a photfile"
+msgstr "dê --minmag e --maxmag, ou um photfile"
 
 #: harwood/tasks/fluxcal.py:146
 msgid "Measure a flux standard in bands, against its known flux."
@@ -4846,15 +5149,15 @@ msgid "Error median filtering image: {0}: {1}"
 msgstr "Error median filtering image: {0}: {1}"
 
 #: harwood/tasks/imfilter.py:193
-#: harwood/tasks/imutil.py:899
-#: harwood/tasks/imutil.py:1718
+#: harwood/tasks/imutil.py:905
+#: harwood/tasks/imutil.py:1726
 #, python-brace-format
 msgid "'{0}' matches no image"
 msgstr "'{0}' não casa com nenhuma imagem"
 
 #: harwood/tasks/imfilter.py:193
-#: harwood/tasks/imutil.py:899
-#: harwood/tasks/imutil.py:2151
+#: harwood/tasks/imutil.py:905
+#: harwood/tasks/imutil.py:2159
 msgid "check the name, or run `harwood sections` on the template"
 msgstr "confira o nome, ou rode `harwood sections` no modelo"
 
@@ -4993,27 +5296,417 @@ msgstr "Input and output image lists do not match"
 msgid "{0} inputs and {1} outputs: give one each"
 msgstr "{0} entradas e {1} saídas: dê uma de cada"
 
-#: harwood/tasks/immatch.py:131
+#: harwood/tasks/immatch.py:1012
+msgid "Transform coordinate lists with geomap's transformation."
+msgstr "Transformar listas de coordenadas com a transformação do geomap."
+
+#: harwood/tasks/immatch.py:1027
+msgid "The input file list is empty"
+msgstr "The input file list is empty"
+
+#: harwood/tasks/immatch.py:1027
+msgid "name a coordinate file"
+msgstr "indique um arquivo de coordenadas"
+
+#: harwood/tasks/immatch.py:1029
+msgid "Input and output file lists are not the same length"
+msgstr "Input and output file lists are not the same length"
+
+#: harwood/tasks/immatch.py:1029
+msgid "give one output for all, or one per input"
+msgstr "dê uma saída para todas, ou uma por entrada"
+
+#: harwood/tasks/immatch.py:1032
+msgid "Input file and record lists are not the same length."
+msgstr "Input file and record lists are not the same length."
+
+#: harwood/tasks/immatch.py:1032
+msgid "give one record for all the files, or one per file"
+msgstr "dê um registro para todos os arquivos, ou um por arquivo"
+
+#: harwood/tasks/immatch.py:1051
+msgid "check the database and the record name"
+msgstr "confira o banco de dados e o nome do registro"
+
+#: harwood/tasks/immatch.py:1057
+#, python-brace-format
+msgid "no coordinate file {0}"
+msgstr "não há o arquivo de coordenadas {0}"
+
+#: harwood/tasks/immatch.py:1080
+msgid "check that line of the file"
+msgstr "confira essa linha do arquivo"
+
+#: harwood/tasks/immatch.py:1111
+msgid "Register images with geomap's transformation, as fitted."
+msgstr "Registrar imagens com a transformação do geomap, tal como foi ajustada."
+
+#: harwood/tasks/immatch.py:1154
+msgid "Copy the world coordinate system of a reference image."
+msgstr "Copiar o sistema de coordenadas do mundo de uma imagem de referência."
+
+#: harwood/tasks/immatch.py:1168
+#: harwood/tasks/immatch.py:1334
+#: harwood/tasks/immatch.py:1580
+msgid "The reference image list is empty."
+msgstr "The reference image list is empty."
+
+#: harwood/tasks/immatch.py:1168
+#: harwood/tasks/immatch.py:1334
+#: harwood/tasks/immatch.py:1580
+msgid "name a reference image"
+msgstr "indique uma imagem de referência"
+
+#: harwood/tasks/immatch.py:1170
+#: harwood/tasks/immatch.py:1336
+#: harwood/tasks/immatch.py:1582
+msgid "The number of reference and input images is not the same."
+msgstr "The number of reference and input images is not the same."
+
+#: harwood/tasks/immatch.py:1170
+msgid "give one reference for all, or one per image"
+msgstr "dê uma referência para todas, ou uma por imagem"
+
+#: harwood/tasks/immatch.py:1183
+msgid "check its WCS cards"
+msgstr "confira os cartões de WCS dela"
+
+#: harwood/tasks/immatch.py:1312
+msgid "Match pixel coordinates through the images' world coordinates."
+msgstr "Casar coordenadas de pixel pelas coordenadas do mundo das imagens."
+
+#: harwood/tasks/immatch.py:1336
+#: harwood/tasks/immatch.py:1582
+msgid "give one reference for all, or one per input"
+msgstr "dê uma referência para todas, ou uma por entrada"
+
+#: harwood/tasks/immatch.py:1341
+#: harwood/tasks/immatch.py:1586
+msgid "The number of output coords files and input images is not the same."
+msgstr "The number of output coords files and input images is not the same."
+
+#: harwood/tasks/immatch.py:1341
+msgid "give one output file per input, or none for the standard output"
+msgstr "dê um arquivo de saída por entrada, ou nenhum para a saída padrão"
+
+#: harwood/tasks/immatch.py:1345
+#: harwood/tasks/immatch.py:1589
+msgid "The number of reference coords files and images are not the same"
+msgstr "The number of reference coords files and images are not the same"
+
+#: harwood/tasks/immatch.py:1345
+#: harwood/tasks/immatch.py:1589
+msgid "give one coordinate file per reference image"
+msgstr "dê um arquivo de coordenadas por imagem de referência"
+
+#: harwood/tasks/immatch.py:1387
+#: harwood/tasks/immatch.py:1635
+#: harwood/tasks/immatch.py:1364
+msgid "use a 1D or 2D image"
+msgstr "use uma imagem 1D ou 2D"
+
+#: harwood/tasks/immatch.py:1389
+#: harwood/tasks/immatch.py:1637
+msgid "The input image must have same dimensionality as reference image"
+msgstr "The input image must have same dimensionality as reference image"
+
+#: harwood/tasks/immatch.py:1389
+#: harwood/tasks/immatch.py:1637
+msgid "match a 1D image with a 1D reference"
+msgstr "case uma imagem 1D com uma referência 1D"
+
+#: harwood/tasks/immatch.py:1557
+msgid "Match pixel coordinates through the images' celestial coordinates."
+msgstr "Casar coordenadas de pixel pelas coordenadas celestes das imagens."
+
+#: harwood/tasks/immatch.py:1586
+msgid "give one output file per input, or one for all"
+msgstr "dê um arquivo de saída por entrada, ou um para todas"
+
+#: harwood/tasks/immatch.py:184
 msgid "Match two coordinate lists, by tolerance or by triangles."
 msgstr "Casar duas listas de coordenadas, por tolerância ou por triângulos."
 
-#: harwood/tasks/immatch.py:185
+#: harwood/tasks/immatch.py:1846
+msgid "Fit geomap's transformation from the images' world coordinates."
+msgstr "Ajustar a transformação do geomap a partir das coordenadas do mundo das imagens."
+
+#: harwood/tasks/immatch.py:1920
+msgid "Register images by their world coordinates."
+msgstr "Registrar imagens pelas suas coordenadas do mundo."
+
+#: harwood/tasks/immatch.py:1954
+msgid "Fit geomap's transformation from the images' celestial coordinates."
+msgstr "Ajustar a transformação do geomap a partir das coordenadas celestes das imagens."
+
+#: harwood/tasks/immatch.py:1979
+msgid "Register images by their celestial coordinates."
+msgstr "Registrar imagens pelas suas coordenadas celestes."
+
+#: harwood/tasks/immatch.py:2074
+msgid "Register images by cross-correlating regions of them."
+msgstr "Registrar imagens pela correlação cruzada de regiões delas."
+
+#: harwood/tasks/immatch.py:2099
+msgid "give a reference image, or correlation=file"
+msgstr "dê uma imagem de referência, ou correlation=file"
+
+#: harwood/tasks/immatch.py:2102
+#: harwood/tasks/immatch.py:2383
+#: harwood/tasks/immatch.py:2633
+msgid "give one reference for all the inputs, or one per input"
+msgstr "dê uma referência para todas as entradas, ou uma por entrada"
+
+#: harwood/tasks/immatch.py:2105
+msgid "The number of reference point files and images is not the same."
+msgstr "The number of reference point files and images is not the same."
+
+#: harwood/tasks/immatch.py:2105
+msgid "give one coords file per reference image"
+msgstr "dê um arquivo de coordenadas por imagem de referência"
+
+#: harwood/tasks/immatch.py:2115
+msgid "The number of input and output images is not the same."
+msgstr "The number of input and output images is not the same."
+
+#: harwood/tasks/immatch.py:2118
+msgid "Input image and record lists are not the same length."
+msgstr "Input image and record lists are not the same length."
+
+#: harwood/tasks/immatch.py:2118
+#: harwood/tasks/immatch.py:2651
+msgid "give one record name per input image"
+msgstr "dê um nome de registro por imagem de entrada"
+
+#: harwood/tasks/immatch.py:2125
+msgid "correlation=file reads the shifts from an existing file"
+msgstr "correlation=file lê os deslocamentos de um arquivo que já existe"
+
+#: harwood/tasks/immatch.py:2130
+#: harwood/tasks/immatch.py:2664
+msgid "The shifts database file already exists"
+msgstr "The shifts database file already exists"
+
+#: harwood/tasks/immatch.py:2130
+#: harwood/tasks/immatch.py:2664
+msgid "remove it, name another, or set append"
+msgstr "apague-o, indique outro, ou ligue append"
+
+#: harwood/tasks/immatch.py:2158
+msgid "Reference images must be 1D or 2D"
+msgstr "Reference images must be 1D or 2D"
+
+#: harwood/tasks/immatch.py:2164
+msgid "give sections, 'grid nx ny', or a regions file"
+msgstr "dê seções, 'grid nx ny' ou um arquivo de regiões"
+
+#: harwood/tasks/immatch.py:2174
+#: harwood/tasks/immatch.py:2729
+msgid "Input images must be 1D or 2D"
+msgstr "Input images must be 1D or 2D"
+
+#: harwood/tasks/immatch.py:2176
+msgid "Input images must have same dimensionality as reference images"
+msgstr "Input images must have same dimensionality as reference images"
+
+#: harwood/tasks/immatch.py:2207
+msgid "background=plane fits a plane, which needs regions of more than one line; use mean or median for spectra"
+msgstr "background=plane ajusta um plano, que precisa de regiões com mais de uma linha; use mean ou median em espectros"
+
+#: harwood/tasks/immatch.py:2211
+msgid "move the region inside both images, or enlarge it beyond the window"
+msgstr "ponha a região dentro das duas imagens, ou aumente-a além da janela"
+
+#: harwood/tasks/immatch.py:2228
+msgid "check the shift measured"
+msgstr "confira o deslocamento medido"
+
+#: harwood/tasks/immatch.py:2342
+msgid "Match the point spread functions of images by convolution."
+msgstr "Igualar as funções de espalhamento pontual de imagens por convolução."
+
+#: harwood/tasks/immatch.py:2372
+msgid "background: two numbers select IRAF's PM_NUMBER, which has the value of PM_BMEDIAN: a median is fitted, as in IRAF"
+msgstr "background: dois números escolhem o PM_NUMBER do IRAF, que tem o valor de PM_BMEDIAN: ajusta-se uma mediana, como no IRAF"
+
+#: harwood/tasks/immatch.py:2372
+msgid "give mean, median or plane"
+msgstr "dê mean, median ou plane"
+
+#: harwood/tasks/immatch.py:238
 #, python-brace-format
 msgid "no star matched{0}"
 msgstr "nenhuma estrela casou{0}"
 
-#: harwood/tasks/immatch.py:185
+#: harwood/tasks/immatch.py:238
 msgid "check that the two lists are of the same field; with matching triangles try a larger tolerance or nmatch, with tolerance give the transformation (xin, xref...) or refpoints"
 msgstr "confira se as duas listas são do mesmo campo; com triângulos tente uma tolerância ou um nmatch maiores, com tolerância dê a transformação (xin, xref...) ou os refpoints"
 
-#: harwood/tasks/immatch.py:204
+#: harwood/tasks/immatch.py:2380
+msgid "give a reference image, or convolution=kernel"
+msgstr "dê uma imagem de referência, ou convolution=kernel"
+
+#: harwood/tasks/immatch.py:2386
+#: harwood/tasks/immatch.py:2446
+msgid "The objects list is empty."
+msgstr "The objects list is empty."
+
+#: harwood/tasks/immatch.py:2386
+msgid "give a file of x y object positions, or the psf images"
+msgstr "dê um arquivo com as posições x y dos objetos, ou as imagens da psf"
+
+#: harwood/tasks/immatch.py:2392
+msgid "The number of reference images and objects lists is not the same"
+msgstr "The number of reference images and objects lists is not the same"
+
+#: harwood/tasks/immatch.py:2392
+msgid "give one objects file per reference"
+msgstr "dê um arquivo de objetos por referência"
+
+#: harwood/tasks/immatch.py:2397
+msgid "The number of input and psf images is not the same"
+msgstr "The number of input and psf images is not the same"
+
+#: harwood/tasks/immatch.py:2397
+msgid "give one psf image per input"
+msgstr "dê uma imagem de psf por entrada"
+
+#: harwood/tasks/immatch.py:2400
+msgid "The number of input and kernel images is not the same."
+msgstr "The number of input and kernel images is not the same."
+
+#: harwood/tasks/immatch.py:2400
+msgid "give one kernel image per input"
+msgstr "dê uma imagem de kernel por entrada"
+
+#: harwood/tasks/immatch.py:2410
+#: harwood/tasks/immatch.py:2648
+#: harwood/tasks/longslit.py:341
+msgid "The number of input and output images are not the same."
+msgstr "The number of input and output images are not the same."
+
+#: harwood/tasks/immatch.py:2432
+msgid "Reference psf/image must be 1D or 2D"
+msgstr "Reference psf/image must be 1D or 2D"
+
+#: harwood/tasks/immatch.py:2446
+msgid "give positions of objects at least dnx/2 and dny/2 inside the reference image"
+msgstr "dê posições de objetos pelo menos dnx/2 e dny/2 para dentro da imagem de referência"
+
+#: harwood/tasks/immatch.py:2453
+msgid "Image and reference psf must have same dimensionality"
+msgstr "Image and reference psf must have same dimensionality"
+
+#: harwood/tasks/immatch.py:2457
+msgid "Image and reference psf are not the same size"
+msgstr "Image and reference psf are not the same size"
+
+#: harwood/tasks/immatch.py:2462
+msgid "Input image must be 1D or 2D"
+msgstr "Input image must be 1D or 2D"
+
+#: harwood/tasks/immatch.py:2464
+msgid "Input and reference images must have same dimensionality"
+msgstr "Input and reference images must have same dimensionality"
+
+#: harwood/tasks/immatch.py:2471
+msgid "convolution=kernel reads the kernel images"
+msgstr "convolution=kernel lê as imagens de kernel"
+
+#: harwood/tasks/immatch.py:257
 #, python-brace-format
 msgid "{0} needs two lines: the reference points, then the input ones"
 msgstr "{0} precisa de duas linhas: os pontos de referência, depois os da entrada"
 
-#: harwood/tasks/immatch.py:204
+#: harwood/tasks/immatch.py:257
 msgid "write 'x1 y1 [x2 y2 [x3 y3]]' for the reference stars on the first line and the same stars of the input list on the second"
 msgstr "escreva 'x1 y1 [x2 y2 [x3 y3]]' das estrelas de referência na primeira linha e as mesmas estrelas da lista de entrada na segunda"
+
+#: harwood/tasks/immatch.py:2580
+msgid "Match the intensity scales of images with a linear transformation."
+msgstr "Igualar as escalas de intensidade de imagens com uma transformação linear."
+
+#: harwood/tasks/immatch.py:2615
+msgid "The reference photometry list is empty."
+msgstr "The reference photometry list is empty."
+
+#: harwood/tasks/immatch.py:2615
+msgid "give the reference photometry files"
+msgstr "dê os arquivos de fotometria de referência"
+
+#: harwood/tasks/immatch.py:2618
+msgid "The number of reference photometry files and input images is not the same."
+msgstr "The number of reference photometry files and input images is not the same."
+
+#: harwood/tasks/immatch.py:2618
+msgid "give one file for all, or one per input"
+msgstr "dê um arquivo para todas, ou um por entrada"
+
+#: harwood/tasks/immatch.py:2622
+msgid "The number of input photometry files and images are not the same."
+msgstr "The number of input photometry files and images are not the same."
+
+#: harwood/tasks/immatch.py:2622
+msgid "give one photometry file per input in regions"
+msgstr "dê um arquivo de fotometria por entrada em regions"
+
+#: harwood/tasks/immatch.py:2630
+msgid "give a reference image, or scaling file or numbers"
+msgstr "dê uma imagem de referência, ou scaling file ou números"
+
+#: harwood/tasks/immatch.py:2638
+msgid "The number of shifts files and images is not the same."
+msgstr "The number of shifts files and images is not the same."
+
+#: harwood/tasks/immatch.py:2638
+msgid "give one shifts file per reference image"
+msgstr "dê um arquivo de deslocamentos por imagem de referência"
+
+#: harwood/tasks/immatch.py:2651
+msgid "Input image and record lists are not the same length"
+msgstr "Input image and record lists are not the same length"
+
+#: harwood/tasks/immatch.py:2659
+msgid "scaling file reads the scale factors from an existing file"
+msgstr "scaling file lê os fatores de escala de um arquivo que já existe"
+
+#: harwood/tasks/immatch.py:2677
+#, python-brace-format
+msgid "Warning: Image {0}  Keyword {1} not found."
+msgstr "Warning: Image {0}  Keyword {1} not found."
+
+#: harwood/tasks/immatch.py:2677
+msgid "give the value itself, or the right keyword"
+msgstr "dê o próprio valor, ou a palavra-chave certa"
+
+#: harwood/tasks/immatch.py:2699
+msgid "The reference photometry file is empty."
+msgstr "The reference photometry file is empty."
+
+#: harwood/tasks/immatch.py:2703
+msgid "Referenc image must be 1D or 2D"
+msgstr "Referenc image must be 1D or 2D"
+
+#: harwood/tasks/immatch.py:2715
+#: harwood/tasks/immatch.py:2164
+msgid "The regions list is empty."
+msgstr "The regions list is empty."
+
+#: harwood/tasks/immatch.py:2715
+msgid "give sections, 'grid nx ny', 'x y,' centres or a regions file"
+msgstr "dê seções, 'grid nx ny', centros 'x y,' ou um arquivo de regiões"
+
+#: harwood/tasks/immatch.py:2731
+msgid "Input images must have same dimensionality as reference images."
+msgstr "Input images must have same dimensionality as reference images."
+
+#: harwood/tasks/immatch.py:2749
+msgid "The input photometry file is empty."
+msgstr "The input photometry file is empty."
+
+#: harwood/tasks/immatch.py:2788
+msgid "move the region inside both images, or check datamin and datamax"
+msgstr "ponha a região dentro das duas imagens, ou confira datamin e datamax"
 
 #: harwood/tasks/immatch.py:31
 msgid "Two lists of positions of the same field, taken at different times or through different filters. Nothing about them says which entry is which star -- that is the whole problem."
@@ -5063,188 +5756,309 @@ msgstr "Cortado na região que todos os quadros têm em comum, para que nenhum p
 msgid "Each frame records the shift in its HISTORY, and its WCS moves with the pixels (CRPIX and LTV), as IRAF's does."
 msgstr "Cada quadro registra o deslocamento no HISTORY, e o WCS dele se move com os pixels (CRPIX e LTV), como no IRAF."
 
-#: harwood/tasks/immatch.py:324
+#: harwood/tasks/immatch.py:31
+msgid "A list of positions matched between a reference and an input frame (xref yref xin yin, as xyxymatch writes them) fitted with the transformation from one to the other: a shift, scales, a rotation, or a polynomial surface for each input coordinate. The database record it writes is what geotran reads to resample the input onto the reference."
+msgstr "Uma lista de posições casadas entre um quadro de referência e um de entrada (xref yref xin yin, como o xyxymatch as escreve) ajustada com a transformação de um para o outro: um deslocamento, escalas, uma rotação, ou uma superfície polinomial para cada coordenada de entrada. O registro que ele grava no banco de dados é o que o geotran lê para reamostrar a entrada sobre a referência."
+
+#: harwood/tasks/immatch.py:31
+msgid "Each pixel of the output is the input interpolated where the transformation sends it: the input is put on the reference frame's pixels, so the two can be combined or subtracted pixel by pixel. Interpolation mixes neighbouring pixels and correlates the noise."
+msgstr "Cada pixel da saída é a entrada interpolada onde a transformação o leva: a entrada é posta sobre os pixels do quadro de referência, para que os dois possam ser combinados ou subtraídos pixel a pixel. A interpolação mistura pixels vizinhos e correlaciona o ruído."
+
+#: harwood/tasks/immatch.py:31
+msgid "The transformation geomap fitted, applied to a list of positions instead of an image: forward from the reference frame to the input one, or backward. The other columns of each line are kept as they were."
+msgstr "A transformação que o geomap ajustou, aplicada a uma lista de posições em vez de uma imagem: para a frente, do quadro de referência ao de entrada, ou para trás. As outras colunas de cada linha ficam como estavam."
+
+#: harwood/tasks/immatch.py:31
+msgid "geotran with the transformation exactly as geomap fitted it: none of the shifts, scales or rotations that override the record. IRAF's script for registering a list of images on a reference frame."
+msgstr "O geotran com a transformação exatamente como o geomap a ajustou: sem nenhum dos deslocamentos, escalas ou rotações que substituem o registro. O script do IRAF para registrar uma lista de imagens sobre um quadro de referência."
+
+#: harwood/tasks/immatch.py:31
+msgid "The world coordinate system of a reference image written into others, as IRAF's MWCS writes it: the target's own WCS cards replaced or removed, RADECSYS, EQUINOX and MJD-WCS brought along."
+msgstr "O sistema de coordenadas do mundo de uma imagem de referência gravado em outras, como o MWCS do IRAF o grava: os cartões de WCS do alvo trocados ou removidos, e RADECSYS, EQUINOX e MJD-WCS levados junto."
+
+#: harwood/tasks/immatch.py:31
+msgid "Points matched through the world coordinate systems instead of stars: a grid over the reference image (or a list of world coordinates), and where each lands in the input image. geomap fits the list; geotran then resamples, as wregister does."
+msgstr "Pontos casados pelos sistemas de coordenadas do mundo em vez de estrelas: uma grade sobre a imagem de referência (ou uma lista de coordenadas do mundo), e onde cada ponto cai na imagem de entrada. O geomap ajusta a lista; o geotran então reamostra, como faz o wregister."
+
+#: harwood/tasks/immatch.py:31
+msgid "wcsxymatch for skies in different celestial systems: each reference position is carried into the input's system (FK4, FK5, ICRS, apparent, ecliptic, galactic, supergalactic, with their equinoxes and epochs) through SLALIB before it is found in the input image."
+msgstr "O wcsxymatch para céus em sistemas celestes diferentes: cada posição de referência é levada ao sistema da entrada (FK4, FK5, ICRS, aparente, eclíptico, galáctico, supergaláctico, com seus equinócios e épocas) pela SLALIB antes de ser achada na imagem de entrada."
+
+#: harwood/tasks/immatch.py:31
+msgid "IRAF's script: wcsxymatch lays a grid over the reference image and finds it in each input through the two world coordinate systems, and geomap fits the transformation to that grid -- a geotran record without a single star."
+msgstr "O script do IRAF: o wcsxymatch estende uma grade sobre a imagem de referência e a acha em cada entrada pelos dois sistemas de coordenadas do mundo, e o geomap ajusta a transformação a essa grade -- um registro do geotran sem uma única estrela."
+
+#: harwood/tasks/immatch.py:31
+msgid "wcsmap, then geotran with the record it fitted, then (wcsinherit) the reference's WCS copied into the result: the images resampled onto the reference's pixels by their world coordinates alone."
+msgstr "O wcsmap, depois o geotran com o registro que ele ajustou, depois (wcsinherit) o WCS da referência copiado no resultado: as imagens reamostradas sobre os pixels da referência só pelas coordenadas do mundo."
+
+#: harwood/tasks/immatch.py:31
+msgid "IRAF's script: skyxymatch lays a grid over the reference image and finds it in each input through the two celestial coordinate systems, whatever they are, and geomap fits the transformation to that grid."
+msgstr "O script do IRAF: o skyxymatch estende uma grade sobre a imagem de referência e a acha em cada entrada pelos dois sistemas de coordenadas celestes, quaisquer que sejam, e o geomap ajusta a transformação a essa grade."
+
+#: harwood/tasks/immatch.py:31
+msgid "skymap, then geotran with the record it fitted, then (wcsinherit) the reference's WCS copied into the result: images in different sky systems resampled onto the reference's pixels."
+msgstr "O skymap, depois o geotran com o registro que ele ajustou, depois (wcsinherit) o WCS da referência copiado no resultado: imagens em sistemas celestes diferentes reamostradas sobre os pixels da referência."
+
+#: harwood/tasks/immatch.py:31
+msgid "The shift between two frames measured from the frames themselves: the reference regions cross-correlated with the input over a window of lags, the peak of the correlation centred, the shifts of the regions averaged -- no stars to find, no coordinates to match."
+msgstr "O deslocamento entre dois quadros medido nos próprios quadros: as regiões da referência correlacionadas com a entrada numa janela de defasagens, o pico da correlação centrado, os deslocamentos das regiões tirados em média -- sem estrelas para achar, sem coordenadas para casar."
+
+#: harwood/tasks/immatch.py:31
+msgid "Frames of different seeing compared pixel by pixel need the same point spread function: the kernel that turns the input's into the reference's is the ratio of their Fourier transforms, filtered where the input has no signal, and the input is convolved with it."
+msgstr "Quadros de seeing diferente comparados pixel a pixel precisam da mesma função de espalhamento pontual: o kernel que transforma a da entrada na da referência é a razão das suas transformadas de Fourier, filtrada onde a entrada não tem sinal, e a entrada é convoluída com ele."
+
+#: harwood/tasks/immatch.py:31
+msgid "Frames of one field differ in sky and transparency: reference = bscale * input + bzero, from statistics of regions of both, a fit of their pixels, or photometry of the same stars, averaged over the regions with outliers rejected."
+msgstr "Quadros de um mesmo campo diferem em céu e transparência: referência = bscale * entrada + bzero, a partir de estatísticas de regiões das duas, de um ajuste dos seus pixels, ou da fotometria das mesmas estrelas, em média sobre as regiões, com as discrepantes rejeitadas."
+
+#: harwood/tasks/immatch.py:377
 #, python-brace-format
 msgid "{0}: {1} star(s) not used -- {2}{3}"
 msgstr "{0}: {1} estrela(s) não usada(s) -- {2}{3}"
 
-#: harwood/tasks/immatch.py:324
+#: harwood/tasks/immatch.py:377
 msgid "a star on blank sky, in a pair or by the edge does not centre; drop it from the coordinate list or widen --boxsize"
 msgstr "uma estrela em céu vazio, num par ou na borda não centra; tire-a da lista de coordenadas ou aumente --boxsize"
 
-#: harwood/tasks/immatch.py:330
+#: harwood/tasks/immatch.py:383
 msgid "check the coordinate list against this image"
 msgstr "confira a lista de coordenadas contra esta imagem"
 
-#: harwood/tasks/immatch.py:333
+#: harwood/tasks/immatch.py:386
 msgid "imalign will not trim them; trim by hand to the vignetted section"
 msgstr "o imalign não vai cortá-las; corte à mão na seção sem vinhetagem"
 
-#: harwood/tasks/immatch.py:344
+#: harwood/tasks/immatch.py:397
 msgid "Measure the shift between images from the centroids of stars."
 msgstr "Medir o deslocamento entre imagens pelos centroides das estrelas."
 
-#: harwood/tasks/immatch.py:442
+#: harwood/tasks/immatch.py:495
 msgid "Shift images by a fraction of a pixel or more."
 msgstr "Deslocar imagens por uma fração de pixel ou mais."
 
-#: harwood/tasks/immatch.py:511
+#: harwood/tasks/immatch.py:564
 #, python-brace-format
 msgid "{0} of {1} shifts were fractional, so {2} interpolation mixed neighbouring pixels. That correlates the noise: the sky looks quieter than it is, and any error estimated from it afterwards will be too small."
 msgstr "{0} de {1} deslocamentos eram fracionários, então a interpolação {2} misturou pixels vizinhos. Isso correlaciona o ruído: o céu parece mais calmo do que é, e qualquer erro estimado dele depois vai ficar pequeno demais."
 
-#: harwood/tasks/immatch.py:511
+#: harwood/tasks/immatch.py:564
 msgid "measure photometry on the unaligned frames and shift the coordinates instead, or use --interp-type nearest if the alignment only has to be good to a pixel."
 msgstr "meça a fotometria nos quadros não alinhados e desloque as coordenadas, ou use --interp-type nearest se o alinhamento só precisa ser bom a um pixel."
 
-#: harwood/tasks/immatch.py:542
+#: harwood/tasks/immatch.py:595
 msgid "Register images by the centroids of stars, shift and trim them."
 msgstr "Registrar imagens pelos centroides das estrelas, deslocá-las e cortá-las."
 
-#: harwood/tasks/immatch.py:590
+#: harwood/tasks/immatch.py:643
 msgid "trim the outputs by hand with imcopy and a section"
 msgstr "corte as saídas à mão com o imcopy e uma seção"
 
-#: harwood/tasks/imutil.py:1005
+#: harwood/tasks/immatch.py:718
+msgid "Fit the transformation between two frames from matched positions."
+msgstr "Ajustar a transformação entre dois quadros a partir de posições casadas."
+
+#: harwood/tasks/immatch.py:730
+msgid "The number of records is not equal to the number of input files"
+msgstr "The number of records is not equal to the number of input files"
+
+#: harwood/tasks/immatch.py:730
+msgid "give one transform name per list, or none"
+msgstr "dê um nome de transformação por lista, ou nenhum"
+
+#: harwood/tasks/immatch.py:733
+msgid "Error: there are too few results files"
+msgstr "Error: there are too few results files"
+
+#: harwood/tasks/immatch.py:733
+msgid "give one results file for all the lists, or one per list"
+msgstr "dê um arquivo de resultados para todas as listas, ou um por lista"
+
+#: harwood/tasks/immatch.py:737
+#, python-brace-format
+msgid "no coordinate list {0}"
+msgstr "não há a lista de coordenadas {0}"
+
+#: harwood/tasks/immatch.py:873
+msgid "Resample images through the transformation geomap fitted."
+msgstr "Reamostrar imagens pela transformação que o geomap ajustou."
+
+#: harwood/tasks/immatch.py:892
+msgid "Input and output lists not the same length."
+msgstr "Input and output lists not the same length."
+
+#: harwood/tasks/immatch.py:892
+#: harwood/tasks/immatch.py:2115
+#: harwood/tasks/immatch.py:2410
+msgid "give one output image per input"
+msgstr "dê uma imagem de saída por entrada"
+
+#: harwood/tasks/immatch.py:896
+msgid "Transform and input lists not the same length."
+msgstr "Transform and input lists not the same length."
+
+#: harwood/tasks/immatch.py:896
+msgid "give one record for all the images, or one per image"
+msgstr "dê um registro para todas as imagens, ou um por imagem"
+
+#: harwood/tasks/immatch.py:899
+#: harwood/tasks/immatch.py:1035
+msgid "no transform named"
+msgstr "não há transformação com esse nome"
+
+#: harwood/tasks/immatch.py:899
+#: harwood/tasks/immatch.py:1035
+msgid "give the record geomap wrote: its coordinate list's name, unless transforms was set there"
+msgstr "dê o registro que o geomap gravou: o nome da lista de coordenadas dele, a menos que transforms tenha sido dado lá"
+
+#: harwood/tasks/immatch.py:913
+msgid "harwood's geotran resamples images, not spectra"
+msgstr "o geotran do harwood reamostra imagens, não espectros"
+
+#: harwood/tasks/immatch.py:945
+msgid "check the database, the record and the output geometry"
+msgstr "confira o banco de dados, o registro e a geometria da saída"
+
+#: harwood/tasks/imutil.py:1011
 msgid "Edit header keywords, over one image or a whole night."
 msgstr "Editar palavras-chave do cabeçalho, numa imagem ou numa noite inteira."
 
-#: harwood/tasks/imutil.py:1058
+#: harwood/tasks/imutil.py:1064
 #, python-brace-format
 msgid "parameter {0},{1} already exists"
 msgstr "o parâmetro {0},{1} já existe"
 
-#: harwood/tasks/imutil.py:1058
+#: harwood/tasks/imutil.py:1064
 msgid "--add edits keywords that are there as well"
 msgstr "--add também edita as palavras-chave que já estão lá"
 
-#: harwood/tasks/imutil.py:1100
+#: harwood/tasks/imutil.py:1106
 #, python-brace-format
 msgid "{0} of {1} were not there and were left alone. hedit will not invent a keyword, because a typo in a keyword name would otherwise silently add a card nobody reads."
 msgstr "{0} de {1} não estavam lá e ficaram como estavam. O hedit não inventa uma palavra-chave, porque senão um erro de digitação no nome acrescentaria em silêncio um cartão que ninguém lê."
 
-#: harwood/tasks/imutil.py:1100
+#: harwood/tasks/imutil.py:1106
 msgid "add --add if you meant to create them. If you did not, check the spelling against 'harwood imheader <image> --long'."
 msgstr "acrescente --add se a intenção era criá-las. Se não era, confira a grafia com 'harwood imheader <imagem> --long'."
 
-#: harwood/tasks/imutil.py:1107
+#: harwood/tasks/imutil.py:1113
 msgid "--no-update was given, so nothing was written. The table above is what would have happened."
 msgstr "--no-update foi dado, então nada foi gravado. A tabela acima é o que teria acontecido."
 
-#: harwood/tasks/imutil.py:1107
+#: harwood/tasks/imutil.py:1113
 msgid "run it again without --no-update to apply it."
 msgstr "rode de novo sem --no-update para aplicar."
 
-#: harwood/tasks/imutil.py:1214
+#: harwood/tasks/imutil.py:1220
 #, python-brace-format
 msgid "{0},{1}: cannot evaluate {2}: {3}"
 msgstr "{0},{1}: não consigo avaliar {2}: {3}"
 
-#: harwood/tasks/imutil.py:1214
+#: harwood/tasks/imutil.py:1220
 msgid "an expression is in parentheses and uses the header's keywords; a keyword with - in its name is written @\"DATE-OBS\""
 msgstr "uma expressão fica entre parênteses e usa as palavras-chave do cabeçalho; uma palavra-chave com - no nome se escreve @\"DATE-OBS\""
 
-#: harwood/tasks/imutil.py:1449
+#: harwood/tasks/imutil.py:1455
 msgid "Get one header keyword, for a script to read."
 msgstr "Pegar uma palavra-chave do cabeçalho, para um script ler."
 
-#: harwood/tasks/imutil.py:1454
+#: harwood/tasks/imutil.py:1460
 msgid "One keyword, one value, nothing else printed -- so a shell loop can use it. hselect is for asking many images a question; this is for asking one image one thing and getting an answer a script can read."
 msgstr "Uma palavra-chave, um valor, nada mais impresso -- para um laço do shell poder usá-lo. O hselect é para fazer uma pergunta a muitas imagens; este é para perguntar uma coisa a uma imagem e ter uma resposta que um script consiga ler."
 
-#: harwood/tasks/imutil.py:1477
+#: harwood/tasks/imutil.py:1483
 #, python-brace-format
 msgid "image header parameter not found ({0}); printing {1} instead, as IRAF does"
 msgstr "image header parameter not found ({0}); imprimindo {1} no lugar, como o IRAF faz"
 
-#: harwood/tasks/imutil.py:1477
+#: harwood/tasks/imutil.py:1483
 #, python-brace-format
 msgid "'harwood imheader {0} --long' lists what the header has"
 msgstr "'harwood imheader {0} --long' lista o que o cabeçalho tem"
 
-#: harwood/tasks/imutil.py:1595
+#: harwood/tasks/imutil.py:1601
 msgid "Histogram of an image's pixel values."
 msgstr "Histograma dos valores dos pixels de uma imagem."
 
-#: harwood/tasks/imutil.py:1601
+#: harwood/tasks/imutil.py:1607
 msgid "The histogram is how the sky level, the saturation and a bad bias show at a glance."
 msgstr "O histograma é como o nível do céu, a saturação e um bias ruim aparecem num relance."
 
-#: harwood/tasks/imutil.py:1616
+#: harwood/tasks/imutil.py:1622
 #, python-brace-format
 msgid "image '{0}' has no data range"
 msgstr "a imagem '{0}' não tem intervalo de dados"
 
-#: harwood/tasks/imutil.py:1616
+#: harwood/tasks/imutil.py:1622
 msgid "give z1 and z2 around the values it does have"
 msgstr "dê z1 e z2 em volta dos valores que ela tem"
 
-#: harwood/tasks/imutil.py:1659
+#: harwood/tasks/imutil.py:1665
 #, python-brace-format
 msgid "no graphics device '{0}'"
 msgstr "não há dispositivo gráfico '{0}'"
 
-#: harwood/tasks/imutil.py:1659
+#: harwood/tasks/imutil.py:1665
 msgid "use stdgraph (the window, or a file without a screen) or a name ending in .svg"
 msgstr "use stdgraph (a janela, ou um arquivo sem tela) ou um nome terminado em .svg"
 
-#: harwood/tasks/imutil.py:1710
+#: harwood/tasks/imutil.py:1718
 msgid "Rename images, or move them into a directory."
 msgstr "Renomear imagens, ou movê-las para uma pasta."
 
-#: harwood/tasks/imutil.py:1718
+#: harwood/tasks/imutil.py:1726
 msgid "check the names, or run 'harwood sections' on the template"
 msgstr "confira os nomes, ou rode 'harwood sections' no modelo"
 
-#: harwood/tasks/imutil.py:1723
+#: harwood/tasks/imutil.py:1731
 #, python-brace-format
 msgid "'{0}' is part of a file; a rename moves whole files"
 msgstr "'{0}' é parte de um arquivo; renomear move arquivos inteiros"
 
-#: harwood/tasks/imutil.py:1723
+#: harwood/tasks/imutil.py:1731
 msgid "name the file itself, without the [...]"
 msgstr "dê o nome do próprio arquivo, sem o [...]"
 
-#: harwood/tasks/imutil.py:1729
+#: harwood/tasks/imutil.py:1737
 #, python-brace-format
 msgid "different number of old ({0}) and new ({1}) image names"
 msgstr "número diferente de nomes antigos ({0}) e novos ({1})"
 
-#: harwood/tasks/imutil.py:1729
+#: harwood/tasks/imutil.py:1737
 msgid "give one new name per image, or a single directory"
 msgstr "dê um nome novo por imagem, ou uma só pasta"
 
-#: harwood/tasks/imutil.py:1739
+#: harwood/tasks/imutil.py:1747
 #, python-brace-format
 msgid "renaming would overwrite {0}{1}"
 msgstr "renomear sobrescreveria {0}{1}"
 
-#: harwood/tasks/imutil.py:1739
+#: harwood/tasks/imutil.py:1747
 msgid "choose new names, or delete those images first (imdelete)"
 msgstr "escolha nomes novos, ou apague essas imagens antes (imdelete)"
 
-#: harwood/tasks/imutil.py:1747
+#: harwood/tasks/imutil.py:1755
 msgid "Names are how a night is found again; IRAF's imrename never overwrites an image, and neither does this."
 msgstr "Os nomes são como uma noite é reencontrada; o imrename do IRAF nunca sobrescreve uma imagem, e este também não."
 
-#: harwood/tasks/imutil.py:1817
+#: harwood/tasks/imutil.py:1825
 msgid "Minimum and maximum pixel of an image, and where they are."
 msgstr "Pixel mínimo e máximo de uma imagem, e onde estão."
 
-#: harwood/tasks/imutil.py:1832
+#: harwood/tasks/imutil.py:1840
 msgid "check the name; the others were examined"
 msgstr "confira o nome; as outras foram examinadas"
 
-#: harwood/tasks/imutil.py:1851
+#: harwood/tasks/imutil.py:1859
 #, python-brace-format
 msgid "{0}: {1} pixels are NaN or infinite and were left out"
 msgstr "{0}: {1} pixels são NaN ou infinitos e ficaram de fora"
 
-#: harwood/tasks/imutil.py:1851
+#: harwood/tasks/imutil.py:1859
 msgid "IRAF reads them as 0, so its minimum or maximum can be that 0"
 msgstr "o IRAF os lê como 0, então o mínimo ou o máximo dele pode ser esse 0"
 
-#: harwood/tasks/imutil.py:1900
+#: harwood/tasks/imutil.py:1908
 msgid "Each pixel of an image as a line of text: coordinates and value."
 msgstr "Cada pixel de uma imagem como uma linha de texto: coordenadas e valor."
 
@@ -5252,61 +6066,52 @@ msgstr "Cada pixel de uma imagem como uma linha de texto: coordenadas e valor."
 msgid "Select images by a boolean expression over their headers."
 msgstr "Selecionar imagens por uma expressão booleana sobre os cabeçalhos delas."
 
-#: harwood/tasks/imutil.py:1944
+#: harwood/tasks/imutil.py:1952
 #, python-brace-format
 msgid "{0}: {1} pixels are NaN or infinite, listed as INDEF"
 msgstr "{0}: {1} pixels são NaN ou infinitos, listados como INDEF"
 
-#: harwood/tasks/imutil.py:1944
+#: harwood/tasks/imutil.py:1952
 msgid "IRAF reads them as 0, so its list has a 0 there"
 msgstr "o IRAF os lê como 0, então a lista dele tem um 0 ali"
 
-#: harwood/tasks/imutil.py:2018
+#: harwood/tasks/imutil.py:2026
 msgid "An image computed from an expression, IRAF's types and functions."
 msgstr "Uma imagem calculada a partir de uma expressão, com os tipos e funções do IRAF."
 
-#: harwood/tasks/imutil.py:2036
+#: harwood/tasks/imutil.py:2044
 #: harwood/tasks/proto.py:780
 #: harwood/tasks/proto.py:892
 #, python-brace-format
 msgid "in the expression: {0}"
 msgstr "na expressão: {0}"
 
-#: harwood/tasks/imutil.py:2036
+#: harwood/tasks/imutil.py:2044
 #: harwood/tasks/proto.py:780
 #: harwood/tasks/proto.py:892
 #, python-brace-format
 msgid "the expression was: {0}"
 msgstr "a expressão era: {0}"
 
-#: harwood/tasks/imutil.py:2071
+#: harwood/tasks/imutil.py:2079
 msgid "Each image the template matches. imreplace is meant for a whole set at once -- the same bad values out of every frame of a night."
 msgstr "Cada imagem que o modelo casa. O imreplace é feito para um conjunto inteiro de uma vez -- os mesmos valores ruins fora de cada quadro de uma noite."
 
-#: harwood/tasks/imutil.py:2071
+#: harwood/tasks/imutil.py:2079
 msgid "Pixels from lower to upper, both included; a side left empty has no limit, and neither side means every pixel. In an integer image the limits are made integers as IRAF makes them: upper truncated, lower truncated when whole and raised by one when not -- for a negative limit that is not whole, that is one off where it reads (-100.5 starts at -99). The value is truncated toward zero too."
 msgstr "Pixels de lower a upper, os dois incluídos; um lado vazio não tem limite, e nenhum dos dois significa todos os pixels. Numa imagem de inteiros os limites viram inteiros como o IRAF os faz: upper truncado, lower truncado quando inteiro e aumentado em um quando não -- para um limite negativo não inteiro, isso fica um a menos do que se lê (-100.5 começa em -99). O valor também é truncado em direção ao zero."
 
-#: harwood/tasks/imutil.py:2071
+#: harwood/tasks/imutil.py:2079
 msgid "Every pixel within the radius of one in the window is replaced as well: the edge of a bad region, which is bad without being far off."
 msgstr "Todo pixel dentro do raio de um da faixa também é substituído: a borda de uma região ruim, que é ruim sem estar muito fora."
 
-#: harwood/tasks/imutil.py:2071
+#: harwood/tasks/imutil.py:2079
 msgid "The pixel type is kept, as IRAF keeps it in place. The input is not modified unless --output names it."
 msgstr "O tipo de pixel é mantido, como o IRAF o mantém no lugar. A entrada não é alterada a menos que --output a nomeie."
 
-#: harwood/tasks/imutil.py:2126
+#: harwood/tasks/imutil.py:2134
 msgid "Replace the pixels in a window of values by a constant."
 msgstr "Substituir os pixels de uma faixa de valores por uma constante."
-
-#: harwood/tasks/imutil.py:2173
-#, python-brace-format
-msgid "{0}: IRAF cannot write {1} image back in place and stops; harwood writes it as IRAF reads it, {2}."
-msgstr "{0}: o IRAF não consegue gravar a imagem {1} de volta no lugar e para; o harwood a grava como o IRAF a lê, {2}."
-
-#: harwood/tasks/imutil.py:2173
-msgid "nothing to do: the values are the ones IRAF would compare; only the file's pixel type differs."
-msgstr "nada a fazer: os valores são os que o IRAF compararia; só o tipo de pixel do arquivo difere."
 
 #: harwood/tasks/imutil.py:218
 #, python-brace-format
@@ -5317,6 +6122,15 @@ msgstr "não consigo avaliar {0}: {1}"
 msgid "write it as IRAF does: imagetyp == 'zero' && exptime > 30; a keyword with - in it is @\"DATE-OBS\""
 msgstr "escreva como o IRAF: imagetyp == 'zero' && exptime > 30; uma palavra-chave com - é @\"DATE-OBS\""
 
+#: harwood/tasks/imutil.py:2181
+#, python-brace-format
+msgid "{0}: IRAF cannot write {1} image back in place and stops; harwood writes it as IRAF reads it, {2}."
+msgstr "{0}: o IRAF não consegue gravar a imagem {1} de volta no lugar e para; o harwood a grava como o IRAF a lê, {2}."
+
+#: harwood/tasks/imutil.py:2181
+msgid "nothing to do: the values are the ones IRAF would compare; only the file's pixel type differs."
+msgstr "nada a fazer: os valores são os que o IRAF compararia; só o tipo de pixel do arquivo difere."
+
 #: harwood/tasks/imutil.py:222
 #, python-brace-format
 msgid "expression must be boolean: {0} is a {1}"
@@ -5326,76 +6140,76 @@ msgstr "a expressão tem de ser booleana: {0} é um {1}"
 msgid "compare it: exptime > 0, object ?= 'M92*'"
 msgstr "compare-a: exptime > 0, object ?= 'M92*'"
 
-#: harwood/tasks/imutil.py:2228
+#: harwood/tasks/imutil.py:2236
 #, python-brace-format
 msgid "IRAF's imreplace writes nothing on {0}: a line is written only once the one int(radius) further on has been read. harwood does the same, and the image is left as it was."
 msgstr "o imreplace do IRAF não grava nada em {0}: uma linha só é gravada depois que a que está int(radius) adiante foi lida. O harwood faz o mesmo, e a imagem fica como estava."
 
-#: harwood/tasks/imutil.py:2228
+#: harwood/tasks/imutil.py:2236
 msgid "use a radius smaller than the number of lines, or imexpr for a 1-D image"
 msgstr "use um raio menor que o número de linhas, ou o imexpr para uma imagem 1-D"
 
-#: harwood/tasks/imutil.py:2235
+#: harwood/tasks/imutil.py:2243
 msgid "IRAF's imreplace with a radius on a cube leaves the last lines of the last band as they were (its line counter goes back to 0 at each band's end, so they are never written), and the other bands' last lines written late. harwood does the same."
 msgstr "o imreplace do IRAF com raio num cubo deixa as últimas linhas da última banda como estavam (o contador de linhas dele volta a 0 no fim de cada banda, então elas nunca são gravadas), e as últimas linhas das outras bandas gravadas atrasadas. O harwood faz o mesmo."
 
-#: harwood/tasks/imutil.py:2235
+#: harwood/tasks/imutil.py:2243
 msgid "replace band by band, with a section such as [*,*,2]"
 msgstr "substitua banda por banda, com uma seção como [*,*,2]"
 
-#: harwood/tasks/imutil.py:2246
+#: harwood/tasks/imutil.py:2254
 msgid "Every image, which must all have the same shape. The first one's header is the output's, as IRAF's NEW_COPY makes it."
 msgstr "Todas as imagens, que precisam ter o mesmo formato. O cabeçalho da primeira é o da saída, como o NEW_COPY do IRAF faz."
 
-#: harwood/tasks/imutil.py:2246
+#: harwood/tasks/imutil.py:2254
 msgid "What the pixels are added in, and what the output is written as, decide the result: an integer calculation wraps a sum too large for it and truncates an average, and a real result written as an integer image is truncated. By default the calculation is in the highest type of the inputs (a short and an unsigned short together, int), and the output in that."
 msgstr "Em que tipo os pixels são somados, e como a saída é gravada, decidem o resultado: um cálculo inteiro dá a volta numa soma grande demais para ele e trunca uma média, e um resultado real gravado como imagem de inteiros é truncado. Por padrão o cálculo é no tipo mais alto das entradas (um short e um short sem sinal juntos, int), e a saída nele."
 
-#: harwood/tasks/imutil.py:2246
+#: harwood/tasks/imutil.py:2254
 msgid "The lowest and highest values of each pixel are left out before adding: a number from 1 on, a fraction of the images below 1. The median keeps the middle one -- of an even number, the upper of the two in the middle."
 msgstr "Os valores mais baixos e mais altos de cada pixel ficam de fora antes de somar: um número a partir de 1, uma fração das imagens abaixo de 1. A mediana fica com o do meio -- de um número par, o de cima dos dois do meio."
 
-#: harwood/tasks/imutil.py:2246
+#: harwood/tasks/imutil.py:2254
 msgid "IRAF's imsum keeps no uncertainty, and neither does this: imcombine adds the variance planes of a harwood night."
 msgstr "O imsum do IRAF não guarda incerteza, e este também não: o imcombine soma os planos de variância de uma noite do harwood."
 
-#: harwood/tasks/imutil.py:2303
+#: harwood/tasks/imutil.py:2311
 msgid "Sum, average or median of images, with high and low rejection."
 msgstr "Soma, média ou mediana de imagens, com rejeição dos altos e baixos."
 
-#: harwood/tasks/imutil.py:2327
+#: harwood/tasks/imutil.py:2335
 msgid "No input images in list"
 msgstr "No input images in list"
 
-#: harwood/tasks/imutil.py:2327
+#: harwood/tasks/imutil.py:2335
 #, python-brace-format
 msgid "'{0}' matches nothing: check the names, or run `harwood sections` on the template"
 msgstr "'{0}' não casa com nada: confira os nomes, ou rode `harwood sections` no modelo"
 
-#: harwood/tasks/imutil.py:2388
+#: harwood/tasks/imutil.py:2396
 #, python-brace-format
 msgid "{0} of the inputs carry an uncertainty plane, which imsum leaves behind, as IRAF's has nowhere to keep one."
 msgstr "{0} das entradas têm um plano de incerteza, que o imsum deixa para trás, já que o do IRAF não tem onde guardar um."
 
-#: harwood/tasks/imutil.py:2388
+#: harwood/tasks/imutil.py:2396
 msgid "use imcombine to add the frames with their variance"
 msgstr "use o imcombine para somar os quadros com a variância deles"
 
-#: harwood/tasks/imutil.py:2424
+#: harwood/tasks/imutil.py:2432
 #, python-brace-format
 msgid "Image header parameter not found ({0} in {1})"
 msgstr "Image header parameter not found ({0} in {1})"
 
-#: harwood/tasks/imutil.py:2424
+#: harwood/tasks/imutil.py:2432
 msgid "give --hparams keywords every input has"
 msgstr "dê palavras-chave em --hparams que toda entrada tenha"
 
-#: harwood/tasks/imutil.py:2429
+#: harwood/tasks/imutil.py:2437
 #, python-brace-format
 msgid "{0} in {1} is not a number: {2}"
 msgstr "{0} em {1} não é um número: {2}"
 
-#: harwood/tasks/imutil.py:2429
+#: harwood/tasks/imutil.py:2437
 msgid "give --hparams keywords with numeric values"
 msgstr "dê palavras-chave em --hparams com valores numéricos"
 
@@ -5493,35 +6307,35 @@ msgstr "Aritmética entre imagens, listas de imagens e constantes."
 msgid "Copy images, or sections of them."
 msgstr "Copiar imagens, ou seções delas."
 
-#: harwood/tasks/imutil.py:766
+#: harwood/tasks/imutil.py:772
 msgid "Delete images."
 msgstr "Apagar imagens."
 
-#: harwood/tasks/imutil.py:813
+#: harwood/tasks/imutil.py:819
 msgid "Expand an image template and show what it matches."
 msgstr "Expandir um modelo de nomes de imagens e mostrar o que ele casa."
 
-#: harwood/tasks/imutil.py:877
+#: harwood/tasks/imutil.py:883
 msgid "Plot lines and columns of an image, interactively."
 msgstr "Gráfico de linhas e colunas de uma imagem, interativo."
 
-#: harwood/tasks/imutil.py:887
+#: harwood/tasks/imutil.py:893
 msgid "Lower case picks what to plot, a colon command takes a range, and e expands a corner at a time -- the keys the tutorials tell you to press."
 msgstr "A minúscula escolhe o que pôr no gráfico, um comando de dois-pontos pega um intervalo, e o e amplia um canto de cada vez -- as teclas que os tutoriais mandam apertar."
 
-#: harwood/tasks/imutil.py:911
+#: harwood/tasks/imutil.py:917
 msgid "write 'x y 1 key' lines, or leave --coords empty for the window"
 msgstr "escreva linhas 'x y 1 tecla', ou deixe --coords vazio para a janela"
 
-#: harwood/tasks/imutil.py:938
+#: harwood/tasks/imutil.py:944
 msgid "Every image the template matches. A keyword edit is nearly always wanted on a whole set -- all the flats, all of one night -- and doing it one file at a time is how half a set ends up different from the other half."
 msgstr "Cada imagem que o modelo casa. Uma edição de palavra-chave quase sempre é querida num conjunto inteiro -- todos os flats, toda uma noite -- e fazê-la um arquivo de cada vez é como metade de um conjunto acaba diferente da outra metade."
 
-#: harwood/tasks/imutil.py:938
+#: harwood/tasks/imutil.py:944
 msgid "The keyword is set, added or deleted. What it was before goes to HISTORY: a header changed with no record of what it said is a file nobody can retrace, and headers are edited precisely when something was wrong, which is exactly when the old value matters."
 msgstr "A palavra-chave é definida, acrescentada ou apagada. O que ela era antes vai para o HISTORY: um cabeçalho mudado sem registro do que dizia é um arquivo que ninguém consegue refazer, e cabeçalhos são editados justamente quando algo estava errado, que é exatamente quando o valor antigo importa."
 
-#: harwood/tasks/imutil.py:938
+#: harwood/tasks/imutil.py:944
 msgid "In place. There is no output copy, because a header edit on a hundred frames that wrote a hundred copies would be worse than the problem -- but --no-update shows what would happen without touching anything, and it is worth using first."
 msgstr "No lugar. Não há cópia de saída, porque uma edição de cabeçalho em cem quadros que gravasse cem cópias seria pior que o problema -- mas --no-update mostra o que aconteceria sem mexer em nada, e vale a pena usá-lo primeiro."
 
@@ -5542,10 +6356,6 @@ msgstr "response e illumination calibram quadros de fenda longa"
 #: harwood/tasks/longslit.py:143
 msgid "an image list matches nothing"
 msgstr "uma lista de imagens não casa com nada"
-
-#: harwood/tasks/longslit.py:143
-msgid "check the names"
-msgstr "confira os nomes"
 
 #: harwood/tasks/longslit.py:154
 #: harwood/tasks/longslit.py:995
@@ -5607,10 +6417,6 @@ msgstr "{0} imagens de calibração, {1} de normalização e {2} de resposta: d�
 #: harwood/tasks/longslit.py:321
 msgid "The illumination along the slit of a long-slit sky flat."
 msgstr "A iluminação ao longo da fenda de um flat de céu de fenda longa."
-
-#: harwood/tasks/longslit.py:341
-msgid "The number of input and output images are not the same."
-msgstr "The number of input and output images are not the same."
 
 #: harwood/tasks/longslit.py:341
 #, python-brace-format
@@ -7658,10 +8464,6 @@ msgstr "confira os nomes, e escolha um nome novo para a saída: ela não é sobr
 msgid "check the image sets against the photometry and the filters."
 msgstr "confira os conjuntos de imagens contra a fotometria e os filtros."
 
-#: harwood/tasks/photometry.py:1122
-msgid "name the keyword the headers use, or give the value (xairmass, ifilter, otime)."
-msgstr "dê o nome da palavra-chave que os cabeçalhos usam, ou dê o valor (xairmass, ifilter, otime)."
-
 #: harwood/tasks/photometry.py:1131
 #, python-brace-format
 msgid "{0} of {1} stars have pixels the DQ flags inside the aperture -- for one, {2}. Their magnitudes are measured on values that are not all measurements."
@@ -8719,16 +9521,16 @@ msgstr "não há coluna '{0}' para {1}"
 msgid "its columns are {0}, or give a number from 1"
 msgstr "as colunas dela são {0}, ou dê um número a partir de 1"
 
-#: harwood/tasks/tv.py:1007
+#: harwood/tasks/tv.py:1009
 #, python-brace-format
 msgid "wcslab: {0}"
 msgstr "wcslab: {0}"
 
-#: harwood/tasks/tv.py:1007
+#: harwood/tasks/tv.py:1009
 msgid "give a two-dimensional image"
 msgstr "dê uma imagem bidimensional"
 
-#: harwood/tasks/tv.py:1051
+#: harwood/tasks/tv.py:1053
 msgid "use solid, dotted, dashed or dotdash"
 msgstr "use solid, dotted, dashed ou dotdash"
 
@@ -8853,68 +9655,68 @@ msgstr "exiba uma antes na mesma sessão, ou dê-a com --image"
 msgid "run it where there is a screen, or replay a command file with --commands"
 msgstr "rode onde houver uma tela, ou repita um arquivo de comandos com --commands"
 
-#: harwood/tasks/tv.py:715
+#: harwood/tasks/tv.py:717
 msgid "Examine images with the cursor: profiles, photometry, statistics."
 msgstr "Examinar imagens com o cursor: perfis, fotometria, estatística."
 
-#: harwood/tasks/tv.py:726
+#: harwood/tasks/tv.py:728
 msgid "Lower case belongs to the task and upper case to the window, as in IRAF's cursor mode."
 msgstr "A minúscula é da tarefa e a maiúscula é da janela, como no modo de cursor do IRAF."
 
-#: harwood/tasks/tv.py:743
+#: harwood/tasks/tv.py:745
 msgid "check the name, or run `harwood sections` on the template to see what it matches"
 msgstr "confira o nome, ou rode `harwood sections` no modelo para ver com o que ele casa"
 
-#: harwood/tasks/tv.py:782
+#: harwood/tasks/tv.py:784
 msgid "write one 'x y [frame] key' per line, or leave --imagecur empty to use the mouse"
 msgstr "escreva um 'x y [quadro] tecla' por linha, ou deixe --imagecur vazio para usar o mouse"
 
-#: harwood/tasks/tv.py:790
+#: harwood/tasks/tv.py:792
 #, python-brace-format
 msgid "{0} asks for frame {1}, and only frames {2}-{3} are loaded"
 msgstr "{0} pede o quadro {1}, e só os quadros {2}-{3} estão carregados"
 
-#: harwood/tasks/tv.py:790
+#: harwood/tasks/tv.py:792
 msgid "name more images, or correct the frame column of the cursor file"
 msgstr "dê mais imagens, ou corrija a coluna de quadro do arquivo de cursor"
 
-#: harwood/tasks/tv.py:821
+#: harwood/tasks/tv.py:823
 msgid "imexamine needs a window to point at, and there is no screen here"
 msgstr "o imexamine precisa de uma janela para apontar, e não há tela aqui"
 
-#: harwood/tasks/tv.py:821
+#: harwood/tasks/tv.py:823
 msgid "put the positions in a file and pass --imagecur, which gives the same numbers without one"
 msgstr "ponha as posições num arquivo e passe --imagecur, que dá os mesmos números sem uma"
 
-#: harwood/tasks/tv.py:851
+#: harwood/tasks/tv.py:853
 msgid "The world system's ranges from twenty points of the edges, rounded to a step from IRAF's tables (seconds of time and of arc for RA and Dec); the lines of constant RA and Dec drawn in segments, a polar graph when the pole is in the image and a near-polar one when it is close."
 msgstr "Os intervalos do sistema de coordenadas a partir de vinte pontos das bordas, arredondados a um passo das tabelas do IRAF (segundos de tempo e de arco para RA e Dec); as linhas de RA e Dec constantes desenhadas em segmentos, um gráfico polar quando o polo está na imagem e um quase polar quando está perto."
 
-#: harwood/tasks/tv.py:851
+#: harwood/tasks/tv.py:853
 msgid "Where each line crosses an edge: hms and dms, the one nearest the corner in full; the title two character heights beyond the labels."
 msgstr "Onde cada linha cruza uma borda: hms e dms, a mais perto do canto por extenso; o título duas alturas de caractere além dos rótulos."
 
-#: harwood/tasks/tv.py:851
+#: harwood/tasks/tv.py:853
 msgid "On the display over the image (imd), or a graph: alone, or added to the last one drawn (append, over contour)."
 msgstr "Na tela sobre a imagem (imd), ou um gráfico: sozinho, ou somado ao último desenhado (append, sobre o contour)."
 
-#: harwood/tasks/tv.py:960
+#: harwood/tasks/tv.py:962
 msgid "Overlay a labelled world coordinate grid on an image or a graph."
 msgstr "Sobrepor uma grade rotulada de coordenadas do céu a uma imagem ou gráfico."
 
-#: harwood/tasks/tv.py:983
+#: harwood/tasks/tv.py:985
 msgid "there is no display window here: the grid is drawn as a graph instead"
 msgstr "não há janela de exibição aqui: a grade é desenhada como gráfico"
 
-#: harwood/tasks/tv.py:983
+#: harwood/tasks/tv.py:985
 msgid "run it where there is a screen to see it over the image"
 msgstr "rode onde houver uma tela para vê-la sobre a imagem"
 
-#: harwood/tasks/tv.py:992
+#: harwood/tasks/tv.py:994
 msgid "there is no graph to draw over"
 msgstr "não há gráfico sobre o qual desenhar"
 
-#: harwood/tasks/tv.py:992
+#: harwood/tasks/tv.py:994
 msgid "draw one first (contour wpix.fits --no-perimeter), or leave out --append"
 msgstr "desenhe um antes (contour wpix.fits --no-perimeter), ou deixe --append de fora"
 
@@ -9017,173 +9819,173 @@ msgstr ":bins 1:200 400:600   ·   :show   ·   s em cada ponta de um bin, ou di
 msgid "now s (or any key) at the bin's other end"
 msgstr "agora s (ou qualquer tecla) na outra ponta do bin"
 
-#: harwood/viewer/browser.py:205
+#: harwood/viewer/browser.py:206
 msgid "INDEF (not set)"
 msgstr "INDEF (não definido)"
 
-#: harwood/viewer/browser.py:206
+#: harwood/viewer/browser.py:207
 msgid "not set"
 msgstr "não definido"
 
-#: harwood/viewer/browser.py:208
+#: harwood/viewer/browser.py:209
 msgid "one, or several separated by commas, or @list"
 msgstr "um, ou vários separados por vírgulas, ou @lista"
 
-#: harwood/viewer/browser.py:218
+#: harwood/viewer/browser.py:219
 msgid "Choose..."
 msgstr "Escolher..."
 
-#: harwood/viewer/browser.py:218
+#: harwood/viewer/browser.py:219
 msgid "Save as..."
 msgstr "Salvar como..."
 
-#: harwood/viewer/browser.py:219
+#: harwood/viewer/browser.py:220
 msgid "Folder..."
 msgstr "Pasta..."
 
-#: harwood/viewer/browser.py:221
+#: harwood/viewer/browser.py:222
 msgid "Pick several with Ctrl or Shift."
 msgstr "Escolha vários com Ctrl ou Shift."
 
-#: harwood/viewer/browser.py:362
-#: harwood/viewer/browser.py:601
+#: harwood/viewer/browser.py:363
+#: harwood/viewer/browser.py:602
 msgid "◀  Back"
 msgstr "◀  Voltar"
 
-#: harwood/viewer/browser.py:406
+#: harwood/viewer/browser.py:407
 msgid "Find a task: daofind, combine, airmass..."
 msgstr "Procure uma tarefa: daofind, combine, airmass..."
 
-#: harwood/viewer/browser.py:431
+#: harwood/viewer/browser.py:432
 msgid "Also show IRAF tasks harwood does not have yet"
 msgstr "Mostrar também as tarefas do IRAF que o harwood ainda não tem"
 
-#: harwood/viewer/browser.py:461
+#: harwood/viewer/browser.py:462
 msgid "The same, typed:"
 msgstr "O mesmo, digitado:"
 
-#: harwood/viewer/browser.py:476
+#: harwood/viewer/browser.py:477
 msgid "Copy the command, to paste in a terminal or a script."
 msgstr "Copia o comando, para colar num terminal ou num script."
 
-#: harwood/viewer/browser.py:480
+#: harwood/viewer/browser.py:481
 msgid "Edit as text"
 msgstr "Editar como texto"
 
-#: harwood/viewer/browser.py:481
+#: harwood/viewer/browser.py:482
 msgid "Put this command at the command line, to change it there."
 msgstr "Põe este comando na linha de comando, para alterá-lo lá."
 
-#: harwood/viewer/browser.py:492
+#: harwood/viewer/browser.py:493
 msgid "📖 Manual"
 msgstr "📖 Manual"
 
-#: harwood/viewer/browser.py:493
+#: harwood/viewer/browser.py:494
 msgid "This task's page of the documentation: what it does, every parameter, examples three ways. `help <task>` at the prompt prints the same manual."
 msgstr "A página desta tarefa na documentação: o que faz, cada parâmetro, exemplos de três jeitos. `help <tarefa>` no prompt imprime o mesmo manual."
 
-#: harwood/viewer/browser.py:499
+#: harwood/viewer/browser.py:500
 msgid "☰  Plan"
 msgstr "☰  Planejar"
 
-#: harwood/viewer/browser.py:501
+#: harwood/viewer/browser.py:502
 msgid "Show the steps it would take, with the real values, and change nothing."
 msgstr "Mostra os passos que daria, com os valores de verdade, sem mudar nada."
 
-#: harwood/viewer/browser.py:505
+#: harwood/viewer/browser.py:506
 msgid "▶  Run"
 msgstr "▶  Executar"
 
-#: harwood/viewer/browser.py:589
+#: harwood/viewer/browser.py:590
 msgid "search: {0}"
 msgstr "busca: {0}"
 
-#: harwood/viewer/browser.py:594
-#: harwood/viewer/browser.py:598
+#: harwood/viewer/browser.py:595
+#: harwood/viewer/browser.py:599
 msgid "◀  Back to {0}"
 msgstr "◀  Voltar para {0}"
 
-#: harwood/viewer/browser.py:603
+#: harwood/viewer/browser.py:604
 msgid "Alt+Left, Esc, or Backspace outside a text field."
 msgstr "Alt+←, Esc, ou Backspace fora de um campo de texto."
 
-#: harwood/viewer/browser.py:633
+#: harwood/viewer/browser.py:634
 msgid "{0} of {1}"
 msgstr "{0} de {1}"
 
-#: harwood/viewer/browser.py:635
+#: harwood/viewer/browser.py:636
 msgid "package. {0}"
 msgstr "pacote. {0}"
 
-#: harwood/viewer/browser.py:644
+#: harwood/viewer/browser.py:645
 msgid "harwood has nothing here yet. Tick the box below to see what IRAF has."
 msgstr "O harwood ainda não tem nada aqui. Marque a caixa abaixo para ver o que o IRAF tem."
 
-#: harwood/viewer/browser.py:658
+#: harwood/viewer/browser.py:659
 msgid "wontport"
 msgstr "não será portada"
 
-#: harwood/viewer/browser.py:669
+#: harwood/viewer/browser.py:670
 msgid "Search"
 msgstr "Busca"
 
-#: harwood/viewer/browser.py:690
+#: harwood/viewer/browser.py:691
 msgid "{0} found"
 msgstr "{0} encontrada(s)"
 
-#: harwood/viewer/browser.py:691
+#: harwood/viewer/browser.py:692
 msgid " -- try a shorter word, or tick the box below."
 msgstr " -- tente uma palavra mais curta, ou marque a caixa abaixo."
 
-#: harwood/viewer/browser.py:744
+#: harwood/viewer/browser.py:745
 msgid "the image on display"
 msgstr "a imagem em exibição"
 
-#: harwood/viewer/browser.py:751
+#: harwood/viewer/browser.py:752
 msgid "What it works on"
 msgstr "Sobre o que trabalha"
 
-#: harwood/viewer/browser.py:755
+#: harwood/viewer/browser.py:756
 msgid "▸  More options ({0})"
 msgstr "▸  Mais opções ({0})"
 
-#: harwood/viewer/browser.py:770
+#: harwood/viewer/browser.py:771
 msgid "  More options ({0})"
 msgstr "  Mais opções ({0})"
 
-#: harwood/viewer/browser.py:783
+#: harwood/viewer/browser.py:784
 msgid "  (needed)"
 msgstr "  (obrigatório)"
 
-#: harwood/viewer/browser.py:817
+#: harwood/viewer/browser.py:818
 msgid "{0} is needed"
 msgstr "{0} é obrigatório"
 
-#: harwood/viewer/browser.py:859
+#: harwood/viewer/browser.py:860
 msgid "{0} task"
 msgstr "{0} tarefa"
 
-#: harwood/viewer/browser.py:859
+#: harwood/viewer/browser.py:860
 msgid "{0} tasks"
 msgstr "{0} tarefas"
 
-#: harwood/viewer/browser.py:869
+#: harwood/viewer/browser.py:870
 msgid "Not in harwood yet."
 msgstr "Ainda não está no harwood."
 
-#: harwood/viewer/browser.py:869
+#: harwood/viewer/browser.py:870
 msgid "Partly in harwood."
 msgstr "Em parte no harwood."
 
-#: harwood/viewer/browser.py:870
+#: harwood/viewer/browser.py:871
 msgid "Done another way in harwood."
 msgstr "Feito de outro jeito no harwood."
 
-#: harwood/viewer/browser.py:871
+#: harwood/viewer/browser.py:872
 msgid "Not carried over."
 msgstr "Não foi trazida."
 
-#: harwood/viewer/browser.py:872
+#: harwood/viewer/browser.py:873
 msgid "Not in harwood."
 msgstr "Não está no harwood."
 

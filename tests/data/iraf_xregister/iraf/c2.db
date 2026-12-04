@@ -1,0 +1,18 @@
+
+# Fri 10:33:07 04-Dec-2026
+begin	in1.fits
+	input		in1.fits
+	reference	ref.fits
+	nregions	1
+	[20:108,20:108]	[22:110,19:107]	-2.343631	1.540486
+	xshift		-2.343631
+	yshift		1.540486
+
+# Fri 10:33:07 04-Dec-2026
+begin	in2.fits
+	input		in2.fits
+	reference	ref.fits
+	nregions	1
+	[20:108,20:108]	[3:91,23:111]	17.51122	-7.948096
+	xshift		17.51122
+	yshift		-7.948096

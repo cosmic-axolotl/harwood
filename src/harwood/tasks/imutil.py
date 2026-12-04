@@ -740,8 +740,14 @@ class ImCopy(Task[ImCopyParams]):
             else:
                 for key in ("BSCALE", "BZERO"):
                     header.remove(key, ignore_missing=True)
-                fits.PrimaryHDU(images.as_type(data, pixtype),
-                                header).writeto(destination, overwrite=True)
+                stored = images.as_type(data, pixtype)
+                if images.is_tile_compressed(destination):
+                    fits.HDUList([
+                        fits.PrimaryHDU(),
+                        fits.CompImageHDU(stored, header=header),
+                    ]).writeto(destination, overwrite=True)
+                else:
+                    fits.PrimaryHDU(stored, header).writeto(destination, overwrite=True)
             outputs.append(destination)
             rows.append({"from": str(spec), "to": str(destination),
                          "shape": "x".join(str(n) for n in reversed(data.shape))})
@@ -1678,13 +1684,15 @@ _OTHER_IMAGE_SUFFIXES = (".imh", ".hhh", ".pl", ".qp")
 def _renamed(old: Path, new: str) -> Path:
     """iki_rename's new name: the new root with the old image's extension,
     unless the new name already carries an extension valid for it."""
+    from ..core import images
+
     path = Path(new)
     suffix = path.suffix.lower()
-    if suffix in _FITS_SUFFIXES or path.name.lower().endswith(".fits.gz"):
+    if images.is_fits_name(path):
         return path
     if suffix in _OTHER_IMAGE_SUFFIXES:
         path = path.with_suffix("")
-    old_suffix = "".join(old.suffixes[-2:]) if old.name.endswith(".gz") else old.suffix
+    old_suffix = images.fits_suffix(old) or old.suffix
     return path.with_name(path.name + old_suffix)
 
 
@@ -1844,7 +1852,7 @@ class MinMax(Task[MinMaxParams]):
                 row["minval"] = float(f32(header.get("DATAMIN", 0.0)))
                 row["maxval"] = float(f32(header.get("DATAMAX", 0.0)))
             else:
-                data, read = images.read(spec)
+                data, read = images.read(spec, keep_axes=True)
                 low, high, bad = _extremes(data, int(read.get("BITPIX", -32)))
                 axes = _kept_axes(spec, data.shape)
                 if bad:
@@ -1918,7 +1926,7 @@ class ListPixels(Task[ListPixelsParams]):
         for spec in specs:
             if not spec.path.exists():
                 advice.fail(f"Cannot open image ({spec})", "check the name")
-            data, header = images.read(spec)
+            data, header = images.read(spec, keep_axes=True)
             axes = _kept_axes(spec, data.shape)
             if params.verbose:
                 lines += ["", f"#Image: {spec}  Wcs: {wcs}", ""]

@@ -1,0 +1,24 @@
+
+Coordinate list: imxymatch.1  Transform: in1.fits
+    Results file: m_two.res
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 2.635361E-4  3.901495E-4
+Coordinate mapping parameters
+    Mean Xref and Yref: 30.5  25.5
+    Mean Xin and Yin: 30.1784  28.01755
+    X and Y shift: -4.286332  8.201275  (xin  yin)
+    X and Y scale: 1.000001  1.000001  (xin / xref  yin / yref)
+    X and Y axis rotation: 10.00011  10.00011  (degrees  degrees)
+
+Coordinate list: imxymatch.2  Transform: in2.fits
+    Results file: m_two.res
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 3.073614E-4  5.180783E-4
+Coordinate mapping parameters
+    Mean Xref and Yref: 30.5  25.5
+    Mean Xin and Yin: 30.2314  23.6155
+    X and Y shift: -2.614678  -3.845975  (xin  yin)
+    X and Y scale: 1.076921  1.076921  (xin / xref  yin / yref)
+    X and Y axis rotation: 0.00000  0.00000  (degrees  degrees)

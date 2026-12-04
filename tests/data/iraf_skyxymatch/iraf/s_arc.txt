@@ -1,0 +1,30 @@
+
+# Reference image: rfk5.fits  Input image: iarc.fits
+#     Coords: grid Wcs: logical
+# Refsystem: rfk5.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK5 Equinox: J2000.000
+#     Epoch: J2000.00000000 MJD: 51544.50000
+# Insystem: iarc.fits logical  Projection: ARC  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK5 Equinox: J2000.000
+#     Epoch: J2000.00000000 MJD: 51544.50000
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+     5.000       1.000         7.468       3.323     10:00:01.82   19:59:35.8     10:00:01.82   19:59:35.8
+    16.667       1.000        18.005       3.323     10:00:00.99   19:59:35.8     10:00:00.99   19:59:35.8
+    28.333       1.000        28.543       3.323     10:00:00.15   19:59:35.8     10:00:00.15   19:59:35.8
+    40.000       1.000        39.081       3.323      9:59:59.32   19:59:35.8      9:59:59.32   19:59:35.8
+     5.000      25.500         7.468      25.452     10:00:01.82   20:00:00.5     10:00:01.82   20:00:00.5
+    16.667      25.500        18.005      25.452     10:00:00.99   20:00:00.5     10:00:00.99   20:00:00.5
+    28.333      25.500        28.543      25.452     10:00:00.15   20:00:00.5     10:00:00.15   20:00:00.5
+    40.000      25.500        39.081      25.452      9:59:59.32   20:00:00.5      9:59:59.32   20:00:00.5
+     5.000      50.000         7.468      47.581     10:00:01.82   20:00:25.2     10:00:01.82   20:00:25.2
+    16.667      50.000        18.005      47.581     10:00:00.99   20:00:25.2     10:00:00.99   20:00:25.2
+    28.333      50.000        28.543      47.581     10:00:00.15   20:00:25.2     10:00:00.15   20:00:25.2
+    40.000      50.000        39.081      47.581      9:59:59.32   20:00:25.2      9:59:59.32   20:00:25.2

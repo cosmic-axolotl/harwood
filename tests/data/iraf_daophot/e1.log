@@ -1,0 +1,22 @@
+
+# XCENTER YCENTER       SKY SKYSIGMA    FWHM   COUNTS     MAG
+   192.12   82.95      44.7     8.39    2.87  74258.5 -12.177
+    63.67   19.12      43.8     7.55    2.99  56796.1 -11.886
+    37.87    2.25      42.5     7.09    1.10     -1.8   INDEF
+   202.96    2.71      43.8     8.56    2.72    143.8  -5.394
+fwhmpsf = 2.5
+
+# XCENTER YCENTER       SKY SKYSIGMA    FWHM   COUNTS     MAG
+    20.89  258.21      50.0     9.89    3.10  55395.7 -11.859
+    55.58  507.65      41.4     6.60    1.13      7.7  -2.215
+     3.21    1.19      40.5     6.36    2.11     64.1  -4.517
+apertures = "4"
+calgorithm = "none"
+noise = poisson
+ifilter = "INDEF"
+emission = yes
+maxiter = 50
+Unknown or ambiguous colon command
+
+# XCENTER YCENTER       SKY SKYSIGMA    FWHM   COUNTS     MAG
+   298.53  298.96      42.8     6.39    3.72    240.5  -5.953

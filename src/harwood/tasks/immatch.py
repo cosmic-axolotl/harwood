@@ -26,7 +26,7 @@ from pydantic import Field, field_validator
 
 from ..core import advice
 from ..core.registry import register
-from ..core.task import Step, Task, TaskParams, TaskResult
+from ..core.task import Step, Task, TaskParams, TaskResult, Template
 
 WHY = {
     "read": "Two lists of positions of the same field, taken at different times "
@@ -76,6 +76,59 @@ WHY = {
             "more for poly3, poly5 and spline3, which reach across the edge.",
     "written": "Each frame records the shift in its HISTORY, and its WCS moves "
                "with the pixels (CRPIX and LTV), as IRAF's does.",
+    "geomap": ("A list of positions matched between a reference and an input frame "
+              "(xref yref xin yin, as xyxymatch writes them) fitted with the "
+              "transformation from one to the other: a shift, scales, a rotation, or "
+              "a polynomial surface for each input coordinate. The database record it "
+              "writes is what geotran reads to resample the input onto the reference."),
+    "geotran": ("Each pixel of the output is the input interpolated where the "
+               "transformation sends it: the input is put on the reference frame's "
+               "pixels, so the two can be combined or subtracted pixel by pixel. "
+               "Interpolation mixes neighbouring pixels and correlates the noise."),
+    "geoxytran": ("The transformation geomap fitted, applied to a list of positions "
+                 "instead of an image: forward from the reference frame to the input "
+                 "one, or backward. The other columns of each line are kept as they "
+                 "were."),
+    "gregister": ("geotran with the transformation exactly as geomap fitted it: none of "
+                 "the shifts, scales or rotations that override the record. IRAF's "
+                 "script for registering a list of images on a reference frame."),
+    "wcscopy": ("The world coordinate system of a reference image written into others, "
+               "as IRAF's MWCS writes it: the target's own WCS cards replaced or "
+               "removed, RADECSYS, EQUINOX and MJD-WCS brought along."),
+    "wcsxymatch": ("Points matched through the world coordinate systems instead of "
+                  "stars: a grid over the reference image (or a list of world "
+                  "coordinates), and where each lands in the input image. geomap "
+                  "fits the list; geotran then resamples, as wregister does."),
+    "skyxymatch": ("wcsxymatch for skies in different celestial systems: each "
+                  "reference position is carried into the input's system (FK4, FK5, "
+                  "ICRS, apparent, ecliptic, galactic, supergalactic, with their "
+                  "equinoxes and epochs) through SLALIB before it is found in the "
+                  "input image."),
+    "wcsmap": ("IRAF's script: wcsxymatch lays a grid over the reference image and "
+              "finds it in each input through the two world coordinate systems, and "
+              "geomap fits the transformation to that grid -- a geotran record "
+              "without a single star."),
+    "wregister": ("wcsmap, then geotran with the record it fitted, then (wcsinherit) "
+                 "the reference's WCS copied into the result: the images resampled "
+                 "onto the reference's pixels by their world coordinates alone."),
+    "skymap": ("IRAF's script: skyxymatch lays a grid over the reference image and "
+              "finds it in each input through the two celestial coordinate systems, "
+              "whatever they are, and geomap fits the transformation to that grid."),
+    "sregister": ("skymap, then geotran with the record it fitted, then (wcsinherit) "
+                 "the reference's WCS copied into the result: images in different sky "
+                 "systems resampled onto the reference's pixels."),
+    "xregister": ("The shift between two frames measured from the frames themselves: "
+                 "the reference regions cross-correlated with the input over a window "
+                 "of lags, the peak of the correlation centred, the shifts of the "
+                 "regions averaged -- no stars to find, no coordinates to match."),
+    "psfmatch": ("Frames of different seeing compared pixel by pixel need the same point "
+                "spread function: the kernel that turns the input's into the "
+                "reference's is the ratio of their Fourier transforms, filtered where "
+                "the input has no signal, and the input is convolved with it."),
+    "linmatch": ("Frames of one field differ in sky and transparency: reference = bscale "
+                "* input + bzero, from statistics of regions of both, a fit of their "
+                "pixels, or photometry of the same stars, averaged over the regions "
+                "with outliers rejected."),
 }
 
 
@@ -614,3 +667,2152 @@ def _trim_section(result, interp):
     if 1 <= x1 <= x2 and 1 <= y1 <= y2:
         return (x1, x2, y1, y2), ""
     return None, "Images not trimmed !  No overlap region."
+
+
+# ----------------------------------------------------------------------------- geomap
+
+
+class GeomapParams(TaskParams):
+    input: list[Path] = Field(..., description="The coordinate lists: xref yref xin yin "
+                              "on each line.")
+    database: Path = Field(..., description="The database file the transformations are "
+                           "appended to.", json_schema_extra={"positional": True})
+    xmin: float | None = Field(None, description="Lowest x reference coordinate fitted. "
+                               "Empty is IRAF's INDEF: the list's own.")
+    xmax: float | None = Field(None, description="Highest x reference coordinate fitted.")
+    ymin: float | None = Field(None, description="Lowest y reference coordinate fitted.")
+    ymax: float | None = Field(None, description="Highest y reference coordinate fitted.")
+    transforms: list[str] = Field(default_factory=list, description="The names of the "
+                                  "records, one per list. Empty, each list's file name.")
+    results: list[Path] = Field(default_factory=list, description="Results files: one "
+                                "for all the lists, or one per list.")
+    fitgeometry: Literal["shift", "xyscale", "rotate", "rscale", "rxyscale", "general"] = \
+        Field("general", description="What is fitted: a shift; x and y scales; a rotation; "
+                                     "a rotation and one scale; a rotation and two scales; "
+                                     "or general polynomial surfaces.")
+    function: Literal["chebyshev", "legendre", "polynomial"] = Field(
+        "polynomial", description="The surfaces' functions.")
+    xxorder: int = Field(2, ge=2, description="Order of the x fit in x.")
+    xyorder: int = Field(2, ge=2, description="Order of the x fit in y.")
+    xxterms: Literal["none", "half", "full"] = Field("half", description="Cross terms of "
+                                                     "the x fit.")
+    yxorder: int = Field(2, ge=2, description="Order of the y fit in x.")
+    yyorder: int = Field(2, ge=2, description="Order of the y fit in y.")
+    yxterms: Literal["none", "half", "full"] = Field("half", description="Cross terms of "
+                                                     "the y fit.")
+    maxiter: int = Field(0, ge=0, description="Rejection iterations.")
+    reject: float | None = Field(3.0, gt=0, description="Rejection limit, in sigma.")
+    calctype: Literal["real", "double"] = Field("real", description="Precision of the "
+                                                "fit, as IRAF's.")
+    verbose: bool = Field(True, description="Print the fit of each list.")
+
+
+@register
+class Geomap(Task[GeomapParams]):
+    """IRAF's geomap: the transformation between two frames fitted to matched
+    positions, written as IRAF's database record for geotran, with IRAF's
+    messages and results file."""
+
+    name = "geomap"
+    package = "immatch"
+    description = "Fit the transformation between two frames from matched positions."
+    Params = GeomapParams
+
+    def plan(self, params: GeomapParams) -> list[Step]:
+        return [Step("geomap", f"{len(params.input)} list(s) -> {params.database}",
+                     why=WHY["geomap"])]
+
+    def execute(self, params: GeomapParams) -> TaskResult:
+        from ..core import geomap as G
+
+        nfiles = len(params.input)
+        if params.transforms and len(params.transforms) != nfiles:
+            advice.fail("The number of records is not equal to the number of input files",
+                        "give one transform name per list, or none")
+        if len(params.results) > 1 and len(params.results) != nfiles:
+            advice.fail("Error: there are too few results files",
+                        "give one results file for all the lists, or one per list")
+        for path in params.input:
+            if not Path(path).exists():
+                advice.fail(f"no coordinate list {path}", "check the name")
+        say: list[str] = []
+        outputs: list[Path] = []
+        fits = []
+        res_text: dict[Path, str] = {}
+        database = []
+        for n, path in enumerate(params.input):
+            res = (params.results[n] if len(params.results) == nfiles
+                   else params.results[0] if params.results else None)
+            fit = G.Fit(geometry=G.GEOMETRIES.index(params.fitgeometry) + 1,
+                        function=params.function, xxorder=params.xxorder,
+                        xyorder=params.xyorder, xxterms=params.xxterms,
+                        yxorder=params.yxorder, yyorder=params.yyorder,
+                        yxterms=params.yxterms, maxiter=params.maxiter,
+                        reject=params.reject, real=params.calctype == "real",
+                        record=params.transforms[n] if params.transforms else str(path))
+            out = []
+            rout = []
+            out.append(f"\nCoordinate list: {path}  Transform: {fit.record}\n")
+            out.append(f"    Results file: {res if res is not None else ''}\n")
+            if res is not None:
+                rout.append(f"\n# Coordinate list: {path}  Transform: {fit.record}\n")
+                rout.append(f"#     Results file: {res}\n")
+            try:
+                result = G.map_list(fit, G.read_path(path), params.xmin, params.xmax,
+                                    params.ymin, params.ymax)
+            except G.GeomapError as err:
+                if "no data in range" in str(err):
+                    out.append(f"Coordinate list: {path} has no data in range.\n")
+                else:
+                    out.append("Coordinate mapping status\n    ")
+                    out.append(f"Error fitting coordinate list: {path}\n\t{err}\n")
+                    if res is not None:
+                        rout.append("# Coordinate mapping status\n#     ")
+                        rout.append(f"# Error fitting coordinate list: {path}\n#     {err}\n")
+                if params.verbose:
+                    say.append("".join(out))
+                if res is not None:
+                    res_text[res] = res_text.get(res, "") + "".join(rout)
+                continue
+            xr, yr = G.rms(fit)
+            out.append(f"Coordinate mapping status\n    {fit.xmsg}  {fit.ymsg}\n")
+            out.append(f"    Xin and Yin fit rms: {_g7(xr)}  {_g7(yr)}\n")
+            out.append(G.show(fit, comment=False))
+            if res is not None:
+                rout.append(f"# Coordinate mapping status\n#     {fit.xmsg}  {fit.ymsg}\n")
+                rout.append(f"#     Xin and Yin fit rms: {_g7(xr)}  {_g7(yr)}\n")
+                rout.append(G.show(fit, comment=True))
+                rout.append(G.listing(fit, result.xref, result.yref, result.xin,
+                                      result.yin, result.weights))
+                res_text[res] = res_text.get(res, "") + "".join(rout)
+            if params.verbose:
+                say.append("".join(out))
+            database.append(G.record(fit))
+            fits.append({"list": str(path), "record": fit.record,
+                         "xrms": xr, "yrms": yr, "rejected": len(fit.rejected)})
+        if database:
+            params.database.parent.mkdir(parents=True, exist_ok=True)
+            with open(params.database, "a", encoding="utf-8") as f:
+                f.write("".join(database))
+            outputs.append(params.database)
+        for path, text in res_text.items():
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            Path(path).write_text(text, encoding="utf-8")
+            outputs.append(Path(path))
+        steps = self.plan(params)
+        if fits:
+            steps[0].measured = {"rms": ", ".join(f"{f['xrms']:.4g} {f['yrms']:.4g}"
+                                                  for f in fits)}
+        return TaskResult(outputs=outputs, steps=steps, data={"fits": fits},
+                          stdout=["".join(say).rstrip("\n")] if say else [])
+
+
+def _g7(value: float) -> str:
+    from ..core import iraffmt
+
+    return iraffmt.printf(float(value), "g", 7)
+
+
+# ----------------------------------------------------------------------------- geotran
+
+
+class GeotranParams(TaskParams):
+    input: list[str] = Field(..., description="Images to transform.")
+    output: Template = Field(..., description="Where to write: one name per input, a "
+                             "directory, or a template like '%m%tr%'.")
+    database: str = Field("", description="geomap's database. Empty: the transformation "
+                          "comes from xmag, xrotation, xshift... alone.")
+    transforms: list[str] = Field(default_factory=list, description="The records: one "
+                                  "for all the images, or one per image.")
+    geometry: Literal["linear", "geometric"] = Field(
+        "geometric", description="linear: only the shift, scales and rotations; "
+                                 "geometric: with the distortion surface too.")
+    xin: float | None = Field(None, description="x of the input pixel xout, yout goes to.")
+    yin: float | None = Field(None, description="y of the input pixel xout, yout goes to.")
+    xshift: float | None = Field(None, description="x shift, overriding the record's.")
+    yshift: float | None = Field(None, description="y shift, overriding the record's.")
+    xout: float | None = Field(None, description="x of the output origin, reference units.")
+    yout: float | None = Field(None, description="y of the output origin, reference units.")
+    xmag: float | None = Field(None, description="x scale of the input, pixels per "
+                               "reference unit, overriding the record's.")
+    ymag: float | None = Field(None, description="y scale of the input.")
+    xrotation: float | None = Field(None, description="Rotation of the x axis, degrees.")
+    yrotation: float | None = Field(None, description="Rotation of the y axis, degrees.")
+    xmin: float | None = Field(None, description="Lowest x of the output, reference units. "
+                               "Empty: the record's.")
+    xmax: float | None = Field(None, description="Highest x of the output.")
+    ymin: float | None = Field(None, description="Lowest y of the output.")
+    ymax: float | None = Field(None, description="Highest y of the output.")
+    xscale: float | None = Field(1.0, ge=0, description="Reference units per output pixel "
+                                 "in x. Empty: from ncols.")
+    yscale: float | None = Field(1.0, ge=0, description="Reference units per output pixel "
+                                 "in y. Empty: from nlines.")
+    ncols: int | None = Field(None, ge=1, description="Output columns, when xscale is empty.")
+    nlines: int | None = Field(None, ge=1, description="Output lines, when yscale is empty.")
+    xsample: float = Field(1.0, ge=1, description="Evaluate the surfaces every xsample "
+                           "pixels, interpolating between.")
+    ysample: float = Field(1.0, ge=1, description="The same in y.")
+    interpolant: str = Field("linear", description="nearest, linear, poly3, poly5, spline3.")
+    boundary: Literal["nearest", "constant", "reflect", "wrap"] = Field(
+        "nearest", description="How the input is extended past its edges.")
+    constant: float = Field(0.0, description="Value for boundary=constant.")
+    fluxconserve: bool = Field(True, description="Multiply by the pixel area, so flux is "
+                               "kept.")
+    nxblock: int = Field(512, ge=1, description="Columns of output done at a time.")
+    nyblock: int = Field(512, ge=1, description="Lines of output done at a time.")
+    verbose: bool = Field(True, description="Say what is transformed.")
+
+
+@register
+class Geotran(Task[GeotranParams]):
+    """IRAF's geotran: images resampled through geomap's transformation, the
+    output geometry, interpolation, blocks and WCS as IRAF's."""
+
+    name = "geotran"
+    package = "immatch"
+    description = "Resample images through the transformation geomap fitted."
+    Params = GeotranParams
+
+    def plan(self, params: GeotranParams) -> list[Step]:
+        how = (f"{params.database}, {params.geometry}" if params.database
+               else "from xmag, xrotation, xshift")
+        return [Step("geotran", f"{len(params.input)} image(s), {how}, {params.interpolant}",
+                     why=WHY["geotran"])]
+
+    def execute(self, params: GeotranParams) -> TaskResult:
+        from astropy.io import fits
+
+        from ..core import geotran as G
+        from ..core import images, provenance
+
+        specs = images.expand(params.input)
+        try:
+            destinations = images.outputs_for(specs, params.output)
+        except ValueError:
+            advice.fail("Input and output lists not the same length.",
+                        "give one output image per input")
+        if params.database and len(params.transforms) > 1 \
+                and len(params.transforms) != len(specs):
+            advice.fail("Transform and input lists not the same length.",
+                        "give one record for all the images, or one per image")
+        if params.database and not params.transforms:
+            advice.fail("no transform named", "give the record geomap wrote: its "
+                        "coordinate list's name, unless transforms was set there")
+        say = [""] if params.verbose else []
+        outputs, history = [], []
+        record = None
+        names = (list(params.input) if len(params.input) == len(specs)
+                 else [str(getattr(sp, "path", sp)) for sp in specs])
+        for n, (spec, dst) in enumerate(zip(specs, destinations, strict=True)):
+            src, dst = names[n], str(dst)
+            if params.verbose:
+                say.append(f"Transforming image {src} to image {dst}")
+            data, header = images.read(spec)
+            pixtype = images.iraf_type(header)
+            if data.ndim != 2:
+                advice.fail(f"{src} is not two-dimensional",
+                            "harwood's geotran resamples images, not spectra")
+            geo = G.Geo(geomode=params.geometry if params.database else None,
+                        ncols=params.ncols, nlines=params.nlines, xmin=params.xmin,
+                        xmax=params.xmax, ymin=params.ymin, ymax=params.ymax,
+                        xscale=params.xscale, yscale=params.yscale, xin=params.xin,
+                        yin=params.yin, xshift=params.xshift, yshift=params.yshift,
+                        xout=params.xout, yout=params.yout, xmag=params.xmag,
+                        ymag=params.ymag, xrotation=params.xrotation,
+                        yrotation=params.yrotation, interpolant=params.interpolant,
+                        boundary=params.boundary, constant=params.constant,
+                        fluxconserve=params.fluxconserve, xsample=params.xsample,
+                        ysample=params.ysample)
+            nl, nc = data.shape
+            try:
+                if params.database:
+                    if n < len(params.transforms):
+                        record = params.transforms[n]
+                    s = G.from_database(geo, params.database, record, nc, nl)
+                    if params.verbose:
+                        say.append(f"    Using transform {record} in database "
+                                   f"{params.database}")
+                else:
+                    s = G.from_parameters(geo, nc, nl)
+                    if params.verbose:
+                        say.append(G.message(s))
+                if params.xsample > 1.0 or params.ysample > 1.0:
+                    out = G.transform_sampled(data, geo, s, params.nxblock,
+                                              params.nyblock)
+                else:
+                    out = G.transform(data, geo, s, params.nxblock, params.nyblock)
+            except (G.GeotranError, ValueError) as err:
+                advice.fail(f"{src}: {err}", "check the database, the record and the "
+                            "output geometry")
+            header = header.copy()
+            G.update_header(header, geo, s)
+            line = (f"geotran: {src} -> {dst}, "
+                    + (f"{record} in {params.database}" if params.database
+                       else "xmag/xrotation/xshift")
+                    + f", {params.interpolant}")
+            provenance.stamp_header(header, [line])
+            for key in ("BSCALE", "BZERO"):
+                header.remove(key, ignore_missing=True)
+            path = Path(dst if Path(dst).suffix else f"{dst}.fits")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            fits.PrimaryHDU(images.as_type(out, pixtype), header).writeto(
+                path, overwrite=True)
+            outputs.append(path)
+            history.append(line)
+        return TaskResult(outputs=outputs, history=history, steps=self.plan(params),
+                          stdout=["\n".join(say)] if say else [])
+
+
+# ----------------------------------------------------------------------------- geoxytran
+
+
+class GeoxytranParams(TaskParams):
+    input: list[Path] = Field(..., description="Coordinate files to transform.")
+    output: list[str] = Field(default_factory=list, description="Output files: one for "
+                              "all the inputs, or one per input. Empty, the standard "
+                              "output.")
+    database: str = Field("", description="geomap's database. Empty: the transformation "
+                          "comes from xmag, xrotation, xshift... alone.")
+    transforms: list[str] = Field(default_factory=list, description="The records: one "
+                                  "for all the files, or one per file.")
+    geometry: Literal["linear", "geometric"] = Field(
+        "geometric", description="linear: only the shift, scales and rotations; "
+                                 "geometric: with the distortion surface too.")
+    direction: Literal["forward", "backward"] = Field(
+        "forward", description="forward: reference to input coordinates; backward: the "
+                               "inverse, by iteration, always in double precision.")
+    xref: float | None = Field(None, description="x origin, reference units.")
+    yref: float | None = Field(None, description="y origin, reference units.")
+    xmag: float | None = Field(None, description="x scale, output units per reference "
+                               "unit.")
+    ymag: float | None = Field(None, description="y scale.")
+    xrotation: float | None = Field(None, description="Rotation of the x axis, degrees.")
+    yrotation: float | None = Field(None, description="Rotation of the y axis, degrees.")
+    xout: float | None = Field(None, description="x of the output origin.")
+    yout: float | None = Field(None, description="y of the output origin.")
+    xshift: float | None = Field(None, description="x shift, output units.")
+    yshift: float | None = Field(None, description="y shift, output units.")
+    xcolumn: int = Field(1, ge=1, le=100, description="Column of x.")
+    ycolumn: int = Field(2, ge=1, le=100, description="Column of y.")
+    calctype: Literal["real", "double"] = Field("real", description="Precision going "
+                                                "forward; backward is always double.")
+    xformat: str = Field("", description="Format of the new x; empty keeps the field's "
+                         "width and digits.")
+    yformat: str = Field("", description="Format of the new y.")
+    min_sigdigits: int = Field(7, description="Fewest significant digits written.")
+
+
+@register
+class Geoxytran(Task[GeoxytranParams]):
+    """IRAF's geoxytran: coordinate lists through geomap's transformation,
+    each line rewritten as IRAF rewrites it."""
+
+    name = "geoxytran"
+    package = "immatch"
+    description = "Transform coordinate lists with geomap's transformation."
+    Params = GeoxytranParams
+
+    def plan(self, params: GeoxytranParams) -> list[Step]:
+        how = (f"{params.database}, {params.geometry}" if params.database
+               else "from xmag, xrotation, xshift")
+        return [Step("geoxytran", f"{len(params.input)} file(s), {how}, {params.direction}",
+                     why=WHY["geoxytran"])]
+
+    def execute(self, params: GeoxytranParams) -> TaskResult:
+        from ..core import geoxytran as X
+        from ..core.geotran import GeotranError
+
+        n = len(params.input)
+        if n == 0:
+            advice.fail("The input file list is empty", "name a coordinate file")
+        if len(params.output) > 1 and len(params.output) != n:
+            advice.fail("Input and output file lists are not the same length",
+                        "give one output for all, or one per input")
+        if params.database and len(params.transforms) > 1 and len(params.transforms) != n:
+            advice.fail("Input file and record lists are not the same length.",
+                        "give one record for all the files, or one per file")
+        if params.database and not params.transforms:
+            advice.fail("no transform named", "give the record geomap wrote: its "
+                        "coordinate list's name, unless transforms was set there")
+        backward = params.direction == "backward"
+        real = params.calctype == "real" and not backward
+        p = X.Params(geometry=params.geometry, xref=params.xref, yref=params.yref,
+                     xmag=params.xmag, ymag=params.ymag, xrotation=params.xrotation,
+                     yrotation=params.yrotation, xout=params.xout, yout=params.yout,
+                     xshift=params.xshift, yshift=params.yshift)
+        warnings = []
+
+        def make(record):
+            try:
+                if params.database:
+                    return X.from_database(params.database, record, p, real)
+                return X.from_parameters(p, real)
+            except GeotranError as err:
+                advice.fail(f"{record}: {err}", "check the database and the record name")
+
+        tr = make(params.transforms[0] if params.transforms else "")
+        texts: list[str] = []
+        for k, path in enumerate(params.input):
+            if not Path(path).exists():
+                advice.fail(f"no coordinate file {path}", "check the name")
+            texts.append(X.transform_text(
+                Path(path).read_text(encoding="utf-8", errors="replace"), tr, backward,
+                params.xcolumn, params.ycolumn, params.xformat, params.yformat,
+                params.min_sigdigits, str(path), warn=warnings.append))
+            if params.database and len(params.transforms) > 1 and k + 1 < n:
+                tr = make(params.transforms[k + 1])
+        outputs = []
+        stdout = []
+        if not params.output:
+            stdout = ["".join(texts).rstrip("\n")]
+        elif len(params.output) == 1:
+            out = Path(params.output[0])
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text("".join(texts), encoding="utf-8")
+            outputs.append(out)
+        else:
+            for name, text in zip(params.output, texts, strict=True):
+                out = Path(name)
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(text, encoding="utf-8")
+                outputs.append(out)
+        return TaskResult(outputs=outputs, steps=self.plan(params), stdout=stdout,
+                          warnings=[advice.warn(w, "check that line of the file")
+                                    for w in warnings])
+
+
+# ----------------------------------------------------------------------------- gregister
+
+
+_OVERRIDES = ("xin", "yin", "xshift", "yshift", "xout", "yout", "xmag", "ymag", "xrotation",
+              "yrotation")
+
+
+def _gregister_params():
+    from pydantic import create_model
+
+    fields = {name: (info.annotation, info) for name, info in
+              GeotranParams.model_fields.items() if name not in _OVERRIDES}
+    model = create_model("GregisterParams", __base__=TaskParams, **fields)
+    model.__doc__ = "gregister's parameters: geotran's, but the overrides."
+    return model
+
+
+GregisterParams = _gregister_params()
+
+
+@register
+class Gregister(Task[GregisterParams]):
+    """IRAF's gregister script: geotran with xin, xshift, xmag, xrotation... left
+    INDEF, so the record is used as geomap wrote it."""
+
+    name = "gregister"
+    package = "immatch"
+    description = "Register images with geomap's transformation, as fitted."
+    Params = GregisterParams
+
+    def plan(self, params) -> list[Step]:
+        return [Step("gregister", f"{len(params.input)} image(s), {params.database}, "
+                                  f"{params.geometry}, {params.interpolant}",
+                     why=WHY["gregister"])]
+
+    def execute(self, params) -> TaskResult:
+        values = params.model_dump()
+        values.update({name: None for name in _OVERRIDES})
+        result = Geotran().execute(GeotranParams(**values))
+        result.steps = self.plan(params)
+        return result
+
+
+# ----------------------------------------------------------------------------- wcscopy
+
+
+class WcscopyParams(TaskParams):
+    images: list[str] = Field(..., description="Images to receive the WCS; one that "
+                              "does not exist is created, header only.")
+    refimages: list[str] = Field(..., description="Reference images: one for all, or "
+                                 "one per image.")
+    verbose: bool = Field(True, description="Say what is copied.")
+
+
+def _header_only(path: Path):
+    from astropy.io import fits
+
+    # IRAF's NEW_IMAGE: real pixels, no axes. astropy would write BITPIX = 8
+    # for an HDU without data, so the header goes to disk as it is.
+    h = fits.Header([("SIMPLE", True), ("BITPIX", -32), ("NAXIS", 0)])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    h.tofile(path)
+
+
+@register
+class Wcscopy(Task[WcscopyParams]):
+    """IRAF's wcscopy: mw_openim on the reference, mw_saveim on each image."""
+
+    name = "wcscopy"
+    package = "immatch"
+    description = "Copy the world coordinate system of a reference image."
+    Params = WcscopyParams
+
+    def plan(self, params: WcscopyParams) -> list[Step]:
+        return [Step("wcscopy", f"{len(params.images)} image(s) from "
+                                f"{', '.join(params.refimages)}", why=WHY["wcscopy"])]
+
+    def execute(self, params: WcscopyParams) -> TaskResult:
+        from ..core import images, imwcs
+
+        refs = [str(s.path) + (f"[{s.extension}]" if s.extension is not None else "")
+                for s in images.expand(params.refimages)]
+        targets = images.expand(params.images)
+        if not refs:
+            advice.fail("The reference image list is empty.", "name a reference image")
+        if len(refs) > 1 and len(refs) != len(targets):
+            advice.fail("The number of reference and input images is not the same.",
+                        "give one reference for all, or one per image")
+        lines: list[str] = []
+        warnings = []
+        outputs = []
+        mwr = ref_header = None
+        ref_name = None
+        for k, spec in enumerate(targets):
+            if k < len(refs):
+                ref_name = refs[k]
+                ref_header = images.read_header(ref_name)
+                try:
+                    mwr = imwcs.loadim(ref_header)
+                    warnings += [advice.warn(f"{ref_name}: {w}", "check its WCS cards")
+                                 for w in mwr.warnings]
+                except imwcs.MwcsError:
+                    mwr = None
+            given = params.images[k] if len(params.images) == len(targets) else str(spec.path)
+            if params.verbose:
+                shown = params.refimages[min(k, len(params.refimages) - 1)]
+                lines.append(f"Copying wcs from image {shown} to image {given}")
+            path = Path(spec.path)
+            if not path.exists():
+                _header_only(path)
+            if mwr is None:
+                if params.verbose:
+                    lines.append(f"\tError: cannot read wcs for reference image {ref_name}")
+                continue
+            hdul, hdu = images.open_hdu(spec, mode="update")
+            try:
+                h = hdu.header
+                imwcs.saveim(mwr, h)
+                _copy_wcs_extras(ref_header, h)
+                hdul.flush()
+            finally:
+                hdul.close()
+            outputs.append(path)
+        return TaskResult(outputs=outputs, steps=self.plan(params),
+                          stdout=["\n".join(lines)] if lines else [], warnings=warnings)
+
+
+def _copy_wcs_extras(ref, h) -> None:
+    """What t_wcscopy adds to mw_saveim: RADECSYS, EQUINOX (from EPOCH when that
+    is all there is), MJD-WCS; a keyword the reference lacks is removed."""
+    import numpy as np
+
+    from ..core.imwcs import _put
+
+    if "RADECSYS" in ref:
+        _put(h, "RADECSYS", str(ref["RADECSYS"]))
+    else:
+        h.remove("RADECSYS", ignore_missing=True)
+    equinox = None
+    for key in ("EQUINOX", "EPOCH"):
+        if key in ref:
+            try:
+                equinox = float(np.float32(float(ref[key])))
+                break
+            except (TypeError, ValueError):
+                continue
+    if equinox is not None:
+        _put(h, "EQUINOX", equinox)
+        h.remove("EPOCH", ignore_missing=True)
+    else:
+        h.remove("EQUINOX", ignore_missing=True)
+        h.remove("EPOCH", ignore_missing=True)
+    mjd = None
+    if "MJD-WCS" in ref:
+        try:
+            mjd = float(ref["MJD-WCS"])
+        except (TypeError, ValueError):
+            mjd = None
+    if mjd is not None:
+        _put(h, "MJD-WCS", mjd)
+    else:
+        h.remove("MJD-WCS", ignore_missing=True)
+
+
+# ----------------------------------------------------------------------------- wcsxymatch
+
+
+class WcsxymatchParams(TaskParams):
+    input: list[str] = Field(..., description="Input images.")
+    reference: list[str] = Field(..., description="Reference images: one for all, or "
+                                 "one per input.")
+    output: list[str] = Field(default_factory=list, description="Output coordinate "
+                              "files, one per input. Empty, the standard output.")
+    coords: str = Field("grid", description="grid, or files of reference world "
+                        "coordinates, one per reference image.")
+    xmin: float | None = Field(None, description="First logical x of the grid; INDEF, "
+                               "column 1.")
+    xmax: float | None = Field(None, description="Last logical x; INDEF, the last "
+                               "column.")
+    ymin: float | None = Field(None, description="First logical y.")
+    ymax: float | None = Field(None, description="Last logical y.")
+    nx: int = Field(10, ge=1, description="Grid points in x.")
+    ny: int = Field(10, ge=1, description="Grid points in y.")
+    wcs: Literal["physical", "world"] = Field("world", description="The system the "
+                                              "images are matched in.")
+    transpose: bool = Field(False, description="Swap the world axes of the input.")
+    xcolumn: int = Field(1, ge=1, description="Column of x in the coords files.")
+    ycolumn: int = Field(2, ge=1, description="Column of y.")
+    xunits: str = Field("", description="hours: x in the coords files is in hours; "
+                        "otherwise native.")
+    yunits: str = Field("", description="hours: y in hours.")
+    xformat: str = Field("%10.3f", description="Format of the logical x; empty, "
+                         "min_sigdigits wide.")
+    yformat: str = Field("%10.3f", description="Format of the logical y.")
+    wxformat: str = Field("", description="Format of the world x; empty, from the WCS.")
+    wyformat: str = Field("", description="Format of the world y.")
+    min_sigdigits: int = Field(7, description="Significant digits of the default "
+                               "formats.")
+    verbose: bool = Field(True, description="Say what is matched, when the output is a "
+                          "file.")
+
+
+def _wcsxy_fallback(params, ref, im, npts, rxl, ryl, rxw, ryw, copy_world):
+    """The grid over the input image put in place of the reference's logical
+    coordinates (and of its world ones, for a grid), when a WCS fails."""
+    from ..core import wcsxymatch as W
+
+    gx, gy = W.grid(params.nx, params.ny if len(ref.shape) > 1 else 1, 1.0,
+                    float(im.shape[0]), 1.0, float(im.shape[1]) if len(im.shape) > 1 else 1.0)
+    for i in range(min(npts, len(gx))):
+        rxl[i], ryl[i] = gx[i], gy[i]
+    if copy_world:
+        rxw[:], ryw[:] = list(rxl), list(ryl)
+    return list(rxl), list(ryl)
+
+
+def _units(text: str) -> bool:
+    """strdic against |hours|native|: true for hours."""
+    t = text.strip()
+    return bool(t) and "hours".startswith(t) and not "native".startswith(t)
+
+
+@register
+class Wcsxymatch(Task[WcsxymatchParams]):
+    """IRAF's wcsxymatch, its output and warnings as IRAF writes them."""
+
+    name = "wcsxymatch"
+    package = "immatch"
+    description = "Match pixel coordinates through the images' world coordinates."
+    Params = WcsxymatchParams
+
+    def plan(self, params: WcsxymatchParams) -> list[Step]:
+        how = (f"a {params.nx}x{params.ny} grid" if params.coords == "grid"
+               else params.coords)
+        return [Step("wcsxymatch", f"{len(params.input)} image(s), {how}, {params.wcs}",
+                     why=WHY["wcsxymatch"])]
+
+    def execute(self, params: WcsxymatchParams) -> TaskResult:
+        from ..core import images
+        from ..core import wcsxymatch as W
+
+        inputs, refs = params.input, params.reference
+        grid = params.coords == "grid"
+        cfiles = [] if grid else [c for c in params.coords.replace(",", " ").split() if c]
+        xmin, xmax, ymin, ymax = ((params.xmin, params.xmax, params.ymin, params.ymax)
+                                  if grid else (None, None, None, None))
+        min_sig = params.min_sigdigits
+        xformat = params.xformat or f"%{min_sig + 3}.{min_sig}g"
+        yformat = params.yformat or f"%{min_sig + 3}.{min_sig}g"
+        if not refs:
+            advice.fail("The reference image list is empty.", "name a reference image")
+        if len(refs) > 1 and len(refs) != len(inputs):
+            advice.fail("The number of reference and input images is not the same.",
+                        "give one reference for all, or one per input")
+        if params.output and len(params.output) != len(inputs):
+            # IRAF stops here too, on the first image: only the standard output
+            # takes several images.
+            advice.fail("The number of output coords files and input images is not the "
+                        "same.", "give one output file per input, or none for the "
+                        "standard output")
+        if not grid and len(cfiles) != len(refs):
+            advice.fail("The number of reference coords files and images are not the "
+                        "same", "give one coordinate file per reference image")
+        world = params.wcs == "world"
+        to_stdout = not params.output
+        texts: list[list[str]] = []
+        printed: list[str] = []
+        out_text: list[str] = []
+        ref = None
+        rxl = ryl = rxw = ryw = None
+        ctr = None
+        cname = ""
+        for k, name in enumerate(inputs):
+            if params.output or not texts:
+                out_text = []
+                texts.append(out_text)
+            if k < len(refs):
+                try:
+                    ref = W.open_frame(refs[k], images.read_header(refs[k]), "reference")
+                except ValueError as err:
+                    advice.fail(str(err), "use a 1D or 2D image")
+                nd = len(ref.shape)
+                lx = ref.shape[0]
+                ly = ref.shape[1] if nd > 1 else 1
+                x1 = 1.0 if xmin is None else max(1.0, min(xmin, float(lx)))
+                x2 = float(lx) if xmax is None else max(1.0, min(xmax, float(lx)))
+                y1 = 1.0 if nd == 1 or ymin is None else max(1.0, min(ymin, float(ly)))
+                y2 = (1.0 if nd == 1 else float(ly) if ymax is None
+                      else max(1.0, min(ymax, float(ly))))
+                if not grid:
+                    cname = cfiles[k]
+                    text = Path(cname).read_text(encoding="utf-8", errors="replace")
+                    rxw, ryw = W.read_xy(text, params.xcolumn, params.ycolumn, world,
+                                         _units(params.xunits), _units(params.yunits))
+                    ctr, rxl, ryl = W.xytoxy(ref.mw, rxw, ryw,
+                                             "world" if world else "physical", "logical")
+                else:
+                    rxl, ryl = W.grid(params.nx, params.ny if nd > 1 else 1, x1, x2, y1, y2)
+                    ctr, rxw, ryw = W.xytoxy(ref.mw, rxl, ryl, "logical",
+                                             "world" if world else "physical")
+            try:
+                im = W.open_frame(name, images.read_header(name), "input")
+            except ValueError as err:
+                advice.fail(str(err), "use a 1D or 2D image")
+            if len(im.shape) != len(ref.shape):
+                advice.fail("The input image must have same dimensionality as reference "
+                            "image", "match a 1D image with a 1D reference")
+            npts = len(rxl)
+            ofd: list[str] = []
+            say: list[str] = []
+            # imtgetim at the end of the reference list leaves the name empty:
+            # IRAF prints a blank for every input after the first.
+            shown = ref.name if k < len(refs) else ""
+            head = (f"\n# Reference image: {shown}  Input image: {name}\n"
+                    f"# \tCoords: {'grid' if grid else cname}")
+            head += "\n" if grid else f" Wcs: {params.wcs}\n"
+            ofd.append(head)
+            if params.verbose and not to_stdout:
+                say.append(head.replace("# ", "").replace("\n#", "\n"))
+            rlaxno, laxno = (1, 2), (1, 2)
+            wxformat = params.wxformat or W.world_format(ref.mw, im.mw, not world, rlaxno[0],
+                                                         laxno[0], min_sig)
+            wyformat = params.wyformat or W.world_format(ref.mw, im.mw, not world, rlaxno[1],
+                                                         laxno[1], min_sig)
+
+            loud = params.verbose and not to_stdout
+
+            def warn(text, ofd=ofd, say=say, loud=loud):
+                ofd.append(f"# \t{text}\n")
+                if loud:
+                    say.append(f"\t{text}\n")
+
+            # The reference's arrays are changed for good, as in IRAF: the next
+            # input with the same reference sees them.
+            def fallback(copy_world, im=im, ref=ref, npts=npts, r=(rxl, ryl, rxw, ryw)):
+                return _wcsxy_fallback(params, ref, im, npts, *r, copy_world)
+
+            if ref.mw is None:
+                warn("Warning: reference image wcs is undefined")
+                ixl, iyl = fallback(grid)
+            elif ctr is None:
+                warn("Warning: Unable to compute reference logical <-> world transform")
+                ixl, iyl = fallback(grid)
+            elif im.mw is None:
+                warn("Warning: input image wcs is undefined")
+                ixl, iyl = list(rxl), list(ryl)
+            elif not world:
+                ct, ixl, iyl = W.xytoxy(im.mw, rxw, ryw, "physical", "logical")
+                if ct is None:
+                    warn("Warning: Unable to compute image physical -> logical transform")
+                    ixl, iyl = fallback(False)
+            else:
+                ax = W.axstat(ref.mw, im.mw, params.transpose)
+                proj = W.axstat(ref.mw, im.mw, False, "wtype")
+                if ax == W.AXSWITCHED:
+                    ct, ixl, iyl = W.xytoxy(im.mw, ryw, rxw, "world", "logical")
+                else:
+                    ct, ixl, iyl = W.xytoxy(im.mw, rxw, ryw, "world", "logical")
+                if ct is None:
+                    ofd.append("# \tWarning: Unable to compute image \t\t\t     world -> "
+                               "logical transform\n")
+                    if loud:
+                        say.append("\tWarning: Unable to compute image world -> logical "
+                                   "transform\n")
+                    ixl, iyl = fallback(False)
+                elif ax == W.AXNOTEQUAL:
+                    warn("Warning: Reference and image axtype attributes are different")
+                    ixl, iyl = fallback(False)
+                elif proj == W.AXNOTEQUAL:
+                    warn("Warning: Reference and image wtype attributes are different")
+            ofd.append(W.coords_table(rxl, ryl, ixl, iyl, rxw, ryw, xformat, yformat,
+                                      wxformat, wyformat))
+            out_text.append("".join(ofd))
+            printed += say
+        outputs = []
+        if to_stdout:
+            stdout = ["".join(texts[0]).rstrip("\n")] if texts else []
+        else:
+            stdout = ["".join(printed).rstrip("\n")] if printed else []
+            for path, chunks in zip(params.output, texts, strict=False):
+                out = Path(path)
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text("".join(chunks), encoding="utf-8")
+                outputs.append(out)
+        return TaskResult(outputs=outputs, steps=self.plan(params), stdout=stdout)
+
+
+# ------------------------------------------------------------------- skyxymatch
+
+
+class SkyxymatchParams(TaskParams):
+    input: list[str] = Field(..., description="Input images.")
+    reference: list[str] = Field(..., description="Reference images: one for all, or "
+                                 "one per input.")
+    output: list[str] = Field(default_factory=list, description="Output coordinate "
+                              "files: one per input, or one for all. Empty, the standard "
+                              "output.")
+    coords: str = Field("grid", description="grid, or files of reference world "
+                        "coordinates, one per reference image.")
+    xmin: float | None = Field(None, description="First logical x of the grid; INDEF, "
+                               "column 1.")
+    xmax: float | None = Field(None, description="Last logical x; INDEF, the last "
+                               "column.")
+    ymin: float | None = Field(None, description="First logical y.")
+    ymax: float | None = Field(None, description="Last logical y.")
+    nx: int = Field(10, ge=1, description="Grid points in x.")
+    ny: int = Field(10, ge=1, description="Grid points in y.")
+    wcs: Literal["physical", "world"] = Field("world", description="The system the "
+                                              "images are matched in.")
+    xcolumn: int = Field(1, ge=1, description="Column of x in the coords files.")
+    ycolumn: int = Field(2, ge=1, description="Column of y.")
+    xunits: str = Field("", description="hours: x in the coords files is in hours; "
+                        "otherwise native.")
+    yunits: str = Field("", description="hours: y in hours.")
+    xformat: str = Field("%10.3f", description="Format of the logical x; empty, "
+                         "min_sigdigits wide.")
+    yformat: str = Field("%10.3f", description="Format of the logical y.")
+    rwxformat: str = Field("", description="Format of the reference world x; empty, "
+                           "from the WCS.")
+    rwyformat: str = Field("", description="Format of the reference world y.")
+    wxformat: str = Field("", description="Format of the input world x; empty, from the "
+                          "WCS.")
+    wyformat: str = Field("", description="Format of the input world y.")
+    min_sigdigits: int = Field(7, description="Significant digits of the default "
+                               "formats.")
+    verbose: bool = Field(True, description="Say what is matched, when the output is a "
+                          "file.")
+
+
+def _sky_format(mw, physical: bool, laxno: int, min_sig: int) -> str:
+    """rg_ssetfmt."""
+    default = f"%{min_sig + 3}.{min_sig}g"
+    if mw is None:
+        return default
+    if physical:
+        return "%10.3f"
+    fmt = mw.wcs.gwattrs(laxno, "format")
+    if fmt is not None:
+        return fmt
+    axtype = mw.wcs.gwattrs(laxno, "axtype")
+    if axtype is None:
+        return default
+    if axtype == "ra":
+        return "%12.2H"
+    if axtype == "dec" or axtype[1:] in ("lon", "lat"):
+        return "%11.1h"
+    return default
+
+
+def _sky_table(xref, yref, xin, yin, wxref, wyref, twx, twy, fx, fy, rwx, rwy, wx, wy):
+    """rg_swcoords."""
+    from ..core.apphot_text import fprintf
+
+    out = ["# \tColumn 1: reference logical x coordinate\n",
+           "# \tColumn 2: reference logical y coordinate\n",
+           "# \tColumn 3: input logical x coordinate\n",
+           "# \tColumn 4: input logical y coordinate\n",
+           "# \tColumn 5: reference world x coordinate\n",
+           "# \tColumn 6: reference world y coordinate\n",
+           "# \tColumn 7: input world x coordinate\n",
+           "# \tColumn 8: input world y coordinate\n", "\n"]
+    fmt = f"{fx}  {fy}    {fx}  {fy}    {rwx}  {rwy}    {wx}  {wy}\n"
+    for row in zip(xref, yref, xin, yin, wxref, wyref, twx, twy, strict=False):
+        out.append(fprintf(fmt, *row))
+    return "".join(out)
+
+
+@register
+class Skyxymatch(Task[SkyxymatchParams]):
+    """IRAF's skyxymatch, its output and warnings as IRAF writes them."""
+
+    name = "skyxymatch"
+    package = "immatch"
+    description = "Match pixel coordinates through the images' celestial coordinates."
+    Params = SkyxymatchParams
+
+    def plan(self, params: SkyxymatchParams) -> list[Step]:
+        how = (f"a {params.nx}x{params.ny} grid" if params.coords == "grid"
+               else params.coords)
+        return [Step("skyxymatch", f"{len(params.input)} image(s), {how}, {params.wcs}",
+                     why=WHY["skyxymatch"])]
+
+    def execute(self, params: SkyxymatchParams) -> TaskResult:
+        from ..core import images
+        from ..core import skywcs as SK
+        from ..core import wcsxymatch as W
+
+        inputs, refs = params.input, params.reference
+        grid = params.coords == "grid"
+        cfiles = [] if grid else [c for c in params.coords.replace(",", " ").split() if c]
+        xmin, xmax, ymin, ymax = ((params.xmin, params.xmax, params.ymin, params.ymax)
+                                  if grid else (None, None, None, None))
+        min_sig = params.min_sigdigits
+        xformat = params.xformat or f"%{min_sig + 3}.{min_sig}g"
+        yformat = params.yformat or f"%{min_sig + 3}.{min_sig}g"
+        if not refs:
+            advice.fail("The reference image list is empty.", "name a reference image")
+        if len(refs) > 1 and len(refs) != len(inputs):
+            advice.fail("The number of reference and input images is not the same.",
+                        "give one reference for all, or one per input")
+        outs = list(params.output) or ["STDOUT"]
+        if len(outs) > 1 and len(outs) != len(inputs):
+            advice.fail("The number of output coords files and input images is not the "
+                        "same.", "give one output file per input, or one for all")
+        if not grid and len(cfiles) != len(refs):
+            advice.fail("The number of reference coords files and images are not the "
+                        "same", "give one coordinate file per reference image")
+        world = params.wcs == "world"
+        texts: dict[str, list[str]] = {}
+        order: list[str] = []
+        printed: list[str] = []
+        ref = coor = None
+        rstat = SK.ERR
+        rxl = ryl = rxw = ryw = None
+        ctr = None
+        cname = ""
+        current = None
+        for k, name in enumerate(inputs):
+            if k < len(refs):
+                try:
+                    hr = images.read_header(refs[k])
+                    ref = W.open_frame(refs[k], hr, "reference")
+                except ValueError as err:
+                    advice.fail(str(err), "use a 1D or 2D image")
+                rstat, mwr, coor = SK.decim(refs[k], hr, "logical", ref.shape)
+                if mwr is not None and mwr.ndim != len(ref.shape):
+                    mwr = None
+                ref.mw = mwr
+                nd = len(ref.shape)
+                lx = ref.shape[0]
+                ly = ref.shape[1] if nd > 1 else 1
+                x1 = 1.0 if xmin is None else max(1.0, min(xmin, float(lx)))
+                x2 = float(lx) if xmax is None else max(1.0, min(xmax, float(lx)))
+                y1 = 1.0 if nd == 1 or ymin is None else max(1.0, min(ymin, float(ly)))
+                y2 = (1.0 if nd == 1 else float(ly) if ymax is None
+                      else max(1.0, min(ymax, float(ly))))
+                if not grid:
+                    cname = cfiles[k]
+                    text = Path(cname).read_text(encoding="utf-8", errors="replace")
+                    rxw, ryw = W.read_xy(text, params.xcolumn, params.ycolumn, world,
+                                         _units(params.xunits), _units(params.yunits))
+                    ctr, rxl, ryl = W.xytoxy(ref.mw, rxw, ryw,
+                                             "world" if world else "physical", "logical")
+                else:
+                    rxl, ryl = W.grid(params.nx, params.ny if nd > 1 else 1, x1, x2, y1, y2)
+                    ctr, rxw, ryw = W.xytoxy(ref.mw, rxl, ryl, "logical",
+                                             "world" if world else "physical")
+            try:
+                hi = images.read_header(name)
+                im = W.open_frame(name, hi, "input")
+            except ValueError as err:
+                advice.fail(str(err), "use a 1D or 2D image")
+            if len(im.shape) != len(ref.shape):
+                advice.fail("The input image must have same dimensionality as reference "
+                            "image", "match a 1D image with a 1D reference")
+            stat, mw, coo = SK.decim(name, hi, "logical", im.shape)
+            if mw is not None and mw.ndim != len(im.shape):
+                mw = None
+            # fntgfnb past the end of the output list keeps the last file open:
+            # one output for several inputs is appended to
+            if k < len(outs):
+                current = outs[k]
+                if current not in texts:
+                    texts[current] = []
+                    order.append(current)
+            to_stdout = current == "STDOUT"
+            npts = len(rxl)
+            ofd: list[str] = []
+            say: list[str] = []
+            shown = refs[k] if k < len(refs) else ""
+            how = (" Wcs: logical\n" if grid else f" Wcs: {params.wcs}\n")
+            ofd.append(f"\n# Reference image: {shown}  Input image: {name}\n"
+                       f"#     Coords: {'grid' if grid else cname}{how}")
+            if rstat == SK.ERR:
+                ofd.append("# Error decoding the reference coordinate system\n")
+            ofd.append(SK.iiwrite("Refsystem", shown, ref.mw, coor))
+            if stat == SK.ERR:
+                ofd.append("# Error decoding the input coordinate system\n")
+            ofd.append(SK.iiwrite("Insystem", name, mw, coo))
+            loud = params.verbose and not to_stdout
+            if loud:
+                say.append(f"\nReference image: {shown}  Input image: {name}\n"
+                           f"    Coords: {'grid' if grid else cname}{how}")
+                if rstat == SK.ERR:
+                    say.append("Error decoding the rference coordinate system\n")
+                say.append(SK.iiwrite("Refsystem", shown, ref.mw, coor, comment=False))
+                if stat == SK.ERR:
+                    say.append("Error decoding the input coordinate system\n")
+                say.append(SK.iiwrite("Insystem", name, mw, coo, comment=False))
+                say.append("\n")
+            rwx = params.rwxformat or _sky_format(ref.mw, not world, coor.xlax, min_sig)
+            twx = params.wxformat or _sky_format(mw, not world, coo.xlax, min_sig)
+            rwy = params.rwyformat or _sky_format(ref.mw, not world, coor.ylax, min_sig)
+            twy = params.wyformat or _sky_format(mw, not world, coo.ylax, min_sig)
+
+            def warn(text, ofd=ofd, say=say, loud=loud):
+                ofd.append(f"# \t{text}\n")
+                if loud:
+                    say.append(f"\t{text}\n")
+
+            def fallback(copy_world, im=im, ref=ref, npts=npts, r=(rxl, ryl, rxw, ryw)):
+                return _wcsxy_fallback(params, ref, im, npts, *r, copy_world)
+
+            trxw, tryw = list(rxw), list(ryw)
+            if ref.mw is None or rstat == SK.ERR:
+                warn("Warning: error decoding reference image wcs")
+                ixl, iyl = fallback(grid)
+                trxw, tryw = list(rxl), list(ryl)
+            elif ctr is None:
+                warn("Warning: Unable to compute reference logical <-> world transform")
+                ixl, iyl = fallback(grid)
+                trxw, tryw = list(rxl), list(ryl)
+            elif mw is None or stat == SK.ERR:
+                warn("Warning: error decoding input image wcs")
+                ixl, iyl = list(rxl), list(ryl)
+            elif not world:
+                ct, ixl, iyl = W.xytoxy(mw, rxw, ryw, "physical", "logical")
+                if ct is None:
+                    warn("Warning: Unable to compute image physical -> logical transform")
+                    ixl, iyl = fallback(False)
+            else:
+                trxw, tryw = SK.lltransform(coor, coo, rxw, ryw)
+                same = ((coor.plngax < coor.platax and coo.plngax < coo.platax)
+                        or (coor.plngax > coor.platax and coo.plngax > coo.platax))
+                if same:
+                    ct, ixl, iyl = W.xytoxy(mw, trxw, tryw, "world", "logical")
+                else:
+                    ct, ixl, iyl = W.xytoxy(mw, tryw, trxw, "world", "logical")
+                if ct is None:
+                    warn("Warning: Unable to compute image world -> logical transform")
+                    ixl, iyl = fallback(False)
+            same = ((coor.plngax < coor.platax and coo.plngax < coo.platax)
+                    or (coor.plngax > coor.platax and coo.plngax > coo.platax))
+            if not same:
+                trxw, tryw = tryw, trxw
+            ofd.append(_sky_table(rxl, ryl, ixl, iyl, rxw, ryw, trxw, tryw, xformat,
+                                  yformat, rwx, rwy, twx, twy))
+            texts[current].append("".join(ofd))
+            printed += say
+        outputs = []
+        stdout = []
+        if "STDOUT" in texts:
+            stdout.append("".join(texts["STDOUT"]).rstrip("\n"))
+        if printed:
+            stdout.append("".join(printed).rstrip("\n"))
+        for path in order:
+            if path == "STDOUT":
+                continue
+            out = Path(path)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text("".join(texts[path]), encoding="utf-8")
+            outputs.append(out)
+        return TaskResult(outputs=outputs, steps=self.plan(params), stdout=stdout)
+
+
+# ------------------------------------------------------------------- wcsmap, wregister
+
+
+class _GridFitParams(TaskParams):
+    """The grid and geomap parameters wcsmap, wregister, skymap and sregister
+    share."""
+
+    xmin: float | None = Field(None, description="First logical x of the grid; INDEF, "
+                               "column 1.")
+    xmax: float | None = Field(None, description="Last logical x; INDEF, the last column.")
+    ymin: float | None = Field(None, description="First logical y.")
+    ymax: float | None = Field(None, description="Last logical y.")
+    nx: int = Field(10, ge=1, description="Grid points in x.")
+    ny: int = Field(10, ge=1, description="Grid points in y.")
+    wcs: Literal["physical", "world"] = Field("world", description="The system the images "
+                                              "are matched in.")
+    xformat: str = Field("%10.3f", description="Format of the logical x in the grid "
+                         "files.")
+    yformat: str = Field("%10.3f", description="Format of the logical y.")
+    wxformat: str = Field("", description="Format of the world x; empty, from the WCS.")
+    wyformat: str = Field("", description="Format of the world y.")
+    fitgeometry: Literal["shift", "xyscale", "rotate", "rscale", "rxyscale", "general"] = \
+        Field("general", description="What geomap fits.")
+    function: Literal["legendre", "chebyshev", "polynomial"] = Field(
+        "polynomial", description="The surfaces geomap fits.")
+    xxorder: int = Field(2, ge=2, description="Order of the x fit in x.")
+    xyorder: int = Field(2, ge=2, description="Order of the x fit in y.")
+    xxterms: Literal["none", "half", "full"] = Field("half", description="Cross terms "
+                                                     "of the x fit.")
+    yxorder: int = Field(2, ge=2, description="Order of the y fit in x.")
+    yyorder: int = Field(2, ge=2, description="Order of the y fit in y.")
+    yxterms: Literal["none", "half", "full"] = Field("half", description="Cross terms "
+                                                     "of the y fit.")
+    reject: float | None = Field(None, gt=0, description="Rejection limit, in sigma "
+                                 "(geomap's maxiter stays 0, so it is not used).")
+    calctype: Literal["real", "double"] = Field("real", description="Precision of the "
+                                                "fit.")
+    verbose: bool = Field(True, description="Print geomap's (and geotran's) messages.")
+
+
+class _WcsGridParams(_GridFitParams):
+    transpose: bool = Field(False, description="Swap the world axes of the input.")
+
+
+class _SkyGridParams(_GridFitParams):
+    rwxformat: str = Field("", description="Format of the reference world x in the grid "
+                           "files; empty, from the WCS.")
+    rwyformat: str = Field("", description="Format of the reference world y.")
+
+
+class WcsmapParams(_WcsGridParams):
+    input: list[str] = Field(..., description="Input images.")
+    reference: list[str] = Field(..., description="Reference images: one for all, or "
+                                 "one per input.")
+    database: Path = Field(..., description="The database geomap writes.")
+    transforms: list[str] = Field(default_factory=list, description="Record names; "
+                                  "empty, the input image names.")
+    results: list[Path] = Field(default_factory=list, description="geomap's results "
+                                "files.")
+
+
+def _mktemp(prefix: str) -> str:
+    """mktemp: the prefix, a number and a letter, a name not yet taken."""
+    import os
+
+    for letter in "abcdefghijklmnopqrstuvwxyz":
+        name = f"{prefix}{os.getpid() % 100000}{letter}"
+        if not Path(name).exists():
+            return name
+    return f"{prefix}{os.getpid()}"
+
+
+def _grid_and_fit(params, inputs, references, database, transforms, results):
+    """wcsxymatch (skyxymatch for the sky scripts) into imxymatch.N, geomap
+    into the database; the files go."""
+    tcoords = _mktemp("imxymatch") if Path("imxymatch.1").exists() else "imxymatch"
+    coords = [f"{tcoords}.{i}" for i in range(1, len(inputs) + 1)]
+    common = dict(input=inputs, reference=references, output=coords, coords="grid",
+                  xmin=params.xmin, xmax=params.xmax, ymin=params.ymin, ymax=params.ymax,
+                  nx=params.nx, ny=params.ny, wcs=params.wcs, xcolumn=1, ycolumn=1,
+                  xunits="", yunits="", xformat=params.xformat, yformat=params.yformat,
+                  wxformat=params.wxformat, wyformat=params.wyformat, min_sigdigits=7,
+                  verbose=False)
+    try:
+        if isinstance(params, _SkyGridParams):
+            Skyxymatch().execute(SkyxymatchParams(
+                **common, rwxformat=params.rwxformat, rwyformat=params.rwyformat))
+        else:
+            Wcsxymatch().execute(WcsxymatchParams(**common, transpose=params.transpose))
+        return Geomap().execute(GeomapParams(
+            input=[Path(c) for c in coords], database=Path(database), xmin=params.xmin,
+            xmax=params.xmax, ymin=params.ymin, ymax=params.ymax, transforms=transforms,
+            results=results, fitgeometry=params.fitgeometry, function=params.function,
+            xxorder=params.xxorder, xyorder=params.xyorder, xxterms=params.xxterms,
+            yxorder=params.yxorder, yyorder=params.yyorder, yxterms=params.yxterms,
+            reject=params.reject, calctype=params.calctype, verbose=params.verbose))
+    finally:
+        for c in coords:
+            Path(c).unlink(missing_ok=True)
+
+
+@register
+class Wcsmap(Task[WcsmapParams]):
+    """IRAF's wcsmap script: wcsxymatch on a grid, then geomap."""
+
+    name = "wcsmap"
+    package = "immatch"
+    description = "Fit geomap's transformation from the images' world coordinates."
+    Params = WcsmapParams
+
+    def plan(self, params: WcsmapParams) -> list[Step]:
+        return [Step("wcsmap", f"{len(params.input)} image(s) -> {params.database}, "
+                               f"{params.nx}x{params.ny} grid, {params.fitgeometry}",
+                     why=WHY["wcsmap"])]
+
+    def execute(self, params: WcsmapParams) -> TaskResult:
+        result = _grid_and_fit(params, params.input, params.reference, params.database,
+                               params.transforms or list(params.input), params.results)
+        result.steps = self.plan(params)
+        return result
+
+
+class _RegisterParams(TaskParams):
+    """The image and geotran parameters wregister and sregister share."""
+
+    input: list[str] = Field(..., description="Input images.")
+    reference: list[str] = Field(..., description="Reference images: one for all, or "
+                                 "one per input.")
+    output: Template = Field(..., description="The registered images: one name per "
+                             "input, a directory, or a template.")
+    geometry: Literal["linear", "geometric"] = Field(
+        "geometric", description="geotran: the linear part only, or with the distortion.")
+    xsample: float = Field(1.0, ge=1.0, description="geotran's sampling of the surfaces "
+                           "in x.")
+    ysample: float = Field(1.0, ge=1.0, description="... and in y.")
+    interpolant: str = Field("linear", description="geotran's interpolant.")
+    boundary: Literal["nearest", "constant", "reflect", "wrap"] = Field(
+        "nearest", description="Boundary extension.")
+    constant: float = Field(0.0, description="Value for constant boundary extension.")
+    fluxconserve: bool = Field(True, description="Multiply by the Jacobian.")
+    nxblock: int = Field(512, ge=1, description="Columns per block.")
+    nyblock: int = Field(512, ge=1, description="Lines per block.")
+    wcsinherit: bool = Field(True, description="Give the outputs the reference's WCS.")
+
+
+class WregisterParams(_RegisterParams, _WcsGridParams):
+    pass
+
+
+def _register(params, dbname: str) -> TaskResult:
+    """wregister.cl and sregister.cl: the grid matched and fitted into a
+    temporary database, geotran, then wcscopy when wcsinherit."""
+    database = _mktemp("tmpdb") if Path(dbname).exists() else dbname
+    try:
+        fit = _grid_and_fit(params, params.input, params.reference, database,
+                            list(params.input), [])
+        moved = Geotran().execute(GeotranParams(
+            input=params.input, output=params.output, database=database,
+            transforms=list(params.input), geometry=params.geometry,
+            xmin=params.xmin, xmax=params.xmax, ymin=params.ymin, ymax=params.ymax,
+            xscale=1.0, yscale=1.0, ncols=None, nlines=None,
+            interpolant=params.interpolant, boundary=params.boundary,
+            constant=params.constant, fluxconserve=params.fluxconserve,
+            xsample=params.xsample, ysample=params.ysample, nxblock=params.nxblock,
+            nyblock=params.nyblock, verbose=params.verbose))
+    finally:
+        Path(database).unlink(missing_ok=True)
+    if params.wcsinherit:
+        Wcscopy().execute(WcscopyParams(images=[str(p) for p in moved.outputs],
+                                        refimages=params.reference, verbose=False))
+    moved.stdout = [s for s in (*fit.stdout, *moved.stdout) if s]
+    moved.warnings = [*fit.warnings, *moved.warnings]
+    return moved
+
+
+@register
+class Wregister(Task[WregisterParams]):
+    """IRAF's wregister script: wcsxymatch, geomap, geotran, wcscopy."""
+
+    name = "wregister"
+    package = "immatch"
+    description = "Register images by their world coordinates."
+    Params = WregisterParams
+
+    def plan(self, params: WregisterParams) -> list[Step]:
+        return [Step("wregister", f"{len(params.input)} image(s) onto "
+                                  f"{', '.join(params.reference)}, {params.interpolant}",
+                     why=WHY["wregister"])]
+
+    def execute(self, params: WregisterParams) -> TaskResult:
+        moved = _register(params, "wregister.db")
+        moved.steps = self.plan(params)
+        return moved
+
+
+# ------------------------------------------------------------------- skymap, sregister
+
+
+class SkymapParams(_SkyGridParams):
+    input: list[str] = Field(..., description="Input images.")
+    reference: list[str] = Field(..., description="Reference images: one for all, or "
+                                 "one per input.")
+    database: Path = Field(..., description="The database geomap writes.")
+    transforms: list[str] = Field(default_factory=list, description="Record names; "
+                                  "empty, the input image names.")
+    results: list[Path] = Field(default_factory=list, description="geomap's results "
+                                "files.")
+
+
+@register
+class Skymap(Task[SkymapParams]):
+    """IRAF's skymap script: skyxymatch on a grid, then geomap."""
+
+    name = "skymap"
+    package = "immatch"
+    description = "Fit geomap's transformation from the images' celestial coordinates."
+    Params = SkymapParams
+
+    def plan(self, params: SkymapParams) -> list[Step]:
+        return [Step("skymap", f"{len(params.input)} image(s) -> {params.database}, "
+                               f"{params.nx}x{params.ny} grid, {params.fitgeometry}",
+                     why=WHY["skymap"])]
+
+    def execute(self, params: SkymapParams) -> TaskResult:
+        result = _grid_and_fit(params, params.input, params.reference, params.database,
+                               params.transforms or list(params.input), params.results)
+        result.steps = self.plan(params)
+        return result
+
+
+class SregisterParams(_RegisterParams, _SkyGridParams):
+    pass
+
+
+@register
+class Sregister(Task[SregisterParams]):
+    """IRAF's sregister script: skyxymatch, geomap, geotran, wcscopy."""
+
+    name = "sregister"
+    package = "immatch"
+    description = "Register images by their celestial coordinates."
+    Params = SregisterParams
+
+    def plan(self, params: SregisterParams) -> list[Step]:
+        return [Step("sregister", f"{len(params.input)} image(s) onto "
+                                  f"{', '.join(params.reference)}, {params.interpolant}",
+                     why=WHY["sregister"])]
+
+    def execute(self, params: SregisterParams) -> TaskResult:
+        moved = _register(params, "sregister.db")
+        moved.steps = self.plan(params)
+        return moved
+
+
+# ------------------------------------------------------------------- xregister
+
+
+class XregisterParams(TaskParams):
+    input: list[str] = Field(..., description="Input images to be registered.")
+    reference: list[str] = Field(..., description="Reference images: one for all, or "
+                                 "one per input. Not read (give \"\") when correlation "
+                                 "is file.")
+    regions: str = Field(..., description="Reference image regions: sections such as "
+                         "[100:200,50:150], 'grid nx ny', or a file of sections, one file "
+                         "per reference image.")
+    shifts: Path = Field(..., description="The shifts file: written, or read when "
+                         "correlation is file.")
+    output: list[str] = Field(default_factory=list, description="Registered images, one "
+                              "per input. Empty, the shifts are only measured.")
+    databasefmt: bool = Field(True, description="Write the shifts file as an IRAF "
+                              "database (one record per image); otherwise one line "
+                              "'image xshift yshift' per image.")
+    append: bool = Field(False, description="Append to an existing shifts database.")
+    records: list[str] = Field(default_factory=list, description="Record names, one per "
+                               "input. Empty, the input image names.")
+    coords: list[Path] = Field(default_factory=list, description="Reference point files, "
+                               "one per reference image: up to three x y pairs of the "
+                               "reference, then a line per input of the same points, which "
+                               "give the initial shift of each region.")
+    xlag: int = Field(0, description="Initial shift in x of the first input.")
+    ylag: int = Field(0, description="Initial shift in y of the first input.")
+    dxlag: int | None = Field(0, description="Increment of the initial x shift from one "
+                              "input to the next. Empty (INDEF): the shift just measured.")
+    dylag: int | None = Field(0, description="Increment of the initial y shift.")
+    background: Literal["none", "mean", "median", "plane"] = Field(
+        "none", description="Background subtracted from each region before correlating.")
+    border: int | None = Field(None, description="Width of the border the background is "
+                               "fitted to. Empty: the whole region.")
+    loreject: float | None = Field(None, description="Low-side k-sigma rejection of the "
+                                   "background fit; empty, none.")
+    hireject: float | None = Field(None, description="High-side k-sigma rejection.")
+    apodize: float = Field(0.0, ge=0.0, le=0.5, description="Fraction of each end of the "
+                           "regions tapered by a cosine bell.")
+    filter: Literal["none", "laplace"] = Field("none", description="Spatial filter: the "
+                                               "Laplacian sharpens the features.")
+    correlation: Literal["discrete", "fourier", "difference", "file"] = Field(
+        "discrete", description="discrete: the normalized cross-correlation, lag by lag; "
+                                "fourier: the same through the FFT; difference: the "
+                                "summed absolute differences; file: the shifts read from "
+                                "the shifts file.")
+    xwindow: int = Field(11, ge=3, description="Width of the window of lags in x (made "
+                         "odd).")
+    ywindow: int = Field(11, ge=3, description="Width of the window of lags in y.")
+    function: Literal["none", "centroid", "sawtooth", "parabola", "mark"] = Field(
+        "centroid", description="How the correlation peak is centred: its maximum pixel, "
+                                "the centroid of the marginals, a sawtooth convolution, "
+                                "or a parabola through the peak. mark is centroid here.")
+    xcbox: int = Field(5, ge=3, description="Width in x of the box the peak is centred in.")
+    ycbox: int = Field(5, ge=3, description="Width in y of the box.")
+    interp_type: str = Field("linear", description="Interpolant of the shift (imshift's: "
+                             "nearest, linear, poly3, poly5, spline3, sinc, lsinc, "
+                             "drizzle).")
+    boundary_type: Literal["constant", "nearest", "reflect", "wrap"] = Field(
+        "nearest", description="Boundary extension of the shift.")
+    constant: float = Field(0.0, description="Value for constant boundary extension.")
+    interactive: bool = Field(False, description="IRAF's cursor mode; not in harwood.")
+    verbose: bool = Field(True, description="Print the average shift of each image and "
+                          "the overlap.")
+
+    @field_validator("interactive")
+    @classmethod
+    def _no_cursor(cls, v):
+        if v:
+            raise ValueError("xregister's interactive mode needs IRAF's image and "
+                             "graphics cursors; harwood runs the batch mode only")
+        return v
+
+
+@register
+class Xregister(Task[XregisterParams]):
+    """IRAF's xregister, batch mode: shifts by cross-correlation, the shifts
+    file, and the images shifted."""
+
+    name = "xregister"
+    package = "immatch"
+    description = "Register images by cross-correlating regions of them."
+    Params = XregisterParams
+
+    def plan(self, params: XregisterParams) -> list[Step]:
+        how = ("shifts read from " + str(params.shifts) if params.correlation == "file"
+               else f"{params.correlation} correlation, {params.function} peak")
+        return [Step("xregister", f"{len(params.input)} image(s), {how}",
+                     why=WHY["xregister"])]
+
+    def execute(self, params: XregisterParams) -> TaskResult:  # noqa: C901
+        import numpy as np
+        from astropy.io import fits
+
+        from ..core import images, provenance
+        from ..core import xregister as X
+
+        specs = images.expand(params.input)
+        names = (list(params.input) if len(params.input) == len(specs)
+                 else [str(getattr(sp, "path", sp)) for sp in specs])
+        filemode = params.correlation == "file"
+        refspecs = [] if filemode else images.expand(params.reference)
+        refnames = (list(params.reference) if len(params.reference) == len(refspecs)
+                    else [str(getattr(sp, "path", sp)) for sp in refspecs])
+        if not filemode:
+            if not refspecs:
+                advice.fail("The reference image list is empty.",
+                            "give a reference image, or correlation=file")
+            if len(refspecs) > 1 and len(refspecs) != len(specs):
+                advice.fail("The number of reference and input images is not the same.",
+                            "give one reference for all the inputs, or one per input")
+            if params.coords and len(params.coords) != len(refspecs):
+                advice.fail("The number of reference point files and images is not the "
+                            "same.", "give one coords file per reference image")
+        destinations: list = []
+        if params.output:
+            try:
+                destinations = [str(d) for d in
+                                images.outputs_for(specs, ",".join(params.output))]
+            except ValueError:
+                destinations = []
+            if len(destinations) != len(specs):
+                advice.fail("The number of input and output images is not the same.",
+                            "give one output image per input")
+        if params.records and len(params.records) != len(specs):
+            advice.fail("Input image and record lists are not the same length.",
+                        "give one record name per input image")
+        shifts = Path(params.shifts)
+        dformat = params.databasefmt
+        readback: list[str] = []
+        if filemode:
+            if not shifts.exists():
+                advice.fail(f"Cannot open file ({shifts})",
+                            "correlation=file reads the shifts from an existing file")
+            if not dformat:
+                readback = shifts.read_text(encoding="utf-8", errors="replace").splitlines()
+        elif not params.append and shifts.exists():
+            advice.fail("The shifts database file already exists",
+                        "remove it, name another, or set append")
+
+        xc = X.XC(cfunc=params.correlation, xlag=params.xlag, ylag=params.ylag,
+                  dxlag=params.dxlag, dylag=params.dylag, background=params.background,
+                  border=params.border, loreject=params.loreject,
+                  hireject=params.hireject, apodize=params.apodize, filter=params.filter,
+                  xwindow=params.xwindow, ywindow=params.ywindow,
+                  pfunc="centroid" if params.function == "mark" else params.function,
+                  xcbox=params.xcbox, ycbox=params.ycbox)
+        # fntopnb: the regions as a list of files, read only when they are
+        # neither a grid nor sections.
+        regfiles = [] if filemode or not params.regions.strip() else \
+            [str(p) for p in images.split_list(params.regions)]
+        coordfiles = [str(p) for p in params.coords]
+        say: list[str] = []
+        text: list[str] = []
+        outputs, history, warnings = [], [], []
+        overlap = X.Overlap()
+        imr = None
+        tfd = None
+        try:
+            for n, spec in enumerate(specs):
+                src = names[n]
+                if not filemode:
+                    if n < len(refspecs):
+                        rdata, _ = images.read(refspecs[n])
+                        if rdata.ndim > 2:
+                            advice.fail("Reference images must be 1D or 2D")
+                        imr = X.Image(rdata, extend=False)
+                        xc.refimage = X.cluster_name(refnames[n])
+                        xc.regions = X.regions_for(params.regions, regfiles, imr.ncols,
+                                                   1 if imr.ndim == 1 else imr.nlines)
+                        if not xc.regions:
+                            advice.fail("The regions list is empty.",
+                                        "give sections, 'grid nx ny', or a regions file")
+                        if coordfiles:
+                            if tfd is not None:
+                                tfd.close()
+                            tfd = X.read_reference_points(xc, coordfiles.pop(0))
+                else:
+                    xc.refimage = "reference"
+                data, header = images.read(spec)
+                if data.ndim > 2:
+                    advice.fail("Input images must be 1D or 2D")
+                if imr is not None and data.ndim != imr.ndim:
+                    advice.fail("Input images must have same dimensionality as reference "
+                                "images")
+                im1 = X.Image(data, extend=True)
+                xc.image = X.cluster_name(src)
+                xc.record = params.records[n] if params.records else src
+                if tfd is not None:
+                    X.read_image_points(xc, tfd)
+                xc.stderr = []
+                if filemode:
+                    xs = ys = np.float32(0)
+                    if dformat:
+                        from ..core.geotran import GeotranError, dtgetr, read_record
+                        try:
+                            rec = read_record(shifts, xc.record)
+                            xs, ys = dtgetr(rec, "xshift"), dtgetr(rec, "yshift")
+                        except GeotranError:
+                            xs = ys = np.float32(0)
+                    elif n < len(readback):
+                        words = readback[n].split()
+                        try:
+                            if len(words) >= 3 and words[0] == xc.image:
+                                xs, ys = np.float32(float(words[1])), \
+                                    np.float32(float(words[2]))
+                        except ValueError:
+                            xs = ys = np.float32(0)
+                    xc.txshift, xc.tyshift = np.float32(xs), np.float32(ys)
+                else:
+                    from ..core.gsurfit import GsurfitError
+                    try:
+                        text.append(X.correlate(xc, imr, im1, dformat))
+                    except GsurfitError as err:
+                        advice.fail(str(err), "background=plane fits a plane, which needs "
+                                    "regions of more than one line; use mean or median "
+                                    "for spectra")
+                for line in xc.stderr:
+                    warnings.append(advice.warn(line, "move the region inside both images, "
+                                                "or enlarge it beyond the window"))
+                if params.verbose:
+                    say.append(f"Average shift from {src} to {xc.refimage} is "
+                               f"{X._g(xc.txshift)} {X._g(xc.tyshift)} pixels")
+                overlap.add(im1.ncols, 1 if im1.ndim == 1 else im1.nlines,
+                            xc.txshift, xc.tyshift)
+                if destinations:
+                    dst = destinations[n]
+                    if params.verbose:
+                        say.append(f"\tShifting image {src} to image {dst} ...")
+                    pixtype = images.iraf_type(header)
+                    try:
+                        out = X.shift_image(data, xc.txshift, xc.tyshift,
+                                            params.interp_type, params.boundary_type,
+                                            params.constant)
+                    except ValueError as err:
+                        advice.fail(f"{src}: {err}", "check the shift measured")
+                    header = header.copy()
+                    X.shift_wcs(header, xc.txshift, xc.tyshift)
+                    line = (f"xregister: {src} -> {dst}, shifted by "
+                            f"{X._g(xc.txshift)} {X._g(xc.tyshift)}, {params.interp_type}")
+                    provenance.stamp_header(header, [line])
+                    for key in ("BSCALE", "BZERO"):
+                        header.remove(key, ignore_missing=True)
+                    path = Path(dst if Path(dst).suffix else f"{dst}.fits")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    fits.PrimaryHDU(images.as_type(out, pixtype), header).writeto(
+                        path, overwrite=True)
+                    outputs.append(path)
+                    history.append(line)
+                xc.indef()
+        finally:
+            if tfd is not None:
+                tfd.close()
+            if not filemode and text:
+                mode = "a" if (params.append and dformat) else "w"
+                with open(shifts, mode, encoding="utf-8") as fd:
+                    fd.write("".join(text))
+        if params.verbose:
+            say += overlap.lines()
+        if not filemode:
+            outputs.insert(0, shifts)
+        return TaskResult(outputs=outputs, history=history, steps=self.plan(params),
+                          warnings=warnings, stdout=say or None)
+
+
+# ------------------------------------------------------------------- psfmatch
+
+
+class PsfmatchParams(TaskParams):
+    input: list[str] = Field(..., description="Input images, to be matched to the "
+                             "reference's point spread function.")
+    reference: list[str] = Field(..., description="Reference images (convolution image), "
+                                 "or reference psf images (psf): one for all, or one per "
+                                 "input. Not read (give \"\") when convolution is kernel.")
+    psfdata: str = Field(..., description="convolution image: files of x y object "
+                         "positions in the reference, one per reference image, or a single "
+                         "'x y'; psf: the inputs' psf images, one per input.")
+    kernel: list[str] = Field(default_factory=list, description="Kernel images, one per "
+                              "input: written, or read when convolution is kernel. Empty, "
+                              "ker + the input's name.")
+    output: list[str] = Field(default_factory=list, description="Matched images, one per "
+                              "input. Empty, only the kernels are computed.")
+    convolution: Literal["image", "psf", "kernel"] = Field(
+        "image", description="image: the kernel from objects in both images; psf: from psf "
+                             "images of both; kernel: read from the kernel images.")
+    dnx: int = Field(31, ge=1, description="Width in x of each object's data region (made "
+                     "odd).")
+    dny: int = Field(31, ge=1, description="Width in y of the data region.")
+    pnx: int = Field(15, ge=1, description="Width in x of the kernel (made odd); the "
+                     "background is fitted to the data region outside it.")
+    pny: int = Field(15, ge=1, description="Width in y of the kernel.")
+    center: bool = Field(True, description="Centre the objects (marginal centroid in a "
+                         "box of the kernel's size) before cutting the data regions.")
+    background: str = Field("median", description="Background subtracted from each data "
+                            "region, fitted outside the kernel area: none, mean, median or "
+                            "plane. Two numbers (input, reference) are accepted as IRAF "
+                            "accepts them, and fit a median as IRAF does.")
+    loreject: float | None = Field(None, description="Low-side k-sigma rejection of the "
+                                   "background fit; empty, none.")
+    hireject: float | None = Field(None, description="High-side k-sigma rejection.")
+    apodize: float = Field(0.0, ge=0.0, le=0.5, description="Fraction of each end of the "
+                           "data regions tapered by a cosine bell.")
+    fluxratio: float | None = Field(None, description="Reference over input integrated "
+                                    "flux. Empty: from the transforms' zero frequency.")
+    filter: Literal["none", "cosbell", "replace", "model"] = Field(
+        "replace", description="cosbell: a cosine bell over the frequencies; replace: where "
+                               "the input's transform is below threshold, a Gaussian "
+                               "fitted to the rest; model: the Gaussian everywhere.")
+    sx1: float | None = Field(None, description="Inner x frequency of the cosine bell "
+                              "(empty: 0).")
+    sx2: float | None = Field(None, description="Outer x frequency of the cosine bell "
+                              "(empty: the Nyquist frequency).")
+    sy1: float | None = Field(None, description="Inner y frequency of the cosine bell.")
+    sy2: float | None = Field(None, description="Outer y frequency of the cosine bell.")
+    radsym: bool = Field(False, description="A radially symmetric cosine bell.")
+    threshold: float = Field(0.2, ge=0.0, le=1.0, description="Fraction of the input "
+                             "transform's peak below which replace models the kernel.")
+    normfactor: float | None = Field(1.0, description="Sum the kernel is normalized to; "
+                                     "empty, not normalized.")
+    boundary: Literal["constant", "nearest", "reflect", "wrap"] = Field(
+        "nearest", description="Boundary extension of the convolution.")
+    constant: float = Field(0.0, description="Value for constant boundary extension.")
+    interactive: bool = Field(False, description="IRAF's cursor mode; not in harwood.")
+    verbose: bool = Field(True, description="Print what is computed.")
+
+    @field_validator("background")
+    @classmethod
+    def _background(cls, v):
+        from ..core.psfmatch import BACKGROUNDS, _dic, _two_numbers
+        if _dic(v, BACKGROUNDS) or _two_numbers(v) is not None:
+            return v
+        raise ValueError("background is none, mean, median, plane, or two numbers")
+
+    @field_validator("interactive")
+    @classmethod
+    def _no_cursor(cls, v):
+        if v:
+            raise ValueError("psfmatch's interactive mode needs IRAF's image and "
+                             "graphics cursors; harwood runs the batch mode only")
+        return v
+
+
+@register
+class Psfmatch(Task[PsfmatchParams]):
+    """IRAF's psfmatch, batch mode: the matching kernel from objects, psfs or
+    a kernel image, and the input convolved with it."""
+
+    name = "psfmatch"
+    package = "immatch"
+    description = "Match the point spread functions of images by convolution."
+    Params = PsfmatchParams
+
+    def plan(self, params: PsfmatchParams) -> list[Step]:
+        how = ("kernel images read" if params.convolution == "kernel"
+               else f"kernel from {params.convolution}, {params.filter} filter")
+        return [Step("psfmatch", f"{len(params.input)} image(s), {how}",
+                     why=WHY["psfmatch"])]
+
+    def execute(self, params: PsfmatchParams) -> TaskResult:  # noqa: C901
+        import numpy as np
+        from astropy.io import fits
+
+        from ..core import images, provenance
+        from ..core import psfmatch as P
+
+        def names_of(items, specs):
+            return (list(items) if len(items) == len(specs)
+                    else [str(getattr(sp, "path", sp)) for sp in specs])
+
+        def as2d(a):
+            a = np.asarray(a, dtype=np.float32)
+            return (a.reshape(1, -1) if a.ndim == 1 else a), a.ndim
+
+        specs = images.expand(params.input)
+        names = names_of(params.input, specs)
+        mode = params.convolution
+        kind, numbers = P.background_kind(params.background)
+        warnings = []
+        if numbers:
+            warnings.append(advice.warn(
+                "background: two numbers select IRAF's PM_NUMBER, which has the value of "
+                "PM_BMEDIAN: a median is fitted, as in IRAF",
+                "give mean, median or plane"))
+        refspecs, psfspecs, objfiles = [], [], []
+        if mode != "kernel":
+            refspecs = images.expand(params.reference)
+            if not refspecs:
+                advice.fail("The reference image list is empty.",
+                            "give a reference image, or convolution=kernel")
+            if len(refspecs) > 1 and len(refspecs) != len(specs):
+                advice.fail("The number of reference and input images is not the same.",
+                            "give one reference for all the inputs, or one per input")
+            if not params.psfdata.strip():
+                advice.fail("The objects list is empty.",
+                            "give a file of x y object positions, or the psf images")
+            if mode == "image":
+                if P._two_numbers(params.psfdata) is None:
+                    objfiles = images.split_list(params.psfdata)
+                    if objfiles and len(refspecs) != len(objfiles):
+                        advice.fail("The number of reference images and objects lists is "
+                                    "not the same", "give one objects file per reference")
+            else:
+                psfspecs = images.expand(params.psfdata)
+                if len(psfspecs) != len(specs):
+                    advice.fail("The number of input and psf images is not the same",
+                                "give one psf image per input")
+        if params.kernel and len(params.kernel) != len(specs):
+            advice.fail("The number of input and kernel images is not the same.",
+                        "give one kernel image per input")
+        destinations: list = []
+        if params.output:
+            try:
+                destinations = [str(d) for d in
+                                images.outputs_for(specs, ",".join(params.output))]
+            except ValueError:
+                destinations = []
+            if len(destinations) != len(specs):
+                advice.fail("The number of input and output images are not the same.",
+                            "give one output image per input")
+
+        pm = P.PM(convolution=mode, dnx=params.dnx, dny=params.dny, pnx=params.pnx,
+                  pny=params.pny, center=params.center, background=kind,
+                  loreject=params.loreject, hireject=params.hireject,
+                  apodize=params.apodize, fluxratio=params.fluxratio, filter=params.filter,
+                  sx1=params.sx1, sx2=params.sx2, sy1=params.sy1, sy2=params.sy2,
+                  radsym=params.radsym, threshold=params.threshold,
+                  normfactor=params.normfactor)
+        say: list[str] = []
+        outputs, history = [], []
+        ref = refpsf = None
+        refdim = None
+        for n, spec in enumerate(specs):
+            src = names[n]
+            newref = False
+            inpsf = None
+            if mode != "kernel":
+                if n < len(refspecs):
+                    rdata, _ = images.read(refspecs[n])
+                    if np.ndim(rdata) > 2:
+                        advice.fail("Reference psf/image must be 1D or 2D")
+                    ref, refdim = as2d(rdata)
+                    if mode == "image" and not P.regions_from_text(pm, ref, refdim,
+                                                                   params.psfdata):
+                        lines = None
+                        if n < len(objfiles):
+                            try:
+                                lines = Path(objfiles[n]).read_text(
+                                    encoding="utf-8", errors="replace").splitlines()
+                            except OSError:
+                                lines = []
+                        if lines is not None:
+                            P.regions_from_file(pm, ref, refdim, lines)
+                    if mode == "image" and not pm.regions:
+                        advice.fail("The objects list is empty.",
+                                    "give positions of objects at least dnx/2 and dny/2 "
+                                    "inside the reference image")
+                    newref = True
+                if mode == "psf":
+                    pdata, _ = images.read(psfspecs[n])
+                    if np.ndim(pdata) != refdim:
+                        advice.fail("Image and reference psf must have same "
+                                    "dimensionality")
+                    inpsf, _ = as2d(pdata)
+                    if inpsf.shape != ref.shape:
+                        advice.fail("Image and reference psf are not the same size")
+                    refpsf = ref
+                    newref = True
+            data, header = images.read(spec)
+            if np.ndim(data) > 2:
+                advice.fail("Input image must be 1D or 2D")
+            if refdim is not None and np.ndim(data) != refdim:
+                advice.fail("Input and reference images must have same dimensionality")
+            img, ndim = as2d(data)
+            kname = params.kernel[n] if params.kernel else P.kernel_name(src)
+            kpath = Path(kname if Path(kname).suffix else f"{kname}.fits")
+            kdata = None
+            if mode == "kernel":
+                if not kpath.exists():
+                    advice.fail(f"Cannot open image ({kname})",
+                                "convolution=kernel reads the kernel images")
+                kdata, _ = images.read(str(kpath))
+            ok = P.psfm(pm, ref, img, ndim, newref, refpsf=refpsf, inpsf=inpsf,
+                        kernel=kdata)
+            if ok:
+                if params.verbose:
+                    say.append(f"Completed computing/reading kernel {kname} for image {src}")
+                if mode != "kernel":
+                    # IRAF writes the kernel's pixels only when verbose (sic: with
+                    # verbose=no it leaves an empty image); harwood always does.
+                    khdr = fits.Header()
+                    line = (f"psfmatch: kernel {kname} for {src}, flux ratio "
+                            f"{float(pm.ratio):g}, {params.filter} filter")
+                    provenance.stamp_header(khdr, [line])
+                    kpath.parent.mkdir(parents=True, exist_ok=True)
+                    fits.PrimaryHDU(pm.conv, khdr).writeto(kpath, overwrite=True)
+                    outputs.append(kpath)
+                    history.append(line)
+            elif params.verbose:
+                say.append(f"Error computing/reading kernel {kname} for image {src}")
+            if destinations:
+                dst = destinations[n]
+                if params.verbose:
+                    say.append(f"\tComputing matched image {dst} ...")
+                if pm.conv is not None:
+                    out = P.pconvolve(data, pm.conv, params.boundary, params.constant)
+                    pixtype = images.iraf_type(header)
+                    header = header.copy()
+                    line = f"psfmatch: {src} -> {dst}, convolved with {kname}"
+                    provenance.stamp_header(header, [line])
+                    for key in ("BSCALE", "BZERO"):
+                        header.remove(key, ignore_missing=True)
+                    path = Path(dst if Path(dst).suffix else f"{dst}.fits")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    fits.PrimaryHDU(images.as_type(out, pixtype), header).writeto(
+                        path, overwrite=True)
+                    outputs.append(path)
+                    history.append(line)
+        return TaskResult(outputs=outputs, history=history, steps=self.plan(params),
+                          warnings=warnings, stdout=say or None)
+
+
+# ------------------------------------------------------------------- linmatch
+
+
+class LinmatchParams(TaskParams):
+    input: list[str] = Field(..., description="Input images, to be matched to the "
+                             "reference.")
+    reference: list[str] = Field(..., description="Reference images, or reference "
+                                 "photometry files (scaling photometry): one for all, or "
+                                 "one per input. Not read when scaling is file or numbers.")
+    regions: str = Field(..., description="Reference image regions: sections, 'grid nx "
+                         "ny', 'x y,' centres each followed by a comma, or a file of "
+                         "sections or of x y centres, one per reference; the input "
+                         "photometry files with scaling photometry.")
+    lintransform: Path = Field(..., description="The scaling database: written (appended "
+                               "to), or read when scaling is file.")
+    output: list[str] = Field(default_factory=list, description="Scaled images, one per "
+                              "input. Empty, the scale factors are only measured.")
+    databasefmt: bool = Field(True, description="Write an IRAF database (one record per "
+                              "image); otherwise one line 'image bscale bzero bserr bzerr' "
+                              "per image.")
+    append: bool = Field(True, description="Append to an existing database.")
+    records: list[str] = Field(default_factory=list, description="Record names, one per "
+                               "input. Empty, the input image names.")
+    shifts: list[Path] = Field(default_factory=list, description="Shift files, one per "
+                               "reference image: a line 'xshift yshift' per input, from "
+                               "the input to the reference.")
+    xshift: float = Field(0.0, description="x shift from the input to the reference, "
+                          "without a shifts file.")
+    yshift: float = Field(0.0, description="y shift from the input to the reference.")
+    dnx: int = Field(31, ge=1, description="Width in x of the region around each x y "
+                     "centre.")
+    dny: int = Field(31, ge=1, description="Width in y of the region.")
+    maxnregions: int = Field(100, ge=1, description="Most regions or objects used.")
+    scaling: str = Field("mean mean", description="bscale and bzero algorithms: mean, "
+                         "median, mode, fit (a line through the pixels), photometry, "
+                         "file, or numbers. bzero's is used only when bscale is a "
+                         "number, as in IRAF.")
+    datamin: float | None = Field(None, description="Minimum good data value.")
+    datamax: float | None = Field(None, description="Maximum good data value.")
+    maxiter: int = Field(10, ge=1, description="Iterations of the least squares fits.")
+    nreject: int = Field(0, ge=0, description="Rejection cycles.")
+    loreject: float | None = Field(None, description="Low-side rejection, in sigma.")
+    hireject: float | None = Field(None, description="High-side rejection, in sigma.")
+    gain: str = Field("1.0 1.0", description="Gain (e-/adu) of the reference and input, "
+                      "or a header keyword.")
+    readnoise: str = Field("0.0 0.0", description="Readout noise (e-) of the reference "
+                           "and input, or a header keyword.")
+    interactive: bool = Field(False, description="IRAF's cursor mode; not in harwood.")
+    verbose: bool = Field(True, description="Print the scale factors of each image.")
+
+    @field_validator("interactive")
+    @classmethod
+    def _no_cursor(cls, v):
+        if v:
+            raise ValueError("linmatch's interactive mode needs IRAF's image and "
+                             "graphics cursors; harwood runs the batch mode only")
+        return v
+
+
+@register
+class Linmatch(Task[LinmatchParams]):
+    """IRAF's linmatch, batch mode: bscale and bzero from regions, fits,
+    photometry, numbers or the database, and the images scaled."""
+
+    name = "linmatch"
+    package = "immatch"
+    description = "Match the intensity scales of images with a linear transformation."
+    Params = LinmatchParams
+
+    def plan(self, params: LinmatchParams) -> list[Step]:
+        return [Step("linmatch", f"{len(params.input)} image(s), scaling {params.scaling}",
+                     why=WHY["linmatch"])]
+
+    def execute(self, params: LinmatchParams) -> TaskResult:  # noqa: C901
+        import numpy as np
+        from astropy.io import fits
+
+        from ..core import images, provenance
+        from ..core import linmatch as L
+        from ..core import xregister as X
+
+        specs = images.expand(params.input)
+        names = (list(params.input) if len(params.input) == len(specs)
+                 else [str(getattr(sp, "path", sp)) for sp in specs])
+        bs, bz, cbs, cbz = L.parse_scaling(params.scaling)
+        rg, ig, gkey = L.parse_noise(params.gain, 1.0)
+        rr, ir, rkey = L.parse_noise(params.readnoise, 0.0)
+        ls = L.LS(bsalg=bs, bzalg=bz, cbscale=cbs, cbzero=cbz, dnx=params.dnx,
+                  dny=params.dny, maxnregions=params.maxnregions, maxiter=params.maxiter,
+                  datamin=params.datamin, datamax=params.datamax, nreject=params.nreject,
+                  loreject=params.loreject, hireject=params.hireject, rgain=rg, igain=ig,
+                  rreadnoise=rr, ireadnoise=ir)
+        nodata = "file" in (bs, bz) or (bs == L.NUMBER and bz == L.NUMBER)
+        phot = not nodata and "photometry" in (bs, bz)
+        refs: list = []
+        refnames: list = []
+        regfiles: list = []
+        shiftfiles = [str(p) for p in params.shifts]
+        if phot:
+            refs = images.split_list(",".join(params.reference))
+            if not refs:
+                advice.fail("The reference photometry list is empty.",
+                            "give the reference photometry files")
+            if len(refs) > 1 and len(refs) != len(specs):
+                advice.fail("The number of reference photometry files and input images "
+                            "is not the same.", "give one file for all, or one per input")
+            regfiles = images.split_list(params.regions)
+            if len(regfiles) != len(specs):
+                advice.fail("The number of input photometry files and images are not "
+                            "the same.", "give one photometry file per input in regions")
+            refnames = refs
+        elif not nodata:
+            refs = images.expand(params.reference)
+            refnames = (list(params.reference) if len(params.reference) == len(refs)
+                        else [str(getattr(sp, "path", sp)) for sp in refs])
+            if not refs:
+                advice.fail("The reference image list is empty.",
+                            "give a reference image, or scaling file or numbers")
+            if len(refs) > 1 and len(refs) != len(specs):
+                advice.fail("The number of reference and input images is not the same.",
+                            "give one reference for all the inputs, or one per input")
+            regfiles = [] if not params.regions.strip() else \
+                [str(p) for p in images.split_list(params.regions)]
+            if shiftfiles and len(refs) != len(shiftfiles):
+                advice.fail("The number of shifts files and images is not the same.",
+                            "give one shifts file per reference image")
+        destinations: list = []
+        if params.output:
+            try:
+                destinations = [str(d) for d in
+                                images.outputs_for(specs, ",".join(params.output))]
+            except ValueError:
+                destinations = []
+            if len(destinations) != len(specs):
+                advice.fail("The number of input and output images are not the same.",
+                            "give one output image per input")
+        if params.records and len(params.records) != len(specs):
+            advice.fail("Input image and record lists are not the same length",
+                        "give one record name per input image")
+        db = Path(params.lintransform)
+        dformat = params.databasefmt
+        readmode = bs == "file" and bz == "file"
+        readback: list[str] = []
+        if readmode:
+            if not db.exists():
+                advice.fail(f"Cannot open file ({db})",
+                            "scaling file reads the scale factors from an existing file")
+            if not dformat:
+                readback = db.read_text(encoding="utf-8", errors="replace").splitlines()
+        elif not params.append and db.exists():
+            advice.fail("The shifts database file already exists",
+                        "remove it, name another, or set append")
+
+        def as2d(a):
+            a = np.asarray(a, dtype=np.float32)
+            return (a.reshape(1, -1) if a.ndim == 1 else a), a.ndim
+
+        def noise(header, key, path):
+            if key is None:
+                return None
+            try:
+                v = float(header[key])
+            except (KeyError, TypeError, ValueError):
+                warnings.append(advice.warn(
+                    f"Warning: Image {path}  Keyword {key} not found.",
+                    "give the value itself, or the right keyword"))
+                return None
+            return v if v > 0 else None
+
+        say: list[str] = []
+        text: list[str] = []
+        outputs, history, warnings = [], [], []
+        ref = None
+        rdim = None
+        refimage = "reference"
+        shiftlines: list[str] | None = None
+        photfile = ""
+        for n, spec in enumerate(specs):
+            src = names[n]
+            if phot:
+                if n < len(refs):
+                    lines = Path(refs[n]).read_text(encoding="utf-8",
+                                                    errors="replace").splitlines()
+                    refimage = X.cluster_name(refs[n])
+                    if L.read_phot(ls, lines, ref=True) <= 0:
+                        advice.fail("The reference photometry file is empty.")
+            elif not nodata and n < len(refs):
+                rdata, rhdr = images.read(refs[n])
+                if np.ndim(rdata) > 2:
+                    advice.fail("Referenc image must be 1D or 2D")
+                ref, rdim = as2d(rdata)
+                rpath = str(getattr(refs[n], "path", refs[n]))
+                g = noise(rhdr, gkey, Path(rpath).name)
+                if g is not None:
+                    ls.rgain = np.float32(g)
+                r = noise(rhdr, rkey, Path(rpath).name)
+                if r is not None:
+                    ls.rreadnoise = np.float32(r)
+                refimage = X.cluster_name(refnames[n])
+                if L.regions_for(ls, params.regions, regfiles, ref.shape[1],
+                                 ref.shape[0], rdim) <= 0:
+                    advice.fail("The regions list is empty.",
+                                "give sections, 'grid nx ny', 'x y,' centres or a "
+                                "regions file")
+                if shiftfiles:
+                    sf = shiftfiles.pop(0)
+                    try:
+                        shiftlines = Path(sf).read_text(encoding="utf-8",
+                                                        errors="replace").splitlines()
+                    except OSError:
+                        advice.fail(f"Cannot open file ({sf})")
+            img = header = data = None
+            if destinations or ref is not None:
+                data, header = images.read(spec)
+                if np.ndim(data) > 2:
+                    advice.fail("Input images must be 1D or 2D")
+                if ref is not None and np.ndim(data) != rdim:
+                    advice.fail("Input images must have same dimensionality as reference "
+                                "images.")
+                img, idim = as2d(data)
+                ipath = Path(str(getattr(spec, "path", src))).name
+                g = noise(header, gkey, ipath)
+                if g is not None:
+                    ls.igain = np.float32(g)
+                r = noise(header, rkey, ipath)
+                if r is not None:
+                    ls.ireadnoise = np.float32(r)
+            image = X.cluster_name(src)
+            if phot:
+                photfile = regfiles[n]
+                lines = Path(photfile).read_text(encoding="utf-8",
+                                                 errors="replace").splitlines()
+                # IRAF's check for fewer objects than the reference compares
+                # the count with itself (rg_lrphot has set it): never fires.
+                if L.read_phot(ls, lines, ref=False) <= 0:
+                    advice.fail("The input photometry file is empty.")
+            record = params.records[n] if params.records else src
+            if shiftlines is not None:
+                xs = ys = np.float32(0)
+                while shiftlines:
+                    xy = L._two_reals(shiftlines.pop(0))
+                    if xy is not None:
+                        xs, ys = xy
+                        break
+                ls.sxshift, ls.syshift = xs, ys
+            else:
+                ls.sxshift = np.float32(params.xshift)
+                ls.syshift = np.float32(params.yshift)
+            ls.stderr = []
+            if readmode:
+                vals = (np.float32(1), np.float32(0), L.INDEFR, L.INDEFR)
+                if dformat:
+                    from ..core.geotran import GeotranError, dtgetr, read_record
+                    try:
+                        rec = read_record(db, record)
+                        vals = tuple(dtgetr(rec, k)
+                                     for k in ("bscale", "bzero", "bserr", "bzerr"))
+                    except GeotranError:
+                        pass
+                elif n < len(readback):
+                    w = readback[n].split()
+                    nums = [L._ctor(x) for x in w[1:5]]
+                    if len(w) >= 5 and w[0] == image and all(v is not None for v in nums):
+                        vals = tuple(nums)
+                ls.tbscale, ls.tbzero, ls.tbserr, ls.tbzerr = \
+                    (np.float32(v) for v in vals)
+            else:
+                L.scale(ls, ref, img, rdim, None if img is None else idim, refimage, image)
+                if dformat:
+                    text.append(L.db_record(ls, record, image, refimage))
+                else:
+                    text.append(L.text_record(image, ls.tbscale, ls.tbzero, ls.tbserr,
+                                              ls.tbzerr))
+            for line in ls.stderr:
+                warnings.append(advice.warn(line, "move the region inside both images, "
+                                            "or check datamin and datamax"))
+            if params.verbose:
+                who = photfile if phot else src
+                say.append(f"Average scale factors from {who} to {refimage} are "
+                           f"{L._g(ls.tbscale)} {L._g(ls.tbzero)}")
+            if destinations:
+                dst = destinations[n]
+                if params.verbose:
+                    say.append(f"\tScaling image {src} to image {dst} ...")
+                out = L.apply(data, ls.tbscale, ls.tbzero)
+                pixtype = images.iraf_type(header)
+                header = header.copy()
+                line = (f"linmatch: {src} -> {dst}, bscale {L._g(ls.tbscale)} bzero "
+                        f"{L._g(ls.tbzero)}")
+                provenance.stamp_header(header, [line])
+                for key in ("BSCALE", "BZERO"):
+                    header.remove(key, ignore_missing=True)
+                path = Path(dst if Path(dst).suffix else f"{dst}.fits")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                fits.PrimaryHDU(images.as_type(out, pixtype), header).writeto(
+                    path, overwrite=True)
+                outputs.append(path)
+                history.append(line)
+        if not readmode and text:
+            mode = "a" if (params.append and dformat) else "w"
+            with open(db, mode, encoding="utf-8") as fd:
+                fd.write("".join(text))
+            outputs.insert(0, db)
+        return TaskResult(outputs=outputs, history=history, steps=self.plan(params),
+                          warnings=warnings, stdout=say or None)

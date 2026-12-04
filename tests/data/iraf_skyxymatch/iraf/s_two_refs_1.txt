@@ -1,0 +1,22 @@
+
+# Reference image: recl.fits  Input image: igal.fits
+#     Coords: grid Wcs: logical
+# Refsystem: recl.fits logical  Projection: TAN  Elong/Elat axes: 1/2
+#     Coordinates: ecliptic
+#     MJD: 49100.00000  Epoch: J1993.30732375 B1993.30845832
+# Insystem: igal.fits logical  Projection: TAN  Glong/Glat axes: 1/2
+#     Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+     1.000       1.000         8.360      10.207    145:01:52.4    7:17:00.5    213:48:22.1   50:15:25.3
+    60.000       1.000        17.653     -48.057    145:00:52.4    7:17:00.5    213:47:23.4   50:14:39.1
+     1.000      50.000        56.748      17.924    145:01:52.4    7:17:49.9    213:47:22.1   50:15:56.4
+    60.000      50.000        66.041     -40.339    145:00:52.4    7:17:49.9    213:46:23.5   50:15:10.2

@@ -1,0 +1,10 @@
+
+# Fri 15:10:51 04-Dec-2026
+begin	in1.fits
+	input		in1.fits
+	reference	reference
+	nregions	0
+	bscale		1.
+	bzero		0.
+	bserr		INDEF
+	bzerr		INDEF

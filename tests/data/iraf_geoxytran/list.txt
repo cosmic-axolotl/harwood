@@ -1,0 +1,12 @@
+# a list of positions
+   10.0   20.0   star1  15.25
+
+  100.123  200.456 x 1.5
+	55.5	66.25	TAB
+300 400
+  abc  2.0  bad
+  42.0
+12:30:00 45.5 sexa
+  250.12345678  350.98765432  long  3e2
+  # indented comment
+7.5e1  8.25E1 expo

@@ -1,0 +1,27 @@
+
+# Reference image: rfk5.fits  Input image: ieq1990.fits
+#     Coords: grid Wcs: logical
+# Refsystem: rfk5.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK5 Equinox: J2000.000
+#     Epoch: J2000.00000000 MJD: 51544.50000
+# Insystem: ieq1990.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK5 Equinox: J1990.000
+#     Epoch: J1990.29637235 MJD: 48000.25000
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+     1.000       1.000       464.960     173.267     10:00:02.11   19:59:35.8      9:59:28.92   20:02:29.3
+    30.500       1.000       494.460     173.276     10:00:00.00   19:59:35.8      9:59:26.81   20:02:29.3
+    60.000       1.000       523.961     173.285      9:59:57.89   19:59:35.8      9:59:24.70   20:02:29.3
+     1.000      25.500       464.953     197.767     10:00:02.11   20:00:00.5      9:59:28.92   20:02:54.0
+    30.500      25.500       494.453     197.776     10:00:00.00   20:00:00.5      9:59:26.81   20:02:54.0
+    60.000      25.500       523.953     197.785      9:59:57.89   20:00:00.5      9:59:24.70   20:02:53.9
+     1.000      50.000       464.945     222.267     10:00:02.11   20:00:25.2      9:59:28.92   20:03:18.7
+    30.500      50.000       494.445     222.276     10:00:00.00   20:00:25.2      9:59:26.81   20:03:18.7
+    60.000      50.000       523.946     222.286      9:59:57.89   20:00:25.2      9:59:24.70   20:03:18.6

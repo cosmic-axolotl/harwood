@@ -1,0 +1,23 @@
+
+# Reference image: rarc.fits  Input image: rtan.fits
+# 	Coords: grid
+# 	Warning: Reference and image wtype attributes are different
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+
+     1.000       1.000       363.541     165.291     10:00:01.9    2:14:35.3
+    20.667       1.000       382.414     162.727     10:00:00.7    2:14:33.5
+    40.333       1.000       401.286     160.164      9:59:59.4    2:14:31.7
+    60.000       1.000       420.159     157.600      9:59:58.1    2:14:30.0
+     1.000      25.500       367.065     190.515     10:00:01.8    2:15:00.9
+    20.667      25.500       385.938     187.951     10:00:00.5    2:14:59.1
+    40.333      25.500       404.811     185.388      9:59:59.2    2:14:57.3
+    60.000      25.500       423.684     182.824      9:59:57.9    2:14:55.6
+     1.000      50.000       370.589     215.739     10:00:01.6    2:15:26.4
+    20.667      50.000       389.462     213.176     10:00:00.3    2:15:24.7
+    40.333      50.000       408.335     210.612      9:59:59.0    2:15:22.9
+    60.000      50.000       427.208     208.049      9:59:57.8    2:15:21.1

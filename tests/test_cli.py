@@ -639,7 +639,7 @@ def test_list_finds_an_iraf_package_it_keeps_no_package_for(run):
         assert task in result.output
     assert "imcombine" not in result.output
     assert run("list", "noao").exit_code == 0
-    assert "none of its tasks" in run("list", "daophot").output
+    assert "none of its tasks" in run("list", "imcoords").output
     assert run("list", "nosuchpackage").exit_code == 2
 
 

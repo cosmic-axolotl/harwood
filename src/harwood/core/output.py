@@ -176,13 +176,11 @@ def named_for(source: str | Path, suffix: str, task: str | None = None,
     directory, which is IRAF's convention and the only name that says which
     frame the catalogue belongs to.
     """
-    # Brackets first: 'obj.fits[SCI,1]' does not end in '.fits', so stripping
-    # the extension before the section leaves 'obj.fits.coo'.
-    stem = Path(str(source).split("[")[0]).name
-    for known in (".fits", ".fit", ".imh", ".fits.gz", ".fz"):
-        if stem.endswith(known):
-            stem = stem[: -len(known)]
-            break
+    # Brackets first: 'obj.fits[SCI,1]' or 'obj.fits.fz[S1]' strips both
+    # the brackets and the full image extension before adding the new suffix.
+    from . import images
+
+    stem = images.strip_suffix(source)
     return directory(task, workdir) / f"{stem}{suffix}"
 
 

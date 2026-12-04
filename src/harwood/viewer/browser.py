@@ -44,7 +44,8 @@ SAVE = {"output", "result", "logfile", "nrejmasks", "sigmas", "crmask", "newname
 #: Fields that name a directory.
 FOLDER = {"database", "workdir", "caldir"}
 
-FITS = "FITS images (*.fits *.fit *.fts *.imh);;Lists (*.lis *.list *.txt);;All files (*)"
+FITS = ("FITS images (*.fits *.fit *.fts *.fits.fz *.fz *.fits.gz *.imh);;"
+        "Lists (*.lis *.list *.txt);;All files (*)")
 
 #: What runs a command line and says how it went: (ok, what it printed).
 Runner = Callable[[str], tuple[bool, str]]

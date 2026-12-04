@@ -1,0 +1,4 @@
+Average shift from ins.fits to ref.fits is -2.343656 1.540479 pixels
+	Shifting image ins.fits to image iraf/short_0.fits ...
+Overlap region: [-1:125,3:129]
+Vignetted overlap region: [1:125,3:128]

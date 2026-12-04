@@ -1,0 +1,10 @@
+
+Reference image: rfk5.fits  Input image: iarc.fits
+    Coords: grid Wcs: logical
+Refsystem: rfk5.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+Insystem: iarc.fits logical  Projection: ARC  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+

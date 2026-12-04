@@ -1,0 +1,12 @@
+
+Coordinate list: imxymatch.1  Transform: ifk4.fits
+    Results file: 
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 3.749054E-4  3.832509E-4
+Coordinate mapping parameters
+    Mean Xref and Yref: 30.5  25.5
+    Mean Xin and Yin: 37.64935  28.22419
+    X and Y shift: 4.212868  6.718435  (xin  yin)
+    X and Y scale: 1.000003  0.9999914  (xin / xref  yin / yref)
+    X and Y axis rotation: 7.14908  7.14910  (degrees  degrees)

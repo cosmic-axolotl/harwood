@@ -1,0 +1,5 @@
+Input region 1: insh.fits[5:44:1,-2:36:1] is off image.
+Input region 2: insh.fits[45:84:1,-2:36:1] is off image.
+Input region 3: insh.fits[85:124:1,-2:36:1] is off image.
+Input region 6: insh.fits[85:124:1,37:76:1] is off image.
+Input region 9: insh.fits[85:124:1,77:116:1] is off image.

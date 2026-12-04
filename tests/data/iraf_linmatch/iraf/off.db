@@ -1,0 +1,13 @@
+
+# Fri 15:10:51 04-Dec-2026
+begin	insh.fits
+	input		insh.fits
+	reference	ref.fits
+	nregions	3
+	[2:40,2:40] [6:44,-1:37]  INDEF INDEF  INDEF INDEF  [Rejected/Deleted]
+	[80:119,80:119] [84:123,77:116]  INDEF INDEF  INDEF INDEF  [Rejected/Deleted]
+	[40:80,40:80] [44:84,37:77]  0.875867 0.  0.001716263 0.  
+	bscale		0.875867
+	bzero		0.
+	bserr		0.001716263
+	bzerr		0.001716263

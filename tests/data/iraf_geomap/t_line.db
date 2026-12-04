@@ -1,0 +1,29 @@
+# Fri 09:09:37 04-Dec-2026
+begin	line.xy
+	xrefmean	291.5267028808594
+	yrefmean	100.
+	xmean		234.0738983154297
+	ymean		391.1253967285157
+	geometry	general
+	function	polynomial
+	xshift		-29.92534
+	yshift		206.4986
+	xmag		1.105055
+	ymag		0.
+	xrotation	325.0331
+	yrotation	0.
+	xrms		47.10414
+	yrms		203.9736
+	surface1	11
+			3.	3.
+			2.	2.
+			2.	2.
+			0.	0.
+			7.606	7.606
+			449.121	449.121
+			99.5	99.5
+			100.5	100.5
+			-29.92534	206.4986
+			0.9055748	0.6333099
+			0.	0.
+	surface2	0

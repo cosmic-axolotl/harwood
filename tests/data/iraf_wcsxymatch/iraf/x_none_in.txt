@@ -1,0 +1,17 @@
+
+# Reference image: rtan.fits  Input image: rnone.fits
+# 	Coords: grid
+# 	Warning: Reference and image axtype attributes are different
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+
+     1.000       1.000         1.000       1.000     10:00:25.9    2:11:34.0
+    30.500       1.000        30.500       1.000     10:00:23.9    2:11:35.3
+    60.000       1.000        60.000       1.000     10:00:22.0    2:11:36.6
+     1.000      50.000         1.000      50.000     10:00:26.0    2:12:23.4
+    30.500      50.000        30.500      50.000     10:00:24.1    2:12:24.7
+    60.000      50.000        60.000      50.000     10:00:22.1    2:12:26.0

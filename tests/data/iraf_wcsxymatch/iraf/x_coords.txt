@@ -1,0 +1,14 @@
+
+# Reference image: rtan.fits  Input image: rrot.fits
+# 	Coords: radec.txt Wcs: world
+# 	Warning: Reference and image wtype attributes are different
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+
+    30.500      25.500    250959.813    3326.139     10:00:24.0    2:12:00.0
+    11.413     115.604    250902.380    3378.003     10:00:25.5    2:13:30.0
+    59.487       4.417    250982.537    3342.041     10:00:22.0    2:11:40.0

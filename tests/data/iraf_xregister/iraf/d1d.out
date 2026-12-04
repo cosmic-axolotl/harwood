@@ -1,0 +1,4 @@
+Average shift from i1d.fits to r1d.fits is -1.501574 0. pixels
+	Shifting image i1d.fits to image iraf/d1d_0.fits ...
+Overlap region: [0:298,1:1]
+Vignetted overlap region: [1:298,1:1]

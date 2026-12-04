@@ -1,0 +1,29 @@
+# Fri 10:14:21 04-Dec-2026
+begin	ifk4.fits
+	xrefmean	30.5
+	yrefmean	25.5
+	xmean		37.64934921264648
+	ymean		28.22419357299805
+	geometry	general
+	function	polynomial
+	xshift		4.212868
+	yshift		6.718435
+	xmag		1.000003
+	ymag		0.9999914
+	xrotation	7.149076
+	yrotation	7.1491
+	xrms		3.749054E-4
+	yrms		3.832509E-4
+	surface1	11
+			3.	3.
+			2.	2.
+			2.	2.
+			0.	0.
+			1.	1.
+			60.	60.
+			1.	1.
+			50.	50.
+			4.212868	6.718435
+			0.992229	-0.1244518
+			0.1244508	0.9922172
+	surface2	0

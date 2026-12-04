@@ -1,0 +1,22 @@
+
+# Reference image: isup.fits  Input image: iappt.fits
+#     Coords: grid Wcs: logical
+# Refsystem: isup.fits logical  Projection: TAN  Slong/Slat axes: 1/2
+#     Coordinates: supergalactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# Insystem: iappt.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial GAPPT
+#     MJD: 48695.00000 Epoch: J1992.19849418 B1992.19960506
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+     1.000       1.000        33.529     219.521     79:47:52.8  -32:12:56.0      9:59:35.78   20:01:28.1
+    60.000       1.000        56.353     273.931     79:46:44.0  -32:12:43.6      9:59:34.15   20:02:22.9
+     1.000      50.000       -11.658     238.476     79:48:04.9  -32:12:07.7      9:59:39.02   20:01:47.2
+    60.000      50.000        11.165     292.886     79:46:56.2  -32:11:55.3      9:59:37.38   20:02:42.0

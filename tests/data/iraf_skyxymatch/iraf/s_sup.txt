@@ -1,0 +1,27 @@
+
+# Reference image: rfk5.fits  Input image: isup.fits
+#     Coords: grid Wcs: logical
+# Refsystem: rfk5.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK5 Equinox: J2000.000
+#     Epoch: J2000.00000000 MJD: 51544.50000
+# Insystem: isup.fits logical  Projection: TAN  Slong/Slat axes: 1/2
+#     Coordinates: supergalactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+     1.000       1.000        -3.038      42.926     10:00:02.11   19:59:35.8     79:48:07.9  -32:12:15.5
+    30.500       1.000         8.363      15.718     10:00:00.00   19:59:35.8     79:47:47.8  -32:12:39.9
+    60.000       1.000        19.765     -11.490      9:59:57.89   19:59:35.8     79:47:27.8  -32:13:04.4
+     1.000      25.500        19.558      52.395     10:00:02.11   20:00:00.5     79:47:43.9  -32:12:01.4
+    30.500      25.500        30.960      25.187     10:00:00.00   20:00:00.5     79:47:23.8  -32:12:25.9
+    60.000      25.500        42.361      -2.021      9:59:57.89   20:00:00.5     79:47:03.8  -32:12:50.3
+     1.000      50.000        42.155      61.863     10:00:02.11   20:00:25.2     79:47:19.9  -32:11:47.4
+    30.500      50.000        53.556      34.656     10:00:00.00   20:00:25.2     79:46:59.9  -32:12:11.8
+    60.000      50.000        64.957       7.448      9:59:57.89   20:00:25.2     79:46:39.8  -32:12:36.2

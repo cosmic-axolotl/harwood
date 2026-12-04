@@ -1,0 +1,73 @@
+{
+ "fileread_0.fits": {
+  "itemsize": 4,
+  "kind": "f",
+  "sha256": "ebfdf2a8cc5aa6eb4fd9f284d2f2c016c7ecadb21a93bcbe4a0e809ff09f3098",
+  "shape": [
+   120,
+   120
+  ]
+ },
+ "fileread_1.fits": {
+  "itemsize": 4,
+  "kind": "f",
+  "sha256": "9a69469b226bcce5403c561982a6d877d0affa04594d5874c76b4e95b116f4e0",
+  "shape": [
+   120,
+   120
+  ]
+ },
+ "fit_0.fits": {
+  "itemsize": 4,
+  "kind": "f",
+  "sha256": "4bbaffe45893aecb00e9c7a25b6898996d5a36cb1b6d591b96194ea70def68fd",
+  "shape": [
+   120,
+   120
+  ]
+ },
+ "fit_1.fits": {
+  "itemsize": 4,
+  "kind": "f",
+  "sha256": "9a69469b226bcce5403c561982a6d877d0affa04594d5874c76b4e95b116f4e0",
+  "shape": [
+   120,
+   120
+  ]
+ },
+ "mean_0.fits": {
+  "itemsize": 4,
+  "kind": "f",
+  "sha256": "0df898d426154a6041a4def40f4863dd49ca09f6e135b4d00367a117a369b3eb",
+  "shape": [
+   120,
+   120
+  ]
+ },
+ "nums_0.fits": {
+  "itemsize": 4,
+  "kind": "f",
+  "sha256": "9a732119a2cff34ee337d5971141a4529e34e19ed1b69927cc8cdf64329ca586",
+  "shape": [
+   120,
+   120
+  ]
+ },
+ "s1d_0.fits": {
+  "itemsize": 4,
+  "kind": "f",
+  "sha256": "5a9a2bb828ed368b79bf80742d1cd661549aca59131b6d7b5a2b2d47f0e60c73",
+  "shape": [
+   400
+  ]
+ },
+ "short_0.fits": {
+  "itemsize": 2,
+  "kind": "i",
+  "sha256": "d68c3945ae84af8715724855903f6b1ee80f62a9b58385a76bae16b38b4a8125",
+  "shape": [
+   120,
+   120
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+
+Reference image: recl.fits  Input image: iecl.fits
+    Coords: grid Wcs: logical
+Refsystem: recl.fits logical  Projection: TAN  Elong/Elat axes: 1/2
+    Coordinates: ecliptic
+    MJD: 49100.00000 Epoch: J1993.30732375 B1993.30845832
+Insystem: iecl.fits logical  Projection: TAN  Elong/Elat axes: 1/2
+    Coordinates: ecliptic
+    MJD: 48800.50000 Epoch: J1992.48733744 B1992.48845449
+

@@ -1,0 +1,20 @@
+
+Reference image: rfk5.fits  Input image: ifk4.fits
+    Coords: grid Wcs: logical
+Refsystem: rfk5.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+Insystem: ifk4.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK4 Equinox: B1950.000
+    Epoch: B1950.00000000 MJD: 33281.92346
+
+
+Reference image:   Input image: igal.fits
+    Coords: grid Wcs: logical
+Refsystem:  logical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+Insystem: igal.fits logical  Projection: TAN  Glong/Glat axes: 1/2
+    Coordinates: galactic
+    MJD: 33281.92346  Epoch: J1949.99979044 B1950.00000000
+

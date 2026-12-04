@@ -1,0 +1,15 @@
+
+# Reference image: rtan.fits  Input image: rrot.fits
+# 	Coords: grid
+# 	Warning: Reference and image wtype attributes are different
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+
+      1.      1.00     250962.   3272.37      150.108021    2:11:34.0
+     60.      1.00     250985.   3339.83      150.091489    2:11:36.6
+      1.     50.00     250935.   3312.44      150.108511    2:12:23.4
+     60.     50.00     250957.   3379.91      150.091979    2:12:26.0

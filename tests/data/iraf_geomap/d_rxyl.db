@@ -1,0 +1,29 @@
+# Fri 09:09:37 04-Dec-2026
+begin	dist.xy
+	xrefmean	247.3656921386719
+	yrefmean	411.1305236816406
+	xmean		177.6277618408203
+	ymean		434.7239074707031
+	geometry	rxyscale
+	function	legendre
+	xshift		19.69322
+	yshift		-20.83337
+	xmag		1.023373
+	ymag		0.9981165
+	xrotation	347.4503
+	yrotation	347.4503
+	xrms		1.781437
+	yrms		2.280198
+	surface1	11
+			2.	2.
+			2.	2.
+			2.	2.
+			0.	0.
+			6.848	6.848
+			497.773	497.773
+			9.117	9.117
+			774.423	774.423
+			186.7661	416.961
+			245.198	54.58212
+			-82.98846	372.8071
+	surface2	0

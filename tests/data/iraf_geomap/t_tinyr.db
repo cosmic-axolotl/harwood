@@ -1,0 +1,29 @@
+# Fri 09:09:37 04-Dec-2026
+begin	tiny.xy
+	xrefmean	381.7714843750001
+	yrefmean	499.1134643554688
+	xmean		292.7025146484375
+	ymean		547.5800170898437
+	geometry	rotate
+	function	polynomial
+	xshift		17.39942
+	yshift		-17.28453
+	xmag		1.
+	ymag		1.
+	xrotation	348.5713
+	yrotation	348.5713
+	xrms		2.295054
+	yrms		0.9474126
+	surface1	11
+			3.	3.
+			2.	2.
+			2.	2.
+			0.	0.
+			314.422	314.422
+			449.121	449.121
+			486.02	486.02
+			512.207	512.207
+			17.39942	-17.28453
+			0.980172	0.1981486
+			-0.1981486	0.980172
+	surface2	0

@@ -1741,7 +1741,7 @@ class HarwoodWindow(QtWidgets.QMainWindow):
         """The d key: IRAF's prompts for an image and a frame, in a dialog."""
         name, chosen = QtWidgets.QFileDialog.getOpenFileName(
             self, "Load the image display", "",
-            "Images (*.fits *.fit *.fts *.pl);;"
+            "Images (*.fits *.fit *.fts *.fits.fz *.fz *.fits.gz *.pl);;"
             "Figures (*.eps *.ps *.pdf *.png *.jpg *.svg);;All (*)")
         if not chosen or not name:
             return

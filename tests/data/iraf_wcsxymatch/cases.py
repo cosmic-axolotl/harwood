@@ -1,0 +1,20 @@
+# tag: (inputs, references, kwargs)
+CASES = {
+    "x_tan_rot": (["rrot"], ["rtan"], {}),
+    "x_tan_tan": (["rtan"], ["rtan"], {}),
+    "x_delt_tan": (["rtan"], ["rdelt"], {}),
+    "x_arc_tan": (["rtan"], ["rarc"], dict(nx=4, ny=3)),
+    "x_tan_arc": (["rarc"], ["rtan"], dict(nx=3, ny=5, xmin=5, xmax=40, ymin=-3, ymax=100)),
+    "x_none_ref": (["rtan"], ["rnone"], dict(nx=3, ny=2)),
+    "x_none_in": (["rnone"], ["rtan"], dict(nx=3, ny=2)),
+    "x_phys": (["rrot"], ["rdelt"], dict(wcs="physical", nx=4, ny=4)),
+    "x_lin_wave": (["rwave"], ["rlin"], dict(nx=5, ny=2)),
+    "x_swap": (["rswap"], ["rtan"], dict(nx=3, ny=3)),
+    "x_transpose": (["rswap"], ["rtan"], dict(nx=3, ny=3, transpose=True)),
+    "x_fmt": (["rrot"], ["rtan"], dict(nx=2, ny=2, xformat="", yformat="%8.2f", wxformat="%12.6f", wyformat="", min_sigdigits=5)),
+    "x_fmtattr": (["rlin"], ["rfmt"], dict(nx=3, ny=2)),
+    "x_coords": (["rrot"], ["rtan"], dict(coords="radec.txt", xunits="hours")),
+    "x_coordsdeg": (["rarc"], ["rtan"], dict(coords="deg.txt")),
+    "x_two": (["rrot", "rarc"], ["rtan"], dict(nx=2, ny=2)),
+    "x_two_refs": (["rrot", "rarc"], ["rtan", "rdelt"], dict(nx=2, ny=2)),
+}

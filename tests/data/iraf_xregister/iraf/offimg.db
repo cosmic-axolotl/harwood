@@ -1,0 +1,11 @@
+
+# Fri 10:33:07 04-Dec-2026
+begin	in1.fits
+	input		in1.fits
+	reference	ref.fits
+	nregions	3
+	[128:128,20:60]	[128:128,20:60]	INDEF	INDEF
+	[10:12,10:60]	[10:12,10:60]	INDEF	INDEF
+	[20:100,20:100]	[20:100,20:100]	-2.350018	1.552577
+	xshift		-2.350018
+	yshift		1.552577

@@ -1,0 +1,15 @@
+
+Coordinate list: imxymatch.1  Transform: igal.fits
+    Results file: 
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 3.546571E-4  3.825516E-4
+Coordinate mapping parameters
+    Mean Xref and Yref: 30.5  25.5
+    Mean Xin and Yin: 30.98451  24.90142
+    X and Y shift: 11.93213  59.79427  (xin  yin)
+    X and Y scale: 1.000006  0.9999934  (xin / xref  yin / yref)
+    X and Y axis rotation: 101.26181  101.26183  (degrees  degrees)
+
+Transforming image igal.fits to image iraf/r_poly_0.fits
+    Using transform igal.fits in database sregister.db

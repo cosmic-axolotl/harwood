@@ -460,7 +460,7 @@ class ImageWcs:
 
         n = 2
         num = mwcs._number
-        ltm = np.array([[num(header, f"LTM{i + 1}_{j + 1}", float(i == j)) for j in range(n)]
+        ltm = np.array([[num(header, f"LTM{j + 1}_{i + 1}", float(i == j)) for j in range(n)]
                         for i in range(n)])
         ltv = np.array([num(header, f"LTV{i + 1}", 0.0) for i in range(n)])
         cd = mwcs._matrix(header, n)

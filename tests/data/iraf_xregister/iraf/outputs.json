@@ -1,0 +1,322 @@
+{
+ "apod_0.fits": {
+  "sha256": "238f53cd41ab2287f6a952f29bbd67310f5327f16d6c3e0f2f00a439b8d216cb",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": 62.1734390258789,
+   "CRPIX2": 61.5042457580566,
+   "LTV1": -2.32656097412109,
+   "LTV2": 1.50424575805664,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": -0.0001,
+   "CD2_2": 0.0001
+  }
+ },
+ "d1_0.fits": {
+  "sha256": "6a5aa7d8cebcff8d71c3830172813c15f79b3a5e297dfb5db9e2d67ffc3f9f92",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": -3.43666553497314,
+   "LTV2": null,
+   "LTM1_1": 1.0,
+   "LTM2_2": null,
+   "WCSDIM": 1,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ },
+ "d1_1.fits": {
+  "sha256": "aebaa935acc360c8e26e4fd3ed005e9a64fcf7333f968bcf45997f5ff6991625",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": 2.21264553070068,
+   "LTV2": null,
+   "LTM1_1": 1.0,
+   "LTM2_2": null,
+   "WCSDIM": 1,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ },
+ "d1d_0.fits": {
+  "sha256": "f9f5d5a3e032e2d5f105b4e5f62e428362297478f0410c06fd35ca2ca39b0667",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": -1.50157356262207,
+   "LTV2": null,
+   "LTM1_1": 1.0,
+   "LTM2_2": null,
+   "WCSDIM": 1,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ },
+ "disc_0.fits": {
+  "sha256": "c2500aa1278f4036cbc3781c65e7350c23f3c241efba2b7941d94ee5d17a6457",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": 62.1563692092896,
+   "CRPIX2": 61.5404858589172,
+   "LTV1": -2.34363079071045,
+   "LTV2": 1.54048585891724,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": -0.0001,
+   "CD2_2": 0.0001
+  }
+ },
+ "driz_0.fits": {
+  "sha256": "c2500aa1278f4036cbc3781c65e7350c23f3c241efba2b7941d94ee5d17a6457",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": 62.1563692092896,
+   "CRPIX2": 61.5404858589172,
+   "LTV1": -2.34363079071045,
+   "LTV2": 1.54048585891724,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": -0.0001,
+   "CD2_2": 0.0001
+  }
+ },
+ "file_0.fits": {
+  "sha256": "c2500aa1278f4036cbc3781c65e7350c23f3c241efba2b7941d94ee5d17a6457",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": 62.156368970871,
+   "CRPIX2": 61.5404859781265,
+   "LTV1": -2.34363102912903,
+   "LTV2": 1.54048597812653,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": -0.0001,
+   "CD2_2": 0.0001
+  }
+ },
+ "filet_0.fits": {
+  "sha256": "c2500aa1278f4036cbc3781c65e7350c23f3c241efba2b7941d94ee5d17a6457",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": 62.156368970871,
+   "CRPIX2": 61.5404859781265,
+   "LTV1": -2.34363102912903,
+   "LTV2": 1.54048597812653,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": -0.0001,
+   "CD2_2": 0.0001
+  }
+ },
+ "filet_1.fits": {
+  "sha256": "a65ef37de129837710f9196ba0cb4eb7464bdc2f80dcb65c313dc6e7409ba1b1",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": 3.60053896903992,
+   "LTV2": -4.28669023513794,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ },
+ "four_0.fits": {
+  "sha256": "507173d0a0d828e166eb91cf6e17bd0c5e5cd0bb7845d8f9b93f15dc6ff10a01",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": 62.2470836639404,
+   "CRPIX2": 61.5057029724121,
+   "LTV1": -2.25291633605957,
+   "LTV2": 1.50570297241211,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": -0.0001,
+   "CD2_2": 0.0001
+  }
+ },
+ "lsinc_0.fits": {
+  "sha256": "0008487ef0adaf8c08105d0e36b719f3b867463e4ce18a0893a52313d146720f",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": 62.1563692092896,
+   "CRPIX2": 61.5404858589172,
+   "LTV1": -2.34363079071045,
+   "LTV2": 1.54048585891724,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": -0.0001,
+   "CD2_2": 0.0001
+  }
+ },
+ "nearest_0.fits": {
+  "sha256": "590c57a2c06bd8be78aa25cc04a751ee867d5d1979afa997f60d41a0a1b12676",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": 3.60053896903992,
+   "LTV2": -4.28668975830078,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ },
+ "poly5_0.fits": {
+  "sha256": "3a588e504edf68027dd7a19570574ebe5b7472c1f42cb4d22f6453b326835a4b",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": 3.60053896903992,
+   "LTV2": -4.28668975830078,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ },
+ "rec_0.fits": {
+  "sha256": "c2500aa1278f4036cbc3781c65e7350c23f3c241efba2b7941d94ee5d17a6457",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": 62.1563692092896,
+   "CRPIX2": 61.5404858589172,
+   "LTV1": -2.34363079071045,
+   "LTV2": 1.54048585891724,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": -0.0001,
+   "CD2_2": 0.0001
+  }
+ },
+ "rec_1.fits": {
+  "sha256": "2b40956acf569b09a9ac6f7b8c8431934811539f144d322156088ce0cc3a3943",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": 3.60053896903992,
+   "LTV2": -4.28668975830078,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ },
+ "short_0.fits": {
+  "sha256": "b8031bd6fcd23b9bacaf5883642881cc4bbe39e7acecc8d27108e1e1323776b4",
+  "kind": "i",
+  "itemsize": 2,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": -2.34365558624268,
+   "LTV2": 1.54047870635986,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ },
+ "sinc_0.fits": {
+  "sha256": "fd2df4f24dc11d767967f03021fbba1c3eea86aac8f85db62f5371e0a42e258d",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": 3.60053896903992,
+   "LTV2": -4.28668975830078,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ },
+ "sincn_0.fits": {
+  "sha256": "9c35e340e4e2049ed35f27519ea2b128520f26e5c6d56f78219c4356375ecdc9",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": 3.60053896903992,
+   "LTV2": -4.28668975830078,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ },
+ "spl_0.fits": {
+  "sha256": "864b13bacbbc80b12716327b31963585286d906be65f350389a3c56f25e067e2",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": 62.1563692092896,
+   "CRPIX2": 61.5404858589172,
+   "LTV1": -2.34363079071045,
+   "LTV2": 1.54048585891724,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": -0.0001,
+   "CD2_2": 0.0001
+  }
+ },
+ "wrapl_0.fits": {
+  "sha256": "3ca190d206b01b803902fa2fcaaff2b021952e708d4c6c7488d3342204410128",
+  "kind": "f",
+  "itemsize": 4,
+  "cards": {
+   "CRPIX1": null,
+   "CRPIX2": null,
+   "LTV1": 3.60053896903992,
+   "LTV2": -4.28668975830078,
+   "LTM1_1": 1.0,
+   "LTM2_2": 1.0,
+   "WCSDIM": 2,
+   "CD1_1": null,
+   "CD2_2": null
+  }
+ }
+}

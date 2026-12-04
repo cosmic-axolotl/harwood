@@ -1,5 +1,7 @@
-"""IRAF's 2-D surface fitting, math/gsurfit, in double precision (dgsurfit): what
-fitcoords fits and transform evaluates.
+"""IRAF's 2-D surface fitting, math/gsurfit, in double precision (dgsurfit) -- what
+fitcoords fits and transform evaluates -- or in single precision (gsurfit, real=True),
+what geomap fits by default (calctype = real): every operation then rounded to
+single precision as IRAF's real code rounds it.
 
 A surface is a sum of products of basis functions in x and y -- Chebyshev or
 Legendre polynomials of x and y normalized to -1..1 over xmin..xmax and
@@ -26,6 +28,7 @@ XNONE, XFULL, XHALF = 0, 1, 2
 NAMES = {"chebyshev": CHEBYSHEV, "legendre": LEGENDRE, "polynomial": POLYNOMIAL}
 OK, SINGULAR, NO_DEG_FREEDOM = 0, 1, 2
 MAX_DOUBLE = float(np.finfo(np.float64).max)
+MAX_REAL = np.float32(3.402823e38)
 
 
 class GsurfitError(ValueError):
@@ -55,6 +58,12 @@ class Surface:
     matrix: np.ndarray = field(default=None, repr=False)
     vector: np.ndarray = field(default=None, repr=False)
     npts: int = 0
+    real: bool = False
+
+    @property
+    def dt(self):
+        """The precision: np.float32 for gsurfit, np.float64 for dgsurfit."""
+        return np.float32 if self.real else np.float64
 
     @property
     def nxcoeff(self) -> int:
@@ -70,24 +79,28 @@ class Surface:
 
     @property
     def xrange(self) -> float:
-        return 1.0 if self.type == POLYNOMIAL else 2.0 / (self.xmax - self.xmin)
+        t = self.dt
+        return t(1.0) if self.type == POLYNOMIAL else t(2.0) / (t(self.xmax) - t(self.xmin))
 
     @property
     def xmaxmin(self) -> float:
-        return 0.0 if self.type == POLYNOMIAL else -(self.xmax + self.xmin) / 2.0
+        t = self.dt
+        return t(0.0) if self.type == POLYNOMIAL else -(t(self.xmax) + t(self.xmin)) / t(2.0)
 
     @property
     def yrange(self) -> float:
-        return 1.0 if self.type == POLYNOMIAL else 2.0 / (self.ymax - self.ymin)
+        t = self.dt
+        return t(1.0) if self.type == POLYNOMIAL else t(2.0) / (t(self.ymax) - t(self.ymin))
 
     @property
     def ymaxmin(self) -> float:
-        return 0.0 if self.type == POLYNOMIAL else -(self.ymax + self.ymin) / 2.0
+        t = self.dt
+        return t(0.0) if self.type == POLYNOMIAL else -(t(self.ymax) + t(self.ymin)) / t(2.0)
 
 
 def init(kind, xorder: int, yorder: int, xterms: int, xmin: float, xmax: float,
-         ymin: float, ymax: float) -> Surface:
-    """dgsinit."""
+         ymin: float, ymax: float, real: bool = False) -> Surface:
+    """dgsinit, or gsinit with real."""
     kind = NAMES.get(kind, kind) if isinstance(kind, str) else int(kind)
     if xorder < 1 or yorder < 1:
         raise GsurfitError("GSINIT: Illegal order.")
@@ -97,21 +110,23 @@ def init(kind, xorder: int, yorder: int, xterms: int, xmin: float, xmax: float,
         raise GsurfitError("GSINIT: ymax <= ymin.")
     if kind not in (CHEBYSHEV, LEGENDRE, POLYNOMIAL):
         raise GsurfitError("GSINIT: Unknown surface type.")
-    sf = Surface(kind, int(xorder), int(yorder), int(xterms), float(xmin), float(xmax),
-                 float(ymin), float(ymax))
+    t = np.float32 if real else float
+    sf = Surface(kind, int(xorder), int(yorder), int(xterms), t(xmin), t(xmax),
+                 t(ymin), t(ymax), real=real)
     n = sf.ncoeff
-    sf.matrix = np.zeros((n, n), dtype=np.float64)      # [row n, band j]
-    sf.vector = np.zeros(n, dtype=np.float64)
-    sf.coeff = np.zeros(n, dtype=np.float64)
+    sf.matrix = np.zeros((n, n), dtype=sf.dt)      # [row n, band j]
+    sf.vector = np.zeros(n, dtype=sf.dt)
+    sf.coeff = np.zeros(n, dtype=sf.dt)
     return sf
 
 
 # ------------------------------------------------------------------ bases
 
-def _bases(kind: int, x: np.ndarray, order: int, k1: float, k2: float) -> np.ndarray:
+def _bases(kind: int, x: np.ndarray, order: int, k1: float, k2: float,
+           dt=np.float64) -> np.ndarray:
     """gs_bpol, gs_bcheb, gs_bleg: the basis functions of x, one row each."""
-    x = np.asarray(x, dtype=np.float64)
-    b = np.zeros((order, x.size), dtype=np.float64)
+    x = np.asarray(x, dtype=dt)
+    b = np.zeros((order, x.size), dtype=dt)
     for k in range(1, order + 1):
         if k == 1:
             b[0] = 1.0
@@ -122,16 +137,18 @@ def _bases(kind: int, x: np.ndarray, order: int, k1: float, k2: float) -> np.nda
         elif kind == CHEBYSHEV:
             b[k - 1] = (b[1] * b[k - 2]) * 2.0 - b[k - 3]
         else:
-            ri = float(k)
-            ri1 = (2.0 * ri - 3.0) / (ri - 1.0)
-            ri2 = -(ri - 2.0) / (ri - 1.0)
+            ri = dt(k)
+            ri1 = (dt(2.0) * ri - dt(3.0)) / (ri - dt(1.0))
+            ri2 = -(ri - dt(2.0)) / (ri - dt(1.0))
             b[k - 1] = (b[1] * b[k - 2]) * ri1 + b[k - 3] * ri2
     return b
 
 
-def _bases_one(kind: int, x: float, order: int, k1: float, k2: float) -> list[float]:
+def _bases_one(kind: int, x: float, order: int, k1: float, k2: float,
+               dt=float) -> list[float]:
     """gs_b1pol, gs_b1cheb, gs_b1leg: the basis functions of one x."""
-    b = [1.0]
+    x = dt(x)
+    b = [dt(1.0)]
     if order == 1:
         return b
     xn = x if kind == POLYNOMIAL else (x + k1) * k2
@@ -140,10 +157,11 @@ def _bases_one(kind: int, x: float, order: int, k1: float, k2: float) -> list[fl
         if kind == POLYNOMIAL:
             b.append(xn * b[i - 2])
         elif kind == CHEBYSHEV:
-            b.append(2.0 * xn * b[i - 2] - b[i - 3])
+            b.append(dt(2.0) * xn * b[i - 2] - b[i - 3])
         else:
-            ri = float(i)
-            b.append(((2.0 * ri - 3.0) * xn * b[i - 2] - (ri - 2.0) * b[i - 3]) / (ri - 1.0))
+            ri = dt(i)
+            b.append(((dt(2.0) * ri - dt(3.0)) * xn * b[i - 2] - (ri - dt(2.0)) * b[i - 3])
+                     / (ri - dt(1.0)))
     return b
 
 
@@ -166,34 +184,37 @@ def zero(sf: Surface) -> None:
 
 def accumulate(sf: Surface, x, y, z, w=None) -> None:
     """dgsacpts: the normal equations, point by point."""
-    x = np.asarray(x, dtype=np.float64)
-    y = np.asarray(y, dtype=np.float64)
-    z = np.asarray(z, dtype=np.float64)
-    w = np.ones(x.size) if w is None else np.asarray(w, dtype=np.float64)
+    dt = sf.dt
+    x = np.asarray(x, dtype=dt)
+    y = np.asarray(y, dtype=dt)
+    z = np.asarray(z, dtype=dt)
+    w = np.ones(x.size, dtype=dt) if w is None else np.asarray(w, dtype=dt)
     sf.npts += x.size
-    xb = _bases(sf.type, x, sf.xorder, sf.xmaxmin, sf.xrange)
-    yb = _bases(sf.type, y, sf.yorder, sf.ymaxmin, sf.yrange)
+    xb = _bases(sf.type, x, sf.xorder, sf.xmaxmin, sf.xrange, dt)
+    yb = _bases(sf.type, y, sf.yorder, sf.ymaxmin, sf.yrange, dt)
     _acpts(sf.matrix, sf.vector, xb, yb, z, w, sf.xorder, sf.yorder, sf.xterms,
-           sf.ncoeff)
+           sf.ncoeff, dt(0.0))
 
 
 @jit
-def _acpts(matrix, vector, xb, yb, z, w, xorder0, yorder, xterms, ncoeff):
+def _acpts(matrix, vector, xb, yb, z, w, xorder0, yorder, xterms, ncoeff, zero):
+    # zero is 0 in the precision of the fit: adot's sum starts from it, so that in
+    # real every product and sum stays real.
     npts = z.size
     maxorder = max(xorder0 + 1, yorder + 1)
     xorder = xorder0
     ntimes = 0
     vz = 0                       # vzptr + 1, 0-based
     row = 0                      # mzptr, the matrix row
-    byw = np.empty(npts)
-    bw = np.empty(npts)
+    byw = np.empty_like(z)
+    bw = np.empty_like(z)
     for ly in range(1, yorder + 1):
         for i in range(npts):
             byw[i] = w[i] * yb[ly - 1, i]
         for k in range(1, xorder + 1):
             for i in range(npts):
                 bw[i] = byw[i] * xb[k - 1, i]
-            dot = 0.0
+            dot = zero
             for i in range(npts):
                 dot = dot + bw[i] * z[i]
             vector[vz + k - 1] = vector[vz + k - 1] + dot
@@ -240,19 +261,22 @@ def solve(sf: Surface) -> int:
 
 def _chofac(matrix, nbands, nrows):
     """dgschofac; the matrix is [row n, band j] (IRAF's matrix[j, n])."""
-    fac = np.zeros((nrows, nbands), dtype=np.float64)
+    dt = matrix.dtype.type
+    tiny = MAX_REAL if dt is np.float32 else MAX_DOUBLE
+    tiny = dt(1000.0) / dt(tiny)
+    fac = np.zeros((nrows, nbands), dtype=dt)
     ier = OK
     if nrows == 1:
         if matrix[0, 0] > 0.0:
-            fac[0, 0] = 1.0 / matrix[0, 0]
+            fac[0, 0] = dt(1.0) / matrix[0, 0]
         return fac, ier
     fac[:, :] = matrix[:nrows, :nbands]
     for n in range(1, nrows + 1):
-        if (fac[n - 1, 0] + matrix[n - 1, 0]) - matrix[n - 1, 0] <= 1000.0 / MAX_DOUBLE:
+        if (fac[n - 1, 0] + matrix[n - 1, 0]) - matrix[n - 1, 0] <= tiny:
             fac[n - 1, :] = 0.0
             ier = SINGULAR
             continue
-        fac[n - 1, 0] = 1.0 / fac[n - 1, 0]
+        fac[n - 1, 0] = dt(1.0) / fac[n - 1, 0]
         imax = min(nbands - 1, nrows - n)
         if imax < 1:
             continue
@@ -267,7 +291,7 @@ def _chofac(matrix, nbands, nrows):
 
 
 def _choslv(fac, nbands, nrows, vector):
-    coeff = np.array(vector, dtype=np.float64)
+    coeff = np.array(vector, dtype=vector.dtype)
     if nrows == 1:
         coeff[0] = vector[0] * fac[0, 0]
         return coeff
@@ -289,13 +313,14 @@ def _choslv(fac, nbands, nrows, vector):
 def _sum_terms(coeff, xb, yb, xterms, xorder, yorder, npts, derivative=False):
     """gs_evpoly/gs_evcheb/gs_evleg (and gs_der*'s): the coefficients times the
     products of the bases, a y term at a time."""
-    zfit = np.zeros(npts, dtype=np.float64)
+    dt = xb.dtype
+    zfit = np.zeros(npts, dtype=dt)
     if xterms != XNONE:
         maxorder = max(xorder + 1, yorder + 1)
         xincr = xorder
         cptr = 0
         for i in range(1, yorder + 1):
-            accum = np.zeros(npts, dtype=np.float64)
+            accum = np.zeros(npts, dtype=dt)
             for k in range(1, xincr + 1):
                 accum = accum * 1.0 + xb[k - 1] * coeff[cptr + k - 1]
             zfit = zfit + accum * yb[i - 1]
@@ -317,8 +342,9 @@ def _sum_terms(coeff, xb, yb, xterms, xorder, yorder, npts, derivative=False):
 
 def _curve(kind, coeff, x, order, k1, k2):
     """gs_1devpoly, gs_1devcheb, gs_1devleg."""
-    x = np.asarray(x, dtype=np.float64)
-    yfit = np.full(x.size, coeff[0], dtype=np.float64)
+    dt = coeff.dtype.type
+    x = np.asarray(x, dtype=dt)
+    yfit = np.full(x.size, coeff[0], dtype=dt)
     if order == 1:
         return yfit
     if kind == POLYNOMIAL:
@@ -335,18 +361,18 @@ def _curve(kind, coeff, x, order, k1, k2):
     yfit = x * c1 + c2
     if order == 2:
         return yfit
-    pnm2 = np.ones(x.size, dtype=np.float64)
+    pnm2 = np.ones(x.size, dtype=dt)
     sx = (x + k1) * k2
     pnm1 = sx.copy()
     if kind == CHEBYSHEV:
-        sx = sx * 2.0
+        sx = sx * dt(2.0)
     for i in range(3, order + 1):
         if kind == CHEBYSHEV:
             pn = sx * pnm1 - pnm2
         else:
-            ri = float(i)
-            ri1 = (2.0 * ri - 3.0) / (ri - 1.0)
-            ri2 = -(ri - 2.0) / (ri - 1.0)
+            ri = dt(i)
+            ri1 = (dt(2.0) * ri - dt(3.0)) / (ri - dt(1.0))
+            ri2 = -(ri - dt(2.0)) / (ri - dt(1.0))
             pn = (sx * pnm1) * ri1 + pnm2 * ri2
         if i < order:
             pnm2 = pnm1
@@ -356,9 +382,9 @@ def _curve(kind, coeff, x, order, k1, k2):
 
 
 def vector(sf: Surface, x, y) -> np.ndarray:
-    """dgsvector."""
-    x = np.asarray(x, dtype=np.float64)
-    y = np.asarray(y, dtype=np.float64)
+    """dgsvector (gsvector in real)."""
+    x = np.asarray(x, dtype=sf.dt)
+    y = np.asarray(y, dtype=sf.dt)
     c = sf.coeff
     if sf.xorder == 1:
         return _curve(sf.type, c, y, sf.yorder, sf.ymaxmin, sf.yrange)
@@ -366,21 +392,22 @@ def vector(sf: Surface, x, y) -> np.ndarray:
         return _curve(sf.type, c, x, sf.xorder, sf.xmaxmin, sf.xrange)
     if sf.type == POLYNOMIAL and sf.xorder == 2 and sf.yorder == 2 and sf.xterms == XNONE:
         return c[0] + x * c[1] + y * c[2]
-    xb = _bases(sf.type, x, sf.xorder, sf.xmaxmin, sf.xrange)
-    yb = _bases(sf.type, y, sf.yorder, sf.ymaxmin, sf.yrange)
+    xb = _bases(sf.type, x, sf.xorder, sf.xmaxmin, sf.xrange, sf.dt)
+    yb = _bases(sf.type, y, sf.yorder, sf.ymaxmin, sf.yrange, sf.dt)
     return _sum_terms(c, xb, yb, sf.xterms, sf.xorder, sf.yorder, x.size)
 
 
 def evaluate(sf: Surface, x: float, y: float) -> float:
     """dgseval: one point, with the single-point bases."""
-    xb = _bases_one(sf.type, float(x), sf.nxcoeff, sf.xmaxmin, sf.xrange)
-    yb = _bases_one(sf.type, float(y), sf.nycoeff, sf.ymaxmin, sf.yrange)
-    total = 0.0
+    t = np.float32 if sf.real else float
+    xb = _bases_one(sf.type, x, sf.nxcoeff, sf.xmaxmin, sf.xrange, t)
+    yb = _bases_one(sf.type, y, sf.nycoeff, sf.ymaxmin, sf.yrange, t)
+    total = t(0.0)
     maxorder = max(sf.xorder + 1, sf.yorder + 1)
     xorder = sf.xorder
     ii = 0
     for i in range(1, sf.yorder + 1):
-        accum = 0.0
+        accum = t(0.0)
         for k in range(1, xorder + 1):
             accum = accum + sf.coeff[ii] * xb[k - 1]
             ii += 1
@@ -393,31 +420,31 @@ def evaluate(sf: Surface, x: float, y: float) -> float:
     return total
 
 
-def _derivative_bases(kind, x, order, nder, k1, k2):
-    """gs_dpol, gs_dcheb, gs_dleg."""
-    x = np.asarray(x, dtype=np.float64)
+def _derivative_bases(kind, x, order, nder, k1, k2, dt=np.float64):
+    """gs_dpol, gs_dcheb, gs_dleg (in dt: float32 for gsder, float64 for dgsder)."""
+    x = np.asarray(x, dtype=dt)
     n = x.size
     if nder == 0:
-        return _bases(kind, x, order, k1, k2)
+        return _bases(kind, x, order, k1, k2, dt)
     if kind == POLYNOMIAL:
-        b = _bases(kind, x, order, k1, k2)
+        b = _bases(kind, x, order, k1, k2, dt)
         if nder == 1:
             for k in range(1, order + 1):
-                b[k - 1] = b[k - 1] * float(k)
+                b[k - 1] = b[k - 1] * dt(k)
             return b
         for k in range(1, order + 1):
-            fac = 1.0
+            fac = dt(1.0)
             if k == 1:
                 for kk in range(2, nder + 1):
-                    fac = fac * float(kk)
+                    fac = dt(fac * dt(kk))
             else:
                 for kk in range(k + nder - 1, k - 1, -1):
-                    fac = fac * float(kk)
+                    fac = dt(fac * dt(kk))
             b[k - 1] = b[k - 1] * fac
         return b
     total = order + nder
-    fn = np.zeros((total, n), dtype=np.float64)
-    dfn = np.zeros((total, n), dtype=np.float64)
+    fn = np.zeros((total, n), dtype=dt)
+    dfn = np.zeros((total, n), dtype=dt)
     xnorm = (x + k1) * k2
     for k in range(1, total + 1):
         if k == 1:
@@ -425,11 +452,11 @@ def _derivative_bases(kind, x, order, nder, k1, k2):
         elif k == 2:
             fn[1] = xnorm
         elif kind == CHEBYSHEV:
-            fn[k - 1] = (xnorm * fn[k - 2]) * 2.0 - fn[k - 3]
+            fn[k - 1] = (xnorm * fn[k - 2]) * dt(2.0) - fn[k - 3]
         else:
-            ri = float(k)
-            ri1 = (2.0 * ri - 3.0) / (ri - 1.0)
-            ri2 = -(ri - 2.0) / (ri - 1.0)
+            ri = dt(k)
+            ri1 = (dt(2.0) * ri - dt(3.0)) / (ri - dt(1.0))
+            ri2 = -(ri - dt(2.0)) / (ri - dt(1.0))
             fn[k - 1] = (xnorm * fn[k - 2]) * ri1 + fn[k - 3] * ri2
     for i in range(1, nder + 1):
         for k in range(1, total + 1):
@@ -438,23 +465,24 @@ def _derivative_bases(kind, x, order, nder, k1, k2):
             elif k == 2:
                 dfn[1] = 1.0 if i == 1 else 0.0
             elif kind == CHEBYSHEV:
-                d = (xnorm * dfn[k - 2]) * 2.0 - dfn[k - 3]
-                dfn[k - 1] = fn[k - 2] * (2.0 * float(i)) + d * 1.0
+                d = (xnorm * dfn[k - 2]) * dt(2.0) - dfn[k - 3]
+                dfn[k - 1] = fn[k - 2] * (dt(2.0) * dt(i)) + d * dt(1.0)
             else:
-                ri = float(k)
-                ri1 = (2.0 * ri - 3.0) / (ri - 1.0)
-                ri2 = -(ri - 2.0) / (ri - 1.0)
+                ri = dt(k)
+                ri1 = (dt(2.0) * ri - dt(3.0)) / (ri - dt(1.0))
+                ri2 = -(ri - dt(2.0)) / (ri - dt(1.0))
                 d = (xnorm * dfn[k - 2]) * ri1 + dfn[k - 3] * ri2
-                dfn[k - 1] = fn[k - 2] * (ri1 * float(i)) + d * 1.0
+                dfn[k - 1] = fn[k - 2] * (ri1 * dt(i)) + d * dt(1.0)
         if i < nder:
             fn = dfn.copy()
     return dfn[nder:nder + order].copy()
 
 
 def derivative(sf1: Surface, x, y, nxd: int, nyd: int) -> np.ndarray:
-    """dgsder: the nxd-th derivative in x and nyd-th in y of the surface."""
-    x = np.asarray(x, dtype=np.float64)
-    y = np.asarray(y, dtype=np.float64)
+    """dgsder (gsder in real): the nxd-th derivative in x and nyd-th in y."""
+    dt = sf1.dt
+    x = np.asarray(x, dtype=dt)
+    y = np.asarray(y, dtype=dt)
     if nxd < 0 or nyd < 0:
         raise GsurfitError("GSDER: Order of derivatives cannot be < 0")
     if nxd == 0 and nyd == 0:
@@ -493,7 +521,7 @@ def derivative(sf1: Surface, x, y, nxd: int, nyd: int) -> np.ndarray:
             yo2 = max(1, sf1.yorder - nyder)
             n2 = nx2 * ny2
     c1 = sf1.coeff
-    c2 = np.zeros(n2, dtype=np.float64)
+    c2 = np.zeros(n2, dtype=dt)
     if xt == XFULL:
         if not (nxder >= nx1 or nyder >= ny1):
             p2 = (ny2 - 1) * nx2
@@ -528,11 +556,19 @@ def derivative(sf1: Surface, x, y, nxd: int, nyd: int) -> np.ndarray:
                 p1 -= 1
             c2[:n2] = c1[p1 + 1:p1 + 1 + n2]
     k1x, k2x, k1y, k2y = sf1.xmaxmin, sf1.xrange, sf1.ymaxmin, sf1.yrange
-    xb = _derivative_bases(sf1.type, x, xo2, nxder, k1x, k2x)
-    yb = _derivative_bases(sf1.type, y, yo2, nyder, k1y, k2y)
+    xb = _derivative_bases(sf1.type, x, xo2, nxder, k1x, k2x, dt)
+    yb = _derivative_bases(sf1.type, y, yo2, nyder, k1y, k2y, dt)
     zfit = _sum_terms(c2, xb, yb, xt, xo2, yo2, x.size, derivative=True)
     if sf1.type != POLYNOMIAL:
-        norm = (2.0 / (sf1.xmax - sf1.xmin)) ** nxder * (2.0 / (sf1.ymax - sf1.ymin)) ** nyder
+        if sf1.real:
+            # f2c's pow_ri works in double; the product is stored in a real.
+            from .asi import pow_ri
+
+            norm = np.float32(pow_ri(np.float32(2.0 / (sf1.xmax - sf1.xmin)), nxder)
+                              * pow_ri(np.float32(2.0 / (sf1.ymax - sf1.ymin)), nyder))
+        else:
+            norm = ((2.0 / (sf1.xmax - sf1.xmin)) ** nxder
+                    * (2.0 / (sf1.ymax - sf1.ymin)) ** nyder)
         zfit = zfit * norm
     return zfit
 
@@ -545,8 +581,8 @@ def save(sf: Surface) -> list[float]:
             sf.xmin, sf.xmax, sf.ymin, sf.ymax, *map(float, sf.coeff)]
 
 
-def restore(fit: list[float]) -> Surface:
-    """dgsrestore."""
+def restore(fit: list[float], real: bool = False) -> Surface:
+    """dgsrestore (gsrestore with real)."""
     xorder = int(round(fit[1]))
     yorder = int(round(fit[2]))
     if xorder < 1:
@@ -561,9 +597,10 @@ def restore(fit: list[float]) -> Surface:
     kind = int(round(fit[0]))
     if kind not in (CHEBYSHEV, LEGENDRE, POLYNOMIAL):
         raise GsurfitError("GSRESTORE: Unknown surface type.")
-    sf = Surface(kind, xorder, yorder, int(fit[3]), float(xmin), float(xmax),
-                 float(ymin), float(ymax))
-    sf.coeff = np.array(fit[8:8 + sf.ncoeff], dtype=np.float64)
+    t = np.float32 if real else float
+    sf = Surface(kind, xorder, yorder, int(fit[3]), t(xmin), t(xmax), t(ymin), t(ymax),
+                 real=real)
+    sf.coeff = np.array(fit[8:8 + sf.ncoeff], dtype=sf.dt)
     return sf
 
 
@@ -597,8 +634,8 @@ def add(sf1: Surface, sf2: Surface) -> Surface:
     else:
         xterms = XHALF
     sf3 = Surface(sf1.type, max(sf1.xorder, sf2.xorder), max(sf1.yorder, sf2.yorder),
-                  xterms, sf1.xmin, sf1.xmax, sf1.ymin, sf1.ymax)
-    sf3.coeff = np.zeros(sf3.ncoeff, dtype=np.float64)
+                  xterms, sf1.xmin, sf1.xmax, sf1.ymin, sf1.ymax, real=sf1.real)
+    sf3.coeff = np.zeros(sf3.ncoeff, dtype=sf3.dt)
     rows3 = _rows(sf3)
     for source, copy in ((sf1, True), (sf2, False)):
         p_in = p_out = 0

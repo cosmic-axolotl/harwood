@@ -1,0 +1,21 @@
+
+# Reference image: rfk5.fits  Input image: igal.fits
+#     Coords: radec.txt Wcs: world
+# Refsystem: rfk5.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK5 Equinox: J2000.000
+#     Epoch: J2000.00000000 MJD: 51544.50000
+# Insystem: igal.fits logical  Projection: TAN  Glong/Glat axes: 1/2
+#     Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+    23.508      34.921        41.589      29.919     10:00:00.50   20:00:10.0    213:47:52.2   50:15:59.3
+    58.468       5.159         5.574       1.444      9:59:58.00   19:59:40.0    213:48:18.9   50:15:16.2
+    13.720      25.000        33.771      41.456     10:00:01.20   20:00:00.0    213:48:12.0   50:16:05.4

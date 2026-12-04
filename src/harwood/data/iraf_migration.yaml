@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 136, partial: 0, planned: 222, replaced: 94, wontport: 162
+#   available: 164, partial: 0, planned: 194, replaced: 94, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 298
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -479,10 +479,14 @@ tasks:
   # --- geometry (later, 33 tasks) -------------------------------
   blkavg: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
   blkrep: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
-  geomap: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  geotran: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  geoxytran: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  gregister: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
+  geomap: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: geomap,
+    note: "every fitgeometry, function and order, rejection, the database and results files, checked byte for byte against IRAF's; no interactive fitting"}
+  geotran: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: geotran,
+    note: "IRAF's pixels and its WCS cards (mw_saveim written card by card); every interpolant and boundary, fluxconserve, the database transforms"}
+  geoxytran: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: geoxytran,
+    note: "forward and backward, every geometry, the lines rewritten as IRAF's liststr does; IRAF's uninitialized yrange (legendre/chebyshev with xmag) is not copied"}
+  gregister: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: gregister,
+    note: "IRAF's script over geotran, checked against IRAF's images"}
   im3dtran: {pkg: [images.imgeom, proto.vol], domain: geometry, status: planned, milestone: later}
   imalign: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: imalign,
     note: "IRAF's CL script over the ported imcentroid and imshift, trim included; its output images checked against IRAF's"}
@@ -497,21 +501,32 @@ tasks:
   irmatch1d: {pkg: nproto, domain: geometry, status: planned, milestone: later}
   irmatch2d: {pkg: nproto, domain: geometry, status: planned, milestone: later}
   irmosaic: {pkg: nproto, domain: geometry, status: planned, milestone: later}
-  linmatch: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
+  linmatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: linmatch,
+    note: "batch mode: mean, median, mode, fit, photometry, numbers and the database read back; sections, grids, centres and files of regions; shifts; rejection; the database and the scaled images as IRAF's (42 cases); no cursor mode"}
   magnify: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
   mosproc: {pkg: imred.irred, domain: geometry, status: planned, milestone: later}
-  pmmatch: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  psfmatch: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
+  pmmatch: {pkg: images.immatch, domain: geometry, status: replaced, milestone: later,
+    note: "only a help topic in IRAF 2.18; pixel masks are matched in physical coordinates by every task that reads them (core.pixmask, as pmmatch=physical)"}
+  psfmatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: psfmatch,
+    note: "batch mode: kernels from objects, psf images or kernel images, the four filters, backgrounds, the matched images as IRAF's (43 cases); no cursor mode; comment lines of the objects file skipped (IRAF reads stale numbers)"}
   rotate: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
   shiftlines: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
-  skymap: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  skyxymatch: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  sregister: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  wcscopy: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  wcsmap: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  wcsxymatch: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  wregister: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
-  xregister: {pkg: images.immatch, domain: geometry, status: planned, milestone: later}
+  skymap: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: skymap,
+    note: "IRAF's script: skyxymatch, geomap; checked against IRAF's databases"}
+  skyxymatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: skyxymatch,
+    note: "every celestial system (FK4 with and without E-terms, FK5, ICRS, apparent, ecliptic, galactic, supergalactic) through SLALIB as IRAF compiles it, bit for bit; checked line by line against IRAF's; projections tan, sin and arc"}
+  sregister: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: sregister,
+    note: "IRAF's script: skyxymatch, geomap, geotran, wcscopy; pixels and cards as IRAF's"}
+  wcscopy: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: wcscopy,
+    note: "IRAF's cards in IRAF's order and text, the header-only image it makes for a missing target"}
+  wcsmap: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: wcsmap,
+    note: "IRAF's script: wcsxymatch, geomap; checked against IRAF's databases"}
+  wcsxymatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: wcsxymatch,
+    note: "grid or coordinate lists, every warning IRAF writes, checked line by line against IRAF's; projections tan, sin and arc"}
+  wregister: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: wregister,
+    note: "IRAF's script: wcsxymatch, geomap, geotran, wcscopy; pixels and cards as IRAF's"}
+  xregister: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: xregister,
+    note: "batch mode: discrete, fourier and difference correlation, the four peak functions, backgrounds, regions, coords, the shifts file and the shifted images as IRAF's (50 cases); no cursor mode"}
   xyxymatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: xyxymatch,
     note: "tolerance and triangles, refpoints, IRAF's parameters and output file, checked byte for byte against IRAF's; no interactive tie points"}
 
@@ -747,8 +762,10 @@ tasks:
     note: "IIS display-server control: legacy hardware (S2); the native viewer replaces it (S8)"}
 
   # --- photometry (core, 64 tasks) ------------------------------
-  addstar: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
-  allstar: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
+  addstar: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: addstar,
+    note: "random or listed stars with IRAF's urand, Poisson noise and the .art list, byte for byte IRAF's image and file"}
+  allstar: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: allstar,
+    note: "the regrouping fit, sky refit, merging and clipping, ported; the .als, .arj and subtracted image identical to IRAF's"}
   apfile: {pkg: digiphot.photcal, domain: photometry, status: planned, milestone: later}
   center: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: mvp,
     note: "every algorithm -- centroid, gauss (through IRAF's nlfit), ofilter, none -- the symmetry clean and absorption features (emission = no), ported and checked against IRAF's output; interactive mode in the window or from icommands, its rows identical to IRAF's"}
@@ -756,7 +773,8 @@ tasks:
     note: "absorbed into the task's Pydantic parameter model"}
   chkconfig: {pkg: digiphot.photcal, domain: photometry, status: available, milestone: later, harwood: chkconfig,
     note: "IRAF's output byte for byte, every parser message where IRAF places it; a file ending in '#' without its newline, on which IRAF loops for ever, is a syntax error"}
-  daoedit: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
+  daoedit: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: daoedit,
+    note: "from a cursor file: the 'a' profile line (centroid, sky, FWHM, counts) and the colon commands identical to IRAF's; r and i, which only draw, are imexamine r"}
   daofind: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: mvp, harwood: daofind,
     note: "IRAF's kernel, density, detection, sharpness, sround, ground and centres, ported and checked against IRAF's output; sigma is measured from the image when not given, where IRAF would detect at zero; the keys in the window, held to IRAF on 10 cursor files, without i, v and w"}
   daopars: {pkg: digiphot.daophot, domain: photometry, status: replaced,
@@ -774,8 +792,10 @@ tasks:
     note: "centroid, mode, median, mean, gauss, ofilter, crosscor and constant, with region growing, the percentile clips and histogram smoothing, ported and checked against IRAF's output; histplot and radplot marked in the window or from gcommands (not compared: IRAF needs a graphics terminal), file through phot's skyfile, with IRAF's error codes"}
   fitskypars: {pkg: digiphot.apphot, domain: photometry, status: replaced,
     note: "absorbed into the task's Pydantic parameter model"}
-  group: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
-  grpselect: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
+  group: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: group,
+    note: "IRAF's grouping and its peak magnitudes; the .grp and the table identical to IRAF's"}
+  grpselect: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: grpselect,
+    note: "the .grp and the messages identical to IRAF's"}
   invertfit: {pkg: digiphot.photcal, domain: photometry, status: available, milestone: later, harwood: invertfit,
     note: "IRAF's inversion and both error methods, ported and checked against IRAF's output to the seventh decimal"}
   istable: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
@@ -793,16 +813,19 @@ tasks:
     note: "as mknobsfile, byte for byte IRAF's, after mkphotcors: the sets, obsparams, shifts and corrections from files or asked for (STDIN), IRAF's on 3 sessions, its warning on an obsparams file included"}
   mkphotcors: {pkg: digiphot.photcal, domain: photometry, status: available, milestone: later, harwood: mkphotcors,
     note: "each of the sets, obsparams, shifts and corrections read from its file or asked for at the terminal and written, IRAF's prompts and files on 2 sessions; its reading of obscolumns without the image's column kept"}
-  nstar: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
+  nstar: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: nstar,
+    note: "the group fit, deletions and rejects, ported; the .nst and .nrj identical to IRAF's"}
   obsfile: {pkg: digiphot.photcal, domain: photometry, status: available, milestone: later, harwood: obsfile,
     note: "matching by position or by order, the corrections, shifts and obsparams, byte for byte IRAF's output, format file, messages and warnings; the sets, obsparams, shifts or corrections typed at the terminal (STDIN), with verify, IRAF's prompts and results on 5 sessions"}
   pcalc: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
   pconcat: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
   pconvert: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
   pdump: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  peak: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
+  peak: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: peak,
+    note: "the single-star fit, ported; the .pk and .prj identical to IRAF's"}
   pexamine: {pkg: digiphot.ptools, domain: photometry, status: planned, milestone: later}
-  pfmerge: {pkg: digiphot.daophot, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
+  pfmerge: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: pfmerge,
+    note: "the merged file identical to IRAF's"}
   phot: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: mvp, harwood: phot,
     note: "IRAF's arithmetic, ported and checked against IRAF's output, with center's and fitsky's algorithms as listed there; absorption features, skyfile, and the interactive mode (every key of apphot.x, colon parameters) in the window or from icommands -- the same rows as IRAF's; --format iraf writes IRAF's .mag file byte for byte, datapars' airmass, filter and obstime with each star"}
   photpars: {pkg: digiphot.apphot, domain: photometry, status: replaced,
@@ -813,16 +836,21 @@ tasks:
   polyphot: {pkg: digiphot.apphot, domain: photometry, status: planned, milestone: later}
   prenumber: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
   pselect: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  psf: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
+  psf: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: psf,
+    note: "all six functions and auto, varorder -1 to 2, nclean, saturated stars, the .psf image, .pso and .psg identical to IRAF's; IRAF's keys from a cursor file (icommands), held to IRAF on 4 files"}
   psort: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  pstselect: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
+  pstselect: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: pstselect,
+    note: "IRAF's selection, messages and .pst identical"}
   qphot: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: mvp, harwood: qphot,
     note: "phot with IRAF's fixed choices, the .mag file byte for byte IRAF's"}
   radprof: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: mvp, harwood: radprof,
     note: "the fit, rejection, integral, FWHM and error codes to the digits IRAF writes; IRAF's .prf byte for byte, and its keys by the cursor or from icommands, each profile in the plot; d and i, its quick plot and setup with the cursor, are imexamine r and :radius here"}
-  seepsf: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
-  setimpars: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
-  substar: {pkg: digiphot.daophot, domain: photometry, status: planned, milestone: later}
+  seepsf: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: seepsf,
+    note: "the PSF image identical to IRAF's"}
+  setimpars: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: setimpars,
+    note: "the .pars file written and read as IRAF's dparam does; the values go into harwood.yaml for daophot, daofind and phot"}
+  substar: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: substar,
+    note: "the subtraction, exfile and datamax as IRAF's, pixels identical"}
   tbcalc: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
   tbconcat: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
   tbdump: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
@@ -1023,7 +1051,8 @@ tasks:
     note: "subsection.cl: a frame read out from a part of the chip, with its CCDSEC; IRAF's bits"}
   asttest: {pkg: astcat, domain: synthetic-data, status: replaced,
     note: "astroquery, as an optional extra; the IRAF catalogue servers are mostly dead and S1 makes harwood offline by default"}
-  daotest: {pkg: digiphot.daophot, domain: synthetic-data, status: planned, milestone: later}
+  daotest: {pkg: digiphot.daophot, domain: synthetic-data, status: available, milestone: later, harwood: daotest,
+    note: "the whole chain on IRAF's fits3, its log numbers identical to IRAF's daotest; the plot file is not written"}
   gallist: {pkg: artdata, domain: synthetic-data, status: planned, milestone: later}
   mkexamples: {pkg: artdata, domain: synthetic-data, status: planned, milestone: later}
   mknoise: {pkg: artdata, domain: synthetic-data, status: available, milestone: mvp, harwood: mknoise,

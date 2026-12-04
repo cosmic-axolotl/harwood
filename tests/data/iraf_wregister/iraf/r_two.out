@@ -1,0 +1,29 @@
+
+Coordinate list: imxymatch.1  Transform: in1.fits
+    Results file: 
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 2.644309E-4  2.901678E-4
+Coordinate mapping parameters
+    Mean Xref and Yref: 30.  25.5
+    Mean Xin and Yin: 29.686  28.10431
+    X and Y shift: -4.286038  8.201065  (xin  yin)
+    X and Y scale: 0.9999993  0.9999996  (xin / xref  yin / yref)
+    X and Y axis rotation: 9.99989  9.99952  (degrees  degrees)
+
+Coordinate list: imxymatch.2  Transform: in2.fits
+    Results file: 
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 2.683602E-4  2.435224E-4
+Coordinate mapping parameters
+    Mean Xref and Yref: 30.  25.5
+    Mean Xin and Yin: 29.69284  23.6155
+    X and Y shift: -2.61481  -3.845871  (xin  yin)
+    X and Y scale: 1.076922  1.076917  (xin / xref  yin / yref)
+    X and Y axis rotation: 0.00001  359.99994  (degrees  degrees)
+
+Transforming image in1.fits to image iraf/r_two_0.fits
+    Using transform in1.fits in database wregister.db
+Transforming image in2.fits to image iraf/r_two_1.fits
+    Using transform in2.fits in database wregister.db

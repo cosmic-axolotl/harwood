@@ -1,0 +1,12 @@
+
+Coordinate list: flip.xy  Transform: flip.xy
+    Results file: iraf/f_rsc.res
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 2.084379  1.283636
+Coordinate mapping parameters
+    Mean Xref and Yref: 247.3657  411.1305
+    Mean Xin and Yin: -219.0198  414.5153
+    X and Y shift: 26.5888  4.847562  (xin  yin)
+    X and Y scale: 0.995501  0.995501  (xin / xref  yin / yref)
+    X and Y axis rotation: 180.09013  0.09014  (degrees  degrees)

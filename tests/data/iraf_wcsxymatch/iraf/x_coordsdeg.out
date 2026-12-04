@@ -1,0 +1,4 @@
+
+Reference image: rtan.fits  Input image: rarc.fits
+	Coords: deg.txt Wcs: world
+	Warning: Reference and image wtype attributes are different

@@ -1,0 +1,10 @@
+
+Reference image: rgal.fits  Input image: ifk4r.fits
+    Coords: grid Wcs: logical
+Refsystem: rgal.fits logical  Projection: TAN  Glong/Glat axes: 1/2
+    Coordinates: galactic
+    MJD: 33281.92346  Epoch: J1949.99979044 B1950.00000000
+Insystem: ifk4r.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK4 Equinox: B1950.000
+    Epoch: B1987.45245066 MJD: 46961.13889
+

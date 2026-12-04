@@ -1,0 +1,21 @@
+
+# Reference image: rlin.fits  Input image: rwave.fits
+# 	Coords: grid
+# 	Warning: Reference and image wtype attributes are different
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+
+     1.000       1.000      -797.000      -3.000         4000.          1.
+    15.750       1.000      -767.500      -3.000      4036.875          1.
+    30.500       1.000      -738.000      -3.000       4073.75          1.
+    45.250       1.000      -708.500      -3.000      4110.625          1.
+    60.000       1.000      -679.000      -3.000        4147.5          1.
+     1.000      50.000      -797.000      21.500         4000.         50.
+    15.750      50.000      -767.500      21.500      4036.875         50.
+    30.500      50.000      -738.000      21.500       4073.75         50.
+    45.250      50.000      -708.500      21.500      4110.625         50.
+    60.000      50.000      -679.000      21.500        4147.5         50.

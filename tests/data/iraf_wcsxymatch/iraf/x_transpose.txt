@@ -1,0 +1,19 @@
+
+# Reference image: rtan.fits  Input image: rswap.fits
+# 	Coords: grid
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+
+     1.000       1.000        -3.625       4.236     10:00:25.9    2:11:34.0
+    30.500       1.000        25.875       5.500     10:00:23.9    2:11:35.3
+    60.000       1.000        55.375       6.764     10:00:22.0    2:11:36.6
+     1.000      25.500        -4.500      28.736     10:00:26.0    2:11:58.7
+    30.500      25.500        25.000      30.000     10:00:24.0    2:12:00.0
+    60.000      25.500        54.500      31.264     10:00:22.0    2:12:01.3
+     1.000      50.000        -5.375      53.236     10:00:26.0    2:12:23.4
+    30.500      50.000        24.125      54.500     10:00:24.1    2:12:24.7
+    60.000      50.000        53.625      55.764     10:00:22.1    2:12:26.0

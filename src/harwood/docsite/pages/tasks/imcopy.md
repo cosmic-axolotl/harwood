@@ -30,4 +30,26 @@ output: |
 
 The types are held to IRAF 2.18's copies, bit for bit.
 
-Quote a section in the shell: brackets mean something to it.
+## Mosaics, `.fits.fz` and 3D cubes
+
+`imcopy` reads `.fits`, `.fits.fz` (tile-compressed FITS), `.fits.gz` and `.pl`
+transparently. To extract a single CCD from a multi-extension mosaic into its
+own `.fits` file, name the extension in brackets:
+
+```bash
+harwood imcopy 'mosaic.fits.fz[S1]' s1.fits
+```
+
+To flatten a 3D cube (such as an archive image with `NAXIS3 = 1`) into a 2D
+image, index the third axis with a single plane number `[*,*,1]` (dropping the
+third dimension, unlike `[*,*,1:1]` which keeps it 3D):
+
+```bash
+harwood imcopy 'cube.fits.fz[*,*,1]' image_2d.fits
+```
+
+Writing to a name ending in `.fz` compresses the output as a `CompImageHDU`.
+See [image formats, mosaics and 3D cubes](page:concepts/formats) for the full
+guide.
+
+Quote a section or extension in the shell: brackets mean something to it.

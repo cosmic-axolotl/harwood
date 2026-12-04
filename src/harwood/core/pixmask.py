@@ -63,9 +63,10 @@ def read(name: str, header: Any, shape: tuple[int, ...], workdir: Path | str = "
     if not path.is_absolute():
         path = Path(workdir) / path
     if not path.exists() and path.suffix == "":
-        for suffix in (".pl", ".fits", ".fit"):
-            if path.with_suffix(suffix).exists():
-                path = path.with_suffix(suffix)
+        for suffix in (".pl", ".fits", ".fit", ".fts", ".fits.fz", ".fz", ".fits.gz"):
+            candidate = path.with_name(path.name + suffix)
+            if candidate.exists():
+                path = candidate
                 break
     if not path.exists():
         advice.fail(f"pixel mask '{text}' not found",
@@ -98,6 +99,7 @@ def _is_text(path: Path) -> bool:
     with open(path, "rb") as handle:
         head = handle.read(80)
     return not head.startswith(b"SIMPLE") and not head.startswith(b"XTENSION") \
+        and not head.startswith(b"\x1f\x8b") \
         and b"\0" not in head
 
 

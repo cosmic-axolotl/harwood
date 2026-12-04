@@ -1,0 +1,41 @@
+
+Computing PSF for image: m92010.fits
+405 stars read from m.mag
+
+Star 65 has been added to the PSF star list
+	X:  192.11 Y:   82.94  Mag:  12.816  Dmin: 39.73086  Dmax: 8039.88
+Star 11 has been added to the PSF star list
+	X:   63.65 Y:   19.14  Mag:  13.129  Dmin: 36.76162  Dmax: 5778.253
+Star 99999 not found in the photometry file
+Star 65 is already a PSF star
+Star at 600.,600. is outside the image
+
+Fitting function gauss    norm scatter: 0.02097132
+
+Analytic PSF fit 
+    Function: gauss  X: 158.5  Y: 254.  Height: 17163.36  Psfmag: 12.816
+    Par1: 1.316182  Par2: 1.57446
+
+Computed 1 lookup table(s)
+psfrad = 9. scale units
+fitrad = 2.5 scale units
+Star 205 has been added to the PSF star list
+	X:   20.89 Y:  258.25  Mag:  13.144  Dmin: 28.79949  Dmax: 5470.466
+Star 118 has been added to the PSF star list
+	X:  234.35 Y:  134.21  Mag:  13.590  Dmin: 31.35478  Dmax: 3776.654
+PSF star 65 saved by user
+
+Fitting function moffat25    norm scatter: 0.01761917
+
+Analytic PSF fit 
+    Function: moffat25  X: 158.5  Y: 254.  Height: 10350.14  Psfmag: 12.816
+    Par1: 1.215985  Par2: 1.46091  XYterm: 0.04212817  Moffat: 2.5
+
+Computed 3 lookup table(s)
+PSF star 11 saved by user
+
+Writing PSF image k_k1.psf.fits
+Writing output PSF star list k_k1.pso
+Writing output PSF star group file k_k1.psg
+PSF star 65 saved by user
+Unknown keystroke command

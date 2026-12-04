@@ -1,0 +1,10 @@
+
+Reference image: rfk5.fits  Input image: ifk4r.fits
+    Coords: grid Wcs: logical
+Refsystem: rfk5.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+Insystem: ifk4r.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK4 Equinox: B1950.000
+    Epoch: B1987.45245066 MJD: 46961.13889
+

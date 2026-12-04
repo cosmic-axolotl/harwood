@@ -657,7 +657,10 @@ def _backup(name: str, path: Path, prefix: str) -> Path:
             break
     target = Path(backup)
     if not target.suffix and path.suffix:
-        target = target.with_suffix(path.suffix)
+        from ..core import images
+
+        old_suffix = images.fits_suffix(path) or path.suffix
+        target = target.with_name(target.name + old_suffix)
     if not target.parent.is_dir():
         advice.fail(f"Can't delete or make backup of original image {name}: "
                     f"{target.parent} is not a directory",
@@ -1401,7 +1404,7 @@ def _fixpix(raw, data, bpm_path, header, sec, region):
     if _already(header, "fixpix"):
         return data, Step("fixpix", skipped=True, reason="FIXPIX already in the header"), None
     found = _iraf_file(str(bpm_path))
-    if Path(found).suffix.lower() in (".fits", ".fit", ".fts", ".pl", ".imh"):
+    if images.is_image_name(found):
         mask, _ = images.read(found)
     else:
         # a text file of regions, as xt_pmmap reads one (ccdtest's badpix.dat)

@@ -1,0 +1,12 @@
+
+Coordinate list: dist.xy  Transform: dist.xy
+    Results file: iraf/d_rscc.res
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 2.600543  1.92807
+Coordinate mapping parameters
+    Mean Xref and Yref: 247.3657  411.1305
+    Mean Xin and Yin: 177.6278  434.7239
+    X and Y shift: 22.55783  -22.90442  (xin  yin)
+    X and Y scale: 1.005496  1.005496  (xin / xref  yin / yref)
+    X and Y axis rotation: 347.60941  347.60941  (degrees  degrees)

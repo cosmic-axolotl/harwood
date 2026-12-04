@@ -1,0 +1,10 @@
+
+Reference image: rgal.fits  Input image: isup.fits
+    Coords: grid Wcs: logical
+Refsystem: rgal.fits logical  Projection: TAN  Glong/Glat axes: 1/2
+    Coordinates: galactic
+    MJD: 33281.92346  Epoch: J1949.99979044 B1950.00000000
+Insystem: isup.fits logical  Projection: TAN  Slong/Slat axes: 1/2
+    Coordinates: supergalactic
+    MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+

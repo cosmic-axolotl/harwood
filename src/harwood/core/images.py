@@ -25,11 +25,86 @@ from typing import Any
 
 from . import advice, pixels
 
+#: FITS extensions harwood reads, longest compound suffixes first so
+#: ``.fits.fz`` and ``.fits.gz`` match before bare ``.fz`` or ``.gz``.
+FITS_SUFFIXES = (
+    ".fits.fz", ".fit.fz", ".fts.fz",
+    ".fits.gz", ".fit.gz", ".fts.gz",
+    ".fits", ".fit", ".fts", ".fz",
+)
+#: All image extensions harwood recognises on disk (FITS + IRAF formats).
+IMAGE_SUFFIXES = FITS_SUFFIXES + (".pl", ".imh")
+
+#: Order tried when a user omits the extension on disk (e.g. ``arc``).
+_DEFAULT_EXTS = (
+    ".fits", ".fit", ".fts",
+    ".fits.fz", ".fit.fz", ".fts.fz", ".fz",
+    ".fits.gz", ".fit.gz", ".fts.gz",
+)
+
 _SPEC = re.compile(
     r"^(?P<path>[^\[\]]+?)"
     r"(?:\[(?P<ext>[^\[\]:*]*?(?:,\s*\d+)?)\])?"
     r"(?:\[(?P<section>[^\[\]]*[:*][^\[\]]*)\])?$"
 )
+
+
+def _match_suffix(path: str | Path, suffixes: tuple[str, ...]) -> str:
+    name = Path(str(path).split("[")[0]).name
+    lower = name.lower()
+    for suffix in suffixes:
+        if lower.endswith(suffix):
+            return name[-len(suffix):]
+    return ""
+
+
+def fits_suffix(path: str | Path) -> str:
+    """The matching FITS extension of ``path`` (e.g. ``'.fits.fz'``), or ``''``."""
+    return _match_suffix(path, FITS_SUFFIXES)
+
+
+def image_suffix(path: str | Path) -> str:
+    """The matching image extension of ``path`` (FITS, ``.pl`` or ``.imh``), or ``''``."""
+    return _match_suffix(path, IMAGE_SUFFIXES)
+
+
+def is_fits_name(path: str | Path) -> bool:
+    """True when ``path`` carries a recognised FITS extension (including ``.fits.fz``)."""
+    return bool(fits_suffix(path))
+
+
+def is_image_name(path: str | Path) -> bool:
+    """True when ``path`` carries any recognised image extension."""
+    return bool(image_suffix(path))
+
+
+def is_tile_compressed(path: str | Path) -> bool:
+    """True when ``path`` names a tile-compressed FITS file (``.fz`` / ``.fits.fz``)."""
+    return Path(str(path).split("[")[0]).suffix.lower() == ".fz"
+
+
+def strip_suffix(path: str | Path) -> str:
+    """Basename of ``path`` with brackets and any known image extension removed."""
+    name = Path(str(path).split("[")[0]).name
+    suffix = image_suffix(name)
+    return name[:-len(suffix)] if suffix else name
+
+
+def uncompressed_name(path: str | Path) -> str:
+    """Output basename for a derived FITS file: ``obj.fits.fz`` -> ``obj.fits``.
+
+    When a task writes into a run directory or output folder, keeping ``.fz``
+    on an uncompressed FITS file would mislead readers (astropy does not
+    compress by extension the way gzip does).
+    """
+    name = Path(str(path).split("[")[0]).name
+    lower = name.lower()
+    for suffix in (".fits.fz", ".fit.fz", ".fts.fz", ".fits.gz", ".fit.gz", ".fts.gz"):
+        if lower.endswith(suffix):
+            return name[:-3]
+    if lower.endswith(".fz"):
+        return f"{name[:-3]}.fits"
+    return name
 
 
 @dataclass(frozen=True)
@@ -72,10 +147,13 @@ def parse(spec: str | Path) -> ImageSpec:
             extension = int(extension)
     section = match.group("section")
     path = Path(match.group("path"))
-    # IRAF names an image without its extension: 'arc' is arc.fits.
-    named = path.with_name(path.name + ".fits")
-    if not path.exists() and path.suffix != ".fits" and named.exists():
-        path = named
+    # IRAF names an image without its extension: 'arc' is arc.fits (or arc.fits.fz, etc.).
+    if not path.exists() and not is_fits_name(path):
+        for ext in _DEFAULT_EXTS:
+            named = path.with_name(path.name + ext)
+            if named.exists():
+                path = named
+                break
     return ImageSpec(path, extension, section)
 
 
@@ -226,7 +304,7 @@ def outputs_for(specs: list, template: str) -> list[Path]:
         from . import output
 
         folder = output.directory()
-        return [folder / Path(str(s.path if hasattr(s, "path") else s)).name
+        return [folder / uncompressed_name(s.path if hasattr(s, "path") else s)
                 for s in specs]
     if "%" in template:
         return [substitute(spec.path if hasattr(spec, "path") else spec, template)
@@ -248,7 +326,7 @@ def outputs_for(specs: list, template: str) -> list[Path]:
 
     directory = Path(template)
     directory.mkdir(parents=True, exist_ok=True)
-    return [directory / Path(str(s.path if hasattr(s, "path") else s)).name
+    return [directory / uncompressed_name(s.path if hasattr(s, "path") else s)
             for s in specs]
 
 
@@ -301,8 +379,13 @@ def _resolve_extension(hdul, extension):
     return hdul.index_of(extension) if isinstance(extension, str) else extension
 
 
-def read(spec: ImageSpec | str) -> tuple[Any, Any]:
+def read(spec: ImageSpec | str, keep_axes: bool = False) -> tuple[Any, Any]:
     """Read pixels and header, applying the section if one was given.
+
+    A bare index in the section (``[*,5]``, ``[*,*,1]``) drops its axis, as
+    IRAF's IMIO does. With `keep_axes`, it stays as an axis one pixel long and
+    the header keeps every axis: for the tasks that work out IMIO's dropped
+    axes themselves, from the section (listpixels, graph).
 
     Data comes back as float64: measurements are never made on the integers a
     detector happens to write, and a silent integer overflow in a sum of bias
@@ -325,9 +408,20 @@ def read(spec: ImageSpec | str) -> tuple[Any, Any]:
             hdul.close()
     forget_limits(header)
     if spec.section:
+        orig_ndim = data.ndim
         slices = pixels.parse_section(spec.section, data.shape)
+        if keep_axes:
+            slices = tuple(slice(s, s + 1) if isinstance(s, int) else s for s in slices)
         pixels.section_header(header, pixels.section_geometry(slices, data.shape))
         data = data[slices]
+        if data.ndim < orig_ndim:
+            header["NAXIS"] = data.ndim
+            for axis, size in enumerate(reversed(data.shape), start=1):
+                header[f"NAXIS{axis}"] = size
+            for axis in range(data.ndim + 1, orig_ndim + 1):
+                header.remove(f"NAXIS{axis}", ignore_missing=True)
+            if "WCSAXES" in header and int(header["WCSAXES"]) > data.ndim:
+                header["WCSAXES"] = data.ndim
         header["HRWDSECT"] = (spec.section, "section read by harwood, 1-based (x,y)")
     return data, header
 

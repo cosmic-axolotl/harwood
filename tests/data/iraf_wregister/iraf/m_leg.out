@@ -1,0 +1,12 @@
+
+Coordinate list: imxymatch.1  Transform: rec2
+    Results file: 
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 2.920884E-4  4.173590E-4
+Coordinate mapping parameters
+    Mean Xref and Yref: 30.5  25.5
+    Mean Xin and Yin: 30.2314  23.61549
+    X and Y shift: -2.615075  -3.845836  (xin  yin)
+    X and Y scale: 1.076934  1.076916  (xin / xref  yin / yref)
+    X and Y axis rotation: 0.00004  360.00000  (degrees  degrees)

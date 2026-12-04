@@ -34,6 +34,7 @@ _MODULES = (
     "harwood.tasks.ccdred",
     "harwood.tasks.ccdtest",
     "harwood.tasks.photometry",
+    "harwood.tasks.daophot",
     "harwood.tasks.photcal",
     "harwood.tasks.onedspec",
     "harwood.tasks.onedtools",

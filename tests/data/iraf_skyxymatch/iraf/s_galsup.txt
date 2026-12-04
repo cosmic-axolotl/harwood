@@ -1,0 +1,22 @@
+
+# Reference image: rgal.fits  Input image: isup.fits
+#     Coords: grid Wcs: logical
+# Refsystem: rgal.fits logical  Projection: TAN  Glong/Glat axes: 1/2
+#     Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# Insystem: isup.fits logical  Projection: TAN  Slong/Slat axes: 1/2
+#     Coordinates: supergalactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+     1.000       1.000         2.748      -1.001    213:48:50.0   50:15:25.2     79:47:50.2  -32:12:57.6
+    60.000       1.000        61.604       3.113    213:47:17.0   50:15:25.2     79:46:42.7  -32:12:41.2
+     1.000      50.000        -0.668      47.880    213:48:50.0   50:16:14.6     79:48:06.3  -32:12:10.1
+    60.000      50.000        58.188      51.993    213:47:17.0   50:16:14.6     79:46:58.8  -32:11:53.7

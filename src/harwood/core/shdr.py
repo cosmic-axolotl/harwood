@@ -388,7 +388,7 @@ def _lterm(header, n: int):
     ltm = np.eye(n)
     for i in range(n):
         for j in range(n):
-            ltm[i, j] = _num(header, f"LTM{i + 1}_{j + 1}", ltm[i, j])
+            ltm[i, j] = _num(header, f"LTM{j + 1}_{i + 1}", ltm[i, j])
     ltv = np.array([_num(header, f"LTV{i + 1}", 0.0) for i in range(n)])
     return ltm, ltv
 

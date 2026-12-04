@@ -1,0 +1,27 @@
+
+# Reference image: rgal.fits  Input image: ifk4r.fits
+#     Coords: grid Wcs: logical
+# Refsystem: rgal.fits logical  Projection: TAN  Glong/Glat axes: 1/2
+#     Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# Insystem: ifk4r.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK4 Equinox: B1950.000
+#     Epoch: B1987.45245066 MJD: 46961.13889
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+     1.000       1.000        45.568     -10.076    213:48:50.0   50:15:25.2      9:57:12.94   20:13:48.7
+    30.500       1.000        53.644      18.297    213:48:03.5   50:15:25.2      9:57:12.26   20:14:16.9
+    60.000       1.000        61.720      46.670    213:47:17.0   50:15:25.2      9:57:11.57   20:14:45.0
+     1.000      25.500        22.004      -3.369    213:48:50.0   50:15:49.9      9:57:14.60   20:13:56.7
+    30.500      25.500        30.080      25.004    213:48:03.5   50:15:49.9      9:57:13.92   20:14:24.9
+    60.000      25.500        38.156      53.377    213:47:17.0   50:15:49.9      9:57:13.23   20:14:53.0
+     1.000      50.000        -1.560       3.338    213:48:50.0   50:16:14.6      9:57:16.26   20:14:04.7
+    30.500      50.000         6.516      31.711    213:48:03.5   50:16:14.6      9:57:15.58   20:14:32.8
+    60.000      50.000        14.592      60.084    213:47:17.0   50:16:14.6      9:57:14.90   20:15:01.0

@@ -571,7 +571,9 @@ def _write_snaps(engine, params, data, header, window) -> list[Path]:
 
 
 def _next_snap(params) -> Path:
-    stem = params.outimage or Path(params.image or "frame").name.removesuffix(".fits")
+    from ..core import images
+
+    stem = params.outimage or images.strip_suffix(params.image or "frame")
     number = 1
     while Path(f"{stem}.snap.{number}.fits").exists():
         number += 1

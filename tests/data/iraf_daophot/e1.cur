@@ -1,0 +1,25 @@
+192.1 82.9 1 a
+63.6 19.1 1 a
+38.4 2.1 1 a
+202.9 3.1 1 a
+:fwhmpsf
+:annulus 6
+:dannulus 5
+20.9 258.2 1 a
+55.7 506.7 1 a
+1 1 1 a
+:apertures 4
+:cbox 7
+:scale 2
+:apertures
+:calgorithm
+:noise
+:ifilter
+:emission
+:maxiter
+:xyz
+300 300 1 a
+:scale 1
+510.5 250.2 1 a
+2 300 1 a
+q

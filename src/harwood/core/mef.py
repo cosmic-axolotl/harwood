@@ -153,7 +153,7 @@ def read(path: Path | str, workdir: Path | str = ".") -> Image:
         if index is None:
             advice.fail(f"'{spec.path}' holds no image.",
                         "check the file: every HDU in it is empty.")
-        header = hdul[index].header
+        header = images.inherited(hdul, hdul[index])
         sci = np.asarray(hdul[index].data)
     primary, plane_header = split(header)
     mask = None
@@ -258,10 +258,11 @@ def _stored(data, keep_type: bool = False) -> np.ndarray:
     return data.astype(np.float32) if data.dtype == np.float64 and not keep_type else data
 
 
-def _extension(data, name, version, header=None):
+def _extension(data, name, version, header=None, compressed: bool = False):
     from astropy.io import fits
 
-    hdu = fits.ImageHDU(data, header=header, name=name)
+    cls = fits.CompImageHDU if compressed else fits.ImageHDU
+    hdu = cls(data, header=header, name=name)
     hdu.header["EXTVER"] = version
     hdu.header["INHERIT"] = (True, "the primary header applies to this extension")
     return hdu
@@ -271,6 +272,9 @@ def _write_sci(path: Path, image: Image, uncertainty: str, overwrite: bool,
                keep_type: bool = False) -> Path:
     from astropy.io import fits
 
+    from . import images
+
+    compressed = images.is_tile_compressed(path)
     hdus = [fits.PrimaryHDU(header=image.primary.copy())]
     for version, plane in enumerate(image.planes, start=1):
         header = plane.header.copy()
@@ -278,15 +282,17 @@ def _write_sci(path: Path, image: Image, uncertainty: str, overwrite: bool,
         # the inherited primary: without it, hselect x.fits[SCI] OBJECT is blank.
         if "OBJECT" in image.primary and "OBJECT" not in header:
             header["OBJECT"] = image.primary["OBJECT"]
-        hdus.append(_extension(_stored(plane.sci, keep_type), "SCI", version, header))
+        hdus.append(_extension(_stored(plane.sci, keep_type), "SCI", version, header,
+                               compressed=compressed))
         if plane.var is not None:
             if uncertainty == "ERR":
                 hdus.append(_extension(np.sqrt(plane.var).astype(np.float32), "ERR",
-                                       version))
+                                       version, compressed=compressed))
             else:
                 hdus.append(_extension(np.asarray(plane.var, dtype=np.float32), "VAR",
-                                       version))
-        quality = _extension(np.asarray(plane.dq, dtype=dq.DTYPE), "DQ", version)
+                                       version, compressed=compressed))
+        quality = _extension(np.asarray(plane.dq, dtype=dq.DTYPE), "DQ", version,
+                             compressed=compressed)
         dq.header_cards(quality.header)
         hdus.append(quality)
     fits.HDUList(hdus).writeto(path, overwrite=overwrite)
@@ -317,13 +323,17 @@ def _write_ccddata(path: Path, image: Image, overwrite: bool,
 
 def mask_name(path: Path) -> Path:
     """Where --format iraf puts the DQ: beside the image, as IRAF names masks."""
-    stem = path.name[:-5] if path.name.endswith(".fits") else path.stem
+    from . import images
+
+    stem = images.strip_suffix(path)
     return path.with_name(f"{stem}.bpm.fits")
 
 
 def _write_iraf(path: Path, image: Image, overwrite: bool,
                 keep_type: bool = False) -> tuple[list[Path], list[str]]:
     from astropy.io import fits
+
+    from . import images
 
     if len(image.planes) != 1:
         advice.fail(f"IRAF keeps one image per file, and this has {len(image.planes)} "
@@ -346,8 +356,14 @@ def _write_iraf(path: Path, image: Image, overwrite: bool,
         del header["BPM"]
     if plane.var is not None:
         lost.append("the variance")
-    fits.PrimaryHDU(_stored(plane.sci, keep_type), header=header).writeto(
-        path, overwrite=overwrite)
+    if images.is_tile_compressed(path):
+        fits.HDUList([
+            fits.PrimaryHDU(),
+            fits.CompImageHDU(_stored(plane.sci, keep_type), header=header),
+        ]).writeto(path, overwrite=overwrite)
+    else:
+        fits.PrimaryHDU(_stored(plane.sci, keep_type), header=header).writeto(
+            path, overwrite=overwrite)
     return written, lost
 
 

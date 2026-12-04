@@ -363,7 +363,7 @@ def read_image(operand: str, axis: int, wcs: str):
 
     spec = images.parse(operand)
     try:
-        data, header = images.read(spec)
+        data, header = images.read(spec, keep_axes=True)
     except (OSError, ValueError) as error:
         raise GraphError(f"Cannot open image ({operand})") from error
     data = np.asarray(data, dtype=f32)
@@ -465,7 +465,7 @@ def _compiled_real(header, n: int, wcs: str):
     from . import mwcs
 
     num = mwcs._number
-    ltm = np.array([[num(header, f"LTM{i + 1}_{j + 1}", float(i == j)) for j in range(n)]
+    ltm = np.array([[num(header, f"LTM{j + 1}_{i + 1}", float(i == j)) for j in range(n)]
                     for i in range(n)])
     ltv = np.array([num(header, f"LTV{i + 1}", 0.0) for i in range(n)])
     inverse = np.linalg.inv(ltm)

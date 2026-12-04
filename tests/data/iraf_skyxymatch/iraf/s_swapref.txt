@@ -1,0 +1,27 @@
+
+# Reference image: rswap.fits  Input image: ifk4.fits
+#     Coords: grid Wcs: logical
+# Refsystem: rswap.fits logical  Projection: TAN  Ra/Dec axes: 2/1
+#     Coordinates: equatorial FK5 Equinox: J2000.000
+#     Epoch: J2000.00000000 MJD: 51544.50000
+# Insystem: ifk4.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK4 Equinox: B1950.000
+#     Epoch: B1950.00000000 MJD: 33281.92346
+# 	Column 1: reference logical x coordinate
+# 	Column 2: reference logical y coordinate
+# 	Column 3: input logical x coordinate
+# 	Column 4: input logical y coordinate
+# 	Column 5: reference world x coordinate
+# 	Column 6: reference world y coordinate
+# 	Column 7: input world x coordinate
+# 	Column 8: input world y coordinate
+
+     1.000       1.000        10.165       1.940     19:59:30.8   10:00:01.72      9:57:15.61   20:13:55.7
+    30.500       1.000        39.435      -1.731     19:59:30.8    9:59:59.61      9:57:13.50   20:13:55.6
+    60.000       1.000        68.706      -5.402     19:59:30.8    9:59:57.50      9:57:11.39   20:13:55.5
+     1.000      25.500        13.214      26.250     19:59:55.5   10:00:01.72      9:57:15.61   20:14:20.4
+    30.500      25.500        42.484      22.579     19:59:55.5    9:59:59.61      9:57:13.50   20:14:20.3
+    60.000      25.500        71.755      18.907     19:59:55.5    9:59:57.50      9:57:11.38   20:14:20.2
+     1.000      50.000        16.263      50.559     20:00:20.2   10:00:01.72      9:57:15.60   20:14:45.1
+    30.500      50.000        45.533      46.888     20:00:20.2    9:59:59.61      9:57:13.49   20:14:45.0
+    60.000      50.000        74.804      43.217     20:00:20.2    9:59:57.50      9:57:11.38   20:14:44.9

@@ -1,0 +1,29 @@
+
+Coordinate list: imxymatch.1  Transform: iecl.fits
+    Results file: 
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 2.892465E-4  2.736616E-4
+Coordinate mapping parameters
+    Mean Xref and Yref: 30.  25.5
+    Mean Xin and Yin: 29.81876  24.80903
+    X and Y shift: 37.53632  -13.80058  (xin  yin)
+    X and Y scale: 0.9999983  1.000006  (xin / xref  yin / yref)
+    X and Y axis rotation: 299.06094  299.06119  (degrees  degrees)
+
+Coordinate list: imxymatch.2  Transform: iappt.fits
+    Results file: 
+Coordinate mapping status
+    X fit ok.  Y fit ok.
+    Xin and Yin fit rms: 2.775258E-4  2.986872E-4
+Coordinate mapping parameters
+    Mean Xref and Yref: 30.  25.5
+    Mean Xin and Yin: 22.17736  255.6993
+    X and Y shift: 36.67557  219.0909  (xin  yin)
+    X and Y scale: 1.000047  1.000039  (xin / xref  yin / yref)
+    X and Y axis rotation: 288.75922  288.75879  (degrees  degrees)
+
+Transforming image iecl.fits to image iraf/r_two_0.fits
+    Using transform iecl.fits in database sregister.db
+Transforming image iappt.fits to image iraf/r_two_1.fits
+    Using transform iappt.fits in database sregister.db

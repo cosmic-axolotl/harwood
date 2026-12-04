@@ -1,0 +1,19 @@
+
+# Fri 15:10:51 04-Dec-2026
+begin	insh.fits
+	input		insh.fits
+	reference	ref.fits
+	nregions	9
+	[1:40,1:40] [5:44,-2:36]  INDEF INDEF  INDEF INDEF  [Rejected/Deleted]
+	[41:80,1:40] [45:84,-2:36]  INDEF INDEF  INDEF INDEF  [Rejected/Deleted]
+	[81:120,1:40] [85:124,-2:36]  INDEF INDEF  INDEF INDEF  [Rejected/Deleted]
+	[1:40,41:80] [5:44,37:76]  0.9146285 -12.28191  0.01010333 2.920236  
+	[41:80,41:80] [45:84,37:76]  0.8405147 7.718986  0.008611413 2.736455  
+	[81:120,41:80] [85:124,37:76]  INDEF INDEF  INDEF INDEF  [Rejected/Deleted]
+	[1:40,81:120] [5:44,77:116]  0.8919481 -6.603524  0.008422839 2.632799  
+	[41:80,81:120] [45:84,77:116]  0.8950098 -7.177833  0.009152107 2.807881  
+	[81:120,81:120] [85:124,77:116]  INDEF INDEF  INDEF INDEF  [Rejected/Deleted]
+	bscale		0.8831307
+	bzero		-4.354155
+	bserr		0.03162422
+	bzerr		8.544309

@@ -29,12 +29,13 @@ import numpy as np
 
 from . import iraffmt
 
-_SPEC = re.compile(r"%(?:(\d+)t|(-?)(\d*)(?:\.(\d+))?([sdfgbc])|%)")
+_SPEC = re.compile(r"%(?:(\d+)t|(-?)(\d*)(?:\.(\d+))?([sdfgbcehHmM])|%)")
 
 
 def fprintf(template: str, *args) -> str:
     """IRAF's fprintf for the conversions apphot uses: %Nt, %-W.Ps, %-Wd,
-    %-W.Pf, %-W.Pg, %b, %c and %%. An undefined real prints INDEF."""
+    %-W.Pf, %-W.Pg, %-W.Pe, %b, %c and %%, and the sexagesimal %h and %m (%H
+    and %M dividing by 15 first). An undefined real prints INDEF."""
     out = ""
     values = iter(args)
     pos = 0
@@ -49,6 +50,8 @@ def fprintf(template: str, *args) -> str:
             out = out.ljust(int(column) - 1)
             continue
         value = next(values)
+        if width and int(width) == 0:
+            width = ""          # %0.5f: IRAF's free width
         if conv == "s":
             text = str(value)
             if decpl:
@@ -61,6 +64,9 @@ def fprintf(template: str, *args) -> str:
             text = str(value)
         elif value is None or (isinstance(value, float) and not math.isfinite(value)):
             text = "INDEF"
+        elif conv in "hHmM":
+            text = iraffmt.dtoc(float(value), int(decpl) if decpl else 0, conv,
+                                int(width) + 1 if width else iraffmt.SZ_OBUF + 1)
         else:
             text = iraffmt.printf(float(value), conv, int(decpl) if decpl else None,
                                   width=int(width) if width else None)
@@ -131,6 +137,44 @@ def parameters(task: str, p: dict) -> str:
            r("RGROW", p["rgrow"], "scaleunit"), "#\n",
            s("WEIGHTING", "constant", "model"), s("APERTURES", p["apertures"], "scaleunit"),
            r("ZMAG", p["zmag"], "zeropoint"), "#\n"]
+    return "".join(out)
+
+
+
+def daofind_file(p: dict, image: str, rows) -> str:
+    """IRAF's daofind output (.coo): ap_param cut after the noise, the findpars
+    (ap_wfdparam), the banner and a line per star (FD_WSTR). rows: (x, y, mag,
+    sharpness, sround, ground, id)."""
+    now = time.localtime()
+    out = [s("IRAF", "harwood", "version"), s("USER", getpass.getuser(), "name"),
+           s("HOST", platform.node(), "computer"),
+           s("DATE", time.strftime("%Y-%m-%d", now), "yyyy-mm-dd"),
+           s("TIME", time.strftime("%H:%M:%S", now), "hh:mm:ss"),
+           s("PACKAGE", "apphot", "name"), s("TASK", "daofind", "name"), "#\n",
+           r("SCALE", p["scale"], "units"), r("FWHMPSF", p["fwhmpsf"], "scaleunit"),
+           b("EMISSION", p["emission"], "switch"), r("DATAMIN", p["datamin"], "counts"),
+           r("DATAMAX", p["datamax"], "counts"), s("EXPOSURE", p["exposure"], "keyword"),
+           s("AIRMASS", p["airmass"], "keyword"), s("FILTER", p["filter"], "keyword"),
+           s("OBSTIME", p["obstime"], "keyword"), "#\n",
+           s("NOISE", p["noise"], "model"), r("SIGMA", p["sigma"], "counts"),
+           s("GAIN", p["gain"], "keyword"), r("EPADU", p["epadu"], "e-/adu"),
+           s("CCDREAD", p["ccdread"], "keyword"), r("READNOISE", p["readnoise"], "e-"),
+           "#\n",
+           s("IMAGE", image, "imagename"), r("FWHMPSF", p["fwhmpsf"], "scaleunit"),
+           r("THRESHOLD", p["threshold"], "sigma"), r("NSIGMA", p["nsigma"], "sigma"),
+           r("RATIO", p["ratio"], "number"), r("THETA", p["theta"], "degrees"), "#\n",
+           r("SHARPLO", p["sharplo"], "number"), r("SHARPHI", p["sharphi"], "number"),
+           r("ROUNDLO", p["roundlo"], "number"), r("ROUNDHI", p["roundhi"], "number"),
+           "#\n",
+           _template_lines(
+               "#N%4tXCENTER%14tYCENTER%24tMAG%33tSHARPNESS%45tSROUND%57tGROUND%69tID"
+               "%80t\\\n"
+               "#U%4tpixels%14tpixels%24t#%33t#%45t#%57t#%69t#%80t\\\n"
+               "#F%4t%%-13.3f%14t%%-10.3f%24t%%-9.3f%33t%%-12.3f%45t%%-12.3f%57t"
+               "%%-12.3f%69t%%-6d%80t\\"), "#\n"]
+    for x, y, mag, sharp, sround, ground, ident in rows:
+        out.append(fprintf("%4t%-10.3f%-10.3f%-9.3f%-12.3f%-12.3f%-12.3f%-6d\n",
+                           x, y, mag, sharp, sround, ground, int(ident)))
     return "".join(out)
 
 

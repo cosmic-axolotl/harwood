@@ -289,6 +289,45 @@ def _help_parameter(task: str, cls, name: str) -> None:
     console.print(escape(field.description or ""))
 
 
+#: Topic aliases accepted by ``harwood help <topic>``.
+_HELP_TOPICS = {
+    "fits": "formats",
+    "fz": "formats",
+    "extensions": "formats",
+    "mef": "formats",
+    "mosaic": "formats",
+    "mosaics": "formats",
+    "cube": "formats",
+    "cubes": "formats",
+    "formatos": "formats",
+}
+
+
+def _resolve_topic(name: str):
+    """Find a concept guide page for ``harwood help <topic>``, if one exists."""
+    from ..core import i18n
+    from ..docsite import builder
+
+    key = name.strip().lower().removeprefix("concepts/").removesuffix(".md")
+    key = _HELP_TOPICS.get(key, key)
+    rel = f"concepts/{key}.md"
+    english = builder.PAGES / rel
+    if not english.exists():
+        return None, None
+    lang = i18n.language()
+    if lang != "en":
+        translated = builder.translation(rel, lang)
+        if translated.exists():
+            return key, translated
+    return key, english
+
+
+def _topic_names() -> list[str]:
+    from ..docsite.builder import PAGES
+
+    return sorted(p.stem for p in (PAGES / "concepts").glob("*.md"))
+
+
 def _search_manuals(word: str) -> None:
     from ..core import registry
     from ..docsite.builder import PAGES
@@ -298,6 +337,17 @@ def _search_manuals(word: str) -> None:
         console.print("[red]--search needs what to look for.[/red]")
         raise SystemExit(2)
     found = 0
+    for topic in _topic_names():
+        page = PAGES / "concepts" / f"{topic}.md"
+        text = page.read_text(encoding="utf-8")
+        lines = [line.strip() for line in text.splitlines() if line.strip()]
+        title = lines[0].lstrip("# ") if lines else topic
+        hits = [line for line in lines if wanted in line.lower()]
+        if wanted in topic or wanted in title.lower() or hits:
+            found += 1
+            console.print(f"[bold]{topic}[/bold] [dim](guide)[/dim] -- {title}")
+            if hits:
+                console.print(f"  [dim]{hits[0][:90]}[/dim]", highlight=False)
     for name, cls in sorted(registry.list_tasks().items()):
         manual = PAGES / "tasks" / f"{name}.md"
         text = manual.read_text(encoding="utf-8") if manual.exists() else (cls.__doc__ or "")
@@ -319,18 +369,45 @@ def _search_manuals(word: str) -> None:
 @click.option("--section", "-s", default="",
               help="Only the sections of the manual whose heading has this.")
 @click.option("--search", is_flag=True,
-              help="The tasks whose manual has the word, what IRAF's search=yes does.")
+              help="The tasks and guides whose manual has the word, what IRAF's search=yes does.")
 def help_cmd(task: str, parameter: str, section: str, search: bool) -> None:
-    """The manual for a task: what it does, and what each parameter means."""
+    """The manual for a task or guide topic (e.g. formats, outputs): what it does and how to use it."""
     from ..core.registry import exists, get_class
 
     if search:
         _search_manuals(task)
         return
     if not task:
-        console.print("[red]help needs a task[/red], or --search and what to look for.")
+        topics = ", ".join(_topic_names())
+        console.print(
+            "[red]help needs a task or guide topic[/red], or --search and what to look for.\n"
+            f"[dim]Guide topics: {topics} (e.g. harwood help formats).[/dim]"
+        )
         raise SystemExit(2)
     if not exists(task):
+        topic, page = _resolve_topic(task)
+        if page is not None:
+            from rich.markdown import Markdown
+
+            from ..docsite.examples import for_terminal
+
+            text = for_terminal(page.read_text(encoding="utf-8"))
+            if text.startswith("<!--"):
+                text = "\n".join(text.splitlines()[1:]).lstrip()
+            if section:
+                found = _manual_sections(text, section)
+                if not found:
+                    names = [line.lstrip("# ") for line in text.splitlines()
+                             if line.startswith("#")]
+                    console.print(f"[red]{topic} has no section with '{section}'.[/red] "
+                                  + ("It has: " + ", ".join(names) + "." if names
+                                     else "Its guide has no headings."))
+                    raise SystemExit(3)
+                console.print(Markdown(found))
+                return
+            console.print(Markdown(text))
+            console.print(f"\n[dim]In the browser: harwood docs concepts/{topic}[/dim]\n")
+            return
         _explain_unknown(task)
         raise SystemExit(3)
 
