@@ -1,0 +1,23 @@
+
+# Image: im.fits  Output: iraf/mags.out
+# Detection Parameters
+#     Hwhmpsf: 1.500 (pixels)  Threshold: 40. (ADU)  Npixmin: 5
+#     Datamin: INDEF (ADU)  Datamax: INDEF (ADU)
+#     Fradius: 2.5 (HWHM)  Sepmin: 5. (HWHM)
+# Selection Parameters
+#     Maglo: -9.000  Maghi: -6.000
+#     Roundlo: 0.000 Roundhi: 0.200
+#     Sharplo: 0.500  Sharphi: 2.000
+# Columns
+#     1: X      2: Y 
+#     3: Mag    4: Area
+#     5: Hwhm   6: Roundness
+#     7: Pa     8: Sharpness
+
+     173.256    16.594     -8.74     44   1.49  0.014   37.5   0.996      1
+     252.098   115.469     -7.67     36   1.41  0.009   61.8   0.942      2
+     276.823   161.163     -7.64     37   1.46  0.068  149.6   0.975      3
+      91.081   189.779     -7.69     40   1.45  0.032  155.3   0.964      4
+     111.785   228.541     -8.38     42   1.48  0.059  146.5   0.988      5
+     113.084   242.985     -8.05     40   1.42  0.055   26.7   0.944      6
+     244.490   245.030     -8.95     40   1.37  0.039  100.0   0.914      7

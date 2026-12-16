@@ -1,0 +1,16 @@
+
+IMAGE: iraf/e_ltm_cross.fits  CURRENT WCS: image
+   AXIS          1         2  
+   CRVAL      83.6       22.  
+   CRPIX       15.       18.  
+   CD 1   -5.00E-4  1.000E-4  
+   CD 2   1.000E-4  5.000E-4  
+   LTV          4.       -2.  
+   LTM 1  0.866025       0.5  
+   LTM 2      0.25  0.866025  
+   WTYPE       tan       tan  
+   AXTYPE       ra       dec  
+   UNITS                      
+   LABEL                      
+   FORMAT                     
+

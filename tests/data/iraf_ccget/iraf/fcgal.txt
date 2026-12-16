@@ -1,0 +1,22 @@
+
+Catalog File: cat.txt  Output File: iraf/fcgal.out
+Field System: galactic  Coordinates: galactic
+    MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+Catalog System: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Output System: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+#
+# Field Center:  9:58:24.7 1:51:30.7  Width: 1.0000 1.0000
+# Field Limits: 9:56:24.6 10:00:24.8  1:21:30.7 2:21:30.7
+#
+1002 9.9813137 +2.172985  15.81 -0.026 star2
+1004 9.9451053 +2.167946  14.41 1.396 star4
+1010    9.9750257 +1.991580  15.75 0.856 star10
+1018 9.9411555 +1.720243  16.72 0.229 star18
+1020 9.9881550 +2.040286  15.39 1.038 star20
+1029 9.9846125 +1.977321  12.79 -0.111 star29
+1038    10.0043196 +1.666276  13.54 0.633 star38
+1043 9.9426462 +1.439434  15.87 1.492 star43
+1052    9.9904158 +1.530254  15.95 1.062 star52
+1057 9.9734960 +2.087160  16.10 1.309 star57

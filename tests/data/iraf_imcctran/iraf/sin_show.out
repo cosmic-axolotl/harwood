@@ -1,0 +1,27 @@
+INPUT IMAGE: iraf/sin_show.fits
+Insystem: iraf/sin_show.fits logical  Projection: SIN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK4 Equinox: B1950.000
+    Epoch: B1950.00000000 MJD: 33281.92346
+Outsystem: fk5  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+Current wcs
+    Axis            1           2  
+    Crval    266.4000    -28.9400  
+    Crpix       20.00       21.00  
+    Cd 1    -9.659E-4   -2.588E-4  
+    Cd 2    -2.588E-4    9.659E-4  
+    Poles       INDEF       INDEF
+
+New wcs
+    Axis            1           2  
+    Crval    267.1945    -28.9556  
+    Crpix       20.00       21.00  
+    Cd 1    -9.645E-4   -2.642E-4  
+    Cd 2    -2.642E-4    9.645E-4  
+    Poles       INDEF       INDEF
+
+Crval1,2: 266:24:00.0, -28:56:24.0 -> 267:11:40.3, -28:57:20.0 dd:mm:ss.s
+    Scaling: Xmag: 1.000000 Ymag: 1.000000 Xrot: 0.318 Yrot: 0.318 degrees
+    Rms: X fit: 4.273835E-9 pixels  Y fit: 7.258549E-9 pixels
+

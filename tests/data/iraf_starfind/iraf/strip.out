@@ -1,0 +1,20 @@
+
+# Image: strip.fits  Output: iraf/strip.out
+# Detection Parameters
+#     Hwhmpsf: 1.500 (pixels)  Threshold: 40. (ADU)  Npixmin: 5
+#     Datamin: INDEF (ADU)  Datamax: INDEF (ADU)
+#     Fradius: 2.5 (HWHM)  Sepmin: 5. (HWHM)
+# Selection Parameters
+#     Maglo: INDEF  Maghi: INDEF
+#     Roundlo: 0.000 Roundhi: 0.200
+#     Sharplo: 0.500  Sharphi: 2.000
+# Columns
+#     1: X      2: Y 
+#     3: Mag    4: Area
+#     5: Hwhm   6: Roundness
+#     7: Pa     8: Sharpness
+
+       5.681     6.181    -11.40     44   1.44  0.005   70.6   0.957      1
+     144.875    17.167     -9.01     45   1.45  0.016   94.3   0.967      2
+     151.971    30.141     -9.35     43   1.39  0.021   49.7   0.930      3
+     295.876    32.637    -11.02     45   1.44  0.006  170.5   0.959      4

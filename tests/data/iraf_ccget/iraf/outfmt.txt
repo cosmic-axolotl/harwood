@@ -1,0 +1,24 @@
+
+Catalog File: cat.txt  Output File: iraf/outfmt.out
+Field System: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Catalog System: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Output System: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+#
+# Field Center: 10:00:30.0 2:20:00.0  Width: 1.0000 1.0000
+# Field Limits: 9:58:29.9 10:02:30.1  1:50:00.0 2:50:00.0
+#
+1002   149.71971    2.17299
+1007   150.58476    1.93670
+1010   149.62539    1.99158
+1011   149.64816    2.74182
+1020   149.82233    2.04029
+1029   149.76919    1.97732
+1032   150.09605    2.49010
+1037   150.42974    2.73729
+1039   150.53181    2.45655
+1040   150.38925    2.39256
+1049   150.49644    2.45103
+1050   150.38381    2.47513

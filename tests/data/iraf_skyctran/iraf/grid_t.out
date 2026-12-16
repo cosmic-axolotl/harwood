@@ -1,0 +1,14 @@
+
+# Insystem: fk4  Coordinates: equatorial FK4
+#     Equinox: B1950.000 Epoch: B1950.00000000 MJD: 33281.92346
+# Outsystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+# Input file: grid  Output file: iraf/grid_t.out
+
+ 1:02:30.690  -9:43:53.24
+ 2:02:27.880  -9:45:34.64
+ 3:02:25.456  -9:48:14.98
+ 1:02:36.916  10:16:06.58
+ 2:02:39.776  10:14:25.03
+ 3:02:42.211  10:11:44.49

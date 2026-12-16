@@ -1,0 +1,14 @@
+
+# Image: rtan.fits  Wcsin: logical Wcsout: world
+
+# x y mag
+150.1081   1.0 2.196006
+
+150.1056   20.5 2.196285 star
+   150.1   25 2.196774
+  150.10415338  33.9 2.195473
+   5.5
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+150.0943 40 2.193374

@@ -1,0 +1,27 @@
+INPUT IMAGE: iraf/gal_show.fits
+Insystem: iraf/gal_show.fits logical  Projection: TAN  Glong/Glat axes: 1/2
+    Coordinates: galactic
+    MJD: 33281.92346  Epoch: J1949.99979044 B1950.00000000
+Outsystem: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+Current wcs
+    Axis            1           2  
+    Crval    121.1700    -21.5700  
+    Crpix       25.50       20.50  
+    Cd 1    -5.000E-4    4.000E-5  
+    Cd 2    -3.000E-5    5.000E-4  
+    Poles       INDEF       INDEF
+
+New wcs
+    Axis            1           2  
+    Crval     10.6792     41.2719  
+    Crpix       25.50       20.50  
+    Cd 1    -4.986E-4    2.177E-5  
+    Cd 2    -4.818E-5    5.011E-4  
+    Poles       INDEF       INDEF
+
+Crval1,2: 121:10:12.0, -21:34:12.0 -> 10:40:45.1, 41:16:18.9 dd:mm:ss.s
+    Scaling: Xmag: 0.994893 Ymag: 1.005133 Xrot: 2.115 Yrot: 2.099 degrees
+    Rms: X fit: 1.846196E-11 pixels  Y fit: 1.321656E-11 pixels
+

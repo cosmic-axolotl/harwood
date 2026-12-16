@@ -230,7 +230,10 @@ class Display(Task[DisplayParams]):
             return _figure_result(params)
         data, header = images.read(params.image)
         _, _, _, quality = mef.load(params.image)
+        data, quality, plane_note = first_plane(data, quality, header, params.image)
         z1, z2, table, notes = display_limits(params, data, header)
+        if plane_note:
+            notes.insert(0, plane_note)
         steps = self.plan(params)
         steps[1].measured = {"z1": z1, "z2": z2}
         if quality.any():
@@ -293,6 +296,43 @@ def _how_limits(params: DisplayParams) -> str:
     if params.zrange:
         return f"zrange: the extremes of up to {params.nsample} pixels"
     return f"z1={params.z1} z2={params.z2}"
+
+
+def first_plane(data, quality, header, image):
+    """A frame is a plane. Of a cube, IRAF's display loads the first one (IMIO
+    reads band 1 when the higher axes are not named), and so does this: an
+    axis one pixel long -- NAXIS3 = 1, as Goodman's and other cameras write --
+    is no choice at all and goes without a word; a real cube gets a note
+    saying which plane is on screen and how to name another."""
+    import numpy as np
+
+    if np.ndim(data) <= 2:
+        return data, quality, ""
+    planes = int(np.prod(data.shape[:-2]))
+    data = data.reshape((-1, *data.shape[-2:]))[0]
+    if quality is not None and np.ndim(quality) > 2:
+        quality = quality.reshape((-1, *quality.shape[-2:]))[0]
+    if header is not None:
+        for axis in range(3, int(header.get("NAXIS", 2)) + 1):
+            header.remove(f"NAXIS{axis}", ignore_missing=True)
+        header["NAXIS"] = 2
+        if "WCSAXES" in header and int(header["WCSAXES"]) > 2:
+            header["WCSAXES"] = 2
+    if planes == 1:
+        return data, quality, ""
+    return data, quality, (f"{image} has {planes} planes; showing the first -- "
+                           f"name another as '{image}[*,*,2]'")
+
+
+def read_plane(spec):
+    """Pixels and header of the plane a frame shows: first_plane of what
+    images.read gives, for every task that puts an image on screen or points
+    a cursor at it."""
+    from ..core import images
+
+    data, header = images.read(spec)
+    data, _, _ = first_plane(data, None, header, spec)
+    return data, header
 
 
 def display_limits(params: DisplayParams, data, header):
@@ -471,10 +511,9 @@ TVWHY = {
 def _frame_contents(screen, params: TvMarkParams):
     """The image in the frame and its display limits: --image displayed
     now, or what the window's frame already holds."""
-    from ..core import images
 
     if params.image:
-        data, header = images.read(params.image)
+        data, header = read_plane(params.image)
         defaults = DisplayParams(image=params.image)
         z1, z2, table, _ = display_limits(defaults, data, header)
         screen.show(data, header, frame=params.frame, name=params.image, window=(z1, z2))
@@ -778,7 +817,7 @@ class Imexamine(Task[ImexamineParams]):
     def _from_cursor(self, params, specs, settings):
         from pathlib import Path
 
-        from ..core import examine, images, logfile
+        from ..core import examine, logfile
 
         if not Path(params.imagecur).exists():
             advice.fail(f"cursor file '{params.imagecur}' does not exist",
@@ -794,7 +833,7 @@ class Imexamine(Task[ImexamineParams]):
                             "are loaded", "name more images, or correct the frame "
                             "column of the cursor file")
             if frame not in loaded:
-                data, header = images.read(specs[index])
+                data, header = read_plane(specs[index])
                 loaded[frame] = (str(specs[index]), examine.native(data, header), header)
             name, data, settings.header = loaded[frame]
             settings.image = name
@@ -815,7 +854,7 @@ class Imexamine(Task[ImexamineParams]):
         return results
 
     def _interactive(self, params, specs, settings):
-        from ..core import display, images
+        from ..core import display
 
         screen = display.get()
         window = getattr(screen, "window", None)
@@ -826,7 +865,7 @@ class Imexamine(Task[ImexamineParams]):
                         "gives the same numbers without one")
         window.configure_examine(settings, params.logfile)
         for offset, spec in enumerate(specs):
-            data, header = images.read(spec)
+            data, header = read_plane(spec)
             screen.show(data, header, frame=params.frame + offset, name=str(spec))
         if len(specs) > 1:
             window.select_frame(params.frame)
@@ -1060,9 +1099,8 @@ _ANCHOR_V = {"c": 0.5, "t": 0.0, "b": 1.0}
 
 
 def _image_shape(image: str):
-    from ..core import images
 
-    data, _ = images.read(image)
+    data, _ = read_plane(image)
     return data.shape
 
 
@@ -1078,11 +1116,11 @@ def _over_display(params: WcslabParams, d) -> list[Path]:
     frame does not hold it."""
     import numpy as np
 
-    from ..core import display, images
+    from ..core import display
 
     screen = display.get(None)
     held = getattr(getattr(screen, "window", None), "frames", {}).get(params.frame)
-    data, header = images.read(params.image)
+    data, header = read_plane(params.image)
     if held is None or getattr(held, "data", None) is None or held.data.shape != data.shape:
         defaults = DisplayParams(image=params.image)
         z1, z2, table, _ = display_limits(defaults, data, header)

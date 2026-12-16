@@ -1,0 +1,9 @@
+Image: iraf/user_gal.fits
+Coordinate mapping parameters
+    Sky projection geometry: arc
+    Reference point: 120:00:00.00  40:00:00.00  (degrees   degrees)
+    Long/Lat logical image axes: 1  2
+    Reference point: 250.500  200.500  (pixels  pixels)
+    X and Y scale: 2.000  2.000  (arcsec/pixel  arcsec/pixel)
+    X and Y coordinate rotation: 0.000  0.000  (degrees  degrees)
+Updating image header wcs

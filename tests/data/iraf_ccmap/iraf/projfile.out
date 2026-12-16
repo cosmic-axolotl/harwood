@@ -1,0 +1,21 @@
+Refsystem: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Insystem: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+Coords File: c_tan.txt  Image: iraf/projfile.fits
+    Database: iraf/projfile.db  Solution: iraf/projfile.fits
+Coordinate mapping status
+    XI fit ok.  ETA fit ok.
+    Ra/Dec or Long/Lat fit rms: 0.257  0.232   (arcsec  arcsec)
+Coordinate mapping parameters
+    Sky projection geometry: tan
+    Projection parameter longpole: 180
+    Reference point: 10:00:29.150  2:20:49.18  (hours  degrees)
+    Reference point: 235.665  209.985  (pixels  pixels)
+    X and Y scale: 0.503  0.501  (arcsec/pixel  arcsec/pixel)
+    X and Y axis rotation: 359.968  0.032  (degrees  degrees)
+Wcs mapping status
+    Ra/Dec or Long/Lat wcs rms: 0.257  0.232   (arcsec  arcsec)
+Updating image header wcs
+

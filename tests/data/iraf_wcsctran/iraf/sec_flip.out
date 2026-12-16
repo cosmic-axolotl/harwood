@@ -1,0 +1,14 @@
+
+# Image: rtan.fits[-*,*]  Wcsin: logical Wcsout: physical
+
+# x y mag
+     60.      1.   12.5
+
+   50.75    20.5  13.1 star
+     31.     25. 14
+  45.876543211    33.9  9.99
+   5.5
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+     11.     40. 1.

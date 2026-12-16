@@ -28,3 +28,5 @@ harwood.yaml
 
 # the RVSAO templates ship with harwood (rvsao$templates/)
 !src/harwood/data/rvsao/templates/*.fits
+# the tests' frames and the headers IRAF wrote: a clean checkout (CI) has to have them
+!tests/data/**/*.fits

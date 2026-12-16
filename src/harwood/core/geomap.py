@@ -120,6 +120,15 @@ class Fit:
     sy2: gsurfit.Surface | None = None
     xmsg: str = ""
     ymsg: str = ""
+    projection: int = 0          # GM_PROJECTION: ccmap's sky projection, 0 for none
+    xo: float | None = None      # GM_XO, GM_YO: a point the linear surfaces of a
+    yo: float | None = None      # general fit pass through (ccmap's reference pixel)
+
+    def axis(self, xfit: bool) -> str:
+        """The axis in geo_fit's messages: X and Y, or XI and ETA with a projection."""
+        if self.projection:
+            return "XI" if xfit else "ETA"
+        return "X" if xfit else "Y"
 
     @property
     def t(self):
@@ -223,7 +232,7 @@ def fxy(fit: Fit, x, y, z, w, xfit: bool):
     t = fit.t
     rng = _range(fit)
     xmin, xmax, ymin, ymax = rng
-    axis = "X" if xfit else "Y"
+    axis = fit.axis(xfit)
     xorder, yorder, xterms = ((fit.xxorder, fit.xyorder, fit.xxterms) if xfit
                               else (fit.yxorder, fit.yyorder, fit.yxterms))
     sf2 = None
@@ -247,6 +256,10 @@ def fxy(fit: Fit, x, y, z, w, xfit: bool):
     else:
         sf1 = gsurfit.init(fit.kind, 2, 2, gsurfit.XNONE, xmin, xmax, ymin, ymax,
                            real=fit.real)
+        if fit.xo is not None and fit.yo is not None:
+            # GM_ZO: the mean (GM_XOREF, GM_YOREF), which ccmap sets to 0
+            sf1.xref, sf1.yref = t(fit.xo), t(fit.yo)
+            sf1.zref = t(fit.xoref if xfit else fit.yoref)
         ier = gsurfit.fit(sf1, x, y, z, w)
         if xorder > 2 or yorder > 2 or GS_XTERMS[xterms] == gsurfit.XFULL:
             sf2 = gsurfit.init(fit.kind, xorder, yorder, GS_XTERMS[xterms], xmin, xmax,
@@ -268,7 +281,7 @@ def fxy(fit: Fit, x, y, z, w, xfit: bool):
     return resid
 
 
-def _sums(fit, xref, yref, xin, yin, w):
+def _sums(fit, xref, yref, xin, yin, w, minimum=2):
     sw = sxr = syr = sxi = syi = 0.0
     for i in range(len(xref)):
         sw = sw + float(w[i])
@@ -276,9 +289,10 @@ def _sums(fit, xref, yref, xin, yin, w):
         syr = syr + float(w[i] * yref[i])
         sxi = sxi + float(w[i] * xin[i])
         syi = syi + float(w[i] * yin[i])
-    if sw < 2:
-        fit.xmsg = fit.ymsg = "Too few data points for X and Y fits."
-        raise GeomapError("Too few data points for X and Y fits.")
+    if sw < minimum:
+        msg = f"Too few data points for {fit.axis(True)} and {fit.axis(False)} fits."
+        fit.xmsg = fit.ymsg = msg
+        raise GeomapError(msg)
     xr0, yr0, xi0, yi0 = sxr / sw, syr / sw, sxi / sw, syi / sw
     s = dict(sxrxr=0.0, syryr=0.0, syrxi=0.0, sxryi=0.0, sxrxi=0.0, syryi=0.0)
     for i in range(len(xref)):
@@ -347,8 +361,9 @@ def _closed(fit, means, cthetax, sthetax, cthetay, sthetay, xref, yref, xin, yin
 
 
 def _ok(fit, ok):
-    fit.xmsg, fit.ymsg = (("X fit ok.", "Y fit ok.") if ok
-                          else ("Warning singular X fit.", "Warning singular Y fit."))
+    x, y = fit.axis(True), fit.axis(False)
+    fit.xmsg, fit.ymsg = ((f"{x} fit ok.", f"{y} fit ok.") if ok
+                          else (f"Warning singular {x} fit.", f"Warning singular {y} fit."))
 
 
 def ftheta(fit, xref, yref, xin, yin, w):
@@ -385,7 +400,7 @@ def fmagnify(fit, xref, yref, xin, yin, w):
 
 def flinear(fit, xref, yref, xin, yin, w):
     """geo_flinear: rotation, two scales and shift."""
-    means, s = _sums(fit, xref, yref, xin, yin, w)
+    means, s = _sums(fit, xref, yref, xin, yin, w, 3)
     num = 2.0 * (s["sxrxr"] * s["syrxi"] * s["syryi"] - s["syryr"] * s["sxrxi"] * s["sxryi"])
     denom = (s["syryr"] * (s["sxrxi"] - s["sxryi"]) * (s["sxrxi"] + s["sxryi"])
              - s["sxrxr"] * (s["syrxi"] + s["syryi"]) * (s["syrxi"] - s["syryi"]))

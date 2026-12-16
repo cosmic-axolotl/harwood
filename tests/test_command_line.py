@@ -299,11 +299,11 @@ def test_enter_on_a_listed_candidate_chooses_it_and_runs_nothing(window):
     prompt = window.prompt
     ran = []
     prompt.returnPressed.connect(lambda: ran.append(prompt.text()))
-    _keys(prompt, "imc", QtCore.Qt.Key.Key_Tab)
+    _keys(prompt, "imco", QtCore.Qt.Key.Key_Tab)
     popup = prompt.completer_.popup()
     assert popup.isVisible()
     _keys(popup, QtCore.Qt.Key.Key_Return)
-    assert prompt.text() == "imcentroid " and ran == []
+    assert prompt.text() == "imcombine " and ran == []
 
 
 def test_tab_on_an_empty_prompt_still_moves_the_focus(window):

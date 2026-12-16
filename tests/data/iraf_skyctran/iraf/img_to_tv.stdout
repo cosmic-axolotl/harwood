@@ -1,0 +1,8 @@
+
+Insystem: fk5  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Outsystem: rtan.fits[10:40:2,5:45] tv  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+
+Input file: radec.txt  Output file: iraf/img_to_tv.out

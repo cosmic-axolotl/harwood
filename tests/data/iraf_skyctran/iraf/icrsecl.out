@@ -1,0 +1,17 @@
+
+# Insystem: icrs  Coordinates: equatorial ICRS
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+# Outsystem: ecliptic j2010.5  Coordinates: ecliptic
+#     MJD: 55379.62500 Epoch: J2010.50000000 B2010.50150178
+
+# Input file: radec.txt  Output file: iraf/icrsecl.out
+
+# ra dec name
+10:00:24.0  2:12:00 a  151:32:49.70  -9:22:33.33
+
+10:00:25.2      2:11:52.8 b 1.5  151:33:09.33  -9:22:33.79
+  0:40:00   41:16:09   c   27:27:01.64  33:35:28.05
+15.0 -45.5  236:16:40.48 -27:12:39.37
+  23:59:59.99  -89:59:59.9 pole  270:08:49.38 -66:33:43.45
+  5:30
+  xx  10:00 bad

@@ -1,0 +1,17 @@
+
+# Insystem: apparent 2451545.0  Coordinates: equatorial GAPPT
+#     MJD: 51544.50000 Epoch: J2000.00000000 B2000.00127751
+# Outsystem: fk5 j1990  Coordinates: equatorial FK5
+#     Equinox: J1990.000 Epoch: J1990.00000000 MJD: 47892.00000
+
+# Input file: radec.txt  Output file: iraf/appfk5.out
+
+# ra dec name
+10:00:24.0  2:12:00 a   9:59:52.985   2:14:53.82
+
+10:00:25.2      2:11:52.8 b 1.5   9:59:54.186   2:14:46.63
+  0:40:00   41:16:09   c   0:39:27.795  41:12:45.47
+15.0 -45.5  14:59:21.645 -45:27:57.13
+  23:59:59.99  -89:59:59.9 pole  11:47:39.217 -89:57:05.49
+  5:30
+  xx  10:00 bad

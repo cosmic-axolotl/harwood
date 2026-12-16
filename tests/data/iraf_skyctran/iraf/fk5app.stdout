@@ -1,0 +1,7 @@
+
+Insystem: fk5  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Outsystem: apparent j2020.3  Coordinates: equatorial GAPPT
+    MJD: 58959.07500 Epoch: J2020.30000000 B2020.30171110
+
+Input file: radec.txt  Output file: iraf/fk5app.out

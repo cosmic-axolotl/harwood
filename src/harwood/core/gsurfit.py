@@ -59,6 +59,16 @@ class Surface:
     vector: np.ndarray = field(default=None, repr=False)
     npts: int = 0
     real: bool = False
+    # GSXREF, GSYREF, GSZREF (dgsset): with all three set, the fit is held to
+    # pass through zref at (xref, yref): the bases taken about the point, the
+    # constant left out of the solution and set from it afterwards.
+    xref: float | None = None
+    yref: float | None = None
+    zref: float | None = None
+
+    @property
+    def refsub(self) -> bool:
+        return not (self.xref is None or self.yref is None or self.zref is None)
 
     @property
     def dt(self):
@@ -190,8 +200,16 @@ def accumulate(sf: Surface, x, y, z, w=None) -> None:
     z = np.asarray(z, dtype=dt)
     w = np.ones(x.size, dtype=dt) if w is None else np.asarray(w, dtype=dt)
     sf.npts += x.size
-    xb = _bases(sf.type, x, sf.xorder, sf.xmaxmin, sf.xrange, dt)
-    yb = _bases(sf.type, y, sf.yorder, sf.ymaxmin, sf.yrange, dt)
+    if sf.refsub:
+        # gsacpts subtracts the point from x and y for the bases; the vector
+        # is still accumulated from z itself
+        xb = _bases(sf.type, (x - dt(sf.xref)).astype(dt), sf.xorder, sf.xmaxmin,
+                    sf.xrange, dt)
+        yb = _bases(sf.type, (y - dt(sf.yref)).astype(dt), sf.yorder, sf.ymaxmin,
+                    sf.yrange, dt)
+    else:
+        xb = _bases(sf.type, x, sf.xorder, sf.xmaxmin, sf.xrange, dt)
+        yb = _bases(sf.type, y, sf.yorder, sf.ymaxmin, sf.yrange, dt)
     _acpts(sf.matrix, sf.vector, xb, yb, z, w, sf.xorder, sf.yorder, sf.xterms,
            sf.ncoeff, dt(0.0))
 
@@ -252,10 +270,22 @@ def _acpts(matrix, vector, xb, yb, z, w, xorder0, yorder, xterms, ncoeff, zero):
 def solve(sf: Surface) -> int:
     """dgssolve: dgschofac and dgschoslv over the full matrix."""
     n = sf.ncoeff
-    if sf.npts - n < 0:
+    if not sf.refsub:
+        if sf.npts - n < 0:
+            return NO_DEG_FREEDOM
+        fac, ier = _chofac(sf.matrix, n, n)
+        sf.coeff = _choslv(fac, n, n, sf.vector)
+        return ier
+    m = n - 1
+    if sf.npts - m < 0:
         return NO_DEG_FREEDOM
-    fac, ier = _chofac(sf.matrix, n, n)
-    sf.coeff = _choslv(fac, n, n, sf.vector)
+    matrix = np.array(sf.matrix[1:, :m])
+    vector = np.array(sf.vector[1:])
+    fac, ier = _chofac(matrix, m, m)
+    coeff = np.zeros(n, dtype=sf.dt)
+    coeff[1:] = _choslv(fac, m, m, vector)
+    sf.coeff = coeff
+    sf.coeff[0] = sf.dt(sf.zref) - evaluate(sf, sf.xref, sf.yref)
     return ier
 
 

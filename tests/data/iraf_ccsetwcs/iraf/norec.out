@@ -1,0 +1,2 @@
+Image: iraf/norec.fits  Database: sol.db  Solution: nosuch
+    Cannot find or decode record nosuch in database file sol.db

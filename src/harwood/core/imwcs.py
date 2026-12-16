@@ -249,6 +249,19 @@ def rfits(header, naxis: int | None = None) -> IW:
 # ------------------------------------------------------------------ MWCS
 
 
+def refstr(sbuf: list | None, text: str) -> str:
+    """mw_refstr: the first string of the MWCS's buffer that starts with
+    text -- IRAF compares only text's own characters, so 'Wave' finds
+    'Wavelength' and '' the first string of all -- or text, added."""
+    if sbuf is None:
+        return text
+    for held in sbuf:
+        if held.startswith(text):
+            return held
+    sbuf.append(text)
+    return text
+
+
 @dataclass
 class System:
     name: str
@@ -260,13 +273,21 @@ class System:
     w: np.ndarray | None = None
     cd: np.ndarray | None = None                 # row form: cd[j, i] = CD<j+1>_<i+1>
     samples: dict = field(default_factory=dict)  # axis -> (pv, wv)
+    sbuf: list | None = None                     # the MWCS's strings, shared
+
+    def refstr(self, text: str) -> str:
+        return refstr(self.sbuf, text)
 
     def swattrs(self, axis, name, value):
+        """mw_swattrs: the value (and a new attribute's name) through
+        mw_refstr, so a string the buffer already holds a longer form of
+        comes back as that."""
         for a in self.attrs:
             if a[0] == axis and a[1] == name:
-                a[2] = value
+                a[2] = self.refstr(value)
                 return
-        self.attrs.append([axis, name, value])
+        name = self.refstr(name)
+        self.attrs.append([axis, name, self.refstr(value)])
 
     def gwattrs(self, axis, name):
         for a in self.attrs:
@@ -341,6 +362,68 @@ def _ctowrd(s: str, ip: int):
     return "".join(out), ip
 
 
+def invertd(m) -> np.ndarray:
+    """mw_invertd: the inverse by IRAF's bundled reference LAPACK -- dgetf2
+    (the unblocked LU with partial pivoting; dgetrf's block is 64) and dgetrs
+    on each column of the identity in turn -- so the last bits are IRAF's,
+    not numpy's (LAPACK's dgesv in another BLAS). m and the result are in
+    row form; the Fortran a(i, j) is m[j - 1, i - 1]."""
+    n = m.shape[0]
+    a = [[float(m[j, i]) for j in range(n)] for i in range(n)]     # a[i][j] = A(i+1, j+1)
+    ipiv = [0] * n
+    sfmin = 2.2250738585072014e-308
+    for j in range(n):                                             # dgetf2
+        jp = j
+        big = abs(a[j][j])
+        for i in range(j + 1, n):
+            if abs(a[i][j]) > big:
+                big, jp = abs(a[i][j]), i
+        ipiv[j] = jp
+        if a[jp][j] != 0.0:
+            if jp != j:
+                a[j], a[jp] = a[jp], a[j]
+            if j < n - 1:
+                if abs(a[j][j]) >= sfmin:
+                    r = 1.0 / a[j][j]
+                    for i in range(j + 1, n):
+                        a[i][j] = r * a[i][j]
+                else:
+                    for i in range(j + 1, n):
+                        a[i][j] = a[i][j] / a[j][j]
+        if j < n - 1:                                              # dger, alpha -1
+            for jj in range(j + 1, n):
+                if a[j][jj] != 0.0:
+                    temp = -1.0 * a[j][jj]
+                    for i in range(j + 1, n):
+                        a[i][jj] = a[i][jj] + a[i][j] * temp
+    # out[i][j] = N(i+1, j+1)
+    out = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    for col in range(n):                                           # dgetrs, one column
+        b = [out[i][col] for i in range(n)]
+        for i in range(n):                                         # dlaswp
+            ip = ipiv[i]
+            if ip != i:
+                b[i], b[ip] = b[ip], b[i]
+        for k in range(n):                                         # dtrsm lower, unit
+            if b[k] != 0.0:
+                for i in range(k + 1, n):
+                    b[i] = b[i] - b[k] * a[i][k]
+        for k in range(n - 1, -1, -1):                             # dtrsm upper, non-unit
+            if b[k] != 0.0:
+                if a[k][k] == 0.0:
+                    raise np.linalg.LinAlgError("Singular matrix")
+                b[k] = b[k] / a[k][k]
+                for i in range(k):
+                    b[i] = b[i] - b[k] * a[i][k]
+        for i in range(n):
+            out[i][col] = b[i]
+    res = np.zeros((n, n))
+    for i in range(n):
+        for j in range(n):
+            res[j, i] = out[i][j]
+    return res
+
+
 def _vmul(a, b):
     """mw_vmuld in row form: c = a . b, summed in IRAF's order."""
     n = len(b)
@@ -396,11 +479,12 @@ def loadim(header, naxis: int | None = None) -> Mwcs:
                         for j in range(1, n + 1)])
     else:
         ltm = np.eye(n)
-    physical = System("physical", n)
+    sbuf: list = []
+    physical = System("physical", n, sbuf=sbuf)
     physical.swattrs(0, "system", "physical")
     for i in range(1, n + 1):
         physical.swtype([i], "linear")
-    logical = System("logical", n)
+    logical = System("logical", n, sbuf=sbuf)
     logical.swattrs(0, "system", "logical")
     for i in range(1, n + 1):
         logical.swtype([i], "linear")
@@ -409,12 +493,12 @@ def loadim(header, naxis: int | None = None) -> Mwcs:
     have_wcs = any(c.type in (TY_CTYPE, TY_CRPIX, TY_CRVAL, TY_CD, TY_CDELT)
                    for c in iw.cards)
     if have_wcs:
-        image = System("image", n)
+        image = System("image", n, sbuf=sbuf)
         image.swattrs(0, "system", "image")
         _enterwcs(image, iw, n, header, warnings)
         name = image.gwattrs(0, "system")
         if name is not None:
-            image.name = name
+            image.name = refstr(sbuf, name)
         systems.append(image)
     axmap = None
     if iw.find(TY_WAXMAP) is not None:
@@ -515,7 +599,7 @@ def _enterwcs(mw: System, iw: IW, n: int, header, warnings) -> None:
     crpix = np.array([iw.crpix.get(i, 0.0) for i in range(1, n + 1)])
     if have_ltm or have_ltv:
         o_r = crpix - np.array([iw.ltv.get(i, 0.0) for i in range(1, n + 1)])
-        r = _vmul(np.linalg.inv(o_ltm), o_r) if have_ltm else o_r
+        r = _vmul(invertd(o_ltm), o_r) if have_ltm else o_r
     else:
         r = crpix
     mw.r = r
@@ -665,7 +749,7 @@ def saveim(mw: Mwcs, header, naxis: int | None = None) -> None:
         n_r = _vmul(mw.ltm, o_r)
         n_r = mw.ltv + n_r
         _putarray(iw, header, n_r, iw.crpix, "CRPIX%d", TY_CRPIX)
-        n_cd = _mmul(o_cd, np.linalg.inv(mw.ltm))
+        n_cd = _mmul(o_cd, invertd(mw.ltm))
         output_cdelt = n == 1 or (n == 2 and fp_equald(n_cd[0, 1], 0.0)
                                   and fp_equald(n_cd[1, 0], 0.0))
         if output_cdelt:

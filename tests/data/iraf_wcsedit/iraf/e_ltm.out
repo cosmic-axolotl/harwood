@@ -1,0 +1,16 @@
+
+IMAGE: iraf/e_ltm.fits  CURRENT WCS: image
+   AXIS          1         2  
+   CRVAL      200.       45.  
+   CRPIX       20.       22.  
+   CD 1   -1.73E-4  -1.00E-4  
+   CD 2   -1.00E-4  1.732E-4  
+   LTV          3.      -4.5  
+   LTM 1        2.        0.  
+   LTM 2        0.        2.  
+   WTYPE       sin       sin  
+   AXTYPE       ra       dec  
+   UNITS                      
+   LABEL                      
+   FORMAT                     
+

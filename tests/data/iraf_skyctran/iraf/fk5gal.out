@@ -1,0 +1,17 @@
+
+# Insystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+# Outsystem: galactic  Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+
+# Input file: radec.txt  Output file: iraf/fk5gal.out
+
+# ra dec name
+236:48:49.16 42:06:09.52 a
+
+236:49:11.13 42:06:19.99 b 1.5
+120:37:17.27 -21:33:04.55   c
+325:18:56.51 11:42:38.53
+302:55:54.94 -27:07:41.81 pole
+  5:30
+  xx  10:00 bad

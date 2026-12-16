@@ -53,7 +53,11 @@ def date_to_julday(year: int, month: int, day: int, t: float) -> float:
         d = _int(y / 100)
         m = _int(y / 400)
         jd = jd + 2 - d + m
-    return jd - 0.5 + _int(t * 360000.0 + 0.5) / 360000.0 / 24.0
+    # f2c: (long) (t * 3.6e5f + .5f) / 3.6e5f / 24.f -- the day's fraction is a
+    # REAL, rounded to a float before it is added (some 1e-8 days at times).
+    f32 = np.float32
+    frac = f32(f32(f32(_int(t * 360000.0 + 0.5)) / f32(360000.0)) / f32(24.0))
+    return jd - 0.5 + float(frac)
 
 
 def julday_to_date(j: float) -> tuple[int, int, int, float]:

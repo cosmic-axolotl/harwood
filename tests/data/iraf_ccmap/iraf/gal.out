@@ -1,0 +1,20 @@
+Refsystem: galactic  Coordinates: galactic
+    MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+Insystem: galactic  Coordinates: galactic
+    MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+
+Coords File: c_gal.txt  Image: iraf/gal.fits
+    Database: iraf/gal.db  Solution: iraf/gal.fits
+Coordinate mapping status
+    XI fit ok.  ETA fit ok.
+    Ra/Dec or Long/Lat fit rms: 0.217  0.271   (arcsec  arcsec)
+Coordinate mapping parameters
+    Sky projection geometry: tan
+    Reference point: 236:40:07.87  42:12:19.18  (degrees  degrees)
+    Reference point: 235.750  209.971  (pixels  pixels)
+    X and Y scale: 0.503  0.501  (arcsec/pixel  arcsec/pixel)
+    X and Y axis rotation: 305.343  305.407  (degrees  degrees)
+Wcs mapping status
+    Ra/Dec or Long/Lat wcs rms: 0.217  0.271   (arcsec  arcsec)
+Updating image header wcs
+

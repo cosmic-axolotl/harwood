@@ -1,0 +1,6 @@
+
+Error decoding the input coordinate system
+Outsystem: fk5  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+Input file: radec.txt  Output file: iraf/bad.out

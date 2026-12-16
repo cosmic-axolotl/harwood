@@ -1,0 +1,16 @@
+
+IMAGE: iraf/e_cd_both.fits  CURRENT WCS: image
+   AXIS          1         2  
+   CRVAL       10.      -30.  
+   CRPIX       12.       14.  
+   CD 1   4.000E-4  4.000E-4  
+   CD 2   4.000E-4  4.000E-4  
+   LTV         -5.       -3.  
+   LTM 1        1.        0.  
+   LTM 2        0.        1.  
+   WTYPE       tan       tan  
+   AXTYPE       ra       dec  
+   UNITS                      
+   LABEL                      
+   FORMAT                     
+

@@ -1,0 +1,7 @@
+
+Insystem: galactic  Coordinates: galactic
+    MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+Outsystem: fk4 1950 1980.5  Coordinates: equatorial FK4
+    Equinox: B1950.000 Epoch: B1980.50000000 MJD: 44421.81052
+
+Input file: gal.txt  Output file: iraf/galfk4.out

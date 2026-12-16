@@ -1,0 +1,21 @@
+# tag: (task, image or None for a new one, wcsref or "", parameters)
+CASES = {
+    "c_plain": ("mkcwcs", "plain", "", dict(ra=12.5, dec=-30.25, scale=0.5, rapix=15.5, decpix=20.5)),
+    "c_pa": ("mkcwcs", "plain", "", dict(ra=3.75, dec=45.0, scale=1.2, pa=30.0, equinox=2000.0)),
+    "c_right": ("mkcwcs", "plain", "", dict(ra=0.1, dec=10.0, scale=2.0, pa=-12.5, lefthanded="no")),
+    "c_sin": ("mkcwcs", "plain", "", dict(ra=18.0, dec=-5.0, scale=0.25, projection="sin")),
+    "c_linear": ("mkcwcs", "plain", "", dict(scale=1.0, projection="linear")),
+    "c_noscale": ("mkcwcs", "plain", "", dict(ra=6.0, dec=20.0)),
+    "c_pa_indef": ("mkcwcs", "plain", "", dict(scale=0.3, pa="INDEF")),
+    "c_tan": ("mkcwcs", "rtan", "", dict(ra=10.0, equinox=1950.0)),
+    "c_delt": ("mkcwcs", "rdelt", "", dict(scale=0.75, pa=90.0)),
+    "c_ref": ("mkcwcs", "plain", "rtan", dict(dec=3.0)),
+    "c_new": ("mkcwcs", None, "", dict(ra=1.0, dec=2.0, scale=1.0, rapix=1.0, decpix=1.0)),
+    "c_newref": ("mkcwcs", None, "rdelt", dict(scale=0.5)),
+    "w_cube": ("mkcwwcs", "cube", "", dict(ra=5.5, dec=-60.0, scale=0.2, pa=15.0, wave=6563.0, wscale=1.25, rapix=5.0, decpix=10.0, wpix=3.0)),
+    "w_new": ("mkcwwcs", None, "", dict(ra=1.0, dec=2.0, scale=1.0, wave=4000.0, wscale=2.0, equinox=2000.0)),
+    "w_right": ("mkcwwcs", "cube", "", dict(scale=0.5, pa=45.0, lefthanded="no", projection="sin")),
+    "c_odd": ("mkcwcs", "plain", "", dict(ra=23.456789, dec=-0.123456, scale=0.123, pa=89.99, rapix=0.3, decpix=7.7)),
+    "c_pa180": ("mkcwcs", "plain", "", dict(ra=7.3, dec=1.1, scale=0.37, pa=179.9, equinox=1950.5)),
+    "w_odd": ("mkcwwcs", "cube", "", dict(ra=19.1, dec=33.3, scale=0.29, pa=270.1, wave=4861.33, wscale=0.07, wpix=2.2)),
+}

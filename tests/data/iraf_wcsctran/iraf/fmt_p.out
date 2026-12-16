@@ -1,0 +1,14 @@
+
+# Image: fmt.fits  Wcsin: logical Wcsout: physical
+
+# x y mag
+     10.     -4.   12.5
+
+    28.5     35.  13.1 star
+     68.     44. 14
+  38.246913578    61.8  9.99
+   5.5
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+    108.     74. 1.

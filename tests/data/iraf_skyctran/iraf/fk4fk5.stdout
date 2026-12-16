@@ -1,0 +1,7 @@
+
+Insystem: fk4  Coordinates: equatorial FK4
+    Equinox: B1950.000 Epoch: B1950.00000000 MJD: 33281.92346
+Outsystem: fk5  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+Input file: radec.txt  Output file: iraf/fk4fk5.out

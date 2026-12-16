@@ -68,6 +68,16 @@ def da2p(angle: float) -> float:
     return w
 
 
+def dtps(xi: float, eta: float, raz: float, decz: float):
+    """slDTPS: tangent-plane (xi, eta) about (raz, decz) to (ra, dec)."""
+    sdecz = math.sin(decz)
+    cdecz = math.cos(decz)
+    denom = cdecz - eta * sdecz
+    ra = da2p(math.atan2(xi, denom) + raz)
+    dec = math.atan2(sdecz + eta * cdecz, math.sqrt(xi * xi + denom * denom))
+    return ra, dec
+
+
 def da1p(angle: float) -> float:
     """slDA1P: -pi to pi."""
     w = dmod(angle, D2PI)

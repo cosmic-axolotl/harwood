@@ -72,5 +72,7 @@ def test_rvcorrect_updates_the_images_as_iraf(tmp_path, monkeypatch, case):
     for u in updates:
         cards = GOLD[case]["cards"][u["image"]]
         for key in ("HJD", "VHELIO", "VLSR"):
-            assert u[key] == pytest.approx(float(cards[key][10:].split("/")[0]), abs=5e-9)
+            # 15 figures on the card: an HJD keeps only 8 decimals.
+            tol = 1e-8 if key == "HJD" else 5e-9
+            assert u[key] == pytest.approx(float(cards[key][10:].split("/")[0]), abs=tol)
         assert u["VSUN"] == cards["VSUN"][10:].strip().strip("'").rstrip()

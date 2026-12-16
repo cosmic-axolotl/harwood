@@ -65,13 +65,22 @@ def fprintf(template: str, *args) -> str:
         elif value is None or (isinstance(value, float) and not math.isfinite(value)):
             text = "INDEF"
         elif conv in "hHmM":
-            text = iraffmt.dtoc(float(value), int(decpl) if decpl else 0, conv,
-                                int(width) + 1 if width else iraffmt.SZ_OBUF + 1)
+            # pargg: one place by default, then one fewer until it fits.
+            places = 1 if decpl is None else int(decpl)
+            w = int(width) if width else iraffmt.SZ_OBUF
+            while True:
+                text = iraffmt.dtoc(float(value), places, conv, w + 1)
+                places -= 1
+                if len(text) <= w or places <= 0:
+                    break
         else:
             text = iraffmt.printf(float(value), conv, int(decpl) if decpl else None,
                                   width=int(width) if width else None)
         if width:
-            text = text.ljust(int(width)) if minus else text.rjust(int(width))
+            # fprfmt: a width led by 0 fills with zeros -- at the left of the
+            # whole text, sign and all, as fmtstr puts them.
+            fill = "0" if width.startswith("0") and len(width) > 1 and not minus else " "
+            text = text.ljust(int(width)) if minus else text.rjust(int(width), fill)
         out += text
     return out + template[pos:]
 

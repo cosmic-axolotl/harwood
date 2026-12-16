@@ -1,0 +1,14 @@
+
+# Insystem: rtan.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK5 Equinox: J2000.000
+#     Epoch: J2000.00000000 MJD: 51544.50000
+# Outsystem: galactic  Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+
+# Input file: xy.txt  Output file: iraf/img_lgal.out
+
+236:49:40.24 42:06:17.95  a
+236:49:11.48 42:06:22.57  b
+236:48:50.12 42:06:09.61
+236:48:52.96 42:06:26.92 c
+236:48:17.23 42:06:02.91

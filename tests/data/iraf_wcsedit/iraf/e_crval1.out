@@ -1,0 +1,16 @@
+
+IMAGE: iraf/e_crval1.fits  CURRENT WCS: image
+   AXIS          1         2  
+   CRVAL     150.5       2.2  
+   CRPIX      30.5      25.5  
+   CD 1   -2.80E-4  1.000E-5  
+   CD 2   1.200E-5  2.800E-4  
+   LTV          0.        0.  
+   LTM 1        1.        0.  
+   LTM 2        0.        1.  
+   WTYPE       tan       tan  
+   AXTYPE       ra       dec  
+   UNITS                      
+   LABEL                      
+   FORMAT                     
+

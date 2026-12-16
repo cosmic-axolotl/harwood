@@ -31,6 +31,7 @@ _MODULES = (
     "harwood.tasks.utilities",
     "harwood.tasks.imcombine",
     "harwood.tasks.immatch",
+    "harwood.tasks.imcoords",
     "harwood.tasks.ccdred",
     "harwood.tasks.ccdtest",
     "harwood.tasks.photometry",

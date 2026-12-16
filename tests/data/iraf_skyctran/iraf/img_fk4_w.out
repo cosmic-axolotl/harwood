@@ -1,0 +1,18 @@
+
+# Insystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+# Outsystem: rfk4.fits logical  Projection: TAN  Ra/Dec axes: 2/1
+#     Coordinates: equatorial FK4 Equinox: B1950.000
+#     Epoch: B1987.19744484 MJD: 46868.00000
+
+# Input file: radec.txt  Output file: iraf/img_fk4_w.out
+
+# ra dec name
+10:00:24.0  2:12:00 a  227217.549 -185114.73
+
+10:00:25.2      2:11:52.8 b 1.5  227167.044 -185096.29
+  0:40:00   41:16:09   c    1734.583    352.717
+15.0 -45.5  -83300.413  32983.273
+  23:59:59.99  -89:59:59.9 pole     272.455 218391.919
+  5:30
+  xx  10:00 bad

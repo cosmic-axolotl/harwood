@@ -1,0 +1,9 @@
+Image: iraf/user_b1950.fits
+Coordinate mapping parameters
+    Sky projection geometry: tan
+    Reference point: 9:57:00.000  2:30:00.00  (hours   degrees)
+    Ra/Dec logical image axes: 1  2
+    Reference point: 250.500  200.500  (pixels  pixels)
+    X and Y scale: 0.400  0.400  (arcsec/pixel  arcsec/pixel)
+    X and Y coordinate rotation: 0.000  0.000  (degrees  degrees)
+Updating image header wcs

@@ -230,6 +230,25 @@ def test_imexamine_from_a_cursor_file_gives_the_numbers_and_a_log(star_image, tm
     assert "[r]" in text and "[j]" in text and "fwhm=  3.398" in text
 
 
+def test_imexamine_measures_a_cube_one_plane_deep_as_its_plane(star_image, tmp_path):
+    """NAXIS3 = 1, as SOAR's Goodman writes: the star is where it is in the
+    plane, not "outside the 200x1 image"."""
+    from astropy.io import fits
+
+    path, data = star_image
+    cube = tmp_path / "cube.fits"
+    fits.writeto(cube, data.astype("f4")[np.newaxis])
+    cursor = tmp_path / "cur"
+    cursor.write_text("121 91 r\n", encoding="utf-8")
+    plane = get_task("imexamine").run(input=[str(path)], imagecur=str(cursor))
+    stacked = get_task("imexamine").run(input=[str(cube)], imagecur=str(cursor))
+    (a,), (b,) = plane.data["measurements"], stacked.data["measurements"]
+    assert a.keys() == b.keys()
+    for name in a.keys() - {"image"}:
+        assert a[name] == pytest.approx(b[name], nan_ok=True, rel=0, abs=0), name
+    assert stacked.data["measurements"][0]["fwhm"] == pytest.approx(FWHM, abs=0.1)
+
+
 def test_a_frame_that_was_not_loaded_is_named(star_image, tmp_path):
     path, _ = star_image
     cursor = tmp_path / "cur"

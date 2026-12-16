@@ -1,0 +1,16 @@
+
+IMAGE: iraf/e_none.fits  CURRENT WCS: physical
+   AXIS          1         2  
+   CRVAL       12.        0.  
+   CRPIX        0.        0.  
+   CD 1         1.        0.  
+   CD 2         0.        1.  
+   LTV          0.        0.  
+   LTM 1        1.        0.  
+   LTM 2        0.        1.  
+   WTYPE    linear    linear  
+   AXTYPE                     
+   UNITS                      
+   LABEL                      
+   FORMAT                     
+

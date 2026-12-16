@@ -1,0 +1,12 @@
+
+Catalog File: cat.txt  Output File: iraf/fcdeg.out
+Field System: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Catalog System: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Output System: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+#
+# Field Center: 150:07:30.0 2:19:59.9  Width: 1.0000 1.0000
+# Field Limits:      2.E3      2.E3  1:49:59.9 2:49:59.9
+#

@@ -1,0 +1,10 @@
+INPUT IMAGE: iraf/fk4_fk5.fits
+Insystem: iraf/fk4_fk5.fits logical  Projection: TAN  Ra/Dec axes: 2/1
+    Coordinates: equatorial FK4 Equinox: B1950.000
+    Epoch: B1987.19744484 MJD: 46868.00000
+Outsystem: fk5  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Crval2,1: 40:54:00.0, 10:00:00.0 -> 41:10:25.6, 10:41:03.1 dd:mm:ss.s
+    Scaling: Xmag: 0.999999 Ymag: 0.999999 Xrot: 359.934 Yrot: 359.934 degrees
+    Rms: X fit: 1.388440E-6 pixels  Y fit: 9.181787E-7 pixels
+

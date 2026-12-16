@@ -1,0 +1,17 @@
+
+# Insystem: fk4  Coordinates: equatorial FK4
+#     Equinox: B1950.000 Epoch: B1950.00000000 MJD: 33281.92346
+# Outsystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+# Input file: radec.txt  Output file: iraf/cols.out
+
+# ra dec name
+10:00:24.0  2:12:00 a   2:14:40.307  10:14:21.34
+
+10:00:25.2      2:11:52.8 b 1.5   2:14:33.103  10:14:22.83
+  0:40:00   41:16:09   c  17:18:42.046   0:36:54.91
+15.0 -45.5   2:32:44.820  15:13:11.42
+  23:59:59.99  -89:59:59.9 pole   6:03:03.587  23:59:53.29
+  5:30
+  xx  10:00 bad

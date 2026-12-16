@@ -1,0 +1,27 @@
+INPUT IMAGE: iraf/fk4_show.fits
+Insystem: iraf/fk4_show.fits logical  Projection: TAN  Ra/Dec axes: 2/1
+    Coordinates: equatorial FK4 Equinox: B1950.000
+    Epoch: B1987.19744484 MJD: 46868.00000
+Outsystem: galactic  Coordinates: galactic
+    MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+
+Current wcs
+    Axis            1           2  
+    Crval     40.9000     10.0000  
+    Crpix       20.00       30.00  
+    Cd 1           0.    3.000E-4  
+    Cd 2    -3.000E-4          0.  
+    Poles       INDEF       INDEF
+
+New wcs
+    Axis            1           2  
+    Crval    -21.6682    121.1702  
+    Crpix       20.00       30.00  
+    Cd 1     1.125E-5    2.998E-4  
+    Cd 2    -2.998E-4    1.125E-5  
+    Poles       INDEF       INDEF
+
+Crval2,1: 40:54:00.0, 10:00:00.0 -> -21:40:05.5, 121:10:12.7 dd:mm:ss.s
+    Scaling: Xmag: 0.999999 Ymag: 0.999999 Xrot: 357.851 Yrot: 357.851 degrees
+    Rms: X fit: 1.388439E-6 pixels  Y fit: 9.181789E-7 pixels
+

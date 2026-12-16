@@ -1,0 +1,28 @@
+
+# Image: rtan.fits  Wcsin: logical Wcsout: world
+
+# x y mag
+ 150.108 2.192786   12.5
+
+150.1056 2.198357  13.1 star
+150.1001 2.199854 14
+  150.10439268 2.202167  9.99
+   5.5
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+150.0947 2.204294 1.
+
+# Image: rlin.fits  Wcsin: logical Wcsout: world
+
+# x y mag
+   4000.      1.   12.5
+
+4023.125    20.5  13.1 star
+  4072.5     25. 14
+   4035.308642    33.9  9.99
+   5.5
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+  4122.5     40. 1.

@@ -1,0 +1,16 @@
+
+IMAGE: iraf/e_long.fits  CURRENT WCS: world
+   AXIS          1         2  
+   CRVAL        1.        0.  
+   CRPIX        0.        0.  
+   CD 1         1.        0.  
+   CD 2         0.        1.  
+   LTV          0.        0.  
+   LTM 1        1.        0.  
+   LTM 2        0.        1.  
+   WTYPE    linear            
+   AXTYPE                     
+   UNITS    meters            
+   LABEL     Short            
+   FORMAT                     
+

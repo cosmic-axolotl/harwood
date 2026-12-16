@@ -1,0 +1,10 @@
+INPUT IMAGE: iraf/tan_icrs.fits
+Insystem: iraf/tan_icrs.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+Outsystem: icrs  Coordinates: equatorial ICRS
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Crval1,2: 150:06:00.0, 2:12:00.0 -> 150:06:00.0, 2:12:00.0 dd:mm:ss.s
+    Scaling: Xmag: 1.000000 Ymag: 1.000000 Xrot: 360.000 Yrot: 360.000 degrees
+    Rms: X fit: 1.152705E-6 pixels  Y fit: 1.387950E-6 pixels
+

@@ -1,0 +1,16 @@
+
+# Insystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+# Error decoding the output coordinate system
+
+# Input file: radec.txt  Output file: iraf/fk5fk4noe.out
+
+# ra dec name
+10:00:24.0  2:12:00 a 10:00:24.0  2:12:00
+
+10:00:25.2      2:11:52.8 b 1.5 10:00:25.2      2:11:52.8
+  0:40:00   41:16:09   c   0:40:00   41:16:09
+15.0 -45.5 15.0 -45.5
+  23:59:59.99  -89:59:59.9 pole   23:59:59.99  -89:59:59.9
+  5:30
+  xx  10:00 bad

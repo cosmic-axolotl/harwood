@@ -1,0 +1,17 @@
+
+Input: xy.txt  Reference: cat.txt  Number of tie points: 3
+    tie point:   1  ref:    98.481   -92.041  input:   440.458    23.581
+    tie point:   2  ref:  -102.037    85.283  input:    58.562   398.683
+    tie point:   3  ref:    43.173    49.748  input:   344.886   312.446
+
+Initial linear transformation
+      xi[tie] =  -120.7907 +  0.4992338 * x[tie] + -0.0262928 * y[tie]
+     eta[tie] =  -115.4298 + 0.02635553 * x[tie] +  0.4995679 * y[tie]
+    dx: -120.79 dy: -115.43 xmag: 0.500 ymag: 0.500 xrot: 3.0 yrot: 3.0
+
+Matched triangles transformation
+      xi[tie] =  -120.8736 +  0.4993065 * x[tie] + -0.0261794 * y[tie]
+     eta[tie] =  -115.3354 + 0.02614095 * x[tie] +  0.4993571 * y[tie]
+    dx: -120.87 dy: -115.34 xmag: 0.500 ymag: 0.500 xrot: 3.0 yrot: 3.0
+
+36 reference coordinates matched

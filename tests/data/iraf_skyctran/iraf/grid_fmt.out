@@ -1,0 +1,12 @@
+
+# Insystem: galactic  Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# Outsystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+# Input file: grid  Output file: iraf/grid_fmt.out
+
+    0.00   -90.00    0:51:26.2752 -27:07:41.71
+  360.00   -90.00    0:51:26.2752 -27:07:41.71
+    0.00    90.00   12:51:26.2762  27:07:41.70
+  360.00    90.00   12:51:26.2762  27:07:41.70

@@ -1,0 +1,14 @@
+
+IMAGE: iraf/e_sp1d_eq.fits  CURRENT WCS: equispec
+   AXIS          1  
+   CRVAL     5100.  
+   CRPIX        1.  
+   CD 1        1.5  
+   LTV        -10.  
+   LTM 1        1.  
+   WTYPE    linear  
+   AXTYPE           
+   UNITS  angstroms  
+   LABEL  Wavelength  
+   FORMAT           
+

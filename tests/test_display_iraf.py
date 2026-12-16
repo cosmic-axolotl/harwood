@@ -291,3 +291,33 @@ def test_tasks_that_open_the_hdu_read_a_pixel_list(tmp_path, monkeypatch):
     assert result.data["rows"][0]["shape"] == "x".join(map(str, mask.shape[::-1]))
     with pytest.raises(ValueError, match="pixel list"):
         images.open_hdu("mask.pl", mode="update")
+
+
+@pytest.mark.parametrize("planes", [1, 3])
+def test_display_loads_the_first_plane_of_a_cube(tmp_path, monkeypatch, planes):
+    """NAXIS3 = 1, as SOAR's Goodman writes its frames, used to reach the window
+    as a cube it could not draw; a real cube shows plane 1 and says so."""
+    import struct
+
+    from astropy.io import fits
+
+    import harwood
+    from harwood.core import display
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("HARWOOD_DISPLAY", "headless")
+    display.reset()
+    plane = synthetic("syn_sky")
+    cube = np.stack([plane + 1000.0 * k for k in range(planes)])
+    fits.PrimaryHDU(cube).writeto("cube.fits")
+    fits.PrimaryHDU(plane).writeto("plane.fits")
+    result = harwood.run("display", image="cube.fits", wait=False)
+    alone = harwood.run("display", image="plane.fits", wait=False)
+    assert result.data == alone.data
+    width, height = struct.unpack(">II", (tmp_path / "display.png").read_bytes()[16:24])
+    assert (height, width) == plane.shape
+    said = [w for w in result.warnings if "planes" in w]
+    assert said == ([] if planes == 1 else
+                    ["cube.fits has 3 planes; showing the first -- "
+                     "name another as 'cube.fits[*,*,2]'"])
+    display.reset()

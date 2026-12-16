@@ -1,0 +1,14 @@
+
+# Image: lrot.fits  Wcsin: world Wcsout: logical
+
+# x y mag
+861902.6 -201530.   12.5
+
+273204.2 12975.26  13.1 star
+128745.5 7477.54 14
+  191269.32103 55781.29  9.99
+   5.5
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+65580.57 36046.63 1.

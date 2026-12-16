@@ -1,0 +1,9 @@
+
+Input File: cat.txt  Output File: iraf/ref.out
+    Image: im.fits  Wcs: 
+Insystem: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Refsystem: j2000  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+Located 31 objects in image im.fits
+

@@ -1,0 +1,6 @@
+
+Insystem: fk4  Coordinates: equatorial FK4
+    Equinox: B1950.000 Epoch: B1950.00000000 MJD: 33281.92346
+Error decoding the output coordinate system
+
+Input file: radec.txt  Output file: iraf/bad_t.out

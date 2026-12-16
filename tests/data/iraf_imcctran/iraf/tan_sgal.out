@@ -1,0 +1,10 @@
+INPUT IMAGE: iraf/tan_sgal.fits
+Insystem: iraf/tan_sgal.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+Outsystem: supergalactic  Coordinates: supergalactic
+    MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+Crval1,2: 150:06:00.0, 2:12:00.0 -> 99:15:23.5, -40:48:58.8 dd:mm:ss.s
+    Scaling: Xmag: 1.002844 Ymag: 0.997234 Xrot: 66.632 Yrot: 67.313 degrees
+    Rms: X fit: 6.487580E-11 pixels  Y fit: 7.705071E-11 pixels
+

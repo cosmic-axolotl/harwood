@@ -1,0 +1,7 @@
+
+Insystem: fk5 j2000 j1991.25  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J1991.25000000 MJD: 48348.56250
+Outsystem: fk5 j2000 j2016.0  Coordinates: equatorial FK5
+    Equinox: J2000.000 Epoch: J2016.00000000 MJD: 57388.50000
+
+Input file: pm.txt  Output file: iraf/pm5.out

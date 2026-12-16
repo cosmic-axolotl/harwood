@@ -1,0 +1,21 @@
+images
+imcoords
+mkcwcs ("iraf/c_plain.fits", ra=12.5, dec=-30.25, scale=0.5, rapix=15.5, decpix=20.5)
+mkcwcs ("iraf/c_pa.fits", ra=3.75, dec=45.0, scale=1.2, pa=30.0, equinox=2000.0)
+mkcwcs ("iraf/c_right.fits", ra=0.1, dec=10.0, scale=2.0, pa=-12.5, lefthanded=no)
+mkcwcs ("iraf/c_sin.fits", ra=18.0, dec=-5.0, scale=0.25, projection="sin")
+mkcwcs ("iraf/c_linear.fits", scale=1.0, projection="linear")
+mkcwcs ("iraf/c_noscale.fits", ra=6.0, dec=20.0)
+mkcwcs ("iraf/c_pa_indef.fits", scale=0.3, pa=INDEF)
+mkcwcs ("iraf/c_tan.fits", ra=10.0, equinox=1950.0)
+mkcwcs ("iraf/c_delt.fits", scale=0.75, pa=90.0)
+mkcwcs ("iraf/c_ref.fits", wcsref="rtan.fits", dec=3.0)
+mkcwcs ("iraf/c_new.fits", ra=1.0, dec=2.0, scale=1.0, rapix=1.0, decpix=1.0)
+mkcwcs ("iraf/c_newref.fits", wcsref="rdelt.fits", scale=0.5)
+mkcwwcs ("iraf/w_cube.fits", ra=5.5, dec=-60.0, scale=0.2, pa=15.0, wave=6563.0, wscale=1.25, rapix=5.0, decpix=10.0, wpix=3.0)
+mkcwwcs ("iraf/w_new.fits", ra=1.0, dec=2.0, scale=1.0, wave=4000.0, wscale=2.0, equinox=2000.0)
+mkcwwcs ("iraf/w_right.fits", scale=0.5, pa=45.0, lefthanded=no, projection="sin")
+mkcwcs ("iraf/c_odd.fits", ra=23.456789, dec=-0.123456, scale=0.123, pa=89.99, rapix=0.3, decpix=7.7)
+mkcwcs ("iraf/c_pa180.fits", ra=7.3, dec=1.1, scale=0.37, pa=179.9, equinox=1950.5)
+mkcwwcs ("iraf/w_odd.fits", ra=19.1, dec=33.3, scale=0.29, pa=270.1, wave=4861.33, wscale=0.07, wpix=2.2)
+logout

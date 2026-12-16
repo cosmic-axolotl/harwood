@@ -1,0 +1,8 @@
+
+Insystem: rtan.fits physical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+Outsystem: fk4  Coordinates: equatorial FK4
+    Equinox: B1950.000 Epoch: B1950.00000000 MJD: 33281.92346
+
+Input file: xy.txt  Output file: iraf/img_phys.out

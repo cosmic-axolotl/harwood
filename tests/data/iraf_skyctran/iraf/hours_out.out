@@ -1,0 +1,11 @@
+
+# Insystem: galactic  Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# Outsystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+# Input file: gal.txt  Output file: iraf/hours_out.out
+
+121.17 -21.57   0:42:43.0094   41.272
+0.0 0.0  17:45:37.1998  -28.936
+359.9 89.5  12:53:19.0415   26.855

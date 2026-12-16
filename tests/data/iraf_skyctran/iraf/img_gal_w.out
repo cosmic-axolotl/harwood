@@ -1,0 +1,12 @@
+
+# Insystem: galactic  Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# Outsystem: rgal.fits logical  Projection: TAN  Glong/Glat axes: 1/2
+#     Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+
+# Input file: gal.txt  Output file: iraf/img_gal_w.out
+
+121.17 -21.57      25.500     20.500
+0.0 0.0  -201017.87  33258.515
+359.9 89.5  -25280.339 -287569.35

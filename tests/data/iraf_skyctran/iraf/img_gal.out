@@ -1,0 +1,14 @@
+
+# Insystem: rgal.fits logical  Projection: TAN  Glong/Glat axes: 1/2
+#     Coordinates: galactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# Outsystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+# Input file: xy.txt  Output file: iraf/img_gal.out
+
+  1.0   1.0  a   0:42:46.774  41:15:47.95
+10.25  20.5  b   0:42:45.437  41:16:21.53
+30 25   0:42:42.324  41:16:26.22
+15.123456789 33.9 c   0:42:44.755  41:16:44.86
+50 40   0:42:39.244  41:16:49.81

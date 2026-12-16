@@ -18,6 +18,7 @@ LICENSES/IRAF-COPYRIGHT.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable, Sequence
 
 import numpy as np
@@ -266,4 +267,196 @@ class NLFit:
             cov = chslv(self.chofac, self.nfit, self.nfit, cov)
             errors[self.plist[i]] = (np.sqrt(f32(cov[i] * factor)) if cov[i] >= 0
                                      else f32(0.0))
+        return variance, chisqr, errors
+
+
+# ------------------------------------------------------------- nlfitd, in double
+
+EPSILOND = 2.220e-16            # hlib$mach.h
+# The generic source's PIXEL(.001) and PIXEL(0.10) are double() of a REAL
+# literal, as SPP compiles them: a double a little off the decimal.
+_LAMBDA0 = float(f32(0.001))
+_LAMBDA_DOWN = float(f32(0.10))
+
+
+def chfacd(matrix: np.ndarray, nbands: int, nrows: int, matfac: np.ndarray) -> int:
+    """nl_chfacd: chfac in double, singular at EPSILOND."""
+    ier = OK
+    if nrows == 1:
+        if matrix[0, 0] > 0:
+            matfac[0, 0] = 1.0 / matrix[0, 0]
+        return ier
+    matfac[:nbands, :nrows] = matrix[:nbands, :nrows]
+    for n in range(nrows):
+        if (matfac[0, n] + matrix[0, n]) - matrix[0, n] <= EPSILOND:
+            matfac[:nbands, n] = 0
+            ier = SINGULAR
+            continue
+        matfac[0, n] = 1.0 / matfac[0, n]
+        imax = min(nbands - 1, nrows - 1 - n)
+        if imax < 1:
+            continue
+        jmax = imax
+        for i in range(1, imax + 1):
+            ratio = matfac[i, n] * matfac[0, n]
+            for j in range(jmax):
+                matfac[j, n + i] = matfac[j, n + i] - matfac[j + i, n] * ratio
+            jmax -= 1
+            matfac[i, n] = ratio
+    return ier
+
+
+def chslvd(matfac: np.ndarray, nbands: int, nrows: int, vector) -> np.ndarray:
+    """nl_chslvd."""
+    if nrows == 1:
+        return np.array([vector[0] * matfac[0, 0]])
+    coeff = np.array(vector, dtype=float)
+    for n in range(nrows):
+        for j in range(1, min(nbands - 1, nrows - 1 - n) + 1):
+            coeff[j + n] = coeff[j + n] - matfac[j, n] * coeff[n]
+    for n in range(nrows - 1, -1, -1):
+        coeff[n] = coeff[n] * matfac[0, n]
+        for j in range(1, min(nbands - 1, nrows - 1 - n) + 1):
+            coeff[n] = coeff[n] - matfac[j, n] * coeff[j + n]
+    return coeff
+
+
+class NLFitD:
+    """nlinitd .. nlfreed: NLFit in double, `func(x, p)` and `dfunc(x, p)` taking and
+    giving Python floats. Only the user's weights (WTS_USER), which is what fxcor
+    asks for."""
+
+    def __init__(self, func: Callable, dfunc: Callable, params: Sequence,
+                 plist: Sequence[int], tol: float, itmax: int):
+        self.func, self.dfunc = func, dfunc
+        self.param = [float(p) for p in params]
+        self.nparams = len(self.param)
+        self.plist = list(plist)
+        self.nfit = len(self.plist)
+        self.tol = float(tol)
+        self.itmax = itmax
+        nfit = self.nfit
+        self.alpha = np.zeros((nfit, nfit))
+        self.chofac = np.zeros((nfit, nfit))
+        self.beta = np.zeros(nfit)
+        self.trial = list(self.param)
+        self.lam = _LAMBDA0
+        self.oldsq = self.sumsq = self.refsq = 0.0
+        self.iter = 0
+        self.npts = 0
+
+    def _accumulate(self, x, z, w) -> float:
+        nfit = self.nfit
+        alpha, beta = self.alpha, self.beta
+        alpha[:] = 0
+        beta[:] = 0
+        self.npts = len(z)
+        total = 0.0
+        for i in range(len(z)):
+            z0, deriv = self.dfunc(x[i], self.param)
+            dz = z[i] - z0
+            for a in range(nfit):
+                wt = deriv[self.plist[a]] * w[i]
+                for k, b in enumerate(range(a, nfit)):
+                    alpha[k, a] = alpha[k, a] + wt * deriv[self.plist[b]]
+                beta[a] = beta[a] + dz * wt
+            total = total + w[i] * dz * dz
+        nfree = self.npts - nfit
+        return 0.0 if nfree <= 0 else total / nfree
+
+    def _residuals(self, x, z, w) -> float:
+        total = 0.0
+        for i in range(len(z)):
+            dz = z[i] - self.func(x[i], self.trial)
+            total = total + dz * dz * w[i]
+        nfree = len(z) - self.nfit
+        return 0.0 if nfree <= 0 else total / nfree
+
+    def _iterate(self, x, z, w) -> int:
+        self.oldsq = self._accumulate(x, z, w)
+        self.trial = list(self.param)
+        ier = OK
+        while True:
+            covar = self.alpha.copy()
+            covar[0, :] = covar[0, :] * (1.0 + self.lam)
+            ier = OK
+            if self.npts - self.nfit < 0:
+                return NO_DEG_FREEDOM
+            ier = chfacd(covar, self.nfit, self.nfit, self.chofac)
+            dparam = chslvd(self.chofac, self.nfit, self.nfit, self.beta)
+            for a in range(self.nfit):
+                p = self.plist[a]
+                self.trial[p] = self.trial[p] + dparam[a]
+            self.sumsq = self._residuals(x, z, w)
+            if self.oldsq >= self.sumsq:
+                self.param = list(self.trial)
+                self.lam = _LAMBDA_DOWN * self.lam
+                break
+            self.lam = min(1000.0, 10.0 * self.lam)
+            if self.lam <= 0 or self.lam >= 1000.0:
+                break
+        return ier
+
+    def fit(self, x, z, w) -> int:
+        self.w = [float(v) for v in w]
+        self.iter = 0
+        self.lam = _LAMBDA0
+        self.refsq = 0.0
+        while True:
+            ier = self._iterate(x, z, self.w)
+            self.iter += 1
+            stat = ier
+            if stat == NO_DEG_FREEDOM:
+                break
+            if self.iter < MINITER:
+                stat = NOT_DONE
+            elif self.sumsq <= 10.0 * EPSILOND:
+                stat = DONE
+            elif self.refsq < self.sumsq:
+                stat = NOT_DONE
+            elif (self.refsq - self.sumsq) / self.sumsq < self.tol:
+                stat = DONE
+            else:
+                stat = NOT_DONE
+            if stat == DONE:
+                if ier == SINGULAR:
+                    stat = ier
+                break
+            if self.lam <= 0:
+                break
+            if self.iter >= MINITER and self.iter >= self.itmax:
+                break
+            self.refsq = min(self.oldsq, self.sumsq)
+        return stat
+
+    def vector(self, x) -> list[float]:
+        return [self.func(v, self.param) for v in x]
+
+    def statistics(self, z, zfit, w) -> tuple[float, float, list[float]]:
+        """nlerrorsd: the variance, the reduced chi-squared and the errors."""
+        n = 0
+        variance = chisqr = 0.0
+        for i in range(len(z)):
+            if w[i] <= 0:
+                continue
+            d = z[i] - zfit[i]
+            factor = d * d
+            variance = variance + factor
+            chisqr = chisqr + factor * w[i]
+            n += 1
+        nfree = n - self.nfit
+        if nfree > 0:
+            variance = variance / nfree
+            chisqr = chisqr / nfree
+        else:
+            variance = chisqr = 0.0
+        factor = (chisqr if nfree > 0 else 0.0) if abs(chisqr - variance) <= EPSILOND \
+            else 1.0
+        errors = [0.0] * self.nparams
+        chfacd(self.alpha, self.nfit, self.nfit, self.chofac)
+        for i in range(self.nfit):
+            cov = np.zeros(self.nfit)
+            cov[i] = 1.0
+            cov = chslvd(self.chofac, self.nfit, self.nfit, cov)
+            errors[self.plist[i]] = math.sqrt(cov[i] * factor) if cov[i] >= 0 else 0.0
         return variance, chisqr, errors

@@ -1,0 +1,40 @@
+
+IMAGE: iraf/i_alias.fits  CURRENT WCS: image
+   AXIS          1         2  
+   CRVAL       10.      -30.  
+   CRPIX       12.       14.  
+   CD 1     -0.001        0.  
+   CD 2         0.     0.001  
+   LTV         -5.       -3.  
+   LTM 1        1.        0.  
+   LTM 2        0.        1.  
+   WTYPE       tan       tan  
+   AXTYPE       ra       dec  
+   UNITS                      
+   LABEL                      
+   FORMAT                     
+
+
+IMAGE: iraf/i_alias.fits  CURRENT WCS: image
+   AXIS          1         2  
+   CD 1     -0.001        0.  
+   CD 2        0.5     0.001  
+
+
+IMAGE: iraf/i_alias.fits  CURRENT WCS: image
+   AXIS          1         2  
+   LTM 1        1.      0.25  
+   LTM 2        0.        1.  
+
+
+IMAGE: iraf/i_alias.fits  CURRENT WCS: image
+   AXIS          1         2  
+   CD 1     -0.001        0.  
+   CD 2        0.5     0.001  
+
+
+IMAGE: iraf/i_alias.fits  CURRENT WCS: image
+   AXIS          1         2  
+   LTM 1        1.      0.25  
+   LTM 2        0.        1.  
+

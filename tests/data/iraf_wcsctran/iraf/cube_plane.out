@@ -1,0 +1,15 @@
+
+# Image: cube.fits[*,*,3]  Wcsin: logical Wcsout: world
+# 	Warning: Image has been dimensionally reduced
+
+# x y mag
+83.60158 22.00691   12.5  6501.5
+
+83.60022 22.01099  13.1 star  6501.5
+ 83.5961 22.01229 14  6501.5
+     83.599598 22.01377  9.99  6501.5
+   5.5
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+83.59227 22.01569 1.  6501.5

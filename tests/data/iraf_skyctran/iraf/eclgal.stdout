@@ -1,0 +1,7 @@
+
+Insystem: ecliptic 1980.0  Coordinates: ecliptic
+    MJD: 44239.18942 Epoch: J1979.99914969 B1980.00000000
+Outsystem: galactic  Coordinates: galactic
+    MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+
+Input file: gal.txt  Output file: iraf/eclgal.out

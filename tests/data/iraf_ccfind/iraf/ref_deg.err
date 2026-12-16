@@ -1,0 +1,6 @@
+Skipping object 3 in file cat.txt: cannot center in image im.fits
+Skipping object 35 in file cat.txt: off image im.fits
+Skipping object 36 in file cat.txt: off image im.fits
+Skipping object 37 in file cat.txt: too few fields
+Skipping object 38 in file cat.txt: bad ra value
+Skipping object 39 in file cat.txt: bad dec value

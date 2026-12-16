@@ -1,0 +1,10 @@
+
+Input File: cat_b1950.txt  Output File: iraf/wcs_b1950.out
+    Image: imwcs.fits  Wcs: 
+Insystem: b1950  Coordinates: equatorial FK4
+    Equinox: B1950.000 Epoch: B1950.00000000 MJD: 33281.92346
+Refsystem: imwcs.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+Located 30 objects in image imwcs.fits
+

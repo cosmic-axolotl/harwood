@@ -1,0 +1,10 @@
+INPUT IMAGE: iraf/car_gal.fits
+Insystem: iraf/car_gal.fits logical  Projection: CAR  Ra/Dec axes: 1/2
+    Coordinates: equatorial FK5 Equinox: J2000.000
+    Epoch: J2000.00000000 MJD: 51544.50000
+Outsystem: galactic  Coordinates: galactic
+    MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+Crval1,2: 180:00:00.0, 0:00:00.0 -> 276:20:14.2, 60:11:18.8 dd:mm:ss.s
+    Scaling: Xmag: 1.000000 Ymag: 1.000000 Xrot: 0.000 Yrot: 0.000 degrees
+    Rms: X fit: 6.212212E-7 pixels  Y fit: 1.088169E-6 pixels
+

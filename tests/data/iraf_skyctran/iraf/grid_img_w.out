@@ -1,0 +1,15 @@
+
+# Insystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+# Outsystem: rtan.fits logical  Projection: TAN  Ra/Dec axes: 1/2
+#     Coordinates: equatorial FK5 Equinox: J2000.000
+#     Epoch: J2000.00000000 MJD: 51544.50000
+
+# Input file: grid  Output file: iraf/grid_img_w.out
+
+10:00:00.000   2:11:24.00     385.564    -25.419
+10:00:36.000   2:11:24.00    -148.942     -2.521
+10:00:00.000   2:12:00.00     386.835     10.240
+10:00:36.000   2:12:00.00    -147.667     33.139
+10:00:00.000   2:12:36.00     388.106     45.900
+10:00:36.000   2:12:36.00    -146.392     68.798

@@ -1,0 +1,27 @@
+"""rvreidlines' cases: name -> (reference, images, parameters)."""
+
+CASES = {
+    "gal": ("galaxy", "galaxy2", dict(verbose="yes", ftype="emission")),
+    "gal_indef": ("galaxy", "galaxy2", dict(shift="INDEF", verbose="yes")),
+    "gal_shift": ("galaxy", "galaxy2", dict(shift="2.5", verbose="yes")),
+    "gal_twice": ("galaxy", "galaxy2,galaxy2", dict(verbose="yes")),
+    "gal_override": ("galaxy", "galaxy2,galaxy2", dict(override="yes", verbose="yes")),
+    "nohead": ("galaxy", "nohead", dict(verbose="yes")),
+    "star": ("star", "star2", dict(verbose="yes", cradius=8.0)),
+    "add": ("galaxy", "galaxy2,blend", dict(addfeatures="yes", coordlist="lines.dat",
+                                            ftype="emission", verbose="yes")),
+    "pair": ("pair", "pair2", dict(verbose="yes")),
+    "pair_noaps": ("pairone", "pair2", dict(newaps="no", verbose="yes")),
+    "pair_newaps": ("pairone", "pair2", dict(verbose="yes")),
+    "slit": ("slit", "", dict(step="3", nsum="1", verbose="yes")),
+    "slit_trace": ("slit", "", dict(step="2", nsum="1", trace="yes", verbose="yes")),
+    "slit_shift": ("slit", "", dict(step="4", nsum="2", shift="INDEF", verbose="yes")),
+    "minsep": ("galtwin", "galaxy2", dict(verbose="yes")),
+    "far": ("galaxy", "galaxy3", dict(verbose="yes")),
+    "far_indef": ("galaxy", "galaxy3", dict(shift="INDEF", verbose="yes")),
+    "far_shift": ("galaxy", "galaxy3", dict(shift="35", verbose="yes")),
+    "far_add": ("galaxy", "galaxy3", dict(shift="INDEF", addfeatures="yes",
+                                          coordlist="lines.dat", match=3.0,
+                                          verbose="yes")),
+    "quiet": ("galaxy", "galaxy2,star2", dict(logfiles="rvreid.log,second.log")),
+}

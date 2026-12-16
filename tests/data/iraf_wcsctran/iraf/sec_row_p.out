@@ -1,0 +1,15 @@
+
+# Image: rtan.fits[*,20]  Wcsin: logical Wcsout: physical
+# 	Warning: Image has been dimensionally reduced
+
+# x y mag
+      1.   1.0   12.5     20.
+
+   10.25   20.5  13.1 star     20.
+     30.   25 14     20.
+  15.123456789  33.9  9.99     20.
+     5.5     20.
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+     50. 40 1.     20.

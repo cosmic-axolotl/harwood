@@ -1,0 +1,17 @@
+
+# Insystem: j2000  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+# Outsystem: supergalactic  Coordinates: supergalactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+
+# Input file: radec.txt  Output file: iraf/fk5sgal.out
+
+# ra dec name
+10:00:24.0  2:12:00 a   99:15:23.52 -40:48:58.83
+
+10:00:25.2      2:11:52.8 b 1.5   99:15:41.57 -40:48:45.09
+  0:40:00   41:16:09   c  336:06:13.33  13:03:33.63
+15.0 -45.5  169:05:42.49   9:01:32.56
+  23:59:59.99  -89:59:59.9 pole  206:27:01.31 -15:42:32.15
+  5:30
+  xx  10:00 bad

@@ -1,0 +1,8 @@
+
+Input: xy.txt  Reference: cat.txt  Number of tie points: 0
+Initial linear transformation
+      xi[tie] =  -133.0582 +  0.4993148 * x[tie] + 0.02616798 * y[tie]
+     eta[tie] =  -93.16395 +  -0.026168 * x[tie] +  0.4993148 * y[tie]
+    dx: -133.06 dy: -93.16 xmag: 0.500 ymag: 0.500 xrot: 357.0 yrot: 357.0
+
+0 reference coordinates matched

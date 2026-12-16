@@ -582,15 +582,23 @@ class ImCombine(Task[ImCombineParams]):
         # inputs carry one -- the CCDMEAN a flat is later divided by.
         ncombine = [int(h.get("NCOMBINE", 1)) for h in headers]
         header["NCOMBINE"] = (int(sum(ncombine)), "number of images combined")
-        means = [(w, float(h["CCDMEAN"]) / s) for w, h, s in
-                 zip(scaling.weights, headers, scaling.scales, strict=True)
-                 if "CCDMEAN" in h]
-        if "CCDMEAN" in header and means:
+        # In reals, as ic_scale sums them (mean, sumwts, the weights and scales are
+        # all real), and written by imaddr to seven digits: the CCDMEAN ccdproc then
+        # divides a flat by is that card's text, so a mean kept in double changed
+        # the last bit of most pixels of every flat-fielded frame.
+        f32 = np.float32
+        mean, sumwts, found = f32(0.0), f32(0.0), False
+        for w, h, s in zip(scaling.weights, headers, scaling.scales, strict=True):
+            if "CCDMEAN" in h:
+                mean = f32(mean + f32(w) * f32(float(h["CCDMEAN"])) / f32(s))
+                sumwts = f32(sumwts + f32(w))
+                found = True
+        if "CCDMEAN" in header and found:
             # imcombine divides by the weights of the images that had one;
             # ccdred's combine by nothing, its weights already summing to one.
-            total = 1.0 if self.flavor == "ccdred" else sum(w for w, _ in means)
+            total = f32(1.0) if self.flavor == "ccdred" else sumwts
             if total > 0:
-                header["CCDMEAN"] = sum(w * m for w, m in means) / total
+                header["CCDMEAN"] = float(f"{float(f32(mean / total)):.7g}")
                 header.remove("CCDMEANT", ignore_missing=True)
         if self.flavor == "ccdred":
             times = [float(h.get(params.exposure_key, 0.0)) for h in headers]

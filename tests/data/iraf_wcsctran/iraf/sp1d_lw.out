@@ -1,0 +1,14 @@
+
+# Image: sp1d.fits  Wcsin: logical Wcsout: world
+
+# x y mag
+   5000.   1.0   12.5
+
+5013.875   20.5  13.1 star
+  5043.5   25 14
+  5021.1851852  33.9  9.99
+ 5006.75
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+  5073.5 40 1.

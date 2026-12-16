@@ -1,0 +1,11 @@
+
+# Insystem: supergalactic  Coordinates: supergalactic
+#     MJD: 33281.92346 Epoch: J1949.99979044 B1950.00000000
+# Outsystem: icrs  Coordinates: equatorial ICRS
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+# Input file: gal.txt  Output file: iraf/sgaleq.out
+
+121.17 -21.57  11:35:55.357  -9:58:25.82
+0.0 0.0   2:49:14.426  59:31:42.06
+359.9 89.5  18:55:56.825  16:09:21.89

@@ -1,0 +1,27 @@
+"""starfind's cases: tag -> (image, parameters)."""
+
+CASES = {
+    "base": ("im", dict(hwhmpsf=1.0, threshold=100.0)),
+    "thr": ("im", dict(hwhmpsf=1.5, threshold=60.0)),
+    "loose": ("im", dict(hwhmpsf=1.5, threshold=30.0, roundhi=1.0, sharplo=0.0,
+                         sharphi=10.0, npixmin=5)),
+    "hw2": ("im", dict(hwhmpsf=2.0, threshold=50.0, fradius=1.5, sepmin=3.0)),
+    "sat": ("im", dict(hwhmpsf=1.5, threshold=40.0, datamax=25000.0)),
+    "dmin": ("im", dict(hwhmpsf=1.5, threshold=40.0, datamin=190.0)),
+    "both": ("im", dict(hwhmpsf=1.5, threshold=40.0, datamin=150.0, datamax=29000.0,
+                        roundhi=1.0)),
+    "mags": ("im", dict(hwhmpsf=1.5, threshold=40.0, maglo=-9.0, maghi=-6.0)),
+    "blocks": ("im", dict(hwhmpsf=1.5, threshold=40.0, nxblock=70, nyblock=50)),
+    "const": ("im", dict(hwhmpsf=1.5, threshold=40.0, boundary="constant",
+                         constant=200.0, roundhi=1.0)),
+    "reflect": ("im", dict(hwhmpsf=1.5, threshold=40.0, boundary="reflect", roundhi=1.0)),
+    "wrap": ("im", dict(hwhmpsf=1.5, threshold=40.0, boundary="wrap", roundhi=1.0)),
+    "logical": ("im", dict(hwhmpsf=1.5, threshold=40.0, wcs="logical")),
+    "physical": ("im", dict(hwhmpsf=1.5, threshold=40.0, wcs="physical")),
+    "world": ("im", dict(hwhmpsf=1.5, threshold=40.0, wcs="world")),
+    "wfmt": ("im", dict(hwhmpsf=1.5, threshold=40.0, wcs="world", wxformat="%12.2H",
+                        wyformat="%12.1h")),
+    "verbose": ("im", dict(hwhmpsf=1.5, threshold=60.0, verbose=True)),
+    "strip": ("strip", dict(hwhmpsf=1.5, threshold=40.0, nyblock=15)),
+    "sep": ("im", dict(hwhmpsf=1.2, threshold=40.0, sepmin=1.0, roundhi=1.0)),
+}

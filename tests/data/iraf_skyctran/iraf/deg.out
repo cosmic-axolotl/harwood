@@ -1,0 +1,12 @@
+
+# Insystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+# Outsystem: fk4  Coordinates: equatorial FK4
+#     Equinox: B1950.000 Epoch: B1950.00000000 MJD: 33281.92346
+
+# Input file: deg.txt  Output file: iraf/deg.out
+
+150.1   2.2  149:27:13.38   2:26:25.99
+10.1675 41.2691    9:29:07.19  40:59:41.41
+266.405 -28.936  265:36:38.68 -28:54:59.81
+0.0 0.0  359:21:33.52  -0:16:42.28

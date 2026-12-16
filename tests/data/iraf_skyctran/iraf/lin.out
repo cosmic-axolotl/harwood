@@ -1,0 +1,12 @@
+
+# Error decoding the input coordinate system
+# Outsystem: fk5  Coordinates: equatorial FK5
+#     Equinox: J2000.000 Epoch: J2000.00000000 MJD: 51544.50000
+
+# Input file: xy.txt  Output file: iraf/lin.out
+
+  1.0   1.0  a   1.0   1.0
+10.25  20.5  b 10.25  20.5
+30 25 30 25
+15.123456789 33.9 c 15.123456789 33.9
+50 40 50 40

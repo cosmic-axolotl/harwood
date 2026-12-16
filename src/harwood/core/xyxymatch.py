@@ -632,10 +632,13 @@ def _vote(ref: Triangles, inp: Triangles, nrefstars: int, nliststars: int,
 
 def match_triangles(xref, yref, refindex, nref, ntref, xin, yin, listindex, nin,
                     ntin, reftri: Triangles, intri: Triangles, nrmax, ninmax,
-                    tolerance, ratio, nreject) -> int:
+                    tolerance, ratio, nreject, ptolerance=None) -> int:
     """rg_match: merge, reject, vote -- and, when not every star is matched,
     once more on the matched stars alone, keeping the result only if it
-    does not shrink."""
+    does not shrink. ptolerance: the input triangles' (ccxymatch's, in
+    pixels), tolerance when not given."""
+    ptol = tolerance if ptolerance is None else ptolerance
+
     def merge():
         return (_merge(reftri, intri) if reftri.n < intri.n else _merge(intri, reftri))
 
@@ -652,7 +655,7 @@ def match_triangles(xref, yref, refindex, nref, ntref, xin, yin, listindex, nin,
         rindex = [0, *[int(reftri.tri[i, MATCH]) for i in range(1, nmatch + 1)]]
         lindex = [0, *[int(intri.tri[i, MATCH]) for i in range(1, nmatch + 1)]]
         triangles(xref, yref, rindex, nmatch, nrmax, ntref, tolerance, ratio, reftri)
-        triangles(xin, yin, lindex, nmatch, ninmax, ntin, tolerance, ratio, intri)
+        triangles(xin, yin, lindex, nmatch, ninmax, ntin, ptol, ratio, intri)
         nmerge = merge()
         if nmerge > 0:
             nkeep = _reject(reftri, intri, nmerge, nreject)
@@ -803,11 +806,17 @@ def _g(value, width: int = 10) -> str:
     return f"{text:>{width}s}"
 
 
-def _coeff_lines(title: str, c: np.ndarray) -> list[str]:
+def _coeff_lines(title: str, c: np.ndarray, xlabel: str = "xref", ylabel: str = "yref",
+                 lead: str = "# ", indent: str = "#     ", end: str = "#",
+                 dxlead: str = "# ") -> list[str]:
+    """rg_wlincoeff (and with lead "", indent and dxlead "    ", end "",
+    rg_plincoeff)."""
     xmag, ymag, xrot, yrot = geometry(c)
-    return [f"# {title}",
-            f"#     xref[tie] = {_g(c[3])} + {_g(c[1])} * x[tie] + {_g(c[2])} * y[tie]",
-            f"#     yref[tie] = {_g(c[6])} + {_g(c[4])} * x[tie] + {_g(c[5])} * y[tie]",
-            f"# dx: {float(c[3]):0.2f} dy: {float(c[6]):0.2f} xmag: {xmag:0.3f} "
+    return [f"{lead}{title}",
+            f"{indent}{xlabel[:4]:>4s}[tie] = {_g(c[3])} + {_g(c[1])} * x[tie] + "
+            f"{_g(c[2])} * y[tie]",
+            f"{indent}{ylabel[:4]:>4s}[tie] = {_g(c[6])} + {_g(c[4])} * x[tie] + "
+            f"{_g(c[5])} * y[tie]",
+            f"{dxlead}dx: {float(c[3]):0.2f} dy: {float(c[6]):0.2f} xmag: {xmag:0.3f} "
             f"ymag: {ymag:0.3f} xrot: {xrot:0.1f} yrot: {yrot:0.1f}",
-            "#"]
+            end]

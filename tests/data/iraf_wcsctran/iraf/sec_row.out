@@ -1,0 +1,15 @@
+
+# Image: rtan.fits[*,20]  Wcsin: logical Wcsout: world
+# 	Warning: Image has been dimensionally reduced
+
+# x y mag
+150.1082   1.0   12.5 2.198106
+
+150.1056   20.5  13.1 star 2.198217
+150.1001   25 14 2.198454
+  150.10425356  33.9  9.99 2.198275
+ 150.107 2.19816
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+150.0945 40 1. 2.198694

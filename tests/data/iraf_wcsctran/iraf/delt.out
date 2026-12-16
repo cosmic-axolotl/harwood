@@ -1,0 +1,14 @@
+
+# Image: rdelt.fits  Wcsin: logical Wcsout: physical
+
+# x y mag
+      6.      4.   12.5
+
+   15.25    23.5  13.1 star
+     35.     28. 14
+  20.123456789    36.9  9.99
+   5.5
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+     55.     43. 1.

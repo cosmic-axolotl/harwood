@@ -1,0 +1,16 @@
+
+IMAGE: iraf/e_wtype_lin.fits  CURRENT WCS: world
+   AXIS          1         2  
+   CRVAL     4000.        0.  
+   CRPIX        1.        0.  
+   CD 1        2.5        0.  
+   CD 2         0.        1.  
+   LTV          0.        0.  
+   LTM 1        1.        0.  
+   LTM 2        0.        1.  
+   WTYPE    linear    linear  
+   AXTYPE                     
+   UNITS  Angstroms            
+   LABEL  Wavelength            
+   FORMAT                     
+

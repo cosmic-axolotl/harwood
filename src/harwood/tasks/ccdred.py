@@ -558,7 +558,8 @@ class CcdProc(Task[CcdProcParams]):
             data, keep = _output_type(data, spec, params.pixeltype)
             if params.inplace and params.backup.strip():
                 outputs.append(_backup(str(spec), Path(spec.path), params.backup.strip()))
-            written, notes = mef.save(destination, data, header, frame.var, frame.dq,
+            written, notes = mef.save(destination, frame.restacked(data), header,
+                                      frame.restacked(frame.var), frame.restacked(frame.dq),
                                       params.uncertainty, params.format, keep_type=keep)
             outputs.append(destination)
             outputs.extend(written[1:])
@@ -836,13 +837,31 @@ class _Frame:
     level: float = 1.0
     clamped: object = None
     sections: object = None
+    # The axes one pixel long above the plane (NAXIS3 = 1, as SOAR's Goodman
+    # and other cameras write), taken off to work and put back on the output.
+    stacked: tuple = ()
 
     @classmethod
     def load(cls, spec) -> _Frame:
         from ..core import mef
 
         data, header, var, quality = mef.load(spec)
-        return cls(data, header, var, quality.copy(), Path(str(getattr(spec, "path", spec))))
+        stacked = tuple(data.shape[:-2])
+        if any(n != 1 for n in stacked):
+            advice.fail(f"{spec} is a cube of {'x'.join(map(str, reversed(data.shape)))}; "
+                        "ccdproc corrects planes",
+                        f"name one plane, e.g. '{spec}[*,*,1]', or copy each one out "
+                        f"first: harwood imcopy '{spec}[*,*,1]' plane1.fits")
+
+        def plane(array):
+            return None if array is None else array.reshape(array.shape[-2:])
+
+        return cls(plane(data), header, plane(var), plane(quality).copy(),
+                   Path(str(getattr(spec, "path", spec))), stacked=stacked)
+
+    def restacked(self, array):
+        """`array` with the axes the input had above the plane put back."""
+        return None if array is None else array.reshape(self.stacked + array.shape)
 
     def __str__(self) -> str:
         return str(self.path)

@@ -1,0 +1,15 @@
+
+# Image: cube.fits[*,8,*]  Wcsin: logical Wcsout: physical
+# 	Warning: Image has been dimensionally reduced
+
+# x y mag
+      1.      8.   12.5      1.
+
+   10.25      8.  13.1 star    20.5
+     30.      8. 14     25.
+  15.123456789      8.  9.99    33.9
+   5.5
+  abc  4 1
+  INDEF 4 1
+    # indented comment
+     50.      8. 1.     40.

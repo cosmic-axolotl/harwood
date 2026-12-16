@@ -1,0 +1,4 @@
+
+# Input File: cat.txt  Output File: iraf/wcs_none.out
+#     Image: im.fits  Wcs: 
+Error: Cannot decode the image coordinate system

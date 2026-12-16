@@ -1,0 +1,18 @@
+Image: iraf/two_0.fits  Database: sol.db  Solution: tan
+Coordinate mapping parameters
+    Sky projection geometry: tan
+    Reference point: 10:00:29.150  2:20:49.18  (hours   degrees)
+    Ra/Dec logical image axes: 1  2
+    Reference point: 235.665  209.985  (pixels  pixels)
+    X and Y scale: 0.503  0.501  (arcsec/pixel  arcsec/pixel)
+    X and Y coordinate rotation: 359.968  0.032  (degrees  degrees)
+Updating image header wcs
+Image: iraf/two_1.fits  Database: sol.db  Solution: gal
+Coordinate mapping parameters
+    Sky projection geometry: tan
+    Reference point: 236:40:07.87  42:12:19.18  (degrees   degrees)
+    Long/Lat logical image axes: 1  2
+    Reference point: 235.750  209.971  (pixels  pixels)
+    X and Y scale: 0.503  0.501  (arcsec/pixel  arcsec/pixel)
+    X and Y coordinate rotation: 305.343  305.407  (degrees  degrees)
+Updating image header wcs

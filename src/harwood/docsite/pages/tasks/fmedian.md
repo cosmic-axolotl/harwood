@@ -31,7 +31,7 @@ run:
   - harwood fmedian red/obj001.fits fmed.fits 5 5
 output: |
   5x5 Box median filter red/obj001.fits to fmed.fits
-  Pixels from 239.8923 to 17631.3 mapped to integers from -32768 to 32767
+  Pixels from 239.8923 to 17631.29 mapped to integers from -32768 to 32767
   -> fmed.fits
 ```
 

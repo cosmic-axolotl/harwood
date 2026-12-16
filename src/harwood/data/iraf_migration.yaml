@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 164, partial: 0, planned: 194, replaced: 94, wontport: 162
+#   available: 182, partial: 0, planned: 176, replaced: 94, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 298
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -648,30 +648,46 @@ tasks:
   astradius: {pkg: astutil, domain: astrometry, status: planned, milestone: later}
   awcspars: {pkg: astcat, domain: astrometry, status: replaced,
     note: "absorbed into the task's Pydantic parameter model"}
-  ccfind: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  ccget: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  ccmap: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  ccsetwcs: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  ccstd: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  cctran: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  ccxymatch: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
+  ccfind: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: ccfind,
+    note: "catalogue positions through the image WCS or a given plate solution, cc_center's marginal centroid in float32, every line as IRAF 2.18's (19 cases)"}
+  ccget: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: ccget,
+    note: "field selection, output systems, IRAF's column aliases, expressions and formats -- the quirks of cc_enames and the 9-character formats included -- every line as IRAF's (24 cases)"}
+  ccmap: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: ccmap,
+    note: "the plate fit, its rejection, the database record and the TAN/TNX header as IRAF's, refpoint coords/user/tweak (47 cases); no interactive graphical fitting"}
+  ccsetwcs: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: ccsetwcs,
+    note: "a solution from the database or from parameters installed as IRAF installs it, transpose and TNX included (36 cases)"}
+  ccstd: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: ccstd,
+    note: "pixel and sky to standard coordinates and back, polar included, from the database or parameters, as IRAF's (36 cases)"}
+  cctran: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: cctran,
+    note: "forward and Newton-inverted transformation through a ccmap solution, linear or geometric, every line as IRAF's (45 cases)"}
+  ccxymatch: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: ccxymatch,
+    note: "triangles and tolerance, tie points, IRAF's in-place reference triangles across inputs, output and header as IRAF's (23 cases)"}
   galactic: {pkg: astutil, domain: astrometry, status: planned, milestone: later}
-  hpctran: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  imcctran: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  mkcwcs: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  mkcwwcs: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
+  hpctran: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: hpctran,
+    note: "ang2row and row2ang, nested and ring, nside 1 to 8192, IRAF's single precision, ~400 conversions identical to IRAF's"}
+  imcctran: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: imcctran,
+    note: "the pole and CD refitted on IRAF's grid, report and header as IRAF's (21 cases)"}
+  mkcwcs: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: mkcwcs,
+    note: "IRAF's header, wcsref included (checked with mkcwwcs, 18 cases)"}
+  mkcwwcs: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: mkcwwcs,
+    note: "IRAF's header, the third linear axis included (checked with mkcwcs, 18 cases)"}
   precess: {pkg: astutil, domain: astrometry, status: available, milestone: mvp, harwood: precess,
     note: "IRAF's lines"}
-  skyctran: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
+  skyctran: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: skyctran,
+    note: "every system, proper motion, parallax and radial velocity, grid input, through SLALIB as ported; every line as IRAF's (44 cases); no imcursor input"}
   skygroup: {pkg: nproto, domain: astrometry, status: planned, milestone: later}
   skysep: {pkg: nproto, domain: astrometry, status: planned, milestone: later}
-  starfind: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  wcsctran: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
-  wcsedit: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
+  starfind: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: starfind,
+    note: "sfconvolve and sffind ported in IRAF's single precision: blocks, the four boundaries, datamin/datamax renormalisation, the world columns, verbose and the image.obj.N name, byte for byte (20 cases)"}
+  wcsctran: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: wcsctran,
+    note: "logical, tv, physical, world and named systems, units and formats, every line as IRAF's (37 cases)"}
+  wcsedit: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: wcsedit,
+    note: "every parameter, named systems, new images and the commands file for interactive mode, headers as IRAF's"}
   wcslab: {pkg: images.tv, domain: astrometry, status: available, milestone: later,
     harwood: wcslab,
     note: "pkg/images/tv/wcslab ported, with the GIO it uses: every text and every line identical to IRAF 2.18's (to 2 GKI units) on 47 of 48 cases -- RA/Dec in every orientation, polar and near-polar, linear, other projections, no WCS, wcspars -- and wlpars' options, the 48th a rotated linear WCS that IRAF collapses (mw_v2tran's bug) and harwood draws; over the display's frame (imd), as a graph, or appended to the last graph (contour)"}
-  wcsreset: {pkg: images.imcoords, domain: astrometry, status: planned, milestone: later}
+  wcsreset: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: wcsreset,
+    note: "physical, world and named systems, headers as IRAF's"}
 
   # --- display (core, 48 tasks) ---------------------------------
   blink: {pkg: images.tv.iis, domain: display, status: wontport,
@@ -1011,12 +1027,14 @@ tasks:
     note: "absorbed into the task's Pydantic parameter model"}
   filtpars: {pkg: rv, domain: radial-velocity, status: replaced,
     note: "absorbed into the task's Pydantic parameter model"}
-  fxcor: {pkg: rv, domain: radial-velocity, status: planned, milestone: later}
+  fxcor: {pkg: rv, domain: radial-velocity, status: available, milestone: later, harwood: fxcor,
+    note: "batch (interactive=no): the log resampling, continuum, apodizing, FFTPACK in real, filters, samples, rebinning, the Gaussian (nlfitd), parabola and center1d fits, Tonry & Davis' error, the heliocentric correction with IRAF's carried-over header state; <output>.txt, .log and imupdate identical to IRAF 2.18 on 40 cases. The Lorentzian, with which IRAF 2.18 crashes, by the REAL branch of its code. Not ported: the interactive mode, the .gki plots, sinc and deblend"}
   rvcorrect: {pkg: astutil, domain: radial-velocity, status: available, milestone: later, harwood: rvcorrect,
     note: "t_rvcorrect.x ported with astvr, astvorbit, astvbary, astvrotate: from files, images (keywpars' names, OBSERVAT, imupdate) or the parameters -- the table, the observatory lines and the warnings IRAF 2.18's on 15 cases, the velocities it records to 5e-9 km/s (f2c's handling of SPP's real constants reproduced). --precise adds astropy's barycentric correction beside IRAF's"}
   rvidlines: {pkg: rv, domain: radial-velocity, status: available, milestone: later, harwood: rvidlines,
     note: "the fork of identify ported whole: every key and colon command, the redshift and velocity, the line list and peaks at the redshift, Gaussians and blends, the heliocentric correction from the header, the log and the database -- identical to IRAF 2.18's on 21 sessions, the graphs to its metacode. Its ways with apertures (the redshift carried, the last aperture's record) kept. Not ported: :image"}
-  rvreidlines: {pkg: rv, domain: radial-velocity, status: planned, milestone: later}
+  rvreidlines: {pkg: rv, domain: radial-velocity, status: available, milestone: later, harwood: rvreidlines,
+    note: "batch (interactive=no): the shift given, found (id_shift) or carried, apertures and long-slit lines, trace, addfeatures, override; output, logs and records identical to IRAF 2.18 on 20 cases; no interactive review"}
 
   # --- time-observatory (core, 6 tasks) ------------------------
   airmass: {pkg: astutil, domain: time-observatory, status: available, milestone: mvp, harwood: airmass,
