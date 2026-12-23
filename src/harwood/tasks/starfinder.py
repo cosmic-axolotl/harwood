@@ -5,11 +5,12 @@ written for adaptive optics images and good for any field where the stars crowd,
 window, XStarFinder. harwood carries it with its routines' names, ported routine by routine
 in core/starfinder/ and held to the IDL code run in GDL (tests/test_starfinder_gdl.py).
 
-Each task is a step of XStarFinder's: the PSF from the image (psf_extract, then halo_smooth),
+Each task is a step of XStarFinder's: the PSF from the image (psf_extract, then halo_smooth;
+or image_support; svpsf_extract, for a PSF that varies over the field),
 the noise (gauss_noise_std), the stars (starfinder), and the tools around them
 (image_background, image_model, replace_pix, compare_lists, match_coord), with the window's
-defaults. Coordinates in and out are 1-based, as IRAF's and DS9's: StarFinder's are 0-based,
-and the tasks convert.
+defaults; xstarfinder is the window, which runs them. Coordinates in and out are 1-based, as
+IRAF's and DS9's: StarFinder's are 0-based, and the tasks convert.
 """
 
 from __future__ import annotations
@@ -33,6 +34,11 @@ WHY = {
     "psf_combine": "The stars' boxes centred to a fraction of a pixel, normalized within "
                    "norm_rad FWHM of the peak and combined pixel by pixel; the secondary "
                    "sources fitted and taken out, twice.",
+    "sv_peaks": "The peaks above threshold and below satur_lev, each the maximum of its "
+                "search_box, or the stars of a list; the image cut in nx by ny regions.",
+    "sv_combine": "In each region the nstar brightest centred to a fraction of a pixel, "
+                  "normalized within norm_rad FWHM and combined by their median; with the "
+                  "stars known, each one's neighbours taken out first.",
     "psf_saturated": "The saturated stars' cores replaced with the PSF scaled to their "
                      "wings, and the stars added to the PSF with their cores left out.",
     "sf_noise": "The noise of each pixel: an image given, or the photon noise from the gain "
@@ -49,6 +55,12 @@ WHY = {
     "halo": "Beyond the radius, each pixel replaced with the median of a box that widens "
             "with the distance from the peak, in radius and in azimuth: the noise of the "
             "wings goes and the core stays.",
+    "support": "The pixels beyond the radius from the peak made zero, then those not joined "
+               "to the peak above the threshold: the noise far from the star goes.",
+    "psf_known": "With the stars already known, each PSF star's neighbours taken out first, "
+                 "drawn with the PSF they were fitted with.",
+    "window": "Each button runs one of the package's tasks, shown at the prompt as if it had "
+              "been typed, and hands what it wrote to the next.",
     "model": "Each star the PSF moved to its place by a fraction of a pixel, scaled to its "
              "flux and added.",
     "replace": "Each bad pixel replaced with the median of the good pixels in a box about "
@@ -68,21 +80,10 @@ AVGTYPE = {"median": 2, "minimum": 1, "mean": 0}
 
 
 def _image(path: str):
-    """The image, its header and its bad pixels: those the DQ flags and those that are not
-    finite (their values replaced by replace_pix, which StarFinder needs)."""
-    import numpy as np
+    """The image, its header and its bad pixels (core.starfinder.session.read_image)."""
+    from ..core.starfinder.session import read_image
 
-    from ..core import mef
-    from ..core.starfinder import arrays
-
-    data, header, _, quality = mef.load(path)
-    data = np.asarray(data, np.float32)
-    bad = np.asarray(quality != 0) | ~np.isfinite(data)
-    if (~np.isfinite(data)).any():
-        yb, xb = np.nonzero(~np.isfinite(data))
-        work = np.where(np.isfinite(data), data, np.float32(0))
-        data = arrays.replace_pix(work, xb, yb)
-    return data, header, bad
+    return read_image(path)
 
 
 def _write(path, data, header=None) -> Path:
@@ -111,6 +112,38 @@ def _read_array(path) -> object:
     advice.fail(f"'{path}' holds no 2-D image", "give a FITS image")
 
 
+#: The table that tells the regions of a stack of PSFs, beside it in the file.
+REGIONS = "REGIONS"
+
+
+def _read_psf(path, shape=None):
+    """A PSF, and the bounds of the regions when it is svpsf_extract's stack (StarFinder's
+    SV_PAR, 0-based), None when it is one image. `shape` is the image's: the regions must
+    cover it."""
+    import numpy as np
+    from astropy.io import fits
+
+    if not Path(path).is_file():
+        advice.fail(f"'{path}' does not exist", "give a FITS image", FileNotFoundError)
+    with fits.open(path, memmap=False) as hdul:
+        if REGIONS not in hdul or hdul[0].data is None or hdul[0].data.ndim != 3:
+            return _read_array(path), None
+        stack = np.asarray(hdul[0].data, np.float32)
+        t = hdul[REGIONS].data
+        # Pixels x1 to x2, 1-based: x1 - 1 <= x < x2 from 0, as PICK_REGION needs.
+        sv = {"lx": np.unique(t["x1"]) - 1, "ux": np.unique(t["x2"]),
+              "ly": np.unique(t["y1"]) - 1, "uy": np.unique(t["y2"])}
+    sv = {k: v.astype(np.int64) for k, v in sv.items()}
+    if sv["lx"].size * sv["ly"].size != stack.shape[0]:
+        advice.fail(f"'{path}' has {stack.shape[0]} PSFs and "
+                    f"{sv['lx'].size * sv['ly'].size} regions", "make it with svpsf_extract")
+    if shape is not None and (sv["uy"][-1], sv["ux"][-1]) != tuple(shape):
+        advice.fail(f"the regions of '{path}' cover {sv['ux'][-1]} x {sv['uy'][-1]} pixels "
+                    f"and the image has {shape[1]} x {shape[0]}",
+                    "make the PSFs from this image (svpsf_extract)")
+    return stack, sv
+
+
 def _positions(path, flux: bool = False):
     """1-based x, y (and the flux) of a catalogue -> 0-based arrays."""
     import numpy as np
@@ -119,14 +152,19 @@ def _positions(path, flux: bool = False):
 
     table = catalog.read(path)
     x, y = catalog.coordinates(table, path)
-    out = [np.asarray(x, np.float32) - 1, np.asarray(y, np.float32) - 1]
+    # Less 1 in double precision: what starfinder wrote comes back to the last bit.
+    out = [(np.asarray(v, float) - 1).astype(np.float32) for v in (x, y)]
     if flux:
-        names = {n.lower(): n for n in table.colnames}
-        name = next((names[k] for k in ("flux", "f", "col3") if k in names), None)
+        name = _flux_column(table)
         if name is None:
             advice.fail(f"'{path}' has no flux column", "name it flux")
         out.append(np.asarray(table[name], np.float32))
     return out
+
+
+def _flux_column(table) -> str | None:
+    names = {n.lower(): n for n in table.colnames}
+    return next((names[k] for k in ("flux", "f", "col3") if k in names), None)
 
 
 def _thresholds(text: str) -> list[float]:
@@ -154,6 +192,15 @@ class PsfExtractParams(TaskParams):
                                                   "obj.psf.fits.")
     secondary: Path | None = Field(None, description="Secondary sources near the PSF stars, "
                                                      "fitted and taken out: 1-based x, y.")
+    known: Path | None = Field(None, description="The stars of the image already known "
+                                                 "(starfinder's table): each PSF star's "
+                                                 "neighbours are taken out.")
+    known_psf: Path | None = Field(None, description="With known: the PSF they were fitted "
+                                                     "with.")
+    known_background: Path | None = Field(None, description="The background, an image "
+                                                            "(starfinder's "
+                                                            "background_out). Left out, it "
+                                                            "is estimated.")
     background: Path | None = Field(None, description="Where to write the background "
                                                       "estimated.")
     repaired: Path | None = Field(None, description="Where to write the image with its "
@@ -191,10 +238,10 @@ class PsfExtract(Task[PsfExtractParams]):
 
     def plan(self, params: PsfExtractParams) -> list[Step]:
         return [Step("stars", str(params.stars), why=WHY["psf_stars"]),
-                Step("background", f"boxes of {params.back_box:g} FWHM",
-                     why=WHY["psf_background"]),
+                Step("background", str(params.known_background) if params.known_background
+                     else f"boxes of {params.back_box:g} FWHM", why=WHY["psf_background"]),
                 Step("combine", f"{params.combine}, {params.psf_size} px",
-                     why=WHY["psf_combine"]),
+                     why=WHY["psf_known" if params.known else "psf_combine"]),
                 Step("saturated", "none" if params.upper_level is None
                      else f"at {params.upper_level:g} and above", why=WHY["psf_saturated"]),
                 Step("write", str(params.output or "obj.psf.fits in this run's directory"))]
@@ -203,13 +250,32 @@ class PsfExtract(Task[PsfExtractParams]):
         import numpy as np
 
         from ..core import output
-        from ..core.starfinder import lists, search
+        from ..core.starfinder import lists, model, search
         from ..core.starfinder import psf as sfpsf
 
         if params.psf_size is None:
             advice.fail("psf_extract needs the side of the PSF",
                         "give --psf-size, in pixels: some 10 to 20 FWHM of the stars")
+        if bool(params.known) != bool(params.known_psf):
+            advice.fail("known and known_psf go together",
+                        "give --known starfinder's table and --known-psf the PSF it used")
+        if params.known and params.secondary:
+            advice.fail("the secondary sources are among the stars known",
+                        "give --known or --secondary, not both")
         data, header, _ = _image(params.image)
+        kw = {}
+        if params.known_background:
+            back = _read_array(params.known_background)
+            if back.shape != data.shape:
+                advice.fail("the background is not of the image's size",
+                            "give one of the same size")
+            kw["background"] = back
+        if params.known:
+            xk, yk, fk = _positions(params.known, flux=True)
+            old, sv = _read_psf(params.known_psf, data.shape)
+            kw |= {"x_stars": xk, "y_stars": yk, "fluxes": fk, "psf_stars": old,
+                   "sv_par": sv, "stars": model.image_model(xk, yk, fk, data.shape[1],
+                                                            data.shape[0], old, **(sv or {}))}
         x_in, y_in = _positions(params.stars)
         if x_in.size == 0:
             advice.fail(f"{params.stars} has no stars", "daofind makes the list")
@@ -237,7 +303,8 @@ class PsfExtract(Task[PsfExtractParams]):
                                         else None),
                               avgtype=AVGTYPE[params.combine],
                               n_fwhm_match=np.float32(params.n_fwhm_match),
-                              n_width=np.float32(params.n_width), mag_fac=params.mag_fac)
+                              n_width=np.float32(params.n_width), mag_fac=params.mag_fac,
+                              **kw)
         destination = params.output or output.named_for(params.image, ".psf.fits")
         psf_header = _psf_header(header, e.psf_fwhm, x.size)
         outputs = [_write(destination, e.psf, psf_header)]
@@ -272,6 +339,167 @@ def _psf_header(header, fwhm, nstars):
     return out
 
 
+# ------------------------------------------------------------------------- svpsf_extract
+
+class SvpsfExtractParams(TaskParams):
+    image: str = Field(..., description="The image.", json_schema_extra={"positional": True})
+    psf_size: int | None = Field(None, ge=8, description="The side of each PSF, in pixels.")
+    nx: int = Field(2, ge=1, description="Regions across the image.")
+    ny: int = Field(2, ge=1, description="Regions up the image.")
+    output: Path | None = Field(None, description="The PSFs, a cube with one plane for each "
+                                                  "region and the table of the regions. Left "
+                                                  "out, this run's directory, as "
+                                                  "obj.svpsf.fits.")
+    threshold: float | None = Field(None, description="The least height of a PSF star above "
+                                                      "the background, in ADU. Left out, 50 "
+                                                      "times the image's Gaussian noise.")
+    satur_lev: float | None = Field(None, description="The saturation level: a star whose "
+                                                      "peak is at it or above is not used.")
+    nstar: int = Field(20, ge=1, description="Stars combined in each region, the brightest.")
+    search_box: int = Field(9, ge=3, description="A star is the maximum of a box of this "
+                                                 "side: wider, fewer close pairs.")
+    smooth_box: int = Field(1, ge=1, description="The image median-filtered with this box "
+                                                 "before the peaks are looked for (1: not "
+                                                 "filtered; StarFinder's own default is 3).")
+    norm_rad: float = Field(3.0, gt=0, description="Each star normalized to its total within "
+                                                   "this many FWHMs of its peak.")
+    noise_level: float | None = Field(None, description="Pixels of each star below this, in "
+                                                        "ADU, are made zero.")
+    cc_threshold: float | None = Field(None, description="Only the part of each PSF joined to "
+                                                         "its peak above this is kept.")
+    background: Path | None = Field(None, description="The background, an image. Left out, "
+                                                      "it is estimated.")
+    back_box: float = Field(9.0, gt=0, description="The background's boxes, in FWHMs.")
+    stars: Path | None = Field(None, description="The stars to choose from, 1-based x, y, "
+                                                 "instead of the image's peaks.")
+    known_psf: Path | None = Field(None, description="With stars that have fluxes "
+                                                     "(starfinder's table): the PSF they were "
+                                                     "fitted with, to take each PSF star's "
+                                                     "neighbours out.")
+
+
+@register
+class SvpsfExtract(Task[SvpsfExtractParams]):
+    """The PSF of each region of the image, for a PSF that changes over the field."""
+
+    name = "svpsf_extract"
+    package = PACKAGE
+    description = "The PSF of each region of an image, for one that varies over the field."
+    Params = SvpsfExtractParams
+
+    def plan(self, params: SvpsfExtractParams) -> list[Step]:
+        return [Step("background", str(params.background) if params.background
+                     else f"boxes of {params.back_box:g} FWHM", why=WHY["psf_background"]),
+                Step("stars", str(params.stars) if params.stars
+                     else f"peaks, {params.nx} x {params.ny} regions", why=WHY["sv_peaks"]),
+                Step("combine", f"the {params.nstar} brightest, {params.psf_size} px",
+                     why=WHY["sv_combine"]),
+                Step("write", str(params.output or "obj.svpsf.fits in this run's directory"))]
+
+    def execute(self, params: SvpsfExtractParams) -> TaskResult:
+        import numpy as np
+
+        from ..core import output
+        from ..core.starfinder import idl, model, noise, search
+        from ..core.starfinder import psf as sfpsf
+
+        if params.psf_size is None:
+            advice.fail("svpsf_extract needs the side of the PSFs",
+                        "give --psf-size, in pixels: some 10 to 20 FWHM of the stars")
+        if params.known_psf and not params.stars:
+            advice.fail("known_psf goes with the stars fitted with it",
+                        "give --stars starfinder's table")
+        data, header, _ = _image(params.image)
+        ny, nx = data.shape
+        if params.psf_size > min(nx, ny):
+            advice.fail("the PSF is larger than the image", "give a smaller --psf-size")
+        if params.nx > nx // 3 or params.ny > ny // 3:
+            advice.fail("the regions are smaller than 3 pixels", "give fewer --nx and --ny")
+        satur = None if params.satur_lev is None else np.float32(params.satur_lev)
+        steps = self.plan(params)
+        if params.background:
+            background = _read_array(params.background)
+            if background.shape != data.shape:
+                advice.fail("the background is not of the image's size",
+                            "give one of the same size")
+        else:
+            usable = data if satur is None else np.where(data < satur, data, data.min())
+            yp, xp = np.unravel_index(int(np.argmax(usable)), data.shape)
+            fwhm = sfpsf.peak_fwhm(data, x=xp, y=yp, mag=3, cubic=True)
+            box = idl.iround(np.float32(params.back_box) * fwhm)
+            background = search.estimate_background(data, box, cubic=np.float32(-0.5))
+            steps[0].measured = {"box": f"{int(box)} px"}
+        threshold = params.threshold
+        if threshold is None:
+            sigma = noise.gauss_noise_std(data).std
+            if sigma < 0:
+                advice.fail("the Gaussian fit to the image's histogram did not settle",
+                            "give --threshold, in ADU above the background")
+            threshold = 50 * sigma
+        kw = {}
+        if params.known_psf:
+            xs, ys, fs = _positions(params.stars, flux=True)
+            old, sv_in = _read_psf(params.known_psf, data.shape)
+            kw = {"x_stars": xs, "y_stars": ys, "fluxes": fs, "psf_stars": old,
+                  "sv_par_in": sv_in,
+                  "stars": model.image_model(xs, ys, fs, nx, ny, old, **(sv_in or {}))}
+        elif params.stars:
+            xs, ys = _positions(params.stars)
+            kw = {"x_stars": xs, "y_stars": ys}
+        try:
+            e = sfpsf.svpsf_extract(
+                data, background, threshold, params.nx, params.ny, params.psf_size,
+                smoothbox=params.smooth_box, searchbox=params.search_box,
+                nstar=params.nstar, satur_lev=satur, norm_rad=np.float32(params.norm_rad),
+                noise_level=(None if params.noise_level is None
+                             else np.float32(params.noise_level)),
+                ccthreshold=params.cc_threshold, **kw)
+        except sfpsf.NoStarInRegion as err:
+            column, row = err.region
+            advice.fail(f"no PSF star in region {column + 1}, {row + 1} (of {params.nx} x "
+                        f"{params.ny}) above {threshold:.4g} ADU",
+                        "lower --threshold, or cut the image in fewer regions (--nx, --ny)")
+        destination = params.output or output.named_for(params.image, ".svpsf.fits")
+        steps[1].measured = {"regions": len(e.nstars), "threshold": f"{threshold:.4g}"}
+        steps[2].measured = {
+            "stars in a region": f"{int(e.nstars.min())} to {int(e.nstars.max())}",
+            "FWHM": f"{float(e.psf_fwhm.min()):.3f} to {float(e.psf_fwhm.max()):.3f} px"}
+        warnings = []
+        if e.nstars.min() < 3:
+            few = int((e.nstars < 3).sum())
+            warnings.append(advice.warn(
+                f"{few} of the {len(e.nstars)} regions have fewer than 3 PSF stars",
+                "a neighbour or a cosmic ray stays in a median of 1 or 2: lower threshold, "
+                "or cut the image in fewer regions"))
+        return TaskResult(outputs=[_write_stack(destination, e, header)], steps=steps,
+                          warnings=warnings,
+                          data={"regions": len(e.nstars), "stars": int(e.nstars.sum()),
+                                "fwhm": float(np.median(e.psf_fwhm))})
+
+
+def _write_stack(path, e, header) -> Path:
+    """The stack of PSFs, one plane a region, and the table of the regions' pixels."""
+    import numpy as np
+    from astropy.io import fits
+    from astropy.table import Table
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sv = e.sv_par
+    nx, ny = sv["lx"].size, sv["ly"].size
+    column, row = np.tile(np.arange(nx), ny), np.repeat(np.arange(ny), nx)
+    regions = Table({"region": np.arange(1, nx * ny + 1), "x1": sv["lx"][column] + 1,
+                     "x2": sv["ux"][column], "y1": sv["ly"][row] + 1, "y2": sv["uy"][row],
+                     "nstars": e.nstars, "fwhm": e.psf_fwhm})
+    primary = fits.PrimaryHDU(e.stack, header=_psf_header(header, np.median(e.psf_fwhm),
+                                                          e.nstars.sum()))
+    primary.header.comments["PSFFWHM"] = "median FWHM of the PSFs, pixels"
+    table = fits.table_to_hdu(regions)
+    table.name = REGIONS
+    fits.HDUList([primary, table]).writeto(path, overwrite=True)
+    return path
+
+
 # --------------------------------------------------------------------------- halo_smooth
 
 class HaloSmoothParams(TaskParams):
@@ -290,6 +518,8 @@ class HaloSmoothParams(TaskParams):
                                                    "radius, degrees.")
     a_exp: float = Field(3.0, description="How the angular width grows with the distance.")
     pad: bool = Field(False, description="Pad the PSF with zeros to twice its side first.")
+    normalize: bool = Field(False, description="Bring the PSF back to a total of 1, as "
+                                               "XStarFinder does.")
 
 
 @register
@@ -320,8 +550,80 @@ class HaloSmooth(Task[HaloSmoothParams]):
                                 r_exp=np.float32(params.r_exp), a_exp=np.float32(params.a_exp))
         steps = self.plan(params)
         steps[0].measured = {"radius": rad, "radial width": rw}
+        if params.normalize:
+            out = _normalized(out)
         return TaskResult(outputs=[_write(params.output, out)], steps=steps,
                           data={"radius": int(rad)})
+
+
+def _normalized(psf):
+    """The PSF divided by its total, twice, as XStarFinder does after each step (the second
+    takes out what single precision left)."""
+    import numpy as np
+
+    from ..core.starfinder import idl
+
+    for _ in range(2):
+        total = idl.total(psf)
+        if not total > 0:
+            advice.fail("the PSF's total is not positive", "nothing of the star is left in it")
+        psf = (psf / total).astype(np.float32)
+    return psf
+
+
+# -------------------------------------------------------------------------- image_support
+
+class ImageSupportParams(TaskParams):
+    psf: Path = Field(..., description="The PSF, an image.",
+                      json_schema_extra={"positional": True})
+    output: Path = Field(..., description="The PSF with its support cut.",
+                         json_schema_extra={"positional": True})
+    radius: float | None = Field(None, gt=0, description="Pixels farther than this from the "
+                                                         "peak are made zero.")
+    threshold: float | None = Field(None, description="Only the part joined to the peak at "
+                                                      "this value or above is kept.")
+    normalize: bool = Field(False, description="Bring the PSF back to a total of 1, as "
+                                               "XStarFinder does.")
+
+
+@register
+class ImageSupport(Task[ImageSupportParams]):
+    """A PSF cut to a circle, or to what is joined to its peak, as XImage_Support does."""
+
+    name = "image_support"
+    package = PACKAGE
+    description = "A PSF cut to a circle about its peak, or to what is joined to it."
+    Params = ImageSupportParams
+
+    def plan(self, params: ImageSupportParams) -> list[Step]:
+        cuts = []
+        if params.radius is not None:
+            cuts.append(f"radius {params.radius:g}")
+        if params.threshold is not None:
+            cuts.append(f"above {params.threshold:g}")
+        return [Step("support", ", ".join(cuts) or "whole", why=WHY["support"]),
+                Step("write", str(params.output))]
+
+    def execute(self, params: ImageSupportParams) -> TaskResult:
+        import numpy as np
+
+        from ..core.starfinder import psf as sfpsf
+
+        if params.radius is None and params.threshold is None and not params.normalize:
+            advice.fail("image_support has nothing to do",
+                        "give --radius, --threshold or --normalize")
+        p = _read_array(params.psf)
+        if params.threshold is not None and params.threshold > float(p.max()):
+            advice.fail(f"the threshold is above the PSF's peak, {float(p.max()):.4g}",
+                        "give a lower --threshold")
+        out = np.asarray(sfpsf.support(p, params.radius, params.threshold), np.float32)
+        kept = int((out != 0).sum())
+        if params.normalize:
+            out = _normalized(out)
+        steps = self.plan(params)
+        steps[0].measured = {"pixels kept": f"{kept} of {p.size}"}
+        return TaskResult(outputs=[_write(params.output, out)], steps=steps,
+                          data={"pixels": kept})
 
 
 # ------------------------------------------------------------------------ gauss_noise_std
@@ -432,7 +734,8 @@ class ImageBackground(Task[ImageBackgroundParams]):
 
 class StarfinderParams(TaskParams):
     image: str = Field(..., description="The image.", json_schema_extra={"positional": True})
-    psf: Path = Field(..., description="The PSF, an image (psf_extract makes it).",
+    psf: Path = Field(..., description="The PSF, an image (psf_extract makes it), or the "
+                                       "PSFs of the field's regions (svpsf_extract).",
                       json_schema_extra={"positional": True})
     output: Path | None = Field(None, description="The stars: 1-based x, y, flux, their "
                                                   "errors and the correlation. Left out, this "
@@ -503,8 +806,8 @@ class Starfinder(Task[StarfinderParams]):
         from ..core.starfinder import starfinder as sf
 
         data, header, bad = _image(params.image)
-        psf = _read_array(params.psf)
-        if psf.shape[0] > data.shape[0] or psf.shape[1] > data.shape[1]:
+        psf, sv_par = _read_psf(params.psf, data.shape)
+        if psf.shape[-2] > data.shape[0] or psf.shape[-1] > data.shape[1]:
             advice.fail("the PSF is larger than the image", "cut the PSF to a smaller side")
         thresholds = _thresholds(params.threshold)
         steps = self.plan(params)
@@ -528,7 +831,8 @@ class Starfinder(Task[StarfinderParams]):
                 noise_std = np.full(data.shape, std, np.float32)
             steps[0].measured = {"Gaussian sigma": f"{e.std:.4g}",
                                  "photon noise": "yes" if params.gain else "no"}
-        psf_fwhm = arrays.fwhm(psf, mag=3, cubic=True)
+        psf_fwhm = np.float32(np.median([arrays.fwhm(p, mag=3, cubic=True)
+                                         for p in (psf if sv_par else [psf])]))
         back_box = idl.iround(np.float32(params.back_box) * psf_fwhm) \
             if params.back_box else None
         x_bad = y_bad = None
@@ -544,7 +848,7 @@ class Starfinder(Task[StarfinderParams]):
                           pre_smooth=True, noise_std=noise_std, correl_mag=params.correl_mag,
                           no_slant=not params.slant, min_distance=params.min_distance,
                           deblend=params.deblend, deblost=params.deblost,
-                          n_iter=params.n_iter, **kw)
+                          n_iter=params.n_iter, sv_par=sv_par, **kw)
         n = int(r.x.size)
         flux = np.asarray(r.f, float)
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -572,6 +876,8 @@ class Starfinder(Task[StarfinderParams]):
             outputs.append(_write(params.background_out, r.background, header))
         steps[1].measured = {"stars": n, "presumed": int(r.n_presumed),
                              "FWHM of the PSF": f"{float(psf_fwhm):.3f} px"}
+        if sv_par:
+            steps[1].measured["PSFs over the field"] = int(psf.shape[0])
         if params.deblend:
             steps[2].measured = {"split from blends": int((np.asarray(r.c) == -1).sum())}
         warnings = []
@@ -588,7 +894,8 @@ class Starfinder(Task[StarfinderParams]):
 class ImageModelParams(TaskParams):
     stars: Path = Field(..., description="The stars: 1-based x, y and flux.",
                         json_schema_extra={"positional": True})
-    psf: Path = Field(..., description="The PSF, an image.",
+    psf: Path = Field(..., description="The PSF, an image, or the PSFs of the field's "
+                                       "regions (svpsf_extract).",
                       json_schema_extra={"positional": True})
     output: Path = Field(..., description="The synthetic field.",
                          json_schema_extra={"positional": True})
@@ -616,7 +923,6 @@ class ImageModel(Task[ImageModelParams]):
         from ..core.starfinder import model
 
         x, y, f = _positions(params.stars, flux=True)
-        psf = _read_array(params.psf)
         header = None
         if params.like:
             data, header, _ = _image(params.like)
@@ -626,7 +932,8 @@ class ImageModel(Task[ImageModelParams]):
         else:
             advice.fail("the field has no size", "give --like an image, or --ncols and "
                                                  "--nlines")
-        out = model.image_model(x, y, f, ncols, nlines, psf)
+        psf, sv_par = _read_psf(params.psf, (nlines, ncols))
+        out = model.image_model(x, y, f, ncols, nlines, psf, **(sv_par or {}))
         if params.background:
             back = _read_array(params.background)
             if back.shape != out.shape:
@@ -741,6 +1048,11 @@ class CompareLists(Task[CompareListsParams]):
                        "x2": np.asarray(c.x2c, float) + 1, "y2": np.asarray(c.y2c, float) + 1,
                        "dx": np.asarray(c.x2c, float) - np.asarray(c.x1c, float),
                        "dy": np.asarray(c.y2c, float) - np.asarray(c.y1c, float)})
+        t1, t2 = catalog.read(params.list1), catalog.read(params.list2)
+        f1, f2 = _flux_column(t1), _flux_column(t2)
+        if f1 and f2:           # what XCompare_Lists' colour-magnitude diagram is made of
+            table["flux1"] = np.asarray(t1[f1], float)[c.sub1c]
+            table["flux2"] = np.asarray(t2[f2], float)[c.sub2c]
         destination = params.output or output.named_for(str(params.list1), ".pairs.ecsv")
         catalog.write(table, destination, harwood_list1=str(params.list1),
                       harwood_list2=str(params.list2))
@@ -819,3 +1131,52 @@ class MatchCoord(Task[MatchCoordParams]):
         return TaskResult(outputs=[destination], steps=steps,
                           data={"xorigin": float(origin[0]), "yorigin": float(origin[1]),
                                 "angle": degrees})
+
+
+# ---------------------------------------------------------------------------- xstarfinder
+
+class XstarfinderParams(TaskParams):
+    image: str = Field(..., description="The image.", json_schema_extra={"positional": True})
+    psf: Path | None = Field(None, description="A PSF to start with, an image. Left out, the "
+                                               "window makes it.")
+    stars: Path | None = Field(None, description="The stars that make the PSF, 1-based x, y, "
+                                                 "to start with; clicks add to them.")
+    output: Path | None = Field(None, description="The folder of the results. Left out, "
+                                                  "output/hrwd_xstarfinder_<date>.")
+
+
+@register
+class Xstarfinder(Task[XstarfinderParams]):
+    """XStarFinder: StarFinder's steps on one image, in a tab of the window."""
+
+    name = "xstarfinder"
+    package = PACKAGE
+    description = "StarFinder's window: the PSF, the stars and their residual, by clicks."
+    Params = XstarfinderParams
+    needs_window = True
+
+    def plan(self, params: XstarfinderParams) -> list[Step]:
+        return [Step("read", params.image),
+                Step("open", "the noise, the PSF, the stars, the comparison of lists",
+                     why=WHY["window"])]
+
+    def execute(self, params: XstarfinderParams) -> TaskResult:
+        from ..core import display, output
+        from ..core.starfinder.session import Session
+
+        if not Path(params.image).is_file():
+            advice.fail(f"'{params.image}' does not exist", "give a FITS image",
+                        FileNotFoundError)
+        folder = params.output or output.free_name(self.name)
+        session = Session(Path(params.image), Path(folder))
+        session.pixels()                        # what cannot be read is said now
+        if params.psf:
+            _read_psf(params.psf, session.pixels().shape)
+        screen = display.get()
+        if getattr(screen, "window", None) is None:
+            advice.fail("xstarfinder is a window, and there is no screen here",
+                        "run its steps as tasks: psf_extract, starfinder")
+        from ..viewer.xstarfinder_panel import run
+
+        run(screen.window, session, psf=params.psf, stars=params.stars)
+        return TaskResult(steps=self.plan(params), data={"results": str(folder)})

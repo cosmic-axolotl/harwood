@@ -140,6 +140,13 @@ class CommandLine(QtWidgets.QPlainTextEdit):
         super().resizeEvent(event)
         self._grow()
 
+    def changeEvent(self, event) -> None:
+        """A text made larger or smaller: the box as tall as it now is."""
+        super().changeEvent(event)
+        if event.type() in (QtCore.QEvent.Type.FontChange, QtCore.QEvent.Type.StyleChange) \
+                and hasattr(self, "_quiet"):
+            self._grow()
+
     def _on_edge(self, up: bool) -> bool:
         """The cursor on the first visual line (up) or the last (down)."""
         cursor = QtGui.QTextCursor(self.textCursor())

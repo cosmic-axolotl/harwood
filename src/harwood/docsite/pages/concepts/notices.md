@@ -46,6 +46,6 @@ and why. A typo gets the nearest names.
 
 ```example
 title: An IRAF name
-run: harwood help bplot
+run: harwood help hfix
 fails: true
 ```

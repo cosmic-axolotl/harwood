@@ -193,6 +193,7 @@ class _FitData:
     phot_tol: float
     interp_type: str
     psf_data: list = field(default_factory=list)
+    bounds: dict = field(default_factory=dict)
 
 
 def _fs_model(p, d: _FitData):
@@ -200,7 +201,8 @@ def _fs_model(p, d: _FitData):
     out = np.zeros((d.sy, d.sx), F4)
     for n in range(d.nstar):
         d.psf_stack[n] = model.image_model(x[n], y[n], np.array([1], F4), d.sx, d.sy, d.psf,
-                                           d.psf_data, interp_type=d.interp_type)
+                                           d.psf_data, interp_type=d.interp_type,
+                                           **d.bounds)
         out = (out + f[n] * d.psf_stack[n]).astype(F4)
     out = (out + d.fixed_image).astype(F4)
     if d.b_nterms:
@@ -271,10 +273,11 @@ class FitResult:
 def fitstars(image, psf, x0, y0, fixed=None, psf_data: list | None = None, f0=None,
              background=None, no_slant=False, pos_tol=0.01, phot_tol=0.01,
              interp_type="I", noise_std=None, bad_data=None, fluxopt=False,
-             svdinv=False) -> FitResult:
+             svdinv=False, sv_par: dict | None = None) -> FitResult:
     """FITSTARS: fit the stars near (x0, y0) in Image with the PSF, the FIXED image and a
     slanting plane (or the BACKGROUND kept, with NO_SLANT) -> FitResult; fit_error -1 when
-    the iterations do not converge."""
+    the iterations do not converge. With a stack of PSFs, SV_PAR is the bounds of their
+    regions (lx, ux, ly, uy) in the box's own pixels."""
     image = np.asarray(image)
     sy, sx = image.shape
     fixed_image = F4(0) if fixed is None else fixed
@@ -298,8 +301,14 @@ def fitstars(image, psf, x0, y0, fixed=None, psf_data: list | None = None, f0=No
                  y_frequency=idl.outer(np.ones(sx, F4), arrays.frequency(sy)),
                  sx=sx, sy=sy, nstar=nstar, b_nterms=b_nterms, pos_tol=pos_tol,
                  phot_tol=phot_tol, interp_type=interp_type,
-                 psf_data=psf_data if psf_data is not None else [])
-    box, *_ = arrays.sub_array(psf, sx, sy)
+                 psf_data=psf_data if psf_data is not None else [], bounds=sv_par or {})
+    one = psf
+    if psf.ndim == 3:                               # the mean PSF of the stack
+        one = np.zeros(psf.shape[1:], F4)
+        for p in psf:
+            one = (one + p).astype(F4)
+        one = (one / F4(psf.shape[0])).astype(F4)
+    box, *_ = arrays.sub_array(one, sx, sy)
     max_psf = box.max()
     x, y = x0, y0
     if f0 is None:

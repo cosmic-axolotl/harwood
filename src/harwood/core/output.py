@@ -61,6 +61,20 @@ def name_for(task: str, when: date | None = None, suffix: int = 0) -> str:
     return base if suffix < 2 else f"{base}_{suffix}"
 
 
+def free_name(task: str, workdir: Path | str = ".") -> Path:
+    """The directory the next run of a task would get, not made: for a window that may close
+    with nothing written."""
+    root = Path(workdir) / DIRECTORY
+    if root.exists() and not root.is_dir():
+        # A file of that name is the reduction's own -- an IRAF list called output,
+        # as the exercises have it -- and stays; the runs go beside it.
+        root = Path(workdir) / f"hrwd_{DIRECTORY}"
+    suffix = 1
+    while (root / name_for(task, suffix=suffix)).exists():
+        suffix += 1
+    return root / name_for(task, suffix=suffix)
+
+
 def directory(task: str | None = None, workdir: Path | str = ".") -> Path:
     """The directory this run writes to, created the first time it is asked for.
 
@@ -73,17 +87,7 @@ def directory(task: str | None = None, workdir: Path | str = ".") -> Path:
     if run["path"] is not None:
         return run["path"]
 
-    root = Path(run["workdir"]) / DIRECTORY
-    if root.exists() and not root.is_dir():
-        # A file of that name is the reduction's own -- an IRAF list called output,
-        # as the exercises have it -- and stays; the runs go beside it.
-        root = Path(run["workdir"]) / f"hrwd_{DIRECTORY}"
-    suffix = 1
-    while True:
-        candidate = root / name_for(run["task"], suffix=suffix)
-        if not candidate.exists():
-            break
-        suffix += 1
+    candidate = free_name(run["task"], run["workdir"])
     candidate.mkdir(parents=True)
     run["path"] = candidate
     return candidate

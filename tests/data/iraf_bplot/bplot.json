@@ -1,0 +1,2224 @@
+{
+"default": {
+"out": "",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+689.1405029,
+3589.5966797
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 15
+},
+{
+"window": [
+6386.3295898,
+6915.2700195,
+816.8256226,
+4276.6225586
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"4000",
+"Wavelength (angstroms)",
+"[ms.fits[*,3]]: third INDEF ap:3 beam:1"
+],
+"lines": 18
+}
+]
+},
+"apertures": {
+"out": "e again:center =  6564.589, eqw =  -20.0173, continuum =    1072.5 flux =   21469.1\ne again:center =  6564.855, eqw =  -38.1242, continuum =    1072.5 flux =    40890.\n",
+"err": "",
+"log": [
+"",
+"Dec 22 18:57 [ms.fits[*,1]]: first",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6564.589    1072.5   21469.1    -20.02",
+"",
+"Dec 22 18:57 [ms.fits[*,3]]: third",
+"  6564.855    1072.5    40890.    -38.12"
+],
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+689.1405029,
+3589.5966797
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 19
+},
+{
+"window": [
+6386.3295898,
+6915.2700195,
+816.8256226,
+4276.6225586
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"4000",
+"Wavelength (angstroms)",
+"[ms.fits[*,3]]: third INDEF ap:3 beam:1"
+],
+"lines": 20
+}
+]
+},
+"cycled": {
+"out": "e again:center =  6564.589, eqw =  -20.0173, continuum =    1072.5 flux =   21469.1\nk again:\n1: center =  6562.98, flux =    9028., eqw = -8.686, gfwhm =  4.503e again:center =  6564.855, eqw =  -38.1242, continuum =    1072.5 flux =    40890.\nk again:\n1: center =  6562.97, flux =   14148., eqw = -13.61, gfwhm =   5.24",
+"err": "",
+"log": [
+"",
+"Dec 22 18:57 [ms.fits[*,1]]: first",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6564.589    1072.5   21469.1    -20.02",
+"",
+"Dec 22 18:57 [ms.fits[*,2]]: three apertures",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6562.982  1039.397   9027.75    -8.686   1883.32     4.503        0.",
+"",
+"Dec 22 18:57 [ms.fits[*,3]]: third",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6564.855    1072.5    40890.    -38.12",
+"",
+"Dec 22 18:57 [one.fits]: NGC 660 nucleus",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6562.966   1039.37    14148.    -13.61   2536.52      5.24        0."
+],
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+689.1405029,
+3589.5966797
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 19
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6386.3295898,
+6915.2700195,
+816.8256226,
+4276.6225586
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"4000",
+"Wavelength (angstroms)",
+"[ms.fits[*,3]]: third INDEF ap:3 beam:1"
+],
+"lines": 20
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 19
+}
+]
+},
+"more_files": {
+"out": "e again:center =  6564.527, eqw =  -19.9328, continuum =    1072.5 flux =   21377.1\n",
+"err": "",
+"log": [
+"",
+"Dec 22 18:57 [one.fits]: NGC 660 nucleus",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6564.527    1072.5   21377.1    -19.93"
+],
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 19
+}
+]
+},
+"no_q": {
+"out": "e again:center =  6564.589, eqw =  -20.0173, continuum =    1072.5 flux =   21469.1\ne again:center =  6564.681, eqw =   -2.0329, continuum =    1072.5 flux =   2178.77\ne again:center =  6564.855, eqw =  -38.1242, continuum =    1072.5 flux =    40890.\n",
+"err": "",
+"log": [
+"",
+"Dec 22 18:57 [ms.fits[*,1]]: first",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6564.589    1072.5   21469.1    -20.02",
+"",
+"Dec 22 18:57 [ms.fits[*,2]]: three apertures",
+"  6564.681    1072.5   2178.77    -2.033",
+"",
+"Dec 22 18:57 [ms.fits[*,3]]: third",
+"  6564.855    1072.5    40890.    -38.12"
+],
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+689.1405029,
+3589.5966797
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 19
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6386.3295898,
+6915.2700195,
+816.8256226,
+4276.6225586
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"4000",
+"Wavelength (angstroms)",
+"[ms.fits[*,3]]: third INDEF ap:3 beam:1"
+],
+"lines": 20
+}
+]
+},
+"slit": {
+"out": "x,y,z(x):   6563.000      3000.      3299.\nx,y,z(x):   6563.000      3000.      3476.\nx,y,z(x):   6563.000      3000.      3554.\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+695.2485352,
+3374.7243652
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"Wavelength (angstroms)",
+"[slit.fits[19,*]]: slit INDEF ap:19 beam:0"
+],
+"lines": 16
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+716.9727173,
+3556.0119629
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[slit.fits[20,*]]: slit INDEF ap:20 beam:0"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+726.4625854,
+3635.9523926
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[slit.fits[21,*]]: slit INDEF ap:21 beam:0"
+],
+"lines": 17
+}
+]
+},
+"slit_nsum": {
+"out": "e again:center =  6565.424, eqw = -378.5524, continuum =    1072.5 flux =   406037.\n",
+"err": "",
+"log": [
+"",
+"Dec 22 18:57 [slit.fits[19:23,*]]: slit",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6565.424    1072.5   406037.    -378.6"
+],
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+3556.7661133,
+17480.4785156
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"5000",
+"7500",
+"10000",
+"12500",
+"15000",
+"Wavelength (angstroms)",
+"[slit.fits[19:23,*]]: slit INDEF ap:21 beam:0"
+],
+"lines": 17
+}
+]
+},
+"band": {
+"out": "x,y,z(x):   6563.000      3000.      1422.\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6364.8339844,
+6900.7006836,
+275.0530396,
+1455.4095459
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"400",
+"600",
+"800",
+"1000",
+"1200",
+"1400",
+"Wavelength (angstroms)",
+"[cube.fits[*,2,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 17
+}
+]
+},
+"missing": {
+"out": "x,y,z(x):   6563.000      3000.      3503.\n",
+"err": "Warning: Cannot open image (nothere.fits)\n",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+}
+]
+},
+"smooth": {
+"out": "x,y,z(x):   6563.000      3000.      2932.\nx,y,z(x):   6563.000      3000.      2350.\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+689.1405029,
+3589.5966797
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+757.3079834,
+2995.0493164
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 15
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 15
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+600.694397,
+2401.0544434
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"750",
+"1000",
+"1250",
+"1500",
+"1750",
+"2000",
+"2250",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 18
+}
+]
+},
+"smooth_even": {
+"out": "x,y,z(x):   6563.000      3000.      3270.\n",
+"err": "WARNING: Using a box size of 3",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+707.9830322,
+3345.0678711
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 16
+}
+]
+},
+"constant": {
+"out": "q=quit l,n=log10,e d,e=d,exp s=sqrt a=abs i=1/s p=+k m=*k  +,-,*,/=2spec ops\nq=quit l,n=log10,e d,e=d,exp s=sqrt a=abs i=1/s p=+k m=*k  +,-,*,/=2spec ops\n\nx,y,z(x):   6563.000      3000.      3753.\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+926.6903076,
+3835.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+}
+]
+},
+"spec2": {
+"out": "q=quit l,n=log10,e d,e=d,exp s=sqrt a=abs i=1/s p=+k m=*k  +,-,*,/=2spec ops\nSecond spectrum q=quit l,n=log10,e d,e=d,exp s=sqrt a=abs i=1/s p=+k m=*k  +,-,*,/=2spec ops\n\nx,y,z(x):   6563.000      3000.         1.\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+0.99,
+1.01
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+".9925",
+".995",
+".9975",
+"1",
+"1.0025",
+"1.005",
+"1.0075",
+"1.01",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 19
+}
+]
+},
+"write": {
+"out": "",
+"err": "",
+"log": null,
+"written": {
+"new.fits": {
+"shape": [
+400
+],
+"data": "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"
+}
+},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+707.9830322,
+3345.0678711
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 16
+}
+]
+},
+"write_none": {
+"out": "x,y,z(x):   6563.000      3000.      3503.\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+}
+]
+},
+"write_over": {
+"out": "",
+"err": "",
+"log": null,
+"written": {
+"one.fits": {
+"shape": [
+400
+],
+"data": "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"
+}
+},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+707.9830322,
+3345.0678711
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 16
+}
+]
+},
+"write_kept": {
+"out": "",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+707.9830322,
+3345.0678711
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 16
+}
+]
+},
+"write_line": {
+"out": "",
+"err": "",
+"log": null,
+"written": {
+"ms.fits": {
+"shape": [
+3,
+400
+],
+"data": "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"
+}
+},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+689.1405029,
+3589.5966797
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+712.5924683,
+3355.8051758
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 16
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 15
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+563.0814819,
+2711.1081543
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 15
+},
+{
+"window": [
+6386.3295898,
+6915.2700195,
+816.8256226,
+4276.6225586
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"4000",
+"Wavelength (angstroms)",
+"[ms.fits[*,3]]: third INDEF ap:3 beam:1"
+],
+"lines": 18
+},
+{
+"window": [
+6386.3295898,
+6915.2700195,
+849.5661011,
+4003.8642578
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"4000",
+"Wavelength (angstroms)",
+"[ms.fits[*,3]]: third INDEF ap:3 beam:1"
+],
+"lines": 18
+}
+]
+},
+"next": {
+"out": "x,y,z(x):   6563.000      3000.       55.7\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+14.7720079,
+88.6443176
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"20",
+"30",
+"40",
+"50",
+"60",
+"70",
+"80",
+"Wavelength (angstroms)",
+"[slit.fits[2,*]]: slit INDEF ap:2 beam:0"
+],
+"lines": 18
+}
+]
+},
+"next_none": {
+"out": "x,y,z(x):   6563.000      3000.      3503.\n",
+"err": "Can't get \n",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+}
+]
+},
+"moves": {
+"out": "x,y,z(x):   6563.000      3000.      4179.\nx,y,z(x):   6563.000      3000.      2844.\nx,y,z(x):   6563.000      3000.      2844.\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 15
+},
+{
+"window": [
+6386.3295898,
+6915.2700195,
+816.8256226,
+4276.6225586
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"4000",
+"Wavelength (angstroms)",
+"[ms.fits[*,3]]: third INDEF ap:3 beam:1"
+],
+"lines": 18
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 15
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 15
+}
+]
+},
+"linear": {
+"out": "x,y,z(x):   5400.000      1000.      1085.\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+4970.0,
+6030.0,
+676.6903076,
+3585.342041
+],
+"text": [
+"5000",
+"5200",
+"5400",
+"5600",
+"5800",
+"6000",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+}
+]
+},
+"linear_dw": {
+"out": "x,y,z(x):   5400.000      1000.      986.9\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+-150.0,
+5150.0,
+676.6903076,
+3585.342041
+],
+"text": [
+"0",
+"1000",
+"2000",
+"3000",
+"4000",
+"5000",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+}
+]
+},
+"zero": {
+"out": "Set cursor and select correction: d(oppler), z(eropoint), l(inear)\nx,y,z(x):   6600.000      3000.      3503.\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6422.0375977,
+6950.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 16
+}
+]
+},
+"deblend": {
+"out": "d again:Lines ('f'ile, 'g'aussian, 'l'orentzian, 'v'oigt, 't'ype, 'q'uit:Lines ('f'ile, 'g'aussian, 'l'orentzian, 'v'oigt, 't'ype, 'q'uit:\nFit positions (fixed, single, all, quit) Fit Gaussian widths (fixed, single, all, quit) Fit background (no, yes, quit) Fitting...Overplot (total, components, both, none) \n1: center =  6547.99, flux =    3632., eqw = -3.414, gfwhm =  5.108  (+,-,r,q):\nFit positions (fixed, single, all, quit) Deblending done\n",
+"err": "",
+"log": [
+"",
+"Dec 22 18:57 [one.fits]: NGC 660 nucleus",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6547.994  1063.998   3632.18    -3.414    668.06     5.108        0.",
+"  6562.994  1068.614   13760.3    -12.88   2530.91     5.108        0.",
+"  6699.994  1110.767  -1756.54     1.581     -350.     4.715        0."
+],
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 19
+}
+]
+},
+"deblend_type": {
+"out": "d again:Lines ('f'ile, 'g'aussian, 'l'orentzian, 'v'oigt, 't'ype, 'q'uit:Lines ('f'ile, 'g'aussian, 'l'orentzian, 'v'oigt, 't'ype, 'q'uit:\nFit positions (fixed, single, all, quit) Fit Gaussian widths (fixed, single, all, quit) Fit background (no, yes, quit) Fitting...Overplot (total, components, both, none) \n1: center =  6562.97, flux =   13807., eqw = -12.92, gfwhm =  5.145  (+,-,r,q):\nFit positions (fixed, single, all, quit) Deblending done\n",
+"err": "",
+"log": [
+"",
+"Dec 22 18:57 [one.fits]: NGC 660 nucleus",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6562.974  1068.607   13806.6    -12.92   2520.81     5.145        0."
+],
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 17
+}
+]
+},
+"errors": {
+"out": "k again:13 26 40 53 66 80 93 \n1: center =  6562.99, flux =   14156., eqw = -13.62, gfwhm =   5.26k again:13 26 40 53 66 80 93 \n1: center =  6562.98, flux =    8977., eqw = -8.636, gfwhm =  4.425",
+"err": "",
+"log": [
+"",
+"Dec 22 18:57 [one.fits]: NGC 660 nucleus",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6562.991  1039.414   14156.5    -13.62   2528.24      5.26        0.",
+"  (0.01416) (       ) (  135.4) ( 0.1303) (  27.65) (0.03415) (     0.)",
+"",
+"Dec 22 18:57 [ms.fits[*,2]]: three apertures",
+"  6562.979  1039.392   8976.58    -8.636   1905.62     4.425        0.",
+"  (0.03516) (       ) (  103.4) (0.09949) (  25.41) (0.07611) (     0.)"
+],
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+676.6903076,
+3585.342041
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 19
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 18
+}
+]
+},
+"options": {
+"out": "again:\nagain:\nagain:\nagain:\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6540.0,
+6590.0,
+970.4472656,
+3576.7861328
+],
+"text": [
+"6540",
+"6550",
+"6560",
+"6570",
+"6580",
+"6590",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 97
+},
+{
+"window": [
+6555.0,
+6570.0,
+1065.3829346,
+3503.0217285
+],
+"text": [
+"6555",
+"6557.5",
+"6560",
+"6562.5",
+"6565",
+"6567.5",
+"6570",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[one.fits]: NGC 660 nucleus 900. ap:2 beam:1"
+],
+"lines": 41
+},
+{
+"window": [
+6540.0,
+6590.0,
+956.9289551,
+3581.7971191
+],
+"text": [
+"6540",
+"6550",
+"6560",
+"6570",
+"6580",
+"6590",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 97
+},
+{
+"window": [
+6555.0,
+6570.0,
+1072.8942871,
+3507.5083008
+],
+"text": [
+"6555",
+"6557.5",
+"6560",
+"6562.5",
+"6565",
+"6567.5",
+"6570",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 41
+},
+{
+"window": [
+6540.0,
+6590.0,
+768.3058472,
+2904.463623
+],
+"text": [
+"6540",
+"6550",
+"6560",
+"6570",
+"6580",
+"6590",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 93
+},
+{
+"window": [
+6555.0,
+6570.0,
+847.5076904,
+2844.0063477
+],
+"text": [
+"6555",
+"6557.5",
+"6560",
+"6562.5",
+"6565",
+"6567.5",
+"6570",
+"1000",
+"1250",
+"1500",
+"1750",
+"2000",
+"2250",
+"2500",
+"2750",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 44
+},
+{
+"window": [
+6540.0,
+6590.0,
+1170.5644531,
+4266.3193359
+],
+"text": [
+"6540",
+"6550",
+"6560",
+"6570",
+"6580",
+"6590",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"4000",
+"Wavelength (angstroms)",
+"[ms.fits[*,3]]: third INDEF ap:3 beam:1"
+],
+"lines": 97
+},
+{
+"window": [
+6555.0,
+6570.0,
+1285.4351807,
+4178.7036133
+],
+"text": [
+"6555",
+"6557.5",
+"6560",
+"6562.5",
+"6565",
+"6567.5",
+"6570",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"4000",
+"Wavelength (angstroms)",
+"[ms.fits[*,3]]: third INDEF ap:3 beam:1"
+],
+"lines": 42
+}
+]
+},
+"colon": {
+"out": "e again:center =  6564.589, eqw =  -20.0173, continuum =    1072.5 flux =   21469.1\n# a note\n\nDec 22 18:57 [ms.fits[*,1]]: first\n    center      cont      flux       eqw      core     gfwhm     lfwhm\n  6564.589    1072.5   21469.1    -20.02\ne again:center =  6564.681, eqw =   -2.0329, continuum =    1072.5 flux =   2178.77\n# a note\n\nDec 22 18:57 [ms.fits[*,2]]: three apertures\n    center      cont      flux       eqw      core     gfwhm     lfwhm\n  6564.681    1072.5   2178.77    -2.033\n",
+"err": "\u001b[;H\u001b[2J\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u001b[;H\u001b[2J\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+"log": [
+"# a note",
+"",
+"Dec 22 18:57 [ms.fits[*,1]]: first",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6564.589    1072.5   21469.1    -20.02",
+"# a note",
+"",
+"Dec 22 18:57 [ms.fits[*,2]]: three apertures",
+"    center      cont      flux       eqw      core     gfwhm     lfwhm",
+"  6564.681    1072.5   2178.77    -2.033"
+],
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+689.1405029,
+3589.5966797
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 19
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 17
+}
+]
+},
+"continuum": {
+"out": "/=normalize, -=subtract, f=fit, c=clean, n=nop, q=quitx,y,z(x):   6563.000      3000.      3.291\n/=normalize, -=subtract, f=fit, c=clean, n=nop, q=quitx,y,z(x):   6563.000      3000.      3.319\n",
+"err": "",
+"log": null,
+"written": {},
+"frames": [
+{
+"window": [
+6385.0375977,
+6913.7124023,
+689.1405029,
+3589.5966797
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"3000",
+"3500",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 17
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+0.6088548,
+3.3692513
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1",
+"1.5",
+"2",
+"2.5",
+"3",
+"Wavelength (angstroms)",
+"ratio",
+"func=spline3, order=3, low_rej=2, high_rej=4, niterate=10, grow=1",
+"total=400, sample=400, rejected=47, deleted=0, RMS=  11.45",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 416
+},
+{
+"window": [
+6385.0375977,
+6913.7124023,
+0.6088548,
+3.3692513
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1",
+"1.5",
+"2",
+"2.5",
+"3",
+"Wavelength (angstroms)",
+"[ms.fits[*,1]]: first INDEF ap:1 beam:1"
+],
+"lines": 16
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+550.1060791,
+2910.8190918
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1000",
+"1500",
+"2000",
+"2500",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 15
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+0.6099404,
+3.397917
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1",
+"1.5",
+"2",
+"2.5",
+"3",
+"Wavelength (angstroms)",
+"ratio",
+"func=spline3, order=3, low_rej=2, high_rej=4, niterate=10, grow=1",
+"total=400, sample=400, rejected=44, deleted=0, RMS=  11.97",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 416
+},
+{
+"window": [
+6364.8339844,
+6900.7006836,
+0.6099404,
+3.397917
+],
+"text": [
+"6400",
+"6500",
+"6600",
+"6700",
+"6800",
+"6900",
+"1",
+"1.5",
+"2",
+"2.5",
+"3",
+"Wavelength (angstroms)",
+"[ms.fits[*,2]]: three apertures INDEF ap:2 beam:1"
+],
+"lines": 16
+}
+]
+}
+}

@@ -98,9 +98,9 @@ def stack_combine(stack, mask=None, weights=None, avgtype=0):
 
 
 def clean_extract(image, x_psf, y_psf, siz, stars, x_stars, y_stars, f_stars, psf,
-                  interp_type="I"):
+                  interp_type="I", sv_par=None):
     """CLEAN_EXTRACT: each PSF star's box from the image with every known star but itself
-    taken out."""
+    taken out (SV_PAR: the bounds of the regions when psf is a stack)."""
     sy, sx = image.shape
     n = np.size(x_psf)
     stack = np.zeros((n, siz, siz), F4)
@@ -109,7 +109,7 @@ def clean_extract(image, x_psf, y_psf, siz, stars, x_stars, y_stars, f_stars, ps
         c = compare_lists([np.ravel(x_psf)[k]], [np.ravel(y_psf)[k]], x_stars, y_stars)
         w = c.sub2c
         back = image_model(c.x2c, c.y2c, np.asarray(f_stars)[w], sx, sy, psf,
-                           interp_type=interp_type)
+                           interp_type=interp_type, **(sv_par or {}))
         st, mk = sub_arrays((image - stars + back).astype(F4), [np.ravel(x_psf)[k]],
                             [np.ravel(y_psf)[k]], siz)
         stack[k] = st[0]
@@ -120,14 +120,14 @@ def clean_extract(image, x_psf, y_psf, siz, stars, x_stars, y_stars, f_stars, ps
 def superpose_stars(image, x, y, siz, no_sub_pix=False, noise_level=None, saturation=None,
                     max_norm=False, rad_norm=None, weighted=False, stars=None, psf=None,
                     x_stars=None, y_stars=None, fluxes=None, local_bkg=False,
-                    centroid_box=None, avgtype=0, interp_type="I"):
+                    centroid_box=None, avgtype=0, interp_type="I", sv_par=None):
     """SUPERPOSE_STARS: the stars' boxes centred to a fraction of a pixel (centroider),
     normalized (to their total, to the total within RAD_NORM, or to their peak) and combined
     (stack_combine); the pixels above SATURATION left out."""
     image = np.asarray(image, F4)
     if stars is not None and psf is not None and x_stars is not None and fluxes is not None:
         stack, masks = clean_extract(image, x, y, siz, stars, x_stars, y_stars, fluxes, psf,
-                                     interp_type)
+                                     interp_type, sv_par)
     else:
         stack, masks = sub_arrays(image, x, y, siz)
     var_satur = saturation is not None and np.ndim(saturation) == 2 and \
@@ -214,12 +214,13 @@ def psf_extract(x, y, image, psf_size, x_secondary=None, y_secondary=None, backg
                 nobackground=False, n_fwhm_back=5, n_fwhm_fit=2, iter_=2, upper_level=None,
                 rad_norm=None, nonorm=False, avgtype=0, n_fwhm_match=1, n_width=3,
                 mag_fac=2, stars=None, psf_stars=None, x_stars=None, y_stars=None,
-                fluxes=None, interp_type="I") -> Extracted:
+                fluxes=None, interp_type="I", noise_level=None, sv_par=None) -> Extracted:
     """PSF_EXTRACT: the PSF as the combination of the stars (x, y), the background taken
     out, the secondary sources (x_secondary, y_secondary) fitted and subtracted, the
     saturated stars (peak at or above UPPER_LEVEL) repaired with the PSF first found and
     added to it. With the known stars (STARS, their image, PSF_STARS the PSF it was made
-    with, X_STARS, Y_STARS, FLUXES) each PSF star's neighbours are taken out first."""
+    with, SV_PAR its regions when it is a stack, X_STARS, Y_STARS, FLUXES) each PSF star's
+    neighbours are taken out first."""
     image = np.asarray(image, F4).copy()
     x = np.atleast_1d(np.asarray(x)).copy()
     y = np.atleast_1d(np.asarray(y)).copy()
@@ -246,7 +247,7 @@ def psf_extract(x, y, image, psf_size, x_secondary=None, y_secondary=None, backg
     rad = F4(rad_norm) * psf_fwhm if rad_norm is not None else None
     kw = dict(rad_norm=rad, centroid_box=idl.iround(psf_fwhm), avgtype=avgtype,
               interp_type=interp_type, stars=stars, psf=psf_stars, x_stars=x_stars,
-              y_stars=y_stars, fluxes=fluxes)
+              y_stars=y_stars, fluxes=fluxes, noise_level=noise_level, sv_par=sv_par)
 
     def superpose(img, xs, ys, **more):
         return superpose_stars((img - background).astype(F4), xs, ys, psf_size,
@@ -279,6 +280,79 @@ def psf_extract(x, y, image, psf_size, x_secondary=None, y_secondary=None, backg
     if not nonorm:
         psf = (psf / idl.total(psf)).astype(F4)
     return Extracted(psf, psf_fwhm, background, image, x, y)
+
+
+@dataclass
+class SvExtracted:
+    stack: np.ndarray            #: (nx * ny, size, size), x fastest
+    sv_par: dict                 #: the regions' bounds: lx, ux, ly, uy
+    nstars: np.ndarray           #: the stars combined in each region
+    psf_fwhm: np.ndarray
+
+
+class NoStarInRegion(ValueError):
+    """A region without a PSF star: `region` is its (column, row), 0-based."""
+
+    def __init__(self, region):
+        self.region = region
+        super().__init__(f"No star in sub-region {region[0]}, {region[1]}")
+
+
+def svpsf_extract(image, background, threshold, nx, ny, psf_size, smoothbox=3, searchbox=3,
+                  nstar=20, satur_lev=None, norm_rad=3, noise_level=None, ccthreshold=None,
+                  x_stars=None, y_stars=None, fluxes=None, stars=None, psf_stars=None,
+                  sv_par_in=None, overlap=True, interp_type="I") -> SvExtracted:
+    """SVPSF_EXTRACT: the image in nx x ny regions and the PSF of each, the median of its
+    NSTAR brightest stars above THRESHOLD: the peaks of the image (its median over SMOOTHBOX
+    less the background, each the maximum of a SEARCHBOX box) or the positions X_STARS,
+    Y_STARS. With FLUXES, STARS (their image) and PSF_STARS (the PSF of that image, and
+    SV_PAR_IN when a stack) too, each star's neighbours are taken out first.
+
+    SEARCHBOX left out is 3, as in IDL (its header says 9). The bounds returned are
+    ARRAY_PARTITION's with OVERLAP, which PICK_REGION needs; IDL's SVPSF_EXTRACT returns them
+    without (OVERLAP=False here), and STARFINDER then takes for the stars in the last pixel
+    of each region the PSF of another. The PSFs are the same either way."""
+    image = np.asarray(image, F4)
+    background = np.asarray(background, F4)
+    sy, sx = image.shape
+    if x_stars is not None and y_stars is not None:
+        x = np.clip(np.atleast_1d(idl.iround(x_stars)), 0, sx - 1)
+        y = np.clip(np.atleast_1d(idl.iround(y_stars)), 0, sy - 1)
+    else:
+        x, y = search.all_max(search.median_filter((image - background).astype(F4),
+                                                   smoothbox), box=searchbox)
+    f = (image[y, x] - background[y, x]).astype(F4)
+    keep = f > F4(threshold)
+    if satur_lev is not None:
+        keep &= image[y, x] < F4(satur_lev)
+    x, y, f = x[keep], y[keep], f[keep]
+    lx, ux = arrays.array_partition(sx, nx)
+    ly, uy = arrays.array_partition(sy, ny)
+    stack = np.zeros((nx * ny, psf_size, psf_size), F4)
+    counts = np.zeros(nx * ny, np.int64)
+    fwhms = np.zeros(nx * ny, F4)
+    for i in range(ny):
+        for j in range(nx):
+            w = np.flatnonzero((x > lx[j]) & (x < ux[j]) & (y > ly[i]) & (y < uy[i]))
+            if w.size == 0:
+                raise NoStarInRegion((j, i))
+            w = w[idl.reverse(idl.sort(f[w]))[:nstar]]
+            e = psf_extract(x[w], y[w], image, psf_size, background=background,
+                            rad_norm=norm_rad, avgtype=2, noise_level=noise_level,
+                            nonorm=True, stars=stars, psf_stars=psf_stars, x_stars=x_stars,
+                            y_stars=y_stars, fluxes=fluxes, sv_par=sv_par_in,
+                            interp_type=interp_type)
+            p = e.psf
+            if ccthreshold is not None:
+                p, _ = arrays.image_core(p, F4(ccthreshold), x=psf_size // 2,
+                                         y=psf_size // 2)
+            k = i * nx + j
+            stack[k] = (p / idl.total(p)).astype(F4)
+            counts[k], fwhms[k] = w.size, e.psf_fwhm
+    if overlap:
+        lx, ux = arrays.array_partition(sx, nx, overlap=True)
+        ly, uy = arrays.array_partition(sy, ny, overlap=True)
+    return SvExtracted(stack, {"lx": lx, "ux": ux, "ly": ly, "uy": uy}, counts, fwhms)
 
 
 def match_replace(image, template, x, y, box, search_box, upper_surface, mag_fac=2,

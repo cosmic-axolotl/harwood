@@ -557,6 +557,7 @@ class Session:
     drawn: list = field(default_factory=list)
     asking: str = ""                #: the query parameter being asked, for a window
     icfit_window: object = None     #: t's icfit in a window: (x, y, spec, title, w)
+    given: dict = field(default_factory=dict)   #: query parameters answered beforehand
 
     def __post_init__(self) -> None:
         self.gasdev = fitprofs.Gasdev()
@@ -568,7 +569,10 @@ class Session:
 
     def answer(self, name: str) -> str:
         """A query parameter read; at the end of the answers its last value, as the
-        CL takes an empty reply (and none at all) to keep it."""
+        CL takes an empty reply (and none at all) to keep it. One among `given` is not
+        asked: bplot's, set for the whole run."""
+        if name in self.given:
+            return self.given[name]
         self.asking = name
         last = self.__dict__.setdefault("last_answers", {})
         try:
@@ -1228,7 +1232,9 @@ class Splot(Session):
             self.window = gt.swind(x_span, y_span)
             label = gt.xlabel + (f" ({gt.xunits})" if gt.xunits else "")
             self.graphs.append({"window": self.window, "title": gt.title,
-                                "xlabel": label, "curves": [],
+                                "xlabel": label, "curves": [], "drawn": self.drawn,
+                                "ylabel": sh.flabel + (f" ({sh.funits})" if sh.funits else "")
+                                if sh.flabel else "",
                                 "histogram": gt.type == 3})
         if self.graphs:
             self.graphs[-1]["curves"].append((x.copy(), y.copy()))
@@ -1772,7 +1778,8 @@ class Splot(Session):
                 graph = session.graph()
                 # icg_fit draws on splot's graphics: its frames are among splot's
                 self.graphs.append({"window": graph.window, "title": graph.title,
-                                    "xlabel": graph.xlabel, "curves": [], "icfit": True})
+                                    "xlabel": graph.xlabel, "curves": [], "icfit": True,
+                                    "graph": graph})
             if session.state not in ("fit", "second"):
                 session.answer(self.answer("icfit"))
                 continue

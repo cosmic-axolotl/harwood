@@ -152,3 +152,79 @@ def test_image_model_puts_the_stars_back(field):
                            like="field.fits")
     np.testing.assert_allclose(fits.getdata("synth.fits"), fits.getdata("model.fits"),
                                atol=1e-3 * float(fits.getdata("model.fits").max()))
+
+
+SV = np.load(HERE / "svpsf.npz")
+
+
+@pytest.fixture
+def svfield_dir(tmp_path, monkeypatch):
+    import svfield
+
+    monkeypatch.chdir(tmp_path)
+    image = SV["input.image"]
+    fits.writeto("field.fits", image)
+    fits.writeto("sky.fits", np.full(image.shape, svfield.SKY, np.float32))
+    fits.writeto("noise.fits", svfield.noise_map(image))
+    return tmp_path
+
+
+def _svpsf(**kw):
+    return tasks.SvpsfExtract().run(**{"image": "field.fits", "psf_size": 33, "nx": 3,
+                                       "ny": 2, "nstar": 5, "threshold": 1000,
+                                       "output": "sv.fits", **kw})
+
+
+def test_svpsf_extract_writes_starfinder_s_stack_and_its_regions(svfield_dir):
+    r = _svpsf(background="sky.fits")
+    assert np.array_equal(fits.getdata("sv.fits"), SV["sv1.stack"])
+    t = Table.read("sv.fits", hdu="REGIONS")
+    assert list(t["x1"][:3]) == [1, 67, 133] and list(t["x2"][:3]) == [66, 132, 200]
+    assert list(t["y1"][::3]) == [1, 86] and list(t["y2"][::3]) == [85, 171]
+    assert r.data["regions"] == 6 and not r.warnings
+
+
+def test_starfinder_with_the_stack_and_image_model(svfield_dir):
+    _svpsf(background="sky.fits")
+    r = tasks.Starfinder().run(image="field.fits", psf="sv.fits", noise="noise.fits",
+                               threshold="5,5", n_iter=1, output="stars.ecsv",
+                               stars_image="model.fits")
+    t = Table.read("stars.ecsv")
+    # The background is estimated here and flat in the gabarito.
+    assert abs(r.data["stars"] - SV["sf_overlap.x"].size) < 10
+    for x, y, f in zip(*(SV[f"sf_overlap.{k}"][:20] for k in "xyf"), strict=True):
+        d = np.hypot(t["x"] - 1 - x, t["y"] - 1 - y)
+        assert d.min() < 0.02 and t["flux"][d.argmin()] == pytest.approx(f, rel=0.02)
+    tasks.ImageModel().run(stars="stars.ecsv", psf="sv.fits", output="synth.fits",
+                           like="field.fits")
+    np.testing.assert_allclose(fits.getdata("synth.fits"), fits.getdata("model.fits"),
+                               atol=0.1)
+
+
+def test_svpsf_extract_again_with_the_stars_known(svfield_dir):
+    _svpsf(background="sky.fits")
+    Table({"x": SV["sf_overlap.x"] + 1.0, "y": SV["sf_overlap.y"] + 1.0,
+           "flux": SV["sf_overlap.f"]}).write("known.ecsv")
+    _svpsf(background="sky.fits", stars="known.ecsv", known_psf="sv.fits", output="sv2.fits")
+    np.testing.assert_allclose(fits.getdata("sv2.fits"), SV["sv_again.stack"], atol=1e-6)
+
+
+def test_svpsf_extract_finds_background_and_threshold_itself(svfield_dir):
+    r = _svpsf(threshold=None)
+    assert r.data["regions"] == 6
+    # The background estimated takes some of the wings, which moves the normalization: the
+    # shapes are what is compared.
+    for mine, idl in zip(fits.getdata("sv.fits"), SV["sv1.stack"], strict=True):
+        assert np.corrcoef(mine.ravel(), idl.ravel())[0, 1] > 0.999
+
+
+def test_svpsf_extract_names_the_region_without_stars(svfield_dir):
+    with pytest.raises(ValueError, match="no PSF star in region 1, 1"):
+        _svpsf(threshold=1e6)
+
+
+def test_a_stack_of_another_field_is_refused(svfield_dir):
+    _svpsf(background="sky.fits")
+    fits.writeto("small.fits", SV["input.image"][:100, :100])
+    with pytest.raises(ValueError, match="cover 200 x 171"):
+        tasks.Starfinder().run(image="small.fits", psf="sv.fits")

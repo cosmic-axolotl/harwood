@@ -25,6 +25,15 @@ What it does, as StarFinder 1.8.2b does it:
    `--mag-fac` offsets a pixel) and scaled to them; the stars repaired join the PSF with their
    saturated pixels left out. `--repaired` writes the image as it is then.
 
+Once [starfinder](task:starfinder) has found the stars of the image, the PSF can be made again
+with the neighbours of each PSF star taken out: `--known` its table, `--known-psf` the PSF it
+used and `--known-background` the background it wrote. This is what XStarFinder does when the
+PSF is extracted for the second time.
+
+```console
+$ harwood psf_extract field.fits psfstars.coo --psf-size 64 --known field.sf.ecsv --known-psf field.psf.fits
+```
+
 The PSF is normalized to a total of 1; its FWHM is in the header (`PSFFWHM`). Coordinates
 are 1-based, as daofind and DS9 write them. [halo_smooth](task:halo_smooth) smooths its
 wings, and [starfinder](task:starfinder) uses it.

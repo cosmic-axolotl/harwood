@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 182, partial: 0, planned: 176, replaced: 94, wontport: 162
+#   available: 183, partial: 0, planned: 175, replaced: 94, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 298
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -90,8 +90,21 @@ added:
            on the residual, the blends split (deblend, deblost). The same stars in the same
            order as StarFinder 1.8.2b's IDL run in GDL, positions within 2e-5 px and fluxes
            within 3e-7; its deblending, which since 2024 fits the brightest star where the new
-           component of a blend should be, does what it means to. A PSF varying over the
-           field (SV_PAR) is not ported yet."}
+           component of a blend should be, does what it means to. Takes svpsf_extract's
+           PSFs for one that varies over the field (SV_PAR)."}
+  svpsf_extract: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's PSF of each region of the image, for a PSF that varies over the field,
+           made again with the neighbours taken out once the stars are known. Identical to the
+           bit to StarFinder 1.8.2b's IDL run in GDL; the regions' bounds meet, where IDL's
+           leave the last pixel of each in none."}
+  image_support: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's cut of a PSF to a circle about its peak, or to what is joined to the
+           peak above a threshold (XImage_Support); identical to the bit to StarFinder's."}
+  xstarfinder: {pkg: starfinder, domain: photometry, status: available,
+    note: "StarFinder's window, in a tab: the noise, the PSF from the stars clicked, the stars,
+           the residual, the PSF again with the neighbours taken out, two lists matched and
+           their colour-magnitude diagram; each step one of the package's tasks. Not carried:
+           reading IDL's .sav sessions."}
   gauss_noise_std: {pkg: starfinder, domain: photometry, status: available,
     note: "StarFinder's Gaussian noise from the image's own histogram (XNoise_StDev), and the
            noise map with the photon noise (XNoise): the histogram identical to StarFinder's,
@@ -692,7 +705,8 @@ tasks:
   # --- display (core, 48 tasks) ---------------------------------
   blink: {pkg: images.tv.iis, domain: display, status: wontport,
     note: "folded into the native viewer's frame blink (S8.5)"}
-  bplot: {pkg: onedspec, domain: display, status: planned, milestone: later}
+  bplot: {pkg: onedspec, domain: display, status: available, milestone: later, harwood: bplot,
+    note: "bplot.cl over harwood's splot: what it prints, what it logs, the spectra i writes and each graph's window identical to IRAF 2.18's on 27 cases -- apertures, bands, long slits, cursor files taken in turn, every query parameter; each graph an SVG. On purpose otherwise: a key whose question has no answer stops and says the parameter to give (IRAF goes on with an empty name or a zero), and p with one end and dw uses dw (bplot.cl's wend=0 is taken for the end)"}
   calcomp: {pkg: plot, domain: display, status: wontport,
     note: "GKI metacode and plotter devices: legacy graphics (S2)"}
   contour: {pkg: plot, domain: display, status: available, milestone: later, harwood: contour,

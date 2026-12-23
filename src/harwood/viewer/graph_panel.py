@@ -146,7 +146,10 @@ class GraphPanel(QtWidgets.QWidget):
             y1, y2 = float(graph.on_axis(y1)), float(graph.on_axis(y2))
         elif graph.logy:
             y1, y2 = float(np.log10(y1)), float(np.log10(y2))
-        self.plot.setRange(xRange=(x1, x2), yRange=(y1, y2), padding=0)
+        # A window from high to low is an axis turned round, as the SVG draws it
+        self.plot.getViewBox().invertX(x1 > x2)
+        self.plot.getViewBox().invertY(y1 > y2)
+        self.plot.setRange(xRange=sorted((x1, x2)), yRange=sorted((y1, y2)), padding=0)
 
     def eventFilter(self, obj, event) -> bool:  # noqa: N802 (Qt's name)
         if event.type() == QtCore.QEvent.Type.KeyPress and event.text() == "q":

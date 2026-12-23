@@ -39,6 +39,9 @@ through them, and the Keys panel gives its room to the graph, whose own keys
 are at its foot. Closing a panel with a task still waiting on it is the same
 as `q`. Run from a shell, with no window open, a panel is a window of its own.
 
+[xstarfinder](task:xstarfinder) is a tab to work in rather than a graph: StarFinder's
+photometry of a crowded field, from the PSF to the residual, by clicks.
+
 ## The DQ on the image
 
 An image with a DQ plane (design contract, section 12) shows its flagged
@@ -112,7 +115,7 @@ are drawn in a colour no curve or mark uses, and never change what a plot shows.
 When `harwood gui` closes, it keeps what it had open: the folder it was in, the
 window and its panels, each frame (its pixels, header, z1 z2, marks) with the
 scale, stretch, colours and zoom, imexamine's parameters and measurements, the
-graph tabs (implot alive again; a fit whose task is over, as the picture it
+graph tabs (implot and [xstarfinder](task:xstarfinder) alive again; a fit whose task is over, as the picture it
 was), the text files -- with what was typed and not yet saved -- and the
 command line's record. It also keeps it every two minutes, against a crash.
 

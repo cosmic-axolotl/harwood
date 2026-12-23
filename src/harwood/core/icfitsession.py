@@ -126,8 +126,13 @@ class Graph:
 
 
 def svg(graph: Graph, path) -> Path:
-    """A graph icg_graph drew, written as SVG: the data, the fit dashed, crosses on the
-    deleted, diamonds on the rejected, the sample's bars -- a task's plot file."""
+    """A graph icg_graph drew, written as SVG: a task's plot file."""
+    return page(graph).write(Path(path))
+
+
+def page(graph: Graph):
+    """A graph icg_graph drew, as core.graph's: the data, the fit dashed, crosses on the
+    deleted, diamonds on the rejected, the sample's bars."""
     from .graph import Graph as Page
 
     page = Page([*graph.params, *([graph.title] if graph.title else [])], graph.xlabel,
@@ -142,7 +147,7 @@ def svg(graph: Graph, path) -> Path:
             page.mark(x, y, kind, 2.0, 2.0)
     for x1, y1, x2, y2 in graph.sample:
         page.line([x1, x2], [y1, y2])
-    return page.write(Path(path))
+    return page
 
 
 class IcfitSession:

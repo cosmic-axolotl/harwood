@@ -290,8 +290,21 @@ def convergence(v1, v2, tolerance, absolute=False):
     return bool(np.max(err) < tolerance)
 
 
+def array_partition(siz, n, overlap=False):
+    """ARRAY_PARTITION: siz pixels in n parts of siz // n, the last taking what is left ->
+    (lower, upper) bounds: the upper one the part's last pixel, or with OVERLAP the next
+    part's first."""
+    step = int(siz) // int(n)
+    lo = np.arange(n, dtype=np.int64) * step
+    up = lo + step if overlap else lo + step - 1
+    up[-1] = siz if overlap else siz - 1
+    return lo, up
+
+
 def pick_region(lx, ux, ly, uy, x, y):
-    """PICK_REGION: which of a grid of sub-regions holds (x, y), numbered x fastest."""
+    """PICK_REGION: which of a grid of sub-regions holds (x, y), numbered x fastest: lx <= x
+    < ux. The bounds must be array_partition's with OVERLAP: with the others a position in
+    the last pixel of a region is in none, and the number returned is another region's."""
     lx, ux, ly, uy = (np.asarray(v) for v in (lx, ux, ly, uy))
     wx = np.flatnonzero((x >= lx) & (x < ux))
     wy = np.flatnonzero((y >= ly) & (y < uy))

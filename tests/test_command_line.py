@@ -437,11 +437,14 @@ def test_a_long_command_wraps_and_the_box_grows(window):
     """Item 4 of her list: the line does not run off to the side; the box grows (to
     six lines) and the whole command stays in view; Enter still runs it."""
     from PySide6 import QtCore, QtGui, QtWidgets
+    from PySide6.QtTest import QTest
 
     prompt = window.prompt
     window.resize(1000, 700)
     window.show()
-    QtWidgets.QApplication.processEvents()
+    # the text follows the window's size a moment after it changes: let it, or on a busy
+    # machine it does so between the two heights compared
+    QTest.qWait(300)
     one = prompt.height()
     long = ("reidentify cuar_btpf_bp.fits cuar_btpf_bp.fits --section 'middle column' "
             "--newaps --override --refit --no-trace --step 10 --nsum 10 --shift 0 "
@@ -477,3 +480,21 @@ def test_a_pasted_block_is_one_command(window):
     data.setText("imstat a.fits\n--fields mean")
     window.prompt.insertFromMimeData(data)
     assert window.prompt.text() == "imstat a.fits --fields mean"
+
+
+def test_the_box_follows_the_size_of_the_text(window):
+    """A larger text, with nothing typed: the box grows with it, and back."""
+    from PySide6 import QtWidgets
+    from PySide6.QtTest import QTest
+
+    from harwood.viewer import theme
+
+    window.show()
+    QTest.qWait(300)                # the window's own size for the text, settled
+    before = window.prompt.height()
+    theme.update(window_factor=1.6, save=False)
+    QtWidgets.QApplication.processEvents()
+    assert window.prompt.height() > before + 4
+    theme.update(window_factor=1.0, save=False)
+    QtWidgets.QApplication.processEvents()
+    assert window.prompt.height() == before

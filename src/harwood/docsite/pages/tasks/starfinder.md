@@ -36,5 +36,10 @@ Held to StarFinder's own IDL code run in GDL: the same stars, in the same order,
 within 2e-5 pixel and fluxes within 3e-7. One thing harwood does differently: since
 StarFinder's list of stars became a structure of arrays (September 2024), its deblending fits
 the brightest star of the field where the new component of a blend should be, so that no
-blend is ever split; harwood splits them, as the code means to. A PSF that varies over the
-field (StarFinder's SV_PAR) is not ported yet.
+blend is ever split; harwood splits them, as the code means to.
+
+[xstarfinder](task:xstarfinder) does all this by clicks, in a tab of the window.
+
+A PSF that varies over the field: give [svpsf_extract](task:svpsf_extract)'s file instead of
+one PSF (StarFinder's SV_PAR). Each star is then searched, compared and fitted with the PSF of
+the region it is in; the boxes and the background's `--back-box` follow the PSFs' FWHMs.

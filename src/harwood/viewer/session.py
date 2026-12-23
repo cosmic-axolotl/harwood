@@ -114,10 +114,14 @@ def _header_back(text: str | None):
 
 def _panel_state(panel) -> tuple[str, Any] | None:
     """A tab, as something that can be made again: ("graph", Graph), ("implot",
-    the engine's state) or, for anything else, ("picture", a Graph of its plot)."""
+    the engine's state), ("xstarfinder", its session) or, for anything
+    else, ("picture", a Graph of its plot)."""
     from .graph_panel import GraphPanel
     from .implot_panel import ImplotPanel
+    from .xstarfinder_panel import XStarFinderPanel
 
+    if isinstance(panel, XStarFinderPanel):
+        return "xstarfinder", panel.state()
     if hasattr(panel, "save_picture"):
         return "figure", str(Path(panel.path).resolve())
     if isinstance(panel, ImplotPanel):
@@ -391,6 +395,10 @@ def _panel_back(kind: str, payload):
             from .figure_panel import FigurePanel
 
             return FigurePanel(payload)
+        if kind == "xstarfinder":
+            from .xstarfinder_panel import XStarFinderPanel
+
+            return XStarFinderPanel.back(payload)
         if kind == "implot":
             from ..core import images as imageio
             from .implot_panel import ImplotPanel

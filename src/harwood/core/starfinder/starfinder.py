@@ -273,11 +273,15 @@ def starfinder_fit(st: _State, this_max, min_intensity, re_fitting):
     x0 = (xs - lx).astype(F4)
     y0 = (ys - ly).astype(F4)
     noise = st.noise_std[ly:uy + 1, lx:ux + 1] if st.noise_std is not None else None
+    bounds = None
+    if st.sv_par is not None:                       # the regions in the box's pixels
+        bounds = {k: np.asarray(v) - (lx if k in ("lx", "ux") else ly)
+                  for k, v in st.sv_par.items()}
     res = fitting.fitstars(i_box, fp.fitting_psf[0] if st.sv_par is None else fp.fitting_psf,
                            x0, y0, fixed=contrib, psf_data=fp.fit_data, f0=f0,
                            background=b_box, no_slant=st.no_slant,
                            interp_type=st.interp_type, noise_std=noise, bad_data=w_bad,
-                           fluxopt=st.fluxopt, svdinv=st.svdinv)
+                           fluxopt=st.fluxopt, svdinv=st.svdinv, sv_par=bounds)
     xf, yf, ff = res.x, res.y, res.f
     w = compare_lists(x0, y0, xf, yf).sub2c
     xf = (xf[w] + lx).astype(F4)
@@ -421,8 +425,8 @@ def starfinder(image, psf, threshold, min_correlation, *, sv_par=None, x_bad=Non
     NOISE_STD with rel_threshold. The keywords are IDL's, in lower case."""
     image = np.asarray(image, F4)
     psf = np.asarray(psf, F4)
-    if sv_par is not None:
-        raise NotImplementedError("a PSF variable over the field (SV_PAR) is not ported yet")
+    if (psf.ndim == 3) != (sv_par is not None):
+        raise ValueError("a stack of PSFs goes with the bounds of its regions (sv_par)")
     sy, sx = image.shape
     siz = (sx, sy)
     msgs: list[str] = []
