@@ -250,6 +250,20 @@ def expand(items: list[str] | str) -> list[ImageSpec]:
     return out
 
 
+def named(token: str) -> list[tuple[str, ImageSpec]]:
+    """The images of one piece of a template, each with its name as it was given --
+    with its .fits or without -- which is what IRAF's tasks print."""
+    if token.startswith("@"):
+        expand(token)                               # a list that is not there says so
+        lines = Path(token[1:]).read_text(encoding="utf-8").splitlines()
+        return [pair for line in map(str.strip, lines) if line and not line.startswith("#")
+                for piece in split_list(line) for pair in named(piece)]
+    found = expand(token)
+    if len(found) == 1 and not any(char in split_brackets(token)[0] for char in "*?"):
+        return [(token, found[0])]
+    return [(str(spec), spec) for spec in found]
+
+
 def substitute(name: str | Path, template: str) -> Path:
     """Build an output name from an input name, IRAF's `%old%new%` template.
 

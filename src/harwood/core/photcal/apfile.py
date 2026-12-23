@@ -153,6 +153,106 @@ def read_photfiles(paths: list[str], naperts: int, maglim: float = 0.10,
     return list(images.values())
 
 
+#: What incolumns names, in order.
+FIELDS = ("image", "x", "y", "filter", "exposure time", "airmass", "time", "first radius",
+          "first magnitude", "first error")
+
+
+def input_columns(text: str) -> list[int]:
+    """incolumns: ten column numbers, up to the first that is not one."""
+    from .obsfile import getlabels
+
+    out: list[int] = []
+    for label in getlabels(text):
+        if len(out) >= len(FIELDS):
+            raise ValueError("Too many fields specified in the incolumns parameter")
+        try:
+            out.append(int(label))
+        except ValueError:
+            break
+    if len(out) < len(FIELDS):
+        raise ValueError("Too few fields defined in the incolumns parameter")
+    return out
+
+
+def _column_star(line: str, columns: list[int], naperts: int, maglim: float) -> Star | None:
+    """ph_astardata: a star of a line, None when a column up to the last one wanted is
+    missing or is a word where a number goes."""
+    from .io import words
+
+    x, y, first = columns[1], columns[2], columns[7:10]
+    last = max(x, y, *(c + naperts - 1 for c in first))
+    tokens = words(line)
+    if len(tokens) < last:
+        return None
+    place = {"x": NAN, "y": NAN}
+    lists = [np.full(naperts, NAN, dtype=f32) for _ in first]
+    for column in range(1, last + 1):
+        kind = "x" if column == x else "y" if column == y else None
+        k = next((k for k, c in enumerate(first) if c <= column < c + naperts), None)
+        if kind is None and k is None:
+            continue
+        value = ctor(tokens[column - 1])
+        if value is None:
+            return None
+        value = NAN if value > 1e38 else f32(value)
+        if kind:
+            place[kind] = value
+        else:
+            lists[k][column - first[k]] = value
+    return star_data(place["x"], place["y"], *lists, maglim)
+
+
+def read_columns(paths: list[str], columns: list[int], naperts: int, maglim: float = 0.10,
+                 notes: list[str] | None = None) -> list[Image]:
+    """ph_amkimtable on text files of the user's own, a star a line, `columns` saying where
+    each quantity is: the images in the order they first appear, their stars in the order
+    of the lines, wherever those are. A column 0 is a quantity the files do not have: INDEF
+    (IRAF leaves the filter and the times as they were in memory)."""
+    from .obsfile import _imdata, _Reader
+
+    notes = notes if notes is not None else []
+    images: dict[str, Image] = {}
+    first_radius = None
+    for path in paths:
+        reader = _Reader(path)
+        found = reader.next_image("", columns[0])
+        name = None
+        while found is not None:
+            line, word = found
+            if word != name:
+                name = word
+                image = images.get(name)
+                if image is None:
+                    image = images[name] = Image(name, len(images) + 1)
+                ifilter, itime, airmass, otime = _imdata(line, columns[3], columns[4],
+                                                         columns[5], columns[6])
+                if image.ifilter == "INDEF":
+                    image.ifilter = ifilter
+                if np.isnan(image.itime):
+                    image.itime = 1.0 if np.isnan(itime) else float(itime)
+                if np.isnan(image.xairmass):
+                    if np.isnan(airmass):
+                        image.xairmass, image.nxairmass = DEF_AIROFFSET, f32(0.0)
+                        notes.append(f"    Warning: Setting airmass for image {name} to "
+                                     f"{iraffmt.g(float(DEF_AIROFFSET))}")
+                    else:
+                        image.xairmass = f32(airmass)
+                        image.nxairmass = f32(f32(airmass) - DEF_AIROFFSET)
+                if np.isnan(image.otime):
+                    image.otime = f32(otime)
+            star = _column_star(line, columns, naperts, maglim)
+            if star is not None:
+                image.stars.append(star)
+                star.id = len(image.stars)
+                if first_radius is None:
+                    first_radius = star.rap[0]
+                if star.id == 1:            # Memr[rap]: the first star of them all
+                    image.ro = f32(f32(0.5) * first_radius)
+            found = reader.get_image(columns[0])
+    return list(images.values())
+
+
 def read_obsparams(images: list[Image], path: str, obscolumns: str = "2 3 4 5",
                    notes: list[str] | None = None) -> None:
     """ph_aobsimtable: each image's filter, exposure time, airmass and time from a
@@ -801,7 +901,8 @@ def write_results(images: list[Image], fit: Fit, naperts: int, apercors: str, sm
     apcat = [f"# The aperture correction from apertures {smallap} to {largeap} "
              "in magnitudes", ""]
     mags = [magfile_header(largeap, names)] if magfile else []
-    if not fit.ok:
+    if not fit.ok:                          # the files are left empty, titles and all
+        apcat, mags = [], []
         if logfile:
             ishow()
             log.append("Error: The cog model fit did not converge")
@@ -854,7 +955,7 @@ def write_results(images: list[Image], fit: Fit, naperts: int, apercors: str, sm
                     s = f32(0.0) if rtmp <= 0 else np.sqrt(rtmp)
                 log.append(f"\t{j + 1:3d}  {_f(a, 9, 5)}  {_f(r, 9, 5)}  {_f(s, 9, 5)}")
             log.append("")
-    Path(apercors).write_text("\n".join(apcat) + "\n", encoding="utf-8")
+    Path(apercors).write_text("".join(f"{line}\n" for line in apcat), encoding="utf-8")
     if magfile:
         Path(magfile).write_text("".join(mags), encoding="utf-8")
     if logfile:

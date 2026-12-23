@@ -1,0 +1,215 @@
+{
+ "one": [
+  "one.fits 1 2 1 0 6400. 1.25 400 NGC 660 nucleus"
+ ],
+ "ms": [
+  "ms.fits 1 1 1 0 6400. 1.25 400 first",
+  "ms.fits 2 2 1 1 6380. 1.267004 400 three apertures",
+  "ms.fits 3 3 1 2 6401.3 1.250627 400 third"
+ ],
+ "ms_long": [
+  "ms.fits: three apertures",
+  "    EXPTIME = INDEF    UT = INDEF          ST = INDEF",
+  "    RA = INDEF         DEC = INDEF         HA = INDEF          AIRMASS = INDEF",
+  "    1 1 1 0 6400. 1.25 400 first",
+  "    2 2 1 1 6380. 1.267004 400 three apertures",
+  "    3 3 1 2 6401.3 1.250627 400 third",
+  "one.fits: NGC 660 nucleus",
+  "    EXPTIME = 900.00   UT = INDEF          ST = INDEF",
+  "    RA = INDEF         DEC = INDEF         HA = INDEF          AIRMASS = INDEF",
+  "    1 2 1 0 6400. 1.25 400 NGC 660 nucleus"
+ ],
+ "ms_some": [
+  "ms.fits 2 2 1 1 6380. 1.267004 400 three apertures",
+  "ms.fits 3 3 1 2 6401.3 1.250627 400 third"
+ ],
+ "cube": [
+  "cube.fits 1 1 1 0 6400. 1.25 400 first",
+  "cube.fits 2 2 1 1 6380. 1.267004 400 three apertures",
+  "cube.fits 3 3 1 2 6401.3 1.250627 400 third"
+ ],
+ "noname": [
+  "ms 1 1 1 0 6400. 1.25 400 first",
+  "ms 2 2 1 1 6380. 1.267004 400 three apertures",
+  "ms 3 3 1 2 6401.3 1.250627 400 third",
+  "slit 1 1 0 0 6400. 1.25 400 slit",
+  "slit 2 2 0 0 6400. 1.25 400 slit",
+  "slit 3 3 0 0 6400. 1.25 400 slit",
+  "slit 4 4 0 0 6400. 1.25 400 slit"
+ ],
+ "slit": [
+  "slit.fits 1 1 0 0 6400. 1.25 400 slit",
+  "slit.fits 2 2 0 0 6400. 1.25 400 slit",
+  "slit.fits 3 3 0 0 6400. 1.25 400 slit",
+  "slit.fits 4 4 0 0 6400. 1.25 400 slit",
+  "slit.fits 5 5 0 0 6400. 1.25 400 slit",
+  "slit.fits 6 6 0 0 6400. 1.25 400 slit",
+  "slit.fits 7 7 0 0 6400. 1.25 400 slit",
+  "slit.fits 8 8 0 0 6400. 1.25 400 slit",
+  "slit.fits 9 9 0 0 6400. 1.25 400 slit",
+  "slit.fits 10 10 0 0 6400. 1.25 400 slit",
+  "slit.fits 11 11 0 0 6400. 1.25 400 slit",
+  "slit.fits 12 12 0 0 6400. 1.25 400 slit",
+  "slit.fits 13 13 0 0 6400. 1.25 400 slit",
+  "slit.fits 14 14 0 0 6400. 1.25 400 slit",
+  "slit.fits 15 15 0 0 6400. 1.25 400 slit",
+  "slit.fits 16 16 0 0 6400. 1.25 400 slit",
+  "slit.fits 17 17 0 0 6400. 1.25 400 slit",
+  "slit.fits 18 18 0 0 6400. 1.25 400 slit",
+  "slit.fits 19 19 0 0 6400. 1.25 400 slit",
+  "slit.fits 20 20 0 0 6400. 1.25 400 slit",
+  "slit.fits 21 21 0 0 6400. 1.25 400 slit",
+  "slit.fits 22 22 0 0 6400. 1.25 400 slit",
+  "slit.fits 23 23 0 0 6400. 1.25 400 slit",
+  "slit.fits 24 24 0 0 6400. 1.25 400 slit",
+  "slit.fits 25 25 0 0 6400. 1.25 400 slit",
+  "slit.fits 26 26 0 0 6400. 1.25 400 slit",
+  "slit.fits 27 27 0 0 6400. 1.25 400 slit",
+  "slit.fits 28 28 0 0 6400. 1.25 400 slit",
+  "slit.fits 29 29 0 0 6400. 1.25 400 slit",
+  "slit.fits 30 30 0 0 6400. 1.25 400 slit",
+  "slit.fits 31 31 0 0 6400. 1.25 400 slit",
+  "slit.fits 32 32 0 0 6400. 1.25 400 slit",
+  "slit.fits 33 33 0 0 6400. 1.25 400 slit",
+  "slit.fits 34 34 0 0 6400. 1.25 400 slit",
+  "slit.fits 35 35 0 0 6400. 1.25 400 slit",
+  "slit.fits 36 36 0 0 6400. 1.25 400 slit",
+  "slit.fits 37 37 0 0 6400. 1.25 400 slit",
+  "slit.fits 38 38 0 0 6400. 1.25 400 slit",
+  "slit.fits 39 39 0 0 6400. 1.25 400 slit",
+  "slit.fits 40 40 0 0 6400. 1.25 400 slit",
+  "slit.fits 41 41 0 0 6400. 1.25 400 slit"
+ ],
+ "slit_some": [
+  "slit.fits 20 20 0 0 6400. 1.25 400 slit",
+  "slit.fits 21 21 0 0 6400. 1.25 400 slit",
+  "slit.fits 22 22 0 0 6400. 1.25 400 slit",
+  "slit.fits 41 41 0 0 6400. 1.25 400 slit"
+ ],
+ "slit_nsum": [
+  "slit.fits 1 1 0 0 6400. 1.25 400 slit",
+  "slit.fits 2 2 0 0 6400. 1.25 400 slit",
+  "slit.fits 3 3 0 0 6400. 1.25 400 slit",
+  "slit.fits 4 4 0 0 6400. 1.25 400 slit",
+  "slit.fits 5 5 0 0 6400. 1.25 400 slit",
+  "slit.fits 6 6 0 0 6400. 1.25 400 slit",
+  "slit.fits 7 7 0 0 6400. 1.25 400 slit",
+  "slit.fits 8 8 0 0 6400. 1.25 400 slit",
+  "slit.fits 9 9 0 0 6400. 1.25 400 slit",
+  "slit.fits 10 10 0 0 6400. 1.25 400 slit",
+  "slit.fits 11 11 0 0 6400. 1.25 400 slit",
+  "slit.fits 12 12 0 0 6400. 1.25 400 slit",
+  "slit.fits 13 13 0 0 6400. 1.25 400 slit",
+  "slit.fits 14 14 0 0 6400. 1.25 400 slit",
+  "slit.fits 15 15 0 0 6400. 1.25 400 slit",
+  "slit.fits 16 16 0 0 6400. 1.25 400 slit",
+  "slit.fits 17 17 0 0 6400. 1.25 400 slit",
+  "slit.fits 18 18 0 0 6400. 1.25 400 slit",
+  "slit.fits 19 19 0 0 6400. 1.25 400 slit",
+  "slit.fits 20 20 0 0 6400. 1.25 400 slit",
+  "slit.fits 21 21 0 0 6400. 1.25 400 slit",
+  "slit.fits 22 22 0 0 6400. 1.25 400 slit",
+  "slit.fits 23 23 0 0 6400. 1.25 400 slit",
+  "slit.fits 24 24 0 0 6400. 1.25 400 slit",
+  "slit.fits 25 25 0 0 6400. 1.25 400 slit",
+  "slit.fits 26 26 0 0 6400. 1.25 400 slit",
+  "slit.fits 27 27 0 0 6400. 1.25 400 slit",
+  "slit.fits 28 28 0 0 6400. 1.25 400 slit",
+  "slit.fits 29 29 0 0 6400. 1.25 400 slit",
+  "slit.fits 30 30 0 0 6400. 1.25 400 slit",
+  "slit.fits 31 31 0 0 6400. 1.25 400 slit",
+  "slit.fits 32 32 0 0 6400. 1.25 400 slit",
+  "slit.fits 33 33 0 0 6400. 1.25 400 slit",
+  "slit.fits 34 34 0 0 6400. 1.25 400 slit",
+  "slit.fits 35 35 0 0 6400. 1.25 400 slit",
+  "slit.fits 36 36 0 0 6400. 1.25 400 slit",
+  "slit.fits 37 37 0 0 6400. 1.25 400 slit",
+  "slit.fits 38 38 0 0 6400. 1.25 400 slit",
+  "slit.fits 39 39 0 0 6400. 1.25 400 slit",
+  "slit.fits 40 40 0 0 6400. 1.25 400 slit",
+  "slit.fits 41 41 0 0 6400. 1.25 400 slit"
+ ],
+ "plain": [
+  "plain.fits 1 1 0 -1 1. 1. 12 ",
+  "plain.fits 2 2 0 -1 1. 1. 12 ",
+  "plain.fits 3 3 0 -1 1. 1. 12 ",
+  "plain.fits 4 4 0 -1 1. 1. 12 ",
+  "plain.fits 5 5 0 -1 1. 1. 12 ",
+  "plain.fits 6 6 0 -1 1. 1. 12 ",
+  "plain.fits 7 7 0 -1 1. 1. 12 "
+ ],
+ "plain_2": [
+  "plain.fits 1 1 0 -1 1. 1. 7 ",
+  "plain.fits 2 2 0 -1 1. 1. 7 ",
+  "plain.fits 3 3 0 -1 1. 1. 7 "
+ ],
+ "nd_cube": [
+  "ndcube.fits 1 1 0 -1 10. 1. 6 a cube",
+  "ndcube.fits 2 2 0 -1 10. 1. 6 a cube",
+  "ndcube.fits 3 3 0 -1 10. 1. 6 a cube",
+  "ndcube.fits 4 4 0 -1 10. 1. 6 a cube"
+ ],
+ "nd_cube_3": [
+  "ndcube.fits 1 1 0 0 5000. 2.5 5 a cube",
+  "ndcube.fits 2 2 0 0 5000. 2.5 5 a cube",
+  "ndcube.fits 3 3 0 0 5000. 2.5 5 a cube",
+  "ndcube.fits 4 4 0 0 5000. 2.5 5 a cube",
+  "ndcube.fits 5 5 0 0 5000. 2.5 5 a cube",
+  "ndcube.fits 6 6 0 0 5000. 2.5 5 a cube"
+ ],
+ "ms_line": [
+  "ms.fits[*,2] 1 2 1 1 6380. 1.267004 400 three apertures"
+ ],
+ "ms_lines": [
+  "ms.fits[*,2:3] 1 2 1 1 6380. 1.267004 400 three apertures",
+  "ms.fits[*,2:3] 2 3 1 2 6401.3 1.250627 400 third"
+ ],
+ "ms_part": [
+  "ms.fits[11:110,*] 1 1 1 0 6412.5 1.25 100 first",
+  "ms.fits[11:110,*] 2 2 1 1 6392.205 1.233275 100 three apertures",
+  "ms.fits[11:110,*] 3 3 1 2 6413.65 1.239371 100 third"
+ ],
+ "slit_part": [
+  "slit.fits[10:12,*] 1 1 0 0 6400. 1.25 400 slit",
+  "slit.fits[10:12,*] 2 2 0 0 6400. 1.25 400 slit",
+  "slit.fits[10:12,*] 3 3 0 0 6400. 1.25 400 slit"
+ ],
+ "slit_short": [
+  "slit.fits[*,101:200] 1 1 0 0 6525. 1.25 100 slit",
+  "slit.fits[*,101:200] 2 2 0 0 6525. 1.25 100 slit"
+ ],
+ "one_part": [
+  "one.fits[51:100] 1 2 1 0 6462.5 1.25 50 NGC 660 nucleus"
+ ],
+ "extension": [
+  "mef.fits[1] 1 1 1 0 6400. 1.25 400 first",
+  "mef.fits[1] 2 2 1 1 6380. 1.267004 400 three apertures",
+  "mef.fits[1] 3 3 1 2 6401.3 1.250627 400 third"
+ ],
+ "extension_line": [
+  "mef.fits[1][*,3] 1 3 1 2 6401.3 1.250627 400 third"
+ ],
+ "slit_line": [
+  "slit.fits[21,*] 1 1 0 0 6400. 1.25 400 slit"
+ ],
+ "slit_step": [
+  "slit.fits[*,1:400:4] 1 1 0 0 6400. 5. 100 slit"
+ ],
+ "cube_band": [
+  "cube.fits[*,*,2] 1 1 1 0 6400. 1.25 400 first",
+  "cube.fits[*,*,2] 2 2 1 1 6380. 1.267004 400 three apertures",
+  "cube.fits[*,*,2] 3 3 1 2 6401.3 1.250627 400 third"
+ ],
+ "globbed": [
+  "ms.fits 1 1 1 0 6400. 1.25 400 first",
+  "ms.fits 2 2 1 1 6380. 1.267004 400 three apertures",
+  "one.fits 1 2 1 0 6400. 1.25 400 NGC 660 nucleus"
+ ],
+ "listed": [
+  "ms 1 1 1 0 6400. 1.25 400 first"
+ ],
+ "missing": [
+  "Warning: Cannot open image (nope.fits)",
+  "one.fits 1 2 1 0 6400. 1.25 400 NGC 660 nucleus"
+ ]
+}

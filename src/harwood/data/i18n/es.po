@@ -741,8 +741,8 @@ msgid "use the harwood window (leave --backend empty), or --backend headless for
 msgstr "use la ventana de harwood (deje --backend vacío), o --backend headless para un PNG"
 
 #: harwood/core/dopcor.py:53
-#: harwood/tasks/onedtools.py:1913
-#: harwood/tasks/onedtools.py:1921
+#: harwood/tasks/onedtools.py:1948
+#: harwood/tasks/onedtools.py:1956
 #, python-brace-format
 msgid "Image header parameter not found ({0})"
 msgstr "Image header parameter not found ({0})"
@@ -1434,12 +1434,12 @@ msgstr "ningún archivo coincide con '{0}'"
 msgid "check the name and the pattern; 'harwood sections' shows what a template expands to"
 msgstr "compruebe el nombre y el patrón; 'harwood sections' muestra en qué se expande un patrón"
 
-#: harwood/core/images.py:358
+#: harwood/core/images.py:372
 #, python-brace-format
 msgid "'{0}' is an IRAF pixel list, which harwood reads but does not change in place"
 msgstr "'{0}' es una pixel list de IRAF, que harwood lee pero no modifica en su sitio"
 
-#: harwood/core/images.py:358
+#: harwood/core/images.py:372
 #, python-brace-format
 msgid "write a copy first (imcopy {0} {1}.fits) and work on that"
 msgstr "haz primero una copia (imcopy {0} {1}.fits) y trabaja sobre ella"
@@ -3444,14 +3444,14 @@ msgstr "escriba las franjas con --nsubaps 1, o con --weights none"
 
 #: harwood/tasks/apextract.py:477
 #: harwood/tasks/onedspec.py:222
-#: harwood/tasks/photcal.py:1355
+#: harwood/tasks/photcal.py:1406
 #, python-brace-format
 msgid "graphics cursor file '{0}' does not exist"
 msgstr "el archivo de cursor gráfico '{0}' no existe"
 
 #: harwood/tasks/apextract.py:477
 #: harwood/tasks/onedspec.py:222
-#: harwood/tasks/photcal.py:1355
+#: harwood/tasks/photcal.py:1406
 msgid "write 'x y 1 key' lines, q ending them"
 msgstr "escriba líneas 'x y 1 tecla', terminando con q"
 
@@ -4199,7 +4199,7 @@ msgstr "el archivo de respuestas '{0}' no existe"
 
 #: harwood/tasks/ccdred.py:492
 #: harwood/tasks/longslit.py:425
-#: harwood/tasks/onedtools.py:3185
+#: harwood/tasks/onedtools.py:3220
 msgid "write one answer a line: no, yes, NO or YES"
 msgstr "escriba una respuesta por línea: no, yes, NO o YES"
 
@@ -5014,7 +5014,7 @@ msgid "'{0}' is still in pixels. Flux calibration needs wavelengths -- both the 
 msgstr "'{0}' todavía está en píxeles. La calibración en flujo necesita longitudes de onda -- tanto la función de sensibilidad como la extinción son funciones de la longitud de onda."
 
 #: harwood/tasks/fluxcal.py:826
-#: harwood/tasks/onedtools.py:1290
+#: harwood/tasks/onedtools.py:1325
 msgid "run dispcor on it first."
 msgstr "ejecute dispcor sobre él antes."
 
@@ -5804,7 +5804,7 @@ msgid "{0} matches no image"
 msgstr "{0} no coincide con ninguna imagen"
 
 #: harwood/tasks/imfit.py:95
-#: harwood/tasks/onedtools.py:2432
+#: harwood/tasks/onedtools.py:2467
 msgid "Input and output image lists do not match"
 msgstr "Input and output image lists do not match"
 
@@ -5813,6 +5813,84 @@ msgstr "Input and output image lists do not match"
 #, python-brace-format
 msgid "{0} inputs and {1} outputs: give one each"
 msgstr "{0} entradas y {1} salidas: dé una de cada"
+
+#: harwood/tasks/imgeom.py:102
+#, python-brace-format
+msgid "The input images have different dimensions: {0} has {1} axes and {2} has {3}"
+msgstr "Las imágenes de entrada tienen dimensiones distintas: {0} tiene {1} ejes y {2} tiene {3}"
+
+#: harwood/tasks/imgeom.py:102
+msgid "join images with the same number of axes"
+msgstr "una imágenes con el mismo número de ejes"
+
+#: harwood/tasks/imgeom.py:109
+#, python-brace-format
+msgid "The input images have unequal sizes in the non-join dimension: axis {0} is {1} pixels long in {2} and {3} in {4}"
+msgstr "Las imágenes de entrada tienen tamaños distintos fuera del eje de la unión: el eje {0} tiene {1} píxeles en {2} y {3} en {4}"
+
+#: harwood/tasks/imgeom.py:109
+msgid "cut them to the same size with a section, as in 'image.fits[1:100,*]'"
+msgstr "recórtelas al mismo tamaño con una sección, como en 'image.fits[1:100,*]'"
+
+#: harwood/tasks/imgeom.py:152
+msgid "Put a cube's axes in another order."
+msgstr "Pone los ejes de un cubo en otro orden."
+
+#: harwood/tasks/imgeom.py:165
+#, python-brace-format
+msgid "Invalid mapping of new_x, new_y, or new_z: {0}"
+msgstr "Orden no válido en new_x, new_y o new_z: {0}"
+
+#: harwood/tasks/imgeom.py:165
+msgid "each of 1, 2 and 3 must be used once, as in --new-x 2 --new-y 3 --new-z 1"
+msgstr "use 1, 2 y 3 una vez cada uno, como en --new-x 2 --new-y 3 --new-z 1"
+
+#: harwood/tasks/imgeom.py:174
+#, python-brace-format
+msgid "Number of input and output images not the same: {0} and {1}"
+msgstr "El número de imágenes de entrada y de salida no es el mismo: {0} y {1}"
+
+#: harwood/tasks/imgeom.py:174
+msgid "give a name for each cube, separated by commas"
+msgstr "dé un nombre para cada cubo, separados por comas"
+
+#: harwood/tasks/imgeom.py:182
+#, python-brace-format
+msgid "{0} is not 3D: it has {1} axes"
+msgstr "{0} no es 3D: tiene {1} ejes"
+
+#: harwood/tasks/imgeom.py:182
+msgid "imtranspose is IRAF's task for two; the others were turned"
+msgstr "para dos ejes la tarea de IRAF es imtranspose; los demás se giraron"
+
+#: harwood/tasks/imgeom.py:20
+msgid "The images must have the same number of axes and the same size on every axis but the one they are joined on: nothing is padded or resampled. The pixels are stored in the type that holds them all -- short, ushort, int, real, double, in that order -- unless --pixtype names one."
+msgstr "Las imágenes deben tener el mismo número de ejes y el mismo tamaño en todos, salvo en el de la unión: nada se rellena ni se remuestrea. Los píxeles se guardan en el tipo que los admite a todos -- short, ushort, int, real, double, en ese orden -- salvo que --pixtype indique otro."
+
+#: harwood/tasks/imgeom.py:20
+msgid "The header, and so the world coordinates, are the first image's. They are right for its own pixels, and beyond them only if the next images carry on where it ends."
+msgstr "La cabecera, y con ella las coordenadas del mundo, es la de la primera imagen. Vale para sus píxeles; para los demás, solo si las imágenes siguientes continúan donde ella termina."
+
+#: harwood/tasks/imgeom.py:20
+msgid "Each new axis is an old one: --new-x 3 puts the old z along x. The pixels are moved, not resampled, so nothing is lost and the inverse order undoes it."
+msgstr "Cada eje nuevo es uno de los antiguos: --new-x 3 pone el z antiguo a lo largo de x. Los píxeles cambian de lugar, sin remuestreo; nada se pierde, y el orden inverso lo deshace."
+
+#: harwood/tasks/imgeom.py:20
+msgid "The world coordinates go with the axes: reference pixel, CD matrix, the axes' names, units and projections. The physical coordinates still say which pixel of the input each one was."
+msgstr "Las coordenadas del mundo acompañan a los ejes: píxel de referencia, matriz CD, nombres, unidades y proyecciones. Las coordenadas físicas siguen diciendo de qué píxel de la entrada vino cada uno."
+
+#: harwood/tasks/imgeom.py:76
+msgid "Join images end to end along an axis."
+msgstr "Une imágenes de extremo a extremo a lo largo de un eje."
+
+#: harwood/tasks/imgeom.py:97
+#, python-brace-format
+msgid "{0} has {1} axes: it cannot be joined along axis {2}"
+msgstr "{0} tiene {1} ejes: no se puede unir a lo largo del eje {2}"
+
+#: harwood/tasks/imgeom.py:97
+msgid "join along one of its axes; to pile images up in a new one, imstack is IRAF's task"
+msgstr "únala a lo largo de uno de sus ejes; para apilar imágenes en un eje nuevo, la tarea de IRAF es imstack"
 
 #: harwood/tasks/immatch.py:1012
 msgid "Transform coordinate lists with geomap's transformation."
@@ -6897,7 +6975,7 @@ msgid "The response of a long-slit flat: the flat over a fit to its spectrum."
 msgstr "La respuesta de un flat de rendija larga: el flat dividido por un ajuste a su espectro."
 
 #: harwood/tasks/longslit.py:286
-#: harwood/tasks/onedtools.py:3070
+#: harwood/tasks/onedtools.py:3105
 msgid "Image lists do not match"
 msgstr "Image lists do not match"
 
@@ -7002,7 +7080,7 @@ msgid "write one answer a line: yes or no"
 msgstr "escriba una respuesta por línea: yes o no"
 
 #: harwood/tasks/longslit.py:718
-#: harwood/tasks/onedtools.py:3179
+#: harwood/tasks/onedtools.py:3214
 msgid "write one key a line, 'x y 1 key' or ':command', or use --interactive for the window"
 msgstr "escriba una tecla por línea, 'x y 1 tecla' o ':comando', o use --interactive para la ventana"
 
@@ -7931,67 +8009,83 @@ msgstr "Can't access wavelength table"
 msgid "'{0}' is neither a table of 'aperture w1 w2 dw nw' lines nor a dispersion-corrected spectrum."
 msgstr "'{0}' no es una tabla de líneas 'aperture w1 w2 dw nw' ni un espectro con la dispersión corregida."
 
-#: harwood/tasks/onedtools.py:1014
+#: harwood/tasks/onedtools.py:1009
+msgid "Give spectra their wavelengths from a list, one a pixel."
+msgstr "Dar a los espectros sus longitudes de onda a partir de una lista, una por píxel."
+
+#: harwood/tasks/onedtools.py:1013
+msgid "Each pixel's wavelength, from a list that had them: a lookup table, as IRAF's multispec pixel array function, the wavelength of each whole pixel the list's own."
+msgstr "La longitud de onda de cada píxel, de una lista que las tenía: una tabla de consulta, como la función de vector de píxeles del multispec de IRAF, la longitud de onda de cada píxel entero siendo la de la lista."
+
+#: harwood/tasks/onedtools.py:1027
+msgid "Image and coordinate lists do not match"
+msgstr "Image and coordinate lists do not match"
+
+#: harwood/tasks/onedtools.py:1027
+msgid "give one file of coordinates, or one for each spectrum."
+msgstr "dé un archivo de coordenadas, o uno para cada espectro."
+
+#: harwood/tasks/onedtools.py:1049
 msgid "Wrong number of coordinate values in file"
 msgstr "Wrong number of coordinate values in file"
 
-#: harwood/tasks/onedtools.py:1014
+#: harwood/tasks/onedtools.py:1049
 #, python-brace-format
 msgid "the file needs {0} wavelengths, one a line."
 msgstr "el archivo necesita {0} longitudes de onda, una por línea."
 
-#: harwood/tasks/onedtools.py:1022
+#: harwood/tasks/onedtools.py:1057
 msgid "scoords: image must be one dimensional"
 msgstr "scoords: image must be one dimensional"
 
-#: harwood/tasks/onedtools.py:1022
+#: harwood/tasks/onedtools.py:1057
 msgid "give a spectrum of one aperture."
 msgstr "dé un espectro de una apertura."
 
-#: harwood/tasks/onedtools.py:1028
+#: harwood/tasks/onedtools.py:1063
 msgid "Coordinates are not monotonic"
 msgstr "Coordinates are not monotonic"
 
-#: harwood/tasks/onedtools.py:1028
+#: harwood/tasks/onedtools.py:1063
 msgid "the wavelengths must rise, or fall, all the way."
 msgstr "las longitudes de onda tienen que subir, o bajar, todo el tiempo."
 
-#: harwood/tasks/onedtools.py:1070
+#: harwood/tasks/onedtools.py:1105
 msgid "Change the apertures' beams, dispersions, limits and titles."
 msgstr "Cambiar los haces, dispersiones, límites y títulos de las aperturas."
 
-#: harwood/tasks/onedtools.py:1074
+#: harwood/tasks/onedtools.py:1109
 msgid "What an aperture is -- its beam, its dispersion, its place on the slit, its title -- set by hand: a fibre's object from the observing table, a dispersion known from elsewhere, a redshift. w1 and dw are wavelengths, a log dispersion's too, as IRAF's."
 msgstr "Qué es una apertura -- su haz, su dispersión, su lugar en la rendija, su título -- fijado a mano: el objeto de una fibra según la tabla de observación, una dispersión conocida de otra parte, un corrimiento al rojo. w1 y dw son longitudes de onda, también los de una dispersión logarítmica, como en IRAF."
 
-#: harwood/tasks/onedtools.py:1152
+#: harwood/tasks/onedtools.py:1187
 msgid "Make a neutral density filter's correction from its curve."
 msgstr "Hacer la corrección de un filtro de densidad neutra a partir de su curva."
 
-#: harwood/tasks/onedtools.py:1156
+#: harwood/tasks/onedtools.py:1191
 msgid "sinterp's curves, as IRAF's ndprep: the filter's transmission at each wavelength, two parabolas through the curve's points blended. Divide a spectrum taken through the filter by it."
 msgstr "Las curvas de sinterp, como el ndprep de IRAF: la transmisión del filtro en cada longitud de onda, dos parábolas por los puntos de la curva mezcladas. Divida por ella un espectro tomado a través del filtro."
 
-#: harwood/tasks/onedtools.py:1161
+#: harwood/tasks/onedtools.py:1196
 msgid "dispcor, as IRAF's does."
 msgstr "El dispcor, como el de IRAF."
 
-#: harwood/tasks/onedtools.py:1163
+#: harwood/tasks/onedtools.py:1198
 msgid "A spectrum, or with --nspace a frame."
 msgstr "Un espectro, o con --nspace un cuadro."
 
-#: harwood/tasks/onedtools.py:1183
+#: harwood/tasks/onedtools.py:1218
 #, python-brace-format
 msgid "Filter curve {0}{1} not found"
 msgstr "Filter curve {0}{1} not found"
 
-#: harwood/tasks/onedtools.py:1183
+#: harwood/tasks/onedtools.py:1218
 msgid "give ? as the curve to list the filters of the directory."
 msgstr "dé ? como curva para listar los filtros de la carpeta."
 
 #: harwood/tasks/onedtools.py:122
 #: harwood/tasks/onedtools.py:379
-#: harwood/tasks/onedtools.py:1290
+#: harwood/tasks/onedtools.py:1325
 #, python-brace-format
 msgid "[{0}] has no dispersion function"
 msgstr "[{0}] no tiene función de dispersión"
@@ -8000,25 +8094,13 @@ msgstr "[{0}] no tiene función de dispersión"
 msgid "run dispcor on it first: dopcor moves a wavelength scale, and this spectrum is still in pixels."
 msgstr "ejecute dispcor sobre él antes: dopcor mueve una escala de longitud de onda, y este espectro todavía está en píxeles."
 
-#: harwood/tasks/onedtools.py:1246
+#: harwood/tasks/onedtools.py:1281
 msgid "Change the units of spectra's dispersion, and air to vacuum."
 msgstr "Cambiar las unidades de la dispersión de los espectros, y de aire a vacío."
 
-#: harwood/tasks/onedtools.py:1250
+#: harwood/tasks/onedtools.py:1285
 msgid "Each pixel's coordinate in the new units -- a frequency or an energy goes as one over the wavelength, a velocity relativistically from its line -- and, for air and vacuum, Edlen's index of refraction. A straight line is fitted to them, or a cubic spline of as many pieces as it takes to keep within --error pixels, and that is the dispersion."
 msgstr "La coordenada de cada píxel en las unidades nuevas -- una frecuencia o una energía va como uno sobre la longitud de onda, una velocidad relativísticamente desde su línea -- y, para aire y vacío, el índice de refracción de Edlén. Se les ajusta una recta, o una spline cúbica de tantas piezas como haga falta para quedar dentro de --error píxeles, y esa es la dispersión."
-
-#: harwood/tasks/onedtools.py:1258
-msgid "The wavelength column in the new units, which the spectrum's header says (APUNITS). The other tasks read it in Angstroms."
-msgstr "La columna de longitud de onda en las unidades nuevas, que dice la cabecera del espectro (APUNITS). Las otras tareas la leen en Angstroms."
-
-#: harwood/tasks/onedtools.py:1269
-msgid "Cannot convert to specified units"
-msgstr "Cannot convert to specified units"
-
-#: harwood/tasks/onedtools.py:1269
-msgid "give units IRAF knows: angstroms, nm, microns, hertz, ev, inverse centimeters, km/s 6563 angstroms..."
-msgstr "dé unidades que conozca IRAF: angstroms, nm, microns, hertz, ev, inverse centimeters, km/s 6563 angstroms..."
 
 #: harwood/tasks/onedtools.py:129
 #: harwood/tasks/onedtools.py:208
@@ -8026,73 +8108,85 @@ msgstr "dé unidades que conozca IRAF: angstroms, nm, microns, hertz, ev, invers
 msgid "the spectrum was left as it was."
 msgstr "el espectro quedó como estaba."
 
-#: harwood/tasks/onedtools.py:1371
+#: harwood/tasks/onedtools.py:1293
+msgid "The wavelength column in the new units, which the spectrum's header says (APUNITS). The other tasks read it in Angstroms."
+msgstr "La columna de longitud de onda en las unidades nuevas, que dice la cabecera del espectro (APUNITS). Las otras tareas la leen en Angstroms."
+
+#: harwood/tasks/onedtools.py:1304
+msgid "Cannot convert to specified units"
+msgstr "Cannot convert to specified units"
+
+#: harwood/tasks/onedtools.py:1304
+msgid "give units IRAF knows: angstroms, nm, microns, hertz, ev, inverse centimeters, km/s 6563 angstroms..."
+msgstr "dé unidades que conozca IRAF: angstroms, nm, microns, hertz, ev, inverse centimeters, km/s 6563 angstroms..."
+
+#: harwood/tasks/onedtools.py:1406
 msgid "Operate on spectra: copy, cut, resample, and arithmetic."
 msgstr "Operar sobre espectros: copiar, cortar, remuestrear y aritmética."
 
-#: harwood/tasks/onedtools.py:1375
+#: harwood/tasks/onedtools.py:1410
 msgid "The apertures, beams and bands asked for; a region cut at its wavelengths, resampled onto as many pixels as it covered, or at the nearest whole pixels with --no-rebin."
 msgstr "Las aperturas, los haces y las bandas pedidos; una región recortada en sus longitudes de onda, remuestreada en tantos píxeles como cubría, o en los píxeles enteros más cercanos con --no-rebin."
 
-#: harwood/tasks/onedtools.py:1379
+#: harwood/tasks/onedtools.py:1414
 msgid "A second spectrum is resampled onto the first's pixels -- the mean of the interpolant over each -- and paired by aperture number; one that has none is copied. The error is only ever copied. In real, as IRAF's; what cannot be computed is errval."
 msgstr "Un segundo espectro se remuestrea en los píxeles del primero -- la media del interpolante en cada uno -- y se empareja por número de apertura; uno que no tenga pareja se copia. El error solo se copia. En real, como en IRAF; lo que no se puede calcular es errval."
 
-#: harwood/tasks/onedtools.py:1384
+#: harwood/tasks/onedtools.py:1419
 msgid "One spectrum, or one per aperture."
 msgstr "Un espectro, o uno por apertura."
 
-#: harwood/tasks/onedtools.py:1390
+#: harwood/tasks/onedtools.py:1425
 msgid "give --input2, a spectrum or a number."
 msgstr "dé --input2, un espectro o un número."
 
-#: harwood/tasks/onedtools.py:1397
+#: harwood/tasks/onedtools.py:1432
 msgid "Input and output image lists don't make sense"
 msgstr "Input and output image lists don't make sense"
 
-#: harwood/tasks/onedtools.py:1397
+#: harwood/tasks/onedtools.py:1432
 msgid "give one output, or one for each input."
 msgstr "dé una salida, o una para cada entrada."
 
-#: harwood/tasks/onedtools.py:1441
+#: harwood/tasks/onedtools.py:1476
 msgid "Copy spectra: apertures, bands, a wavelength region."
 msgstr "Copiar espectros: aperturas, bandas, una región de longitud de onda."
 
-#: harwood/tasks/onedtools.py:1445
+#: harwood/tasks/onedtools.py:1480
 msgid "sarith with copy, as IRAF's scopy script is."
 msgstr "sarith con copy, como lo es el script scopy de IRAF."
 
-#: harwood/tasks/onedtools.py:1476
+#: harwood/tasks/onedtools.py:1511
 #, python-brace-format
 msgid "Bad {0} list"
 msgstr "Bad {0} list"
 
-#: harwood/tasks/onedtools.py:1476
+#: harwood/tasks/onedtools.py:1511
 msgid "write it as 1,3-5."
 msgstr "escríbalo como 1,3-5."
 
-#: harwood/tasks/onedtools.py:1506
-#: harwood/tasks/onedtools.py:1390
+#: harwood/tasks/onedtools.py:1541
+#: harwood/tasks/onedtools.py:1425
 msgid "Error in second operand"
 msgstr "Error in second operand"
 
-#: harwood/tasks/onedtools.py:1506
+#: harwood/tasks/onedtools.py:1541
 msgid "a spectrum, or a number."
 msgstr "un espectro, o un número."
 
-#: harwood/tasks/onedtools.py:1580
+#: harwood/tasks/onedtools.py:1615
 msgid "give --clobber to write over it, with --merge to add to it."
 msgstr "dé --clobber para escribir encima, con --merge para agregar."
 
-#: harwood/tasks/onedtools.py:1601
+#: harwood/tasks/onedtools.py:1636
 msgid "No spectra selected"
 msgstr "No spectra selected"
 
-#: harwood/tasks/onedtools.py:1601
+#: harwood/tasks/onedtools.py:1636
 msgid "check --apertures, --beams and --bands."
 msgstr "compruebe --apertures, --beams y --bands."
 
-#: harwood/tasks/onedtools.py:1604
+#: harwood/tasks/onedtools.py:1639
 msgid ""
 "Output spectra cannot have the same aperture number.\n"
 "\tUse renumber parameter."
@@ -8100,7 +8194,7 @@ msgstr ""
 "Output spectra cannot have the same aperture number.\n"
 "\tUse renumber parameter."
 
-#: harwood/tasks/onedtools.py:1604
+#: harwood/tasks/onedtools.py:1639
 msgid "give --renumber, or --offset to one of them."
 msgstr "dé --renumber, o --offset a uno de ellos."
 
@@ -8108,148 +8202,148 @@ msgstr "dé --renumber, o --offset a uno de ellos."
 msgid "Shift the wavelength zero point of spectra."
 msgstr "Desplazar el punto cero de longitud de onda de espectros."
 
-#: harwood/tasks/onedtools.py:1722
-msgid "With group apertures, each aperture number is combined across the inputs into an aperture of one output; with all, every spectrum into one; with images, the apertures of each input into an output of its own."
-msgstr "Con group apertures, cada número de apertura se combina entre las entradas en una apertura de una salida; con all, todos los espectros en uno; con images, las aperturas de cada entrada en una salida propia."
-
-#: harwood/tasks/onedtools.py:1722
-msgid "Unless --first, the output runs over all the inputs' wavelengths in the smallest of their steps, or as --w1/--w2/--dw/--nw say; each spectrum is resampled onto it, the mean of its interpolant over each pixel, and where it does not reach is left out."
-msgstr "Salvo con --first, la salida cubre todas las longitudes de onda de las entradas en el menor de sus pasos, o como dicen --w1/--w2/--dw/--nw; cada espectro se remuestrea en ella, la media de su interpolante en cada píxel, y donde no llega queda fuera."
-
-#: harwood/tasks/onedtools.py:1722
-msgid "Scales, zero offsets and weights -- from the spectra's mode, median or mean over --sample, their exposure, a file or a header keyword -- are made relative to their mean before combining."
-msgstr "Escalas, desplazamientos de cero y pesos -- de la moda, la mediana o la media de los espectros en --sample, de su exposición, de un archivo o de una palabra clave de la cabecera -- se hacen relativos a su media antes de combinar."
-
-#: harwood/tasks/onedtools.py:1722
-msgid "The rejection is IRAF's onedspec one, older than imcombine's: values put back after a sigma clip are looked for among all those rejected, and grow is a number of pixels along the spectrum."
-msgstr "El rechazo es el del onedspec de IRAF, más antiguo que el de imcombine: los valores devueltos después de un corte sigma se buscan entre todos los rechazados, y grow es una cantidad de píxeles a lo largo del espectro."
-
 #: harwood/tasks/onedtools.py:175
 msgid "The zero point of a dispersion solution is its weakest part: a night's flexure or a sky line seen in the wrong place shifts every wavelength by the same amount, and this puts it back. The shift is in the dispersion's coordinates, so a spectrum dopcor has corrected moves by shift/(1+z)."
 msgstr "El punto cero de una solución de dispersión es su parte más débil: la flexión de una noche o una línea del cielo vista en el lugar equivocado desplaza todas las longitudes de onda en la misma cantidad, y esto lo devuelve. El desplazamiento está en las coordenadas de la dispersión, así que un espectro que corrigió dopcor se mueve shift/(1+z)."
 
-#: harwood/tasks/onedtools.py:1796
-msgid "Combine spectra: resampled, scaled, rejected, averaged."
-msgstr "Combinar espectros: remuestreados, escalados, rechazados, promediados."
+#: harwood/tasks/onedtools.py:1757
+msgid "With group apertures, each aperture number is combined across the inputs into an aperture of one output; with all, every spectrum into one; with images, the apertures of each input into an output of its own."
+msgstr "Con group apertures, cada número de apertura se combina entre las entradas en una apertura de una salida; con all, todos los espectros en uno; con images, las aperturas de cada entrada en una salida propia."
 
-#: harwood/tasks/onedtools.py:1807
-msgid "NCOMBINE in the header; the log as IRAF's."
-msgstr "NCOMBINE en la cabecera; el log como el de IRAF."
+#: harwood/tasks/onedtools.py:1757
+msgid "Unless --first, the output runs over all the inputs' wavelengths in the smallest of their steps, or as --w1/--w2/--dw/--nw say; each spectrum is resampled onto it, the mean of its interpolant over each pixel, and where it does not reach is left out."
+msgstr "Salvo con --first, la salida cubre todas las longitudes de onda de las entradas en el menor de sus pasos, o como dicen --w1/--w2/--dw/--nw; cada espectro se remuestrea en ella, la media de su interpolante en cada píxel, y donde no llega queda fuera."
 
-#: harwood/tasks/onedtools.py:1819
-#: harwood/tasks/onedtools.py:2156
-msgid "Pclip parameter may not be zero"
-msgstr "Pclip parameter may not be zero"
+#: harwood/tasks/onedtools.py:1757
+msgid "Scales, zero offsets and weights -- from the spectra's mode, median or mean over --sample, their exposure, a file or a header keyword -- are made relative to their mean before combining."
+msgstr "Escalas, desplazamientos de cero y pesos -- de la moda, la mediana o la media de los espectros en --sample, de su exposición, de un archivo o de una palabra clave de la cabecera -- se hacen relativos a su media antes de combinar."
 
-#: harwood/tasks/onedtools.py:1819
-#: harwood/tasks/onedtools.py:2156
-msgid "give --pclip, e.g. -0.5."
-msgstr "dé --pclip, p. ej. -0.5."
+#: harwood/tasks/onedtools.py:1757
+msgid "The rejection is IRAF's onedspec one, older than imcombine's: values put back after a sigma clip are looked for among all those rejected, and grow is a number of pixels along the spectrum."
+msgstr "El rechazo es el del onedspec de IRAF, más antiguo que el de imcombine: los valores devueltos después de un corte sigma se buscan entre todos los rechazados, y grow es una cantidad de píxeles a lo largo del espectro."
 
 #: harwood/tasks/onedtools.py:182
 msgid "As IRAF's specshift, which has no output."
 msgstr "Como el specshift de IRAF, que no tiene salida."
 
-#: harwood/tasks/onedtools.py:1913
+#: harwood/tasks/onedtools.py:1831
+msgid "Combine spectra: resampled, scaled, rejected, averaged."
+msgstr "Combinar espectros: remuestreados, escalados, rechazados, promediados."
+
+#: harwood/tasks/onedtools.py:1842
+msgid "NCOMBINE in the header; the log as IRAF's."
+msgstr "NCOMBINE en la cabecera; el log como el de IRAF."
+
+#: harwood/tasks/onedtools.py:1854
+#: harwood/tasks/onedtools.py:2191
+msgid "Pclip parameter may not be zero"
+msgstr "Pclip parameter may not be zero"
+
+#: harwood/tasks/onedtools.py:1854
+#: harwood/tasks/onedtools.py:2191
+msgid "give --pclip, e.g. -0.5."
+msgstr "dé --pclip, p. ej. -0.5."
+
+#: harwood/tasks/onedtools.py:1948
 #, python-brace-format
 msgid "the header needs {0}, or give another {1}."
 msgstr "la cabecera necesita {0}, o dé otro {1}."
 
-#: harwood/tasks/onedtools.py:1921
+#: harwood/tasks/onedtools.py:1956
 #, python-brace-format
 msgid "the header needs {0}, or give --{1} a number."
 msgstr "la cabecera necesita {0}, o dele a --{1} un número."
 
-#: harwood/tasks/onedtools.py:1944
-#: harwood/tasks/onedtools.py:2265
-#: harwood/tasks/onedtools.py:1580
+#: harwood/tasks/onedtools.py:1979
+#: harwood/tasks/onedtools.py:2300
+#: harwood/tasks/onedtools.py:1615
 #, python-brace-format
 msgid "Output spectrum {0} already exists"
 msgstr "Output spectrum {0} already exists"
 
-#: harwood/tasks/onedtools.py:1944
-#: harwood/tasks/onedtools.py:2265
+#: harwood/tasks/onedtools.py:1979
+#: harwood/tasks/onedtools.py:2300
 msgid "give another name, or remove it."
 msgstr "dé otro nombre, o quítelo."
 
-#: harwood/tasks/onedtools.py:2021
+#: harwood/tasks/onedtools.py:2056
 msgid "With group apertures, each aperture number is combined across the inputs into an output of its own, root.NNNN; with all, every spectrum into one; with images, the apertures of each input into an output of its own."
 msgstr "Con group apertures, cada número de apertura se combina entre las entradas en una salida propia, raíz.NNNN; con all, todos los espectros en uno; con images, las aperturas de cada entrada en una salida propia."
 
-#: harwood/tasks/onedtools.py:2021
+#: harwood/tasks/onedtools.py:2056
 msgid "Unless --first, the output runs over all the inputs' wavelengths in the smallest of their steps, or as --w1/--w2/--dw/--nw say. Each spectrum is resampled onto it, the mean of its interpolant over each pixel, and kept only where it reaches; the output then starts where the first one starts and ends where the last one ends."
 msgstr "Salvo con --first, la salida cubre todas las longitudes de onda de las entradas en el menor de sus pasos, o como dicen --w1/--w2/--dw/--nw. Cada espectro se remuestrea en ella, la media de su interpolante en cada píxel, y se conserva solo donde llega; la salida empieza entonces donde empieza el primero y termina donde termina el último."
 
-#: harwood/tasks/onedtools.py:2021
+#: harwood/tasks/onedtools.py:2056
 msgid "A bad pixel mask named by BPM in an input's header is resampled with its spectrum, as 0 and 1000, and is bad where 10 or more of that is left. As IRAF's odcombine: only the last spectrum taken of each output when the image is read gets one."
 msgstr "Una máscara de píxeles malos nombrada por BPM en la cabecera de una entrada se remuestrea con su espectro, como 0 y 1000, y es mala donde queda 10 o más de eso. Como el odcombine de IRAF: solo el último espectro tomado de cada salida cuando se lee la imagen recibe una."
 
-#: harwood/tasks/onedtools.py:2021
+#: harwood/tasks/onedtools.py:2056
 msgid "imcombine's code then does the rest -- scaling, rejection, weights -- with every spectrum's header values read from the first's image, as IRAF's: a scale by exposure, or by a keyword, is the same for all."
 msgstr "El código de imcombine hace después el resto -- escala, rechazo, pesos -- con los valores de cabecera de cada espectro leídos de la imagen del primero, como en IRAF: una escala por exposición, o por palabra clave, es la misma para todos."
 
-#: harwood/tasks/onedtools.py:2115
+#: harwood/tasks/onedtools.py:2150
 msgid "Combine spectra: resampled onto one grid, then imcombine's code."
 msgstr "Combinar espectros: remuestreados en una sola grilla, después el código de imcombine."
 
-#: harwood/tasks/onedtools.py:2128
+#: harwood/tasks/onedtools.py:2163
 msgid "IMCMBnnn and NCOMBINE in the header; the log as IRAF's."
 msgstr "IMCMBnnn y NCOMBINE en la cabecera; el log como el de IRAF."
 
-#: harwood/tasks/onedtools.py:2141
+#: harwood/tasks/onedtools.py:2176
 msgid "No input images to combine"
 msgstr "No input images to combine"
 
-#: harwood/tasks/onedtools.py:2141
+#: harwood/tasks/onedtools.py:2176
 msgid "give --input spectra."
 msgstr "dé los espectros de --input."
 
-#: harwood/tasks/onedtools.py:2152
+#: harwood/tasks/onedtools.py:2187
 #, python-brace-format
 msgid "Wrong number of {0}"
 msgstr "Wrong number of {0}"
 
-#: harwood/tasks/onedtools.py:2152
+#: harwood/tasks/onedtools.py:2187
 msgid "one for all with --group all or apertures, one per input with --group images."
 msgstr "uno para todos con --group all o apertures, uno por entrada con --group images."
 
-#: harwood/tasks/onedtools.py:2159
+#: harwood/tasks/onedtools.py:2194
 msgid "outtype double is not harwood's: IRAF combines in double precision then, and harwood only as IRAF does in real"
 msgstr "outtype double no es de harwood: IRAF combina entonces en doble precisión, y harwood solo como IRAF lo hace en real"
 
-#: harwood/tasks/onedtools.py:2159
+#: harwood/tasks/onedtools.py:2194
 msgid "use --outtype real; the output table holds the values in double anyway."
 msgstr "use --outtype real; la tabla de salida guarda los valores en double de todos modos."
 
-#: harwood/tasks/onedtools.py:2349
+#: harwood/tasks/onedtools.py:2384
 msgid "The lines (apertures, in the image's order) and bands to fit. What the image's SFIT and SFITB say was fitted before -- in the input, or in an output that exists -- is not fitted again unless --override, so that a spectrum fitted by hand is not lost to a later run."
 msgstr "Las líneas (aperturas, en el orden de la imagen) y bandas que ajustar. Lo que el SFIT y el SFITB de la imagen dicen que ya se ajustó -- en la entrada, o en una salida que exista -- no se vuelve a ajustar sin --override, para que un espectro ajustado a mano no se pierda en una ejecución posterior."
 
-#: harwood/tasks/onedtools.py:2349
+#: harwood/tasks/onedtools.py:2384
 msgid "icfit's curve, IRAF's in real: the sample, averaged by --naverage (a median when negative), fitted, and the points beyond --low-reject or --high-reject sigma rejected --niterate times, with those within --grow."
 msgstr "La curva de icfit, la de IRAF en real: la muestra, promediada por --naverage (una mediana si es negativo), ajustada, y los puntos más allá de --low-reject o --high-reject sigma rechazados --niterate veces, con los que están dentro de --grow."
 
-#: harwood/tasks/onedtools.py:2349
+#: harwood/tasks/onedtools.py:2384
 msgid "The output is a copy of the input with each fitted line replaced by the fit, the data (the rejected points replaced by the fit with --replace), data minus fit, or data over fit; a division by zero is 0."
 msgstr "La salida es una copia de la entrada con cada línea ajustada reemplazada por el ajuste, por los datos (los puntos rechazados reemplazados por el ajuste con --replace), por los datos menos el ajuste, o por los datos divididos por el ajuste; una división por cero da 0."
 
-#: harwood/tasks/onedtools.py:2432
+#: harwood/tasks/onedtools.py:2467
 msgid "give an output for each input, or the input itself to fit it in place."
 msgstr "dé una salida para cada entrada, o la propia entrada para ajustarla en el lugar."
 
-#: harwood/tasks/onedtools.py:2446
+#: harwood/tasks/onedtools.py:2481
 msgid "Range step (`x' notation) not implemented"
 msgstr "Range step (`x' notation) not implemented"
 
-#: harwood/tasks/onedtools.py:2446
+#: harwood/tasks/onedtools.py:2481
 msgid "list the lines, 1,3,5, or a range, 1:5."
 msgstr "liste las líneas, 1,3,5, o un rango, 1:5."
 
-#: harwood/tasks/onedtools.py:2451
+#: harwood/tasks/onedtools.py:2486
 msgid "With range specification for `lines or bands'"
 msgstr "With range specification for `lines or bands'"
 
-#: harwood/tasks/onedtools.py:2451
+#: harwood/tasks/onedtools.py:2486
 msgid "lines and bands are ranges of the image's lines and bands."
 msgstr "lines y bands son rangos de las líneas y bandas de la imagen."
 
@@ -8265,34 +8359,10 @@ msgstr "Ambos, y cada valor conserva su longitud de onda mientras los píxeles c
 msgid "A new spectrum, unless the output is the input's own name."
 msgstr "Un espectro nuevo, salvo que la salida sea el propio nombre de la entrada."
 
-#: harwood/tasks/onedtools.py:2645
+#: harwood/tasks/onedtools.py:2680
 #: harwood/tasks/utilities.py:281
 msgid "write one key a line, or use --interactive for the window"
 msgstr "escriba una tecla por línea, o use --interactive para la ventana"
-
-#: harwood/tasks/onedtools.py:2674
-msgid "Fit the continuum of spectra, and divide by it (or subtract it)."
-msgstr "Ajustar el continuo de espectros, y dividir por él (o restarlo)."
-
-#: harwood/tasks/onedtools.py:2682
-msgid "Fit a curve to spectra, and write the fit, the data, or both."
-msgstr "Ajustar una curva a espectros, y escribir el ajuste, los datos, o ambos."
-
-#: harwood/tasks/onedtools.py:2686
-msgid "Each line of --positions is a profile: its position, and if given its peak, its type (gaussian, lorentzian, voigt) and its widths; what is left out is --profile, --gfwhm and --lfwhm, and a peak left out is the data's there."
-msgstr "Cada línea de --positions es un perfil: su posición, y si se dan su pico, su tipo (gaussian, lorentzian, voigt) y sus anchos; lo que se deja fuera es --profile, --gfwhm y --lfwhm, y un pico dejado fuera es el de los datos allí."
-
-#: harwood/tasks/onedtools.py:2686
-msgid "Over --region, above a straight background through its ends (or as --background says), the profiles are fitted by least squares: the background held and then fitted, the positions fixed, then together, then each its own, as --fitpositions, --fitgfwhm and --fitlfwhm allow."
-msgstr "En --region, sobre un fondo recto entre sus extremos (o como diga --background), los perfiles se ajustan por mínimos cuadrados: el fondo fijo y después ajustado, las posiciones fijas, después juntas, después cada una por su cuenta, según permitan --fitpositions, --fitgfwhm y --fitlfwhm."
-
-#: harwood/tasks/onedtools.py:2686
-msgid "With --sigma0 and --invgain, the noise is sqrt(sigma0^2 + invgain*data); --nerrsample fits of the model with that noise added give errors, the 68th percentile of how far they fall from the fit."
-msgstr "Con --sigma0 y --invgain, el ruido es sqrt(sigma0^2 + invgain*datos); --nerrsample ajustes del modelo con ese ruido sumado dan los errores, el percentil 68 de cuánto se alejan del ajuste."
-
-#: harwood/tasks/onedtools.py:2686
-msgid "The log gives each profile's centre, the continuum under it, its flux, equivalent width, peak and widths; --output gets the model, or the data less the model."
-msgstr "El log da el centro de cada perfil, el continuo debajo, su flujo, ancho equivalente, pico y anchos; --output recibe el modelo, o los datos menos el modelo."
 
 #: harwood/tasks/onedtools.py:27
 msgid "A spectrum with wavelengths: dopcor moves its scale, so it has to have one."
@@ -8314,103 +8384,127 @@ msgstr "Un flujo por unidad de longitud de onda en el corrimiento al rojo z es (
 msgid "The header gets a DOPCORnn card saying what was done, as IRAF's does, and each aperture keeps its z (APZ), so that a second dopcor knows it."
 msgstr "La cabecera recibe una tarjeta DOPCORnn que dice qué se hizo, como en IRAF, y cada apertura guarda su z (APZ), para que un segundo dopcor lo sepa."
 
-#: harwood/tasks/onedtools.py:2752
+#: harwood/tasks/onedtools.py:2709
+msgid "Fit the continuum of spectra, and divide by it (or subtract it)."
+msgstr "Ajustar el continuo de espectros, y dividir por él (o restarlo)."
+
+#: harwood/tasks/onedtools.py:2717
+msgid "Fit a curve to spectra, and write the fit, the data, or both."
+msgstr "Ajustar una curva a espectros, y escribir el ajuste, los datos, o ambos."
+
+#: harwood/tasks/onedtools.py:2721
+msgid "Each line of --positions is a profile: its position, and if given its peak, its type (gaussian, lorentzian, voigt) and its widths; what is left out is --profile, --gfwhm and --lfwhm, and a peak left out is the data's there."
+msgstr "Cada línea de --positions es un perfil: su posición, y si se dan su pico, su tipo (gaussian, lorentzian, voigt) y sus anchos; lo que se deja fuera es --profile, --gfwhm y --lfwhm, y un pico dejado fuera es el de los datos allí."
+
+#: harwood/tasks/onedtools.py:2721
+msgid "Over --region, above a straight background through its ends (or as --background says), the profiles are fitted by least squares: the background held and then fitted, the positions fixed, then together, then each its own, as --fitpositions, --fitgfwhm and --fitlfwhm allow."
+msgstr "En --region, sobre un fondo recto entre sus extremos (o como diga --background), los perfiles se ajustan por mínimos cuadrados: el fondo fijo y después ajustado, las posiciones fijas, después juntas, después cada una por su cuenta, según permitan --fitpositions, --fitgfwhm y --fitlfwhm."
+
+#: harwood/tasks/onedtools.py:2721
+msgid "With --sigma0 and --invgain, the noise is sqrt(sigma0^2 + invgain*data); --nerrsample fits of the model with that noise added give errors, the 68th percentile of how far they fall from the fit."
+msgstr "Con --sigma0 y --invgain, el ruido es sqrt(sigma0^2 + invgain*datos); --nerrsample ajustes del modelo con ese ruido sumado dan los errores, el percentil 68 de cuánto se alejan del ajuste."
+
+#: harwood/tasks/onedtools.py:2721
+msgid "The log gives each profile's centre, the continuum under it, its flux, equivalent width, peak and widths; --output gets the model, or the data less the model."
+msgstr "El log da el centro de cada perfil, el continuo debajo, su flujo, ancho equivalente, pico y anchos; --output recibe el modelo, o los datos menos el modelo."
+
+#: harwood/tasks/onedtools.py:2787
 msgid "Fit gaussian, lorentzian and voigt profiles to lines of spectra."
 msgstr "Ajustar perfiles gaussianos, lorentzianos y de Voigt a líneas de espectros."
 
-#: harwood/tasks/onedtools.py:2770
+#: harwood/tasks/onedtools.py:2805
 msgid "Input and output image lists do not make sense"
 msgstr "Input and output image lists do not make sense"
 
-#: harwood/tasks/onedtools.py:2770
+#: harwood/tasks/onedtools.py:2805
 msgid "give one output for each input."
 msgstr "dé una salida para cada entrada."
 
-#: harwood/tasks/onedtools.py:2773
+#: harwood/tasks/onedtools.py:2808
 msgid "plotfile is IRAF's metacode, which harwood does not write"
 msgstr "el plotfile es el metacode de IRAF, que harwood no escribe"
 
-#: harwood/tasks/onedtools.py:2773
+#: harwood/tasks/onedtools.py:2808
 msgid "leave --plotfile empty."
 msgstr "deje --plotfile vacío."
 
-#: harwood/tasks/onedtools.py:2776
+#: harwood/tasks/onedtools.py:2811
 msgid "merge is not harwood's: IRAF 2.18's merge into an existing output ends in a segmentation violation, so there is nothing to hold it to"
 msgstr "merge no es de harwood: el merge de IRAF 2.18 en una salida existente termina en una segmentation violation, así que no hay con qué compararlo"
 
-#: harwood/tasks/onedtools.py:2776
+#: harwood/tasks/onedtools.py:2811
 msgid "write a new output, or --clobber the old one."
 msgstr "escriba una salida nueva, o --clobber la vieja."
 
-#: harwood/tasks/onedtools.py:2792
+#: harwood/tasks/onedtools.py:2827
 #, python-brace-format
 msgid "region '{0}' is not two wavelengths"
 msgstr "la región '{0}' no son dos longitudes de onda"
 
-#: harwood/tasks/onedtools.py:2792
+#: harwood/tasks/onedtools.py:2827
 msgid "give the region to fit as --region 'w1 w2'."
 msgstr "dé la región que ajustar como --region 'w1 w2'."
 
-#: harwood/tasks/onedtools.py:2843
+#: harwood/tasks/onedtools.py:2878
 msgid "A 'positions' file must be specified"
 msgstr "A 'positions' file must be specified"
 
-#: harwood/tasks/onedtools.py:2843
+#: harwood/tasks/onedtools.py:2878
 msgid "give --positions, a file of the lines to fit."
 msgstr "dé --positions, un archivo de las líneas que ajustar."
 
-#: harwood/tasks/onedtools.py:2846
+#: harwood/tasks/onedtools.py:2881
 msgid "check the name of the positions file."
 msgstr "compruebe el nombre del archivo de posiciones."
 
-#: harwood/tasks/onedtools.py:2894
+#: harwood/tasks/onedtools.py:2929
 msgid "No profiles defined"
 msgstr "No profiles defined"
 
-#: harwood/tasks/onedtools.py:2894
+#: harwood/tasks/onedtools.py:2929
 msgid "the positions file has no lines in it."
 msgstr "el archivo de posiciones no tiene líneas."
 
-#: harwood/tasks/onedtools.py:2979
+#: harwood/tasks/onedtools.py:3014
 msgid "The calibration of each spectrum is the aperture of the same number in the calibration (or its first, with --ignoreaps or when it has none such), interpolated by --interp at the spectrum's wavelengths, shifted."
 msgstr "La calibración de cada espectro es la apertura del mismo número en la calibración (o la primera, con --ignoreaps o cuando no hay una así), interpolada con --interp en las longitudes de onda del espectro, desplazada."
 
-#: harwood/tasks/onedtools.py:2979
+#: harwood/tasks/onedtools.py:3014
 msgid "The shift is first found by cross-correlating the two over --lag pixels (--xcorr), then the shift and the scale that leave the least RMS in --sample, by halving steps from --dshift and --dscale (--tweakrms). What is found for one spectrum is where the next starts."
 msgstr "El desplazamiento se encuentra primero correlacionando los dos sobre --lag píxeles (--xcorr), después el desplazamiento y la escala que dejan el menor RMS en --sample, en pasos que se reducen a la mitad desde --dshift y --dscale (--tweakrms). Lo que se encuentra para un espectro es de donde parte el siguiente."
 
-#: harwood/tasks/onedtools.py:2979
+#: harwood/tasks/onedtools.py:3014
 msgid "The calibration, raised to the scale times the ratio of the airmasses (Beer's law), divides the spectrum; the result is multiplied by the mean of the correction, so that its level stays."
 msgstr "La calibración, elevada a la escala por el cociente de las masas de aire (ley de Beer), divide el espectro; el resultado se multiplica por la media de la corrección, para que su nivel se mantenga."
 
-#: harwood/tasks/onedtools.py:2979
+#: harwood/tasks/onedtools.py:3014
 msgid "The calibration, times the scale, is subtracted from the spectrum."
 msgstr "La calibración, por la escala, se resta del espectro."
 
-#: harwood/tasks/onedtools.py:3070
+#: harwood/tasks/onedtools.py:3105
 msgid "give one calibration for all, or one for each input."
 msgstr "dé una calibración para todas, o una para cada entrada."
 
-#: harwood/tasks/onedtools.py:3092
+#: harwood/tasks/onedtools.py:3127
 #, python-brace-format
 msgid "{0} has no AIRMASS"
 msgstr "{0} no tiene AIRMASS"
 
-#: harwood/tasks/onedtools.py:3092
+#: harwood/tasks/onedtools.py:3127
 msgid "give --airmass, or put AIRMASS in its header."
 msgstr "dé --airmass, o ponga AIRMASS en su cabecera."
-
-#: harwood/tasks/onedtools.py:3259
-msgid "Divide out telluric bands with a calibration, shifted and scaled."
-msgstr "Dividir las bandas telúricas por una calibración, desplazada y escalada."
-
-#: harwood/tasks/onedtools.py:3268
-msgid "Subtract sky with a sky spectrum, shifted and scaled."
-msgstr "Restar el cielo con un espectro de cielo, desplazado y escalado."
 
 #: harwood/tasks/onedtools.py:329
 msgid "Correct spectra for interstellar extinction."
 msgstr "Corregir espectros por la extinción interestelar."
+
+#: harwood/tasks/onedtools.py:3294
+msgid "Divide out telluric bands with a calibration, shifted and scaled."
+msgstr "Dividir las bandas telúricas por una calibración, desplazada y escalada."
+
+#: harwood/tasks/onedtools.py:3303
+msgid "Subtract sky with a sky spectrum, shifted and scaled."
+msgstr "Restar el cielo con un espectro de cielo, desplazado y escalado."
 
 #: harwood/tasks/onedtools.py:333
 msgid "Dust dims the blue more than the red, by a law that depends on the grains along the line of sight; R = A(V)/E(B-V) says which, 3.1 for the Galaxy's diffuse medium. CCM (1989) is IRAF's law, from 1000 to 33333 A."
@@ -8437,98 +8531,99 @@ msgstr "[{0}] has already been corrected"
 msgid "give --override to correct it again; the old correction is taken out first."
 msgstr "dé --override para corregirlo otra vez; la corrección vieja se quita antes."
 
-#: harwood/tasks/onedtools.py:447
+#: harwood/tasks/onedtools.py:449
 msgid "List the apertures of spectra: number, beam, dispersion, title."
 msgstr "Listar las aperturas de espectros: número, haz, dispersión, título."
 
-#: harwood/tasks/onedtools.py:451
+#: harwood/tasks/onedtools.py:453
 msgid "One line an aperture: its line in the file, its aperture and beam numbers, its dispersion (-1 pixels, 0 linear, 1 log, 2 other), the first wavelength and the mean step to the last, the number of pixels, and the title."
 msgstr "Una línea por apertura: su línea en el archivo, sus números de apertura y de haz, su dispersión (-1 píxeles, 0 lineal, 1 log, 2 otra), la primera longitud de onda y el paso medio hasta la última, la cantidad de píxeles y el título."
 
-#: harwood/tasks/onedtools.py:531
+#: harwood/tasks/onedtools.py:483
+#, python-brace-format
+msgid "{0} could not be read as a spectrum: {1}"
+msgstr "{0} no se pudo leer como espectro: {1}"
+
+#: harwood/tasks/onedtools.py:483
+msgid "convert or extract it again; the others were listed."
+msgstr "conviértalo o extráigalo de nuevo; los demás se listaron."
+
+#: harwood/tasks/onedtools.py:566
 msgid "Read a text spectrum into a spectrum."
 msgstr "Leer un espectro en texto como espectro."
 
-#: harwood/tasks/onedtools.py:535
+#: harwood/tasks/onedtools.py:570
 msgid "Two columns, wavelength and flux; the lines that are not two numbers are skipped. Both go through seven figures (%g), as IRAF's script passes them on as text."
 msgstr "Dos columnas, longitud de onda y flujo; las líneas que no son dos números se saltan. Los dos pasan por siete cifras (%g), ya que el script de IRAF los pasa como texto."
 
-#: harwood/tasks/onedtools.py:539
+#: harwood/tasks/onedtools.py:574
 msgid "With a FITS header in front (wspectext's), the header says it. Without, linear or log take --crval1 and --cdelt1 and not the first column; nonlinear keeps the first column as each pixel's wavelength, and interp resamples onto an even grid between its ends, as dispcor does, the fluxes not conserved."
 msgstr "Con una cabecera FITS delante (la de wspectext), lo dice la cabecera. Sin ella, linear o log toman --crval1 y --cdelt1 y no la primera columna; nonlinear mantiene la primera columna como la longitud de onda de cada píxel, e interp remuestrea en una grilla uniforme entre sus extremos, como dispcor, sin conservar los flujos."
 
-#: harwood/tasks/onedtools.py:545
+#: harwood/tasks/onedtools.py:580
 msgid "A spectrum of one aperture."
 msgstr "Un espectro de una apertura."
 
-#: harwood/tasks/onedtools.py:565
+#: harwood/tasks/onedtools.py:600
 #, python-brace-format
 msgid "Operation would overwrite existing image ({0})"
 msgstr "Operation would overwrite existing image ({0})"
 
-#: harwood/tasks/onedtools.py:565
+#: harwood/tasks/onedtools.py:600
 msgid "name another output, or delete this one first."
 msgstr "nombre otra salida, o borre esta antes."
 
-#: harwood/tasks/onedtools.py:624
+#: harwood/tasks/onedtools.py:659
 msgid "Spell out the image names of a root and record numbers."
 msgstr "Escribir completos los nombres de imágenes de una raíz y números de registro."
 
-#: harwood/tasks/onedtools.py:628
+#: harwood/tasks/onedtools.py:663
 msgid "IRAF's old spectra were one to a file, named by a root and a number of four figures. The numbers come out in increasing order, each once, as xtools' decode_ranges has them."
 msgstr "Los espectros antiguos de IRAF eran uno por archivo, nombrados por una raíz y un número de cuatro cifras. Los números salen en orden creciente, cada uno una vez, como los da el decode_ranges de xtools."
 
-#: harwood/tasks/onedtools.py:672
+#: harwood/tasks/onedtools.py:707
 msgid "Measure fluxes, indices and equivalent widths in bandpasses."
 msgstr "Medir flujos, índices y anchos equivalentes en bandas."
 
-#: harwood/tasks/onedtools.py:676
+#: harwood/tasks/onedtools.py:711
 msgid "A band's flux is the sum of the pixels it covers, the end pixels by the fraction inside it, each weighed by the filter's response; with continua beside it, the index is the flux over the continuum at the band's centre and the equivalent width (1 - index) times its width -- a Lick index, say."
 msgstr "El flujo de una banda es la suma de los píxeles que cubre, los de los extremos por la fracción dentro de ella, cada uno pesado por la respuesta del filtro; con continuos al lado, el índice es el flujo sobre el continuo en el centro de la banda y el ancho equivalente (1 - índice) por su ancho -- un índice de Lick, digamos."
 
-#: harwood/tasks/onedtools.py:682
+#: harwood/tasks/onedtools.py:717
 msgid "Added to the file, as IRAF appends."
 msgstr "Agregado al archivo, como agrega IRAF."
-
-#: harwood/tasks/onedtools.py:695
-msgid "give the band file: lines of id, centre, width and filter."
-msgstr "dé el archivo de bandas: líneas de id, centro, ancho y filtro."
-
-#: harwood/tasks/onedtools.py:713
-msgid "check the name, and that it is a spectrum."
-msgstr "compruebe el nombre, y que sea un espectro."
 
 #: harwood/tasks/onedtools.py:72
 msgid "Correct spectra for a redshift or a velocity."
 msgstr "Corregir espectros por un corrimiento al rojo o una velocidad."
 
-#: harwood/tasks/onedtools.py:766
+#: harwood/tasks/onedtools.py:730
+msgid "give the band file: lines of id, centre, width and filter."
+msgstr "dé el archivo de bandas: líneas de id, centro, ancho y filtro."
+
+#: harwood/tasks/onedtools.py:748
+msgid "check the name, and that it is a spectrum."
+msgstr "compruebe el nombre, y que sea un espectro."
+
+#: harwood/tasks/onedtools.py:801
 msgid "List the calibration tables standard, sensfunc and calibrate read."
 msgstr "Listar las tablas de calibración que leen standard, sensfunc y calibrate."
 
-#: harwood/tasks/onedtools.py:770
+#: harwood/tasks/onedtools.py:805
 msgid "What standard reads for a star -- its bands' centres and widths and its magnitudes, and so its flux, F-nu = fnuzero 10^(-0.4 m) and F-lambda = F-nu c / lambda^2 -- and what calibrate reads for the site's extinction, in real, as IRAF prints them."
 msgstr "Lo que lee standard para una estrella -- los centros y anchos de sus bandas y sus magnitudes, y por lo tanto su flujo, F-nu = fnuzero 10^(-0.4 m) y F-lambda = F-nu c / lambda^2 -- y lo que lee calibrate para la extinción del sitio, en real, como los imprime IRAF."
 
-#: harwood/tasks/onedtools.py:834
+#: harwood/tasks/onedtools.py:869
 msgid "Make an artificial spectrum: flat, a ramp, or a blackbody."
 msgstr "Hacer un espectro artificial: plano, una rampa, o un cuerpo negro."
 
-#: harwood/tasks/onedtools.py:842
+#: harwood/tasks/onedtools.py:877
 msgid "A blackbody is divided by its peak, 1.2865e-4 T^5 (Wien's), so that it reaches 1 where the peak is in the range. In real, as IRAF's, its pixels to the bit. No wavelengths: dispcor or rspectext give it some."
 msgstr "Un cuerpo negro se divide por su pico, 1.2865e-4 T^5 (el de Wien), para que llegue a 1 donde el pico está en el rango. En real, como en IRAF, sus píxeles hasta el bit. Sin longitudes de onda: dispcor o rspectext le dan algunas."
 
-#: harwood/tasks/onedtools.py:847
+#: harwood/tasks/onedtools.py:882
 msgid "A spectrum of one aperture; with more lines, a frame of them."
 msgstr "Un espectro de una apertura; con más líneas, un cuadro de ellas."
-
-#: harwood/tasks/onedtools.py:897
-msgid "Interpolate a table of x and y: at x's, along a range, into a spectrum."
-msgstr "Interpolar una tabla de x e y: en ciertos x, a lo largo de un intervalo, en un espectro."
-
-#: harwood/tasks/onedtools.py:901
-msgid "linear is a straight line between the two points around x; curves blends the two parabolas through the points around it by how far apart they are; the others fit a curve of the order through every point and evaluate it. In real, as IRAF's."
-msgstr "linear es una recta entre los dos puntos alrededor de x; curves mezcla las dos parábolas por los puntos a su alrededor según cuán separados están; los demás ajustan una curva del orden por todos los puntos y la evalúan. En real, como en IRAF."
 
 #: harwood/tasks/onedtools.py:92
 msgid "No correction specified"
@@ -8538,126 +8633,130 @@ msgstr "No correction specified"
 msgid "leave --dispersion on, or give --flux, or both."
 msgstr "deje --dispersion activado, o dé --flux, o los dos."
 
-#: harwood/tasks/onedtools.py:974
-msgid "Give spectra their wavelengths from a list, one a pixel."
-msgstr "Dar a los espectros sus longitudes de onda a partir de una lista, una por píxel."
+#: harwood/tasks/onedtools.py:932
+msgid "Interpolate a table of x and y: at x's, along a range, into a spectrum."
+msgstr "Interpolar una tabla de x e y: en ciertos x, a lo largo de un intervalo, en un espectro."
 
-#: harwood/tasks/onedtools.py:978
-msgid "Each pixel's wavelength, from a list that had them: a lookup table, as IRAF's multispec pixel array function, the wavelength of each whole pixel the list's own."
-msgstr "La longitud de onda de cada píxel, de una lista que las tenía: una tabla de consulta, como la función de vector de píxeles del multispec de IRAF, la longitud de onda de cada píxel entero siendo la de la lista."
+#: harwood/tasks/onedtools.py:936
+msgid "linear is a straight line between the two points around x; curves blends the two parabolas through the points around it by how far apart they are; the others fit a curve of the order through every point and evaluate it. In real, as IRAF's."
+msgstr "linear es una recta entre los dos puntos alrededor de x; curves mezcla las dos parábolas por los puntos a su alrededor según cuán separados están; los demás ajustan una curva del orden por todos los puntos y la evalúan. En real, como en IRAF."
 
-#: harwood/tasks/onedtools.py:992
-msgid "Image and coordinate lists do not match"
-msgstr "Image and coordinate lists do not match"
+#: harwood/tasks/photcal.py:1013
+msgid "the inputs must be phot's output, or use --aperture to name one it measured."
+msgstr "las entradas tienen que ser la salida de phot, o use --aperture para nombrar una que midió."
 
-#: harwood/tasks/onedtools.py:992
-msgid "give one file of coordinates, or one for each spectrum."
-msgstr "dé un archivo de coordenadas, o uno para cada espectro."
+#: harwood/tasks/photcal.py:1017
+msgid "check the names, and pick a new name for the output: it is not overwritten, as IRAF's is not."
+msgstr "compruebe los nombres, y elija un nombre nuevo para la salida: no se sobrescribe, como no se sobrescribe la de IRAF."
 
-#: harwood/tasks/photcal.py:1035
+#: harwood/tasks/photcal.py:1022
+msgid "check the image sets against the photometry and the filters."
+msgstr "compruebe los conjuntos de imágenes contra la fotometría y los filtros."
+
+#: harwood/tasks/photcal.py:1086
 msgid "Ask for the image sets, shifts and corrections mkobsfile needs."
 msgstr "Preguntar los conjuntos de imágenes, desplazamientos y correcciones que necesita mkobsfile."
 
-#: harwood/tasks/photcal.py:1061
+#: harwood/tasks/photcal.py:1112
 msgid "check the file against the image sets."
 msgstr "compruebe el archivo contra los conjuntos de imágenes."
 
-#: harwood/tasks/photcal.py:1091
+#: harwood/tasks/photcal.py:1142
 msgid "Check a photcal configuration file for errors."
 msgstr "Verificar errores en un archivo de configuración de photcal."
 
-#: harwood/tasks/photcal.py:1108
+#: harwood/tasks/photcal.py:1159
 #, python-brace-format
 msgid "{0}: {1} errors; fitparams and invertfit will not read it."
 msgstr "{0}: {1} errores; fitparams e invertfit no lo leerán."
 
-#: harwood/tasks/photcal.py:1108
+#: harwood/tasks/photcal.py:1159
 msgid "fix the line each message names, from the first: one error can cause the next."
 msgstr "arregle la línea que nombra cada mensaje, desde la primera: un error puede causar el siguiente."
 
-#: harwood/tasks/photcal.py:1172
+#: harwood/tasks/photcal.py:1223
 msgid "Make a photcal configuration file from format files and a template."
 msgstr "Hacer un archivo de configuración de photcal a partir de archivos de formato y una plantilla."
 
-#: harwood/tasks/photcal.py:1189
+#: harwood/tasks/photcal.py:1240
 msgid "no observations or transform given."
 msgstr "no se dio ninguna observación ni transformación."
 
-#: harwood/tasks/photcal.py:1189
+#: harwood/tasks/photcal.py:1240
 msgid "name the observations' format file and a transformation template (landolt, or your own t<name>.dat), STDIN to type either, or a --template configuration to copy."
 msgstr "nombre el archivo de formato de las observaciones y una plantilla de transformación (landolt, o su propio t<nombre>.dat), STDIN para escribir cualquiera de los dos, o una configuración --template para copiar."
 
-#: harwood/tasks/photcal.py:1207
+#: harwood/tasks/photcal.py:1258
 msgid "choose another name, or remove it first."
 msgstr "elija otro nombre, o quítelo antes."
 
-#: harwood/tasks/photcal.py:1210
+#: harwood/tasks/photcal.py:1261
 msgid "a format file is looked for as f<name>.dat and a template as t<name>.dat, here and in catdir; or give the file's own name."
 msgstr "un archivo de formato se busca como f<nombre>.dat y una plantilla como t<nombre>.dat, aquí y en catdir; o dé el nombre del propio archivo."
 
-#: harwood/tasks/photcal.py:1229
+#: harwood/tasks/photcal.py:1280
 #, python-brace-format
 msgid "{0}: {1} errors, {2} warnings."
 msgstr "{0}: {1} errores, {2} avisos."
 
-#: harwood/tasks/photcal.py:1229
+#: harwood/tasks/photcal.py:1280
 #, python-brace-format
 msgid "harwood chkconfig {0} lists them by line; a template's equations name every filter of its system, so drop or edit those you did not observe."
 msgstr "harwood chkconfig {0} los lista por línea; las ecuaciones de una plantilla nombran todos los filtros de su sistema, así que quite o edite los que no observó."
 
-#: harwood/tasks/photcal.py:1276
+#: harwood/tasks/photcal.py:132
+msgid "Fit the transformation equations to the standard stars."
+msgstr "Ajustar las ecuaciones de transformación a las estrellas estándar."
+
+#: harwood/tasks/photcal.py:1327
 msgid "Make a catalog of standard stars, or add stars to one."
 msgstr "Hacer un catálogo de estrellas estándar, o agregar estrellas a uno."
 
-#: harwood/tasks/photcal.py:1296
+#: harwood/tasks/photcal.py:1347
 #, python-brace-format
 msgid "cannot read the records: {0}"
 msgstr "no puedo leer los registros: {0}"
 
-#: harwood/tasks/photcal.py:1305
+#: harwood/tasks/photcal.py:1356
 msgid "a new catalog needs --columns, the id column first, names of letters and digits or error(name); to add to one, leave them out."
 msgstr "un catálogo nuevo necesita --columns, la columna de id primero, nombres de letras y dígitos o error(nombre); para agregar a uno, déjelas fuera."
 
-#: harwood/tasks/photcal.py:131
-msgid "Fit the transformation equations to the standard stars."
-msgstr "Ajustar las ecuaciones de transformación a las estrellas estándar."
-
-#: harwood/tasks/photcal.py:1314
+#: harwood/tasks/photcal.py:1365
 #, python-brace-format
 msgid "{0} values were cut to their column's width, as IRAF cuts them: {1}{2}"
 msgstr "{0} valores se cortaron al ancho de su columna, como los corta IRAF: {1}{2}"
 
-#: harwood/tasks/photcal.py:1314
+#: harwood/tasks/photcal.py:1365
 msgid "make the catalog again with wider --widths."
 msgstr "haga el catálogo otra vez con --widths mayores."
 
-#: harwood/tasks/photcal.py:1335
+#: harwood/tasks/photcal.py:1386
 msgid "name the catalog as it was made -- its title is its name -- or give a new name to make one."
 msgstr "nombre el catálogo como se hizo -- su título es su nombre -- o dé un nombre nuevo para hacer uno."
 
-#: harwood/tasks/photcal.py:1358
+#: harwood/tasks/photcal.py:1409
 #, python-brace-format
 msgid "{0} --interactive needs a screen, and there is none here."
 msgstr "{0} --interactive necesita una pantalla, y aquí no hay ninguna."
 
-#: harwood/tasks/photcal.py:1358
+#: harwood/tasks/photcal.py:1409
 msgid "run it inside `harwood gui` or on a desktop, or give the keys with --gcommands."
 msgstr "ejecútelo dentro de `harwood gui` o en un escritorio, o dé las teclas con --gcommands."
 
-#: harwood/tasks/photcal.py:1390
+#: harwood/tasks/photcal.py:1441
 msgid "there was no editor to open: no window, no terminal and no $EDITOR, so the file is as harwood wrote it."
 msgstr "no había editor que abrir: ni ventana, ni terminal, ni $EDITOR, así que el archivo está como lo escribió harwood."
 
-#: harwood/tasks/photcal.py:1390
-#: harwood/tasks/photcal.py:731
+#: harwood/tasks/photcal.py:1441
+#: harwood/tasks/photcal.py:782
 msgid "run it in the window or at a terminal, or set EDITOR."
 msgstr "ejecútelo en la ventana o en una terminal, o defina EDITOR."
 
-#: harwood/tasks/photcal.py:1439
+#: harwood/tasks/photcal.py:1490
 msgid "check the name; an @list names one file per line."
 msgstr "compruebe el nombre; una @lista nombra un archivo por línea."
 
-#: harwood/tasks/photcal.py:1449
+#: harwood/tasks/photcal.py:1500
 #, python-brace-format
 msgid ""
 "the configuration could not be parsed:\n"
@@ -8666,295 +8765,291 @@ msgstr ""
 "no se pudo analizar la configuración:\n"
 "{0}"
 
-#: harwood/tasks/photcal.py:1449
+#: harwood/tasks/photcal.py:1500
 msgid "fix the line each message names; chkconfig lists the declarations it understood."
 msgstr "arregle la línea que nombra cada mensaje; chkconfig lista las declaraciones que entendió."
 
-#: harwood/tasks/photcal.py:1453
-#: harwood/tasks/photcal.py:1103
+#: harwood/tasks/photcal.py:1504
+#: harwood/tasks/photcal.py:1154
 #, python-brace-format
 msgid "cannot read the configuration: {0}"
 msgstr "no puedo leer la configuración: {0}"
 
-#: harwood/tasks/photcal.py:1453
-#: harwood/tasks/photcal.py:1103
-#: harwood/tasks/photcal.py:1296
+#: harwood/tasks/photcal.py:1504
+#: harwood/tasks/photcal.py:1154
+#: harwood/tasks/photcal.py:1347
 msgid "check the path."
 msgstr "compruebe la ruta."
 
-#: harwood/tasks/photcal.py:158
+#: harwood/tasks/photcal.py:159
 msgid "write one line for each prompt, or leave --answers empty for the defaults"
 msgstr "escriba una línea por cada pregunta, o deje --answers vacío para los valores por omisión"
 
-#: harwood/tasks/photcal.py:182
+#: harwood/tasks/photcal.py:183
 msgid "check the observation and catalog files against the configuration's columns."
 msgstr "compruebe los archivos de observación y de catálogo contra las columnas de la configuración."
 
-#: harwood/tasks/photcal.py:196
+#: harwood/tasks/photcal.py:197
 msgid "the configuration still parsed; check the line it names."
 msgstr "la configuración igual se analizó; compruebe la línea que nombra."
 
-#: harwood/tasks/photcal.py:200
+#: harwood/tasks/photcal.py:201
 #, python-brace-format
 msgid "{0} observations have no catalog line and were left out of the fit: {1}{2}"
 msgstr "{0} observaciones no tienen línea en el catálogo y quedaron fuera del ajuste: {1}{2}"
 
-#: harwood/tasks/photcal.py:200
+#: harwood/tasks/photcal.py:201
 msgid "that is right for the program stars; a standard among them is misspelt in one of the two files."
 msgstr "eso es correcto para las estrellas del programa; una estándar entre ellas tiene el nombre mal escrito en uno de los dos archivos."
 
-#: harwood/tasks/photcal.py:218
+#: harwood/tasks/photcal.py:219
 #, python-brace-format
 msgid "{0}: {1} -- the coefficients written are where the fit stopped."
 msgstr "{0}: {1} -- los coeficientes escritos son donde se detuvo el ajuste."
 
-#: harwood/tasks/photcal.py:218
+#: harwood/tasks/photcal.py:219
 msgid "check the initial values in the configuration and that there are more stars than fitted parameters."
 msgstr "compruebe los valores iniciales en la configuración y que haya más estrellas que parámetros ajustados."
 
-#: harwood/tasks/photcal.py:226
+#: harwood/tasks/photcal.py:227
 #, python-brace-format
 msgid "{0} already had records; these were appended."
 msgstr "{0} ya tenía registros; estos se agregaron."
 
-#: harwood/tasks/photcal.py:226
+#: harwood/tasks/photcal.py:227
 msgid "invertfit and evalfit read the last record of each equation, so the new ones are the ones used."
 msgstr "invertfit y evalfit leen el último registro de cada ecuación, así que los nuevos son los que se usan."
 
-#: harwood/tasks/photcal.py:233
+#: harwood/tasks/photcal.py:234
 #, python-brace-format
 msgid "nothing was saved for {0}."
 msgstr "no se guardó nada para {0}."
 
-#: harwood/tasks/photcal.py:233
+#: harwood/tasks/photcal.py:234
 msgid "invertfit and evalfit need a record for every equation they use: run it again and save them."
 msgstr "invertfit y evalfit necesitan un registro para cada ecuación que usan: ejecútelo otra vez y guárdelos."
 
-#: harwood/tasks/photcal.py:281
+#: harwood/tasks/photcal.py:282
 msgid "Turn instrumental magnitudes into standard ones."
 msgstr "Convertir magnitudes instrumentales en estándar."
 
-#: harwood/tasks/photcal.py:30
-msgid "The configuration is the whole model: which column holds which magnitude, colour and airmass, and the equations that relate the instrumental magnitudes to the standard ones. Nothing about the photometric system is built in, so the same task fits UBVRI, a Stromgren system or a single filter."
-msgstr "La configuración es todo el modelo: qué columna tiene qué magnitud, color y masa de aire, y las ecuaciones que relacionan las magnitudes instrumentales con las estándar. Nada del sistema fotométrico viene incorporado, así que la misma tarea ajusta UBVRI, un sistema de Strömgren o un solo filtro."
-
-#: harwood/tasks/photcal.py:30
-msgid "Each observation is paired with its star in the catalog by the id in the first column, upper-cased and stripped of everything but letters, digits, + - and _, so 'pg 2331+055' finds 'PG2331+055'. An observation with no catalog line takes no part in the fit -- and is listed, because a misspelt standard is the most common reason a fit has fewer stars than it should."
-msgstr "Cada observación se empareja con su estrella del catálogo por el id de la primera columna, en mayúsculas y sin nada salvo letras, dígitos, + - y _, así que 'pg 2331+055' encuentra 'PG2331+055'. Una observación sin línea en el catálogo no participa del ajuste -- y se lista, porque una estándar mal escrita es la razón más común de que un ajuste tenga menos estrellas de las que debería."
-
-#: harwood/tasks/photcal.py:30
-msgid "Each equation is fitted on its own by non-linear least squares (IRAF's nlfit, Levenberg-Marquardt), from the initial values in the configuration. An observation whose equation cannot be evaluated -- an INDEF magnitude, the log of a negative flux -- gets no weight rather than stopping the fit. With photometric weighting each point counts by the inverse of its measured variance, and with addscatter a scatter term is fitted too, so that stars whose errors are underestimated do not dominate."
-msgstr "Cada ecuación se ajusta sola por mínimos cuadrados no lineales (el nlfit de IRAF, Levenberg-Marquardt), desde los valores iniciales de la configuración. Una observación cuya ecuación no se puede evaluar -- una magnitud INDEF, el log de un flujo negativo -- queda sin peso en vez de detener el ajuste. Con pesos fotométricos cada punto cuenta por la inversa de su varianza medida, y con addscatter también se ajusta un término de dispersión, para que no dominen las estrellas con errores subestimados."
-
-#: harwood/tasks/photcal.py:30
-msgid "Rejection removes points beyond low_reject and high_reject times the rms and fits again from the initial values, nreject times at most. It needs five points to estimate the rms from."
-msgstr "El rechazo quita los puntos más allá de low_reject y high_reject veces el rms y vuelve a ajustar desde los valores iniciales, como máximo nreject veces. Necesita cinco puntos para estimar el rms."
-
-#: harwood/tasks/photcal.py:30
-msgid "Each equation's coefficients, their errors and the fit's statistics are appended to the parameters file as a record named after the equation -- IRAF's text database, which invertfit and evalfit read, the last record of a name winning."
-msgstr "Los coeficientes de cada ecuación, sus errores y las estadísticas del ajuste se agregan al archivo de parámetros como un registro con el nombre de la ecuación -- la base de texto de IRAF, que leen invertfit y evalfit, ganando el último registro de un nombre."
-
-#: harwood/tasks/photcal.py:30
-msgid "Each equation's right side is worked out for each star, with the coefficients fitparams found, and nothing is solved. So the equations have to be written with the catalog magnitude on the left and only observed quantities on the right; a catalog variable on the right is undefined for a program star, and so is the result. Equations written the other way round are invertfit's."
-msgstr "El lado derecho de cada ecuación se calcula para cada estrella, con los coeficientes que encontró fitparams, y no se resuelve nada. Así que las ecuaciones tienen que escribirse con la magnitud del catálogo a la izquierda y solo magnitudes observadas a la derecha; una variable de catálogo a la derecha queda indefinida para una estrella del programa, y el resultado también. Las ecuaciones escritas al revés son de invertfit."
-
-#: harwood/tasks/photcal.py:30
-msgid "The equations give the instrumental magnitude from the standard one; for a star of unknown magnitude they have to be solved the other way. With as many equations as unknowns this is a root-finding problem, solved star by star by minimising the rms of the equations from the catalog's mean values."
-msgstr "Las ecuaciones dan la magnitud instrumental a partir de la estándar; para una estrella de magnitud desconocida hay que resolverlas al revés. Con tantas ecuaciones como incógnitas es un problema de búsqueda de raíces, resuelto estrella por estrella minimizando el rms de las ecuaciones desde los valores medios del catálogo."
-
-#: harwood/tasks/photcal.py:30
-msgid "obserrors moves each measured magnitude by its error and adds the changes in the solution in quadrature; equations does the same with each equation's error expression. Neither includes the uncertainty of the coefficients themselves."
-msgstr "obserrors mueve cada magnitud medida por su error y suma en cuadratura los cambios de la solución; equations hace lo mismo con la expresión de error de cada ecuación. Ninguno incluye la incertidumbre de los propios coeficientes."
-
-#: harwood/tasks/photcal.py:302
+#: harwood/tasks/photcal.py:303
 msgid "check the configuration's equations: each reference side must hold observed variables only, and there must be as many equations as catalog variables to solve for."
 msgstr "compruebe las ecuaciones de la configuración: cada lado de referencia tiene que tener solo variables observadas, y tiene que haber tantas ecuaciones como variables de catálogo que resolver."
 
-#: harwood/tasks/photcal.py:311
-#: harwood/tasks/photcal.py:384
+#: harwood/tasks/photcal.py:31
+msgid "The configuration is the whole model: which column holds which magnitude, colour and airmass, and the equations that relate the instrumental magnitudes to the standard ones. Nothing about the photometric system is built in, so the same task fits UBVRI, a Stromgren system or a single filter."
+msgstr "La configuración es todo el modelo: qué columna tiene qué magnitud, color y masa de aire, y las ecuaciones que relacionan las magnitudes instrumentales con las estándar. Nada del sistema fotométrico viene incorporado, así que la misma tarea ajusta UBVRI, un sistema de Strömgren o un solo filtro."
+
+#: harwood/tasks/photcal.py:31
+msgid "Each observation is paired with its star in the catalog by the id in the first column, upper-cased and stripped of everything but letters, digits, + - and _, so 'pg 2331+055' finds 'PG2331+055'. An observation with no catalog line takes no part in the fit -- and is listed, because a misspelt standard is the most common reason a fit has fewer stars than it should."
+msgstr "Cada observación se empareja con su estrella del catálogo por el id de la primera columna, en mayúsculas y sin nada salvo letras, dígitos, + - y _, así que 'pg 2331+055' encuentra 'PG2331+055'. Una observación sin línea en el catálogo no participa del ajuste -- y se lista, porque una estándar mal escrita es la razón más común de que un ajuste tenga menos estrellas de las que debería."
+
+#: harwood/tasks/photcal.py:31
+msgid "Each equation is fitted on its own by non-linear least squares (IRAF's nlfit, Levenberg-Marquardt), from the initial values in the configuration. An observation whose equation cannot be evaluated -- an INDEF magnitude, the log of a negative flux -- gets no weight rather than stopping the fit. With photometric weighting each point counts by the inverse of its measured variance, and with addscatter a scatter term is fitted too, so that stars whose errors are underestimated do not dominate."
+msgstr "Cada ecuación se ajusta sola por mínimos cuadrados no lineales (el nlfit de IRAF, Levenberg-Marquardt), desde los valores iniciales de la configuración. Una observación cuya ecuación no se puede evaluar -- una magnitud INDEF, el log de un flujo negativo -- queda sin peso en vez de detener el ajuste. Con pesos fotométricos cada punto cuenta por la inversa de su varianza medida, y con addscatter también se ajusta un término de dispersión, para que no dominen las estrellas con errores subestimados."
+
+#: harwood/tasks/photcal.py:31
+msgid "Rejection removes points beyond low_reject and high_reject times the rms and fits again from the initial values, nreject times at most. It needs five points to estimate the rms from."
+msgstr "El rechazo quita los puntos más allá de low_reject y high_reject veces el rms y vuelve a ajustar desde los valores iniciales, como máximo nreject veces. Necesita cinco puntos para estimar el rms."
+
+#: harwood/tasks/photcal.py:31
+msgid "Each equation's coefficients, their errors and the fit's statistics are appended to the parameters file as a record named after the equation -- IRAF's text database, which invertfit and evalfit read, the last record of a name winning."
+msgstr "Los coeficientes de cada ecuación, sus errores y las estadísticas del ajuste se agregan al archivo de parámetros como un registro con el nombre de la ecuación -- la base de texto de IRAF, que leen invertfit y evalfit, ganando el último registro de un nombre."
+
+#: harwood/tasks/photcal.py:31
+msgid "Each equation's right side is worked out for each star, with the coefficients fitparams found, and nothing is solved. So the equations have to be written with the catalog magnitude on the left and only observed quantities on the right; a catalog variable on the right is undefined for a program star, and so is the result. Equations written the other way round are invertfit's."
+msgstr "El lado derecho de cada ecuación se calcula para cada estrella, con los coeficientes que encontró fitparams, y no se resuelve nada. Así que las ecuaciones tienen que escribirse con la magnitud del catálogo a la izquierda y solo magnitudes observadas a la derecha; una variable de catálogo a la derecha queda indefinida para una estrella del programa, y el resultado también. Las ecuaciones escritas al revés son de invertfit."
+
+#: harwood/tasks/photcal.py:31
+msgid "The equations give the instrumental magnitude from the standard one; for a star of unknown magnitude they have to be solved the other way. With as many equations as unknowns this is a root-finding problem, solved star by star by minimising the rms of the equations from the catalog's mean values."
+msgstr "Las ecuaciones dan la magnitud instrumental a partir de la estándar; para una estrella de magnitud desconocida hay que resolverlas al revés. Con tantas ecuaciones como incógnitas es un problema de búsqueda de raíces, resuelto estrella por estrella minimizando el rms de las ecuaciones desde los valores medios del catálogo."
+
+#: harwood/tasks/photcal.py:31
+msgid "obserrors moves each measured magnitude by its error and adds the changes in the solution in quadrature; equations does the same with each equation's error expression. Neither includes the uncertainty of the coefficients themselves."
+msgstr "obserrors mueve cada magnitud medida por su error y suma en cuadratura los cambios de la solución; equations hace lo mismo con la expresión de error de cada ecuación. Ninguno incluye la incertidumbre de los propios coeficientes."
+
+#: harwood/tasks/photcal.py:312
+#: harwood/tasks/photcal.py:385
 msgid "check that fitparams converged for every equation and wrote to this file."
 msgstr "compruebe que fitparams convergió para cada ecuación y escribió en este archivo."
 
-#: harwood/tasks/photcal.py:315
+#: harwood/tasks/photcal.py:316
 #, python-brace-format
 msgid "{0} of {1} stars could not be solved and are INDEF."
 msgstr "{0} de {1} estrellas no se pudieron resolver y están INDEF."
 
-#: harwood/tasks/photcal.py:315
+#: harwood/tasks/photcal.py:316
 msgid "a star needs a defined magnitude in every filter its equations use."
 msgstr "una estrella necesita una magnitud definida en cada filtro que usan sus ecuaciones."
 
-#: harwood/tasks/photcal.py:359
+#: harwood/tasks/photcal.py:360
 msgid "Evaluate the fitted equations for each star, without inverting them."
 msgstr "Evaluar las ecuaciones ajustadas para cada estrella, sin invertirlas."
 
-#: harwood/tasks/photcal.py:380
+#: harwood/tasks/photcal.py:381
 msgid "check the name of the parameters file; fitparams writes it."
 msgstr "compruebe el nombre del archivo de parámetros; lo escribe fitparams."
 
-#: harwood/tasks/photcal.py:390
+#: harwood/tasks/photcal.py:391
 #, python-brace-format
 msgid "{0} of {1} stars have an equation that came to INDEF."
 msgstr "{0} de {1} estrellas tienen una ecuación que dio INDEF."
 
-#: harwood/tasks/photcal.py:390
+#: harwood/tasks/photcal.py:391
 #, python-brace-format
 msgid "{0} have a catalog variable on the right side, which a star not in a catalog does not have: use invertfit, or write the catalog magnitude on the left."
 msgstr "{0} tienen una variable de catálogo del lado derecho, que una estrella fuera de catálogo no tiene: use invertfit, o escriba la magnitud del catálogo a la izquierda."
 
-#: harwood/tasks/photcal.py:390
+#: harwood/tasks/photcal.py:391
 msgid "a star needs a defined value for every variable its equations use."
 msgstr "una estrella necesita un valor definido para cada variable que usan sus ecuaciones."
 
-#: harwood/tasks/photcal.py:499
+#: harwood/tasks/photcal.py:500
 msgid "Aperture corrections from the curve of growth."
 msgstr "Correcciones de apertura por la curva de crecimiento."
 
-#: harwood/tasks/photcal.py:523
+#: harwood/tasks/photcal.py:502
+msgid "the inputs must be phot's text output (.mag files)."
+msgstr "las entradas tienen que ser la salida de texto de phot (archivos .mag)."
+
+#: harwood/tasks/photcal.py:532
 #, python-brace-format
 msgid "largeap {0} is beyond the {1} apertures read."
 msgstr "largeap {0} pasa de las {1} aperturas leídas."
 
-#: harwood/tasks/photcal.py:523
+#: harwood/tasks/photcal.py:532
 msgid "lower largeap, or raise naperts."
 msgstr "baje largeap, o suba naperts."
 
-#: harwood/tasks/photcal.py:531
-#: harwood/tasks/photcal.py:962
+#: harwood/tasks/photcal.py:539
+#: harwood/tasks/photcal.py:1013
 #, python-brace-format
 msgid "a photometry file has no column {0}."
 msgstr "un archivo de fotometría no tiene la columna {0}."
 
-#: harwood/tasks/photcal.py:531
+#: harwood/tasks/photcal.py:539
 #, python-brace-format
 msgid "naperts ({0}) must not exceed the apertures phot measured; the .mag file's #K APERTURES line lists them."
 msgstr "naperts ({0}) no puede pasar de las aperturas que midió phot; la línea #K APERTURES del archivo .mag las lista."
 
-#: harwood/tasks/photcal.py:535
+#: harwood/tasks/photcal.py:543
 #, python-brace-format
 msgid "cannot read the photometry: {0}"
 msgstr "no puedo leer la fotometría: {0}"
 
-#: harwood/tasks/photcal.py:535
-msgid "the inputs must be phot's text output (.mag files)."
-msgstr "las entradas tienen que ser la salida de texto de phot (archivos .mag)."
-
-#: harwood/tasks/photcal.py:546
+#: harwood/tasks/photcal.py:553
 #, python-brace-format
 msgid "The obsparmas file {0} does not exist"
 msgstr "The obsparmas file {0} does not exist"
 
-#: harwood/tasks/photcal.py:546
+#: harwood/tasks/photcal.py:553
 msgid "give the file of image, filter, exposure, airmass and time, or leave obsparams out."
 msgstr "dé el archivo de imagen, filtro, exposición, masa de aire y hora, o deje fuera obsparams."
 
-#: harwood/tasks/photcal.py:568
+#: harwood/tasks/photcal.py:576
 msgid "with no star measured in at least two apertures there is no curve; raise maglim, or check the photometry."
 msgstr "sin ninguna estrella medida en al menos dos aperturas no hay curva; suba maglim, o compruebe la fotometría."
 
-#: harwood/tasks/photcal.py:583
+#: harwood/tasks/photcal.py:591
 msgid "set the airmass in the headers (setairmass) before phot."
 msgstr "fije la masa de aire en las cabeceras (setairmass) antes de phot."
 
-#: harwood/tasks/photcal.py:587
+#: harwood/tasks/photcal.py:595
 msgid "the curve-of-growth model did not converge; every correction is INDEF."
 msgstr "el modelo de la curva de crecimiento no convergió; toda corrección es INDEF."
 
-#: harwood/tasks/photcal.py:587
+#: harwood/tasks/photcal.py:595
 msgid "fit fewer parameters (nparams), or start them nearer: the log shows where they went."
 msgstr "ajuste menos parámetros (nparams), o empiécelos más cerca: el log muestra adónde fueron."
 
-#: harwood/tasks/photcal.py:598
+#: harwood/tasks/photcal.py:606
 #, python-brace-format
 msgid "{0}: {1} star(s) -- its curve is mostly the model's."
 msgstr "{0}: {1} estrella(s) -- su curva es casi toda del modelo."
 
-#: harwood/tasks/photcal.py:598
+#: harwood/tasks/photcal.py:606
 msgid "fit it together with other images of the night, which share the model."
 msgstr "ajústela junto con otras imágenes de la noche, que comparten el modelo."
 
-#: harwood/tasks/photcal.py:604
+#: harwood/tasks/photcal.py:612
 msgid "points were deleted or a parameter changed after the last fit, so the corrections come from the fit before it."
 msgstr "se borraron puntos o cambió un parámetro después del último ajuste, así que las correcciones vienen del ajuste anterior."
 
-#: harwood/tasks/photcal.py:604
+#: harwood/tasks/photcal.py:612
 msgid "run it again, and press f before q."
 msgstr "ejecútelo otra vez, y pulse f antes de q."
 
-#: harwood/tasks/photcal.py:674
+#: harwood/tasks/photcal.py:654
+msgid "Aperture corrections from photometry of your own."
+msgstr "Correcciones de apertura a partir de su propia fotometría."
+
+#: harwood/tasks/photcal.py:656
+msgid "incolumns must say in which column of the files each quantity is."
+msgstr "incolumns debe decir en qué columna de los archivos está cada cantidad."
+
+#: harwood/tasks/photcal.py:725
 msgid "Group the images into sets, one image per filter."
 msgstr "Agrupar las imágenes en conjuntos, una imagen por filtro."
 
-#: harwood/tasks/photcal.py:689
+#: harwood/tasks/photcal.py:740
 msgid "--name-keyword names the sets after the review would have, and would write over what was edited there."
 msgstr "--name-keyword nombra los conjuntos después de lo que habría hecho la revisión, y escribiría encima de lo editado allí."
 
-#: harwood/tasks/photcal.py:689
+#: harwood/tasks/photcal.py:740
 msgid "name them with --name-keyword alone, or by hand with --review."
 msgstr "nómbrelos solo con --name-keyword, o a mano con --review."
 
-#: harwood/tasks/photcal.py:705
+#: harwood/tasks/photcal.py:756
 #, python-brace-format
 msgid "cannot read the images' filters: {0}"
 msgstr "no puedo leer los filtros de las imágenes: {0}"
 
-#: harwood/tasks/photcal.py:705
+#: harwood/tasks/photcal.py:756
 msgid "--input photfiles reads phot's IRAF-format .mag files; --input images reads the headers."
 msgstr "--input photfiles lee los archivos .mag de phot en formato de IRAF; --input images lee las cabeceras."
 
-#: harwood/tasks/photcal.py:723
+#: harwood/tasks/photcal.py:774
 #, python-brace-format
 msgid "{0}: no {1} in {2}; kept as {3}."
 msgstr "{0}: ningún {1} en {2}; se mantiene como {3}."
 
-#: harwood/tasks/photcal.py:723
+#: harwood/tasks/photcal.py:774
 msgid "check that the images are where the photometry says, or give the names with --names."
 msgstr "compruebe que las imágenes estén donde dice la fotometría, o dé los nombres con --names."
 
-#: harwood/tasks/photcal.py:731
+#: harwood/tasks/photcal.py:782
 msgid "there was no editor to open: no window, no terminal and no $EDITOR, so the image list and the sets are as harwood made them."
 msgstr "no había editor que abrir: ni ventana, ni terminal, ni $EDITOR, así que la lista de imágenes y los conjuntos están como los hizo harwood."
 
-#: harwood/tasks/photcal.py:738
+#: harwood/tasks/photcal.py:789
 msgid "check the filters in the photometry or headers, and idfilters."
 msgstr "compruebe los filtros en la fotometría o en las cabeceras, e idfilters."
 
-#: harwood/tasks/photcal.py:820
+#: harwood/tasks/photcal.py:871
 msgid "Match the stars of each image set across filters."
 msgstr "Emparejar las estrellas de cada conjunto de imágenes entre los filtros."
 
-#: harwood/tasks/photcal.py:852
+#: harwood/tasks/photcal.py:903
 msgid "check the file names, and that incolumns has ten columns."
 msgstr "compruebe los nombres de los archivos, y que incolumns tenga diez columnas."
 
-#: harwood/tasks/photcal.py:860
+#: harwood/tasks/photcal.py:911
 msgid "check the image sets file against the images the photometry names."
 msgstr "compruebe el archivo de conjuntos de imágenes contra las imágenes que nombra la fotometría."
 
-#: harwood/tasks/photcal.py:865
+#: harwood/tasks/photcal.py:916
 #, python-brace-format
 msgid "image set {0}: no star matched in every filter."
 msgstr "conjunto de imágenes {0}: ninguna estrella coincidió en todos los filtros."
 
-#: harwood/tasks/photcal.py:865
+#: harwood/tasks/photcal.py:916
 msgid "raise the tolerance, give shifts, or check that the set's images are the same field."
 msgstr "suba la tolerancia, dé desplazamientos, o compruebe que las imágenes del conjunto sean del mismo campo."
 
-#: harwood/tasks/photcal.py:939
+#: harwood/tasks/photcal.py:990
 msgid "The observations file, straight from the photometry."
 msgstr "El archivo de observaciones, directo de la fotometría."
-
-#: harwood/tasks/photcal.py:962
-msgid "the inputs must be phot's output, or use --aperture to name one it measured."
-msgstr "las entradas tienen que ser la salida de phot, o use --aperture para nombrar una que midió."
-
-#: harwood/tasks/photcal.py:966
-msgid "check the names, and pick a new name for the output: it is not overwritten, as IRAF's is not."
-msgstr "compruebe los nombres, y elija un nombre nuevo para la salida: no se sobrescribe, como no se sobrescribe la de IRAF."
-
-#: harwood/tasks/photcal.py:971
-msgid "check the image sets against the photometry and the filters."
-msgstr "compruebe los conjuntos de imágenes contra la fotometría y los filtros."
 
 #: harwood/tasks/photometry.py:1131
 #, python-brace-format

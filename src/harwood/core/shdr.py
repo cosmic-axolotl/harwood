@@ -430,6 +430,27 @@ def open_smw(header, shape: tuple, dispaxis: int = 1, nsum: tuple = (1, 1),
     return smw
 
 
+def open_header(spec, dispaxis: int = 1, nsum: tuple = (1, 1)) -> Smw:
+    """immap and smw_openim without the pixels: the image an ImageSpec names, its
+    extension and its section (which moves the world system with it)."""
+    from . import images, pixels
+
+    hdul, hdu = images.open_hdu(spec)
+    try:
+        shape = tuple(getattr(hdu, "shape", None) or ())
+        if not shape:
+            raise ShdrError(f"Can't get image {spec}")
+        header = images.inherited(hdul, hdu)
+    finally:
+        hdul.close()
+    if spec.section:
+        picked = tuple(slice(s, s + 1) if isinstance(s, int) else s
+                            for s in pixels.parse_section(spec.section, shape))
+        pixels.section_header(header, pixels.section_geometry(picked, shape))
+        shape = tuple(len(range(n)[s]) for n, s in zip(shape, picked, strict=True))
+    return open_smw(header, tuple(reversed(shape)), dispaxis, nsum)
+
+
 def _axis_attrs(smw: Smw, axis: int) -> None:
     attrs = attributes(smw.header, axis)
     smw.label = attrs.get("label", "")
@@ -771,12 +792,17 @@ class Shdr:
             if _convertible(self.un, self.mwun) else w
         return self._logical(w1) - self.np1 + 1
 
-    def set_coordinates(self) -> None:
+    def set_ends(self) -> None:
+        """W0, W1 and WP: the first coordinate, the last and the mean step."""
         sn = self.sn
         self.w0 = float(f32(self.lw(1.0)))
         self.w1 = float(f32(self.lw(float(sn))))
         self.wp = float(f32(f32(f32(self.w1) - f32(self.w0)) / f32(sn - 1))) if sn > 1 \
             else 0.0
+
+    def set_coordinates(self) -> None:
+        self.set_ends()
+        sn = self.sn
         self.x = np.array([self.lw(float(i)) for i in range(1, sn + 1)], f32)
 
     def set_system(self, system: str) -> None:
@@ -814,10 +840,11 @@ def _convertible(a, b) -> bool:
     return a.kind != 0 and b.kind != 0 and not unitsmod._same(a, b)
 
 
-def shdr_open(smw: Smw, data: np.ndarray, image: str, index1: int, index2: int,
+def shdr_open(smw: Smw, data: np.ndarray | None, image: str, index1: int, index2: int,
               ap: int | None) -> Shdr:
     """shdr_open(..., SHDATA): the spectrum, its coordinates and header values.
-    `data` is the image as numpy has it (axis 1 last), in real."""
+    `data` is the image as numpy has it (axis 1 last), in real; without it, SHHDR:
+    no pixels, nor the coordinate of each, only the first, the last and the step."""
     h = smw.header
     dc = _int(h, "DC-FLAG", DCNO)
     fc = _int(h, "CA-FLAG", FCNO)
@@ -907,6 +934,9 @@ def shdr_open(smw: Smw, data: np.ndarray, image: str, index1: int, index2: int,
     a = max(1, min(int(to_log(float(np1))), smw.llen[0]))
     b = max(1, min(int(to_log(float(np2))), smw.llen[0]))
     sh.np1, sh.np2 = min(a, b), max(a, b)
+    sh.set_ends()
+    if data is None:
+        return sh
     sh.set_coordinates()
     sh.y = _data(smw, data, sh)
     if sh.fc == FCYES and fclass == 0:

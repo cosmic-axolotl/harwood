@@ -55,3 +55,11 @@ def test_irafs_device_is_refused(run):
     result = run("graph", "one.txt", "--append")
     assert result.exit_code != 0
     assert "one graph" in result.output
+
+
+def test_the_svg_carries_its_own_colours(run, tmp_path):
+    """No var(): Inkscape and other editors draw it black."""
+    result = run("graph", "two.txt", "--device", "own.svg")
+    assert result.exit_code == 0, result.output
+    svg = (tmp_path / "own.svg").read_text(encoding="utf-8")
+    assert "var(" not in svg and 'fill="#fff"' in svg and ".ink{fill:#222}" in svg

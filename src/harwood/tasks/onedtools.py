@@ -419,6 +419,8 @@ class SlistParams(TaskParams):
     apertures: str = Field("", description="Apertures to list (1,3-5); all when empty.")
     long_header: bool = Field(False, description="Each spectrum's exposure, times, place "
                                                  "and airmass first.")
+    dispaxis: Literal[1, 2, 3] = Field(1, description="A 2-D image's dispersion axis when "
+                                                      "it has no DISPAXIS (onedspec's).")
 
 
 def _tab(text: str, column: int) -> str:
@@ -466,43 +468,76 @@ class Slist(Task[SlistParams]):
             return "INDEF" if value is None else iraffmt.dtoc(value, places, "h")
 
         said: list[str] = []
+        warnings: list = []
         for token in images.split_list(params.images):
-            for spec in images.expand(token) or [token]:
-                name = str(spec)
-                path = name if Path(name).exists() or not Path(name + ".fits").exists() \
-                    else name + ".fits"
-                shown = name.removesuffix(".fits")
+            for shown, spec in images.named(token):
                 try:
-                    header = fits.getheader(path)
-                    apertures = spectrum.read(path)
-                except (OSError, ValueError):
+                    if not (spec.extension or spec.section) and spectrum.count(spec.path) > 0:
+                        header = fits.getheader(spec.path)
+                        rows = self._tables(spec.path, header)
+                    else:
+                        header, rows = self._images(spec, params.dispaxis)
+                except (OSError, ValueError, LookupError) as error:
+                    if spec.path.exists():
+                        why = str(error).splitlines()[0]
+                        warnings.append(advice.warn(
+                            f"{shown} could not be read as a spectrum: {why}",
+                            "convert or extract it again; the others were listed."))
                     said.append(f"Warning: Cannot open image ({shown})")
                     continue
-                title = str(header.get("OBJECT", ""))
                 if params.long_header:
-                    exptime = _header_real(header, "EXPTIME")
-                    said.append(f"{shown}: {title}")
+                    exptime = None
+                    for key in ("EXPOSURE", "ITIME", "EXPTIME"):    # the last there is
+                        if key in header:
+                            exptime = _header_real(header, key)
+                    said.append(f"{shown}: {str(header.get('OBJECT', ''))}")
                     said.append(_tab(_tab(
                         "    EXPTIME = " + ("INDEF" if exptime is None else f"{exptime:.2f}"),
                         24) + f"UT = {h(_header_real(header, 'UT'), 1)}", 44)
                         + f"ST = {h(_header_real(header, 'ST'), 1)}")
                     airmass = _header_real(header, "AIRMASS")
+                    if airmass is not None and airmass < 1:         # shdr: a bad value
+                        airmass = None
                     said.append(_tab(_tab(_tab(
                         f"    RA = {h(_header_real(header, 'RA'), 2)}", 24)
                         + f"DEC = {h(_header_real(header, 'DEC'), 1)}", 44)
                         + f"HA = {h(_header_real(header, 'HA'), 2)}", 64)
                         + "AIRMASS = " + ("INDEF" if airmass is None else f"{airmass:5.3f}"))
-                for line, aperture in enumerate(apertures, 1):
-                    if aperture.number not in aps:
-                        continue
-                    npts = len(aperture.flux)
-                    w0, wp = spectrum.start_and_step(aperture.wavelength, npts)
-                    beam = aperture.number if aperture.beam is None else aperture.beam
-                    said.append(("   " if params.long_header else shown) +
-                                f" {line} {aperture.number} {beam} "
-                                f"{spectrum.dispersion_type(aperture.wavelength)} {g(w0)} "
-                                f"{g(wp)} {npts} {aperture.title or title}")
-        return TaskResult(outputs=[], steps=self.plan(params), data={"text": said})
+                for line, (number, beam, dc, w0, wp, npts, title) in enumerate(rows, 1):
+                    if number in aps:
+                        said.append(("   " if params.long_header else shown) +
+                                    f" {line} {number} {beam} {dc} {g(w0)} {g(wp)} {npts} "
+                                    f"{title}")
+        return TaskResult(outputs=[], steps=self.plan(params), warnings=warnings,
+                          data={"text": said})
+
+    @staticmethod
+    def _tables(path, header) -> list[tuple]:
+        """The apertures of harwood's own spectra, a table each."""
+        from ..core import spectrum
+
+        rows = []
+        for aperture in spectrum.read(path):
+            npts = len(aperture.flux)
+            w0, wp = spectrum.start_and_step(aperture.wavelength, npts)
+            rows.append((aperture.number,
+                         aperture.number if aperture.beam is None else aperture.beam,
+                         spectrum.dispersion_type(aperture.wavelength), w0, wp, npts,
+                         aperture.title or str(header.get("OBJECT", ""))))
+        return rows
+
+    @staticmethod
+    def _images(spec, dispaxis: int):
+        """The spectra of an image, as IRAF's shdr sees them: an onedspec, the lines of a
+        multispec, or those of a long slit across its dispersion."""
+        from ..core import shdr
+
+        smw = shdr.open_header(spec, dispaxis)
+        rows = []
+        for line in range(1, smw.llen[1] + 1):
+            sh = shdr.shdr_open(smw, None, str(spec), line, 1, None)
+            rows.append((sh.ap, sh.beam, sh.dc, sh.w0, sh.wp, sh.sn, sh.title))
+        return smw.header, rows
 
 
 class RspectextParams(TaskParams):

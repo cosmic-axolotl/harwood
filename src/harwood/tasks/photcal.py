@@ -24,6 +24,7 @@ from typing import Literal
 from pydantic import Field
 
 from ..core import advice
+from ..core.i18n import N_
 from ..core.registry import register
 from ..core.task import Step, Task, TaskParams, TaskResult
 
@@ -498,6 +499,14 @@ class Mkapfile(Task[MkapfileParams]):
     package = "photcal"
     description = "Aperture corrections from the curve of growth."
     Params = MkapfileParams
+    INPUTS = N_("the inputs must be phot's text output (.mag files).")
+
+    def _images(self, params, notes: list[str]) -> list:
+        """The images and their stars, as the photometry files give them."""
+        from ..core.photcal import apfile
+
+        return apfile.read_photfiles(_files(params.photfiles), params.naperts,
+                                     params.maglim, notes)
 
     def plan(self, params: MkapfileParams) -> list[Step]:
         large = params.largeap or params.naperts
@@ -525,15 +534,13 @@ class Mkapfile(Task[MkapfileParams]):
         _check_keys(params)
         notes: list[str] = []
         try:
-            images = apfile.read_photfiles(_files(params.photfiles), params.naperts,
-                                           params.maglim, notes)
+            images = self._images(params, notes)
         except KeyError as error:
             advice.fail(f"a photometry file has no column {error}.",
                         f"naperts ({params.naperts}) must not exceed the apertures "
                         "phot measured; the .mag file's #K APERTURES line lists them.")
         except (OSError, ValueError) as error:
-            advice.fail(f"cannot read the photometry: {error}",
-                        "the inputs must be phot's text output (.mag files).")
+            advice.fail(f"cannot read the photometry: {error}", self.INPUTS)
         said: list[str] = []
         if params.obsparams == "STDIN":
             from ..core.photcal import entry
@@ -556,14 +563,15 @@ class Mkapfile(Task[MkapfileParams]):
                 said += _by_the_keys(session, params)
                 stale = session.newfit
                 result, more = session.finish(str(params.apercors), params.magfile,
-                                              params.logfile, params.append, params.names)
+                                              params.logfile, params.append,
+                                              getattr(params, "names", False))
                 said += more
             else:
                 result = apfile.apfile(
                     images, params.naperts, str(params.apercors), params.smallap,
                     params.largeap, magfile=params.magfile, logfile=params.logfile,
                     params=start, nparams=params.nparams, append=params.append,
-                    names=params.names)
+                    names=getattr(params, "names", False))
         except ValueError as error:
             advice.fail(str(error).removeprefix("Error: "),
                         "with no star measured in at least two apertures there is "
@@ -610,6 +618,49 @@ class Mkapfile(Task[MkapfileParams]):
         outputs = [params.apercors] + [Path(p) for p in (params.magfile, params.logfile)
                                        if p]
         return TaskResult(outputs=outputs, steps=steps, warnings=warnings, data=data)
+
+
+def _apfile_params() -> type[TaskParams]:
+    """mkapfile's parameters, with incolumns where apfile takes it: after the files."""
+    from pydantic import create_model
+
+    fields = {}
+    for name, field in MkapfileParams.model_fields.items():
+        fields[name] = (field.annotation, field)
+        if name == "photfiles":
+            fields[name] = (list[str], Field(
+                ..., description="Text files of your own photometry, a star a line, with its "
+                                 "radii, magnitudes and errors in every aperture.",
+                json_schema_extra={"positional": True}))
+            fields["incolumns"] = (str, Field(
+                ..., description="Ten column numbers: image, x, y, filter, exposure time, "
+                                 "airmass, time, and the first aperture's radius, magnitude "
+                                 "and error, the other apertures following each; 0 for one "
+                                 "the files do not have.",
+                json_schema_extra={"positional": True}))
+    del fields["names"]                         # the files give no name to each star
+    return create_model("ApfileParams", __base__=TaskParams, __module__=__name__, **fields)
+
+
+ApfileParams = _apfile_params()
+
+
+@register
+class Apfile(Mkapfile):
+    """mkapfile on photometry that is not apphot's or daophot's, as IRAF's apfile."""
+
+    name = "apfile"
+    package = "photcal"
+    description = "Aperture corrections from photometry of your own."
+    Params = ApfileParams
+    INPUTS = N_("incolumns must say in which column of the files each quantity is.")
+
+    def _images(self, params, notes: list[str]) -> list:
+        from ..core.photcal import apfile
+
+        columns = apfile.input_columns(params.incolumns)
+        return apfile.read_columns(_files(params.photfiles), columns, params.naperts,
+                                   params.maglim, notes)
 
 
 class MkimsetsParams(TaskParams):

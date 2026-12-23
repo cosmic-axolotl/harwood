@@ -55,8 +55,9 @@ def _label(value: float) -> str:
 
 
 #: IRAF's colours 1-9 (gio's G_PLCOLOR): the foreground, then red, green, blue,
-#: cyan, yellow, magenta, purple and dark slate grey. 1 follows the page's accent.
-COLORS = ("var(--accent,#1f6fb2)", "#d62728", "#2ca02c", "#1f4fd6", "#17becf",
+#: cyan, yellow, magenta, purple and dark slate grey. Written as they are, and not as
+#: a page's var(): Inkscape and other editors draw those black.
+COLORS = ("#1f6fb2", "#d62728", "#2ca02c", "#1f4fd6", "#17becf",
           "#c9a400", "#c51bb5", "#7b2fbe", "#2f4f4f")
 #: G_PLTYPE 1-4: solid, dashed, dotted, dot-dashed; 0 is clear (nothing drawn).
 DASHES = {1: "", 2: "6 4", 3: "1.5 3", 4: "7 3 1.5 3"}
@@ -272,9 +273,8 @@ class Graph:
 
         out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" '
                f'width="{WIDTH}" height="{HEIGHT}" font-family="sans-serif" font-size="12">',
-               '<style>.ink{fill:var(--ink,#222)}.line{stroke:var(--line,#666)}'
-               '.curve{stroke:var(--accent,#1f6fb2)}</style>',
-               f'<rect width="{WIDTH}" height="{HEIGHT}" fill="var(--ground,#fff)"/>']
+               '<style>.ink{fill:#222}.line{stroke:#666}.curve{stroke:#1f6fb2}</style>',
+               f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#fff"/>']
         for row, text in enumerate(self.title):
             out.append(f'<text class="ink" x="{WIDTH / 2}" y="{20 + 16 * row}" '
                        f'text-anchor="middle">{escape(text)}</text>')
@@ -334,7 +334,7 @@ class Graph:
             for x, y in self.polygons:
                 points = " ".join(f"{a:.2f},{b:.2f}" for a, b in zip(px(x), py(y),
                                                                     strict=True))
-                out.append(f'<polygon fill="var(--ground,#fff)" stroke="{_color(1)}" '
+                out.append(f'<polygon fill="#fff" stroke="{_color(1)}" '
                            f'stroke-width="0.6" points="{points}"/>')
         for x, y, text, color in self.texts:
             out.append(f'<text x="{float(px([x])[0]):.2f}" y="{float(py([y])[0]) + 4:.2f}" '

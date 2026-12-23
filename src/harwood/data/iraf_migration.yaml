@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 183, partial: 0, planned: 175, replaced: 94, wontport: 162
+#   available: 186, partial: 0, planned: 172, replaced: 94, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 298
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -440,7 +440,8 @@ tasks:
   imfunction: {pkg: images.imutil, domain: arithmetic, status: planned, milestone: later}
   imhistogram: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: imhistogram,
     note: "IRAF's bins, integer autoscale and histogram types, checked against IRAF's listout; plotted (line or box, logy) in the window, or to an SVG without a screen or with --device name.svg"}
-  imjoin: {pkg: [images.imutil, proto.vol], domain: arithmetic, status: planned, milestone: later}
+  imjoin: {pkg: [images.imutil, proto.vol], domain: arithmetic, status: available, milestone: later, harwood: imjoin,
+    note: "every axis, IRAF's order of pixel types and its messages: pixels bit for bit on 22 sessions"}
   imrename: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: imrename,
     note: "IRAF's rules for the new name; refuses before renaming anything when one would clobber, where IRAF warns and goes on"}
   imreplace: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imreplace,
@@ -500,7 +501,8 @@ tasks:
     note: "forward and backward, every geometry, the lines rewritten as IRAF's liststr does; IRAF's uninitialized yrange (legendre/chebyshev with xmag) is not copied"}
   gregister: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: gregister,
     note: "IRAF's script over geotran, checked against IRAF's images"}
-  im3dtran: {pkg: [images.imgeom, proto.vol], domain: geometry, status: planned, milestone: later}
+  im3dtran: {pkg: [images.imgeom, proto.vol], domain: geometry, status: available, milestone: later, harwood: im3dtran,
+    note: "the six orders, pixels and world system IRAF's; for 231 and 312 the physical system is right where IRAF writes the inverse order"}
   imalign: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: imalign,
     note: "IRAF's CL script over the ported imcentroid and imshift, trim included; its output images checked against IRAF's"}
   imcentroid: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: imcentroid,
@@ -796,7 +798,8 @@ tasks:
     note: "random or listed stars with IRAF's urand, Poisson noise and the .art list, byte for byte IRAF's image and file"}
   allstar: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: allstar,
     note: "the regrouping fit, sky refit, merging and clipping, ported; the .als, .arj and subtracted image identical to IRAF's"}
-  apfile: {pkg: digiphot.photcal, domain: photometry, status: planned, milestone: later}
+  apfile: {pkg: digiphot.photcal, domain: photometry, status: available, milestone: later, harwood: apfile,
+    note: "mkapfile's fit on columns of one's own, line for line IRAF's; stars of an image that are not together are sorted right, where IRAF's sort swaps magnitudes with errors and the fit fails"}
   center: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: mvp,
     note: "every algorithm -- centroid, gauss (through IRAF's nlfit), ofilter, none -- the symmetry clean and absorption features (emission = no), ported and checked against IRAF's output; interactive mode in the window or from icommands, its rows identical to IRAF's"}
   centerpars: {pkg: digiphot.apphot, domain: photometry, status: replaced,
