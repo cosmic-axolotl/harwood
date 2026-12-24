@@ -284,7 +284,8 @@ def run(x, y, spec: icfit.FitSpec | None = None, title: str = "icfit",
 
 
 @on_main
-def make(x, y, spec: icfit.FitSpec | None = None, title: str = "icfit", weights=None):
+def make(x, y, spec: icfit.FitSpec | None = None, title: str = "icfit", weights=None,
+         xlabel: str = "x", ylabel: str = "y", xrange=None):
     """The same, for a task that wants the session after it: the points and the weights.
 
     The session, not the panel: a task running beside the window would hold the
@@ -294,6 +295,7 @@ def make(x, y, spec: icfit.FitSpec | None = None, title: str = "icfit", weights=
 
     application()   # before the panel: a widget made with no QApplication aborts Qt
 
-    panel = IcfitPanel(x, y, spec, title=title, weights=weights)
+    panel = IcfitPanel(x, y, spec, title=title, weights=weights, xlabel=xlabel,
+                       ylabel=ylabel, xrange=xrange)
     show(panel, title, size=(980, 620))
     return panel.session

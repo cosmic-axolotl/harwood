@@ -284,9 +284,10 @@ def _reject(curve, x, y, w, ic: Ic) -> None:
                 advice.fail(str(error), "reject less, or fit a lower order.")
 
 
-def fit(ic: Ic, x, y, wts):
-    """cf_fit up to the output: ic_putr xmin, xmax, and then ic_fit. The curve."""
-    xmin_all, xmax_all = _alim(x) if x.size else (0.0, 0.0)
+def fit(ic: Ic, x, y, wts, over=None):
+    """cf_fit up to the output: ic_putr xmin, xmax -- the points' own, or `over` when the
+    curve is to serve past them -- and then ic_fit. The curve."""
+    xmin_all, xmax_all = over or (_alim(x) if x.size else (0.0, 0.0))
     curve = _setup(ic, x, wts, xmin_all, xmax_all)
     if ic.nfit == x.size:
         xuse, yuse, wuse = x, y, wts
@@ -305,9 +306,26 @@ def fit(ic: Ic, x, y, wts):
 
 def show(ic: Ic, curve, x, y, wts, title: str, when: str) -> list[str]:
     """ic_fshow and ic_fvshow: the head of the output, with the coefficients."""
-    real = type(x[0])
+    n, deleted, rms, chisqr, errors = _statistics(ic, curve, x, y, wts)
+    lines = parameters(ic, title, when) + [
+        f"# total points = {x.size}",
+        f"# sample points = {n}",
+        f"# nrejected = {ic.nreject}",
+        f"# deleted = {deleted}",
+        f"# RMS = {number(rms, 'g', 7, 10)}",
+        f"# square root of reduced chi square = {number(np.sqrt(chisqr), 'g', 7, 10)}",
+        "# \t  coefficent\t  error",
+    ]
+    for i in range(curve.ncoeff):
+        lines.append(f"# \t{number(curve.coeff[i], 'e', 7, 14)}"
+                     f"\t{number(errors[i], 'e', 7, 14)}")
+    return lines
+
+
+def parameters(ic: Ic, title: str, when: str) -> list[str]:
+    """ic_fshow."""
     g = iraffmt.g
-    lines = [
+    return [
         "",
         f"# {when}",
         f"# {title}",
@@ -320,8 +338,22 @@ def show(ic: Ic, curve, x, y, wts, title: str, when: str) -> list[str]:
         f"# niterate = {ic.niterate}",
         f"# sample = {ic.sample}",
     ]
-    npts = x.size
-    sampled = npts != ic.nfit
+
+
+def errors(ic: Ic, curve, x, y, wts) -> list[str]:
+    """ic_ferrors, whose second and fourth lines have no comment mark."""
+    n, deleted, rms, chisqr, _ = _statistics(ic, curve, x, y, wts)
+    return [f"# total points = {x.size}", f"sample points = {n}",
+            f"# nrejected = {ic.nreject}", f"deleted = {deleted}",
+            f"# RMS = {number(rms, 'g', 4, 7)}",
+            f"# square root of reduced chi square = {number(np.sqrt(chisqr), 'g', 4, 7)}"]
+
+
+def _statistics(ic: Ic, curve, x, y, wts) -> tuple:
+    """How many were fitted and how many deleted, the rms, the reduced chi square and the
+    coefficients' errors."""
+    real = type(x[0])
+    sampled = x.size != ic.nfit
     xuse, yuse = (ic.xfit, ic.yfit) if sampled else (x, y)
     wts1 = (ic.wtsfit if sampled else wts).copy()
     n = ic.nfit
@@ -330,7 +362,7 @@ def show(ic: Ic, curve, x, y, wts, title: str, when: str) -> list[str]:
     # the weights the points came with, the first n also when they are not the ones fit
     deleted = int((wts[:n] == 0).sum())
     fitted = curve.vector_at(xuse)
-    chisqr, errors = curve.errors(yuse, wts1, fitted)
+    chisqr, errs = curve.errors(yuse, wts1, fitted)
     rms, used = real(0), 0
     for i in range(n):
         if wts1[i] == 0:
@@ -340,19 +372,7 @@ def show(ic: Ic, curve, x, y, wts, title: str, when: str) -> list[str]:
         used += 1
     if used > 0:
         rms = real(np.sqrt(real(rms / real(used))))
-    lines += [
-        f"# total points = {npts}",
-        f"# sample points = {n}",
-        f"# nrejected = {ic.nreject}",
-        f"# deleted = {deleted}",
-        f"# RMS = {number(rms, 'g', 7, 10)}",
-        f"# square root of reduced chi square = {number(np.sqrt(chisqr), 'g', 7, 10)}",
-        "# \t  coefficent\t  error",
-    ]
-    for i in range(curve.ncoeff):
-        lines.append(f"# \t{number(curve.coeff[i], 'e', 7, 14)}"
-                     f"\t{number(errors[i], 'e', 7, 14)}")
-    return lines
+    return n, deleted, rms, chisqr, errs
 
 
 def number(value, fmt: str, decpl: int, width: int) -> str:

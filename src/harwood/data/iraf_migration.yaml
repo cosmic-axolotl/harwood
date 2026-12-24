@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 186, partial: 0, planned: 172, replaced: 94, wontport: 162
+#   available: 190, partial: 0, planned: 168, replaced: 94, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 298
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -467,7 +467,8 @@ tasks:
     note: "background.cl: fit1d with the difference -- identical to IRAF 2.18 pixel for pixel, the course's 7.2 frame included; by hand as the course runs it ('Fit line =', the icfit window or a cursor file)"}
   boxcar: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: boxcar,
     note: "boxcar.x and aboxcar.x ported: the running sums in single precision, the box not made odd (an even side reaches further one way), the boundary extension and sections as IMIO reads them -- identical to IRAF 2.18"}
-  colbias: {pkg: imred.bias, domain: filtering, status: planned, milestone: later}
+  colbias: {pkg: imred.bias, domain: filtering, status: available, milestone: later, harwood: colbias,
+    note: "colbias.x ported: the bias columns averaged or medianed line by line, ICFIT over the whole axis, by hand in the icfit window or from a cursor file, the trim section's world system, the logfile -- identical to IRAF 2.18 on 11 cases; sections of a single column stay columns"}
   convolve: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
   fit1d: {pkg: images.imfit, domain: filtering, status: available, milestone: later, harwood: fit1d,
     note: "fit1d.x ported with ic_fit as fit1d calls it (set up once, then cvrefit with the earlier factorization after a line without rejections, afresh after one with), fit, difference and ratio, masks, sections into new or existing images, in place; by hand from 'Fit line =' and the icfit window or a cursor file -- identical to IRAF 2.18 on 23 cases"}
@@ -478,10 +479,13 @@ tasks:
   frmode: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
   gauss: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
   gradient: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
-  imsurfit: {pkg: images.imfit, domain: filtering, status: planned, milestone: later}
+  imsurfit: {pkg: images.imfit, domain: filtering, status: available, milestone: later, harwood: imsurfit,
+    note: "imsurfit.x and math/surfit ported line by line: four functions, cross terms, regions, median boxes, rejection with growing, the four outputs -- identical to IRAF 2.18 on 38 cases; a Legendre surface of order 1 in y is evaluated as Legendre, where IRAF's isvector uses Chebyshev; --pixtype for ratios of integer images"}
   laplace: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
-  linebias: {pkg: imred.bias, domain: filtering, status: planned, milestone: later}
-  lineclean: {pkg: images.imfit, domain: filtering, status: planned, milestone: later}
+  linebias: {pkg: imred.bias, domain: filtering, status: available, milestone: later, harwood: linebias,
+    note: "linebias.x ported, colbias along the other axis -- identical to IRAF 2.18 on 5 cases"}
+  lineclean: {pkg: images.imfit, domain: filtering, status: available, milestone: later, harwood: lineclean,
+    note: "t_lineclean.x and ic_clean ported on fit1d's fit: sampling, averaging, sections, any number of axes, by hand line by line -- identical to IRAF 2.18 on 12 cases"}
   median: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: median,
     note: "median.x ported line for line: the sorted linked list walked back and forth, the odd window, zloreject/zhireject and what is returned when nothing is left, the boundary extension and image sections as IMIO reads them (imrbpx), and the defects that come with them (images no wider than the window, subsampled sections at the edge) -- identical to IRAF 2.18"}
   mode: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}

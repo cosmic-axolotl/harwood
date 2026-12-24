@@ -49,6 +49,7 @@ _MODULES = (
     "harwood.tasks.imfilter",
     "harwood.tasks.longslit",
     "harwood.tasks.imfit",
+    "harwood.tasks.bias",
     "harwood.tasks.splot",
     "harwood.tasks.specplot",
     "harwood.tasks.plot",

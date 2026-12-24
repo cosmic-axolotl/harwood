@@ -1,6 +1,7 @@
 """images.imfit's fit1d without the task: pkg/images/imfit/src/fit1d.x, as IRAF 2.18
 runs it, and what imred.generic's background makes of it (a fit1d of type
-difference).
+difference); and lineclean, which fits the same way and puts the fit where a point was
+rejected (ic_clean).
 
 Every line (axis 1) or column (axis 2) of the image is fitted with ICFIT, and the
 output is the fit, the data minus the fit, or the data over it. The fits are
@@ -22,11 +23,11 @@ from __future__ import annotations
 
 import numpy as np
 
-from . import icfitbits
+from . import icfitbits, sfit
 from .curfit import CHEBYSHEV, LEGENDRE, NO_DEG_FREEDOM, SINGULAR
 
 f32 = np.float32
-TYPES = ("fit", "difference", "ratio")
+TYPES = ("fit", "difference", "ratio", "clean")
 
 
 class Fitter:
@@ -154,6 +155,9 @@ def fit1d(data: np.ndarray, axis: int, kind: str, spec: dict, mask=None):
             out[j] = np.asarray(curve.vector_at(x), f32)
         elif kind == "difference":
             out[j] = (lines[j] - evaluate(curve, x)).astype(f32)
+        elif kind == "clean":
+            sfit.clean(fitter.ic, curve, x, y, w)
+            out[j] = y
         else:
             div = evaluate(curve, x)
             div = np.where(np.abs(div) < f32(1e-20), f32(1), div).astype(f32)
