@@ -58,7 +58,7 @@ def test_ccmap_is_iraf_s(tag, tmp_path, monkeypatch):
             shutil.copy(f, f.name)
     Path("iraf").mkdir()
     r, names = _run(tag)
-    printed = "".join(s + "\n" for s in (r.stdout or []))
+    printed = "".join(s + "\n" for s in (r.stdout or [])).replace("\\", "/")
     assert printed == (REF / "iraf" / f"{tag}.out").read_text()
     assert _db(f"iraf/{tag}.db") == _db(REF / "iraf" / f"{tag}.db")
     given = _cases.CASES[tag][2].get("results", f"iraf/{tag}.res")

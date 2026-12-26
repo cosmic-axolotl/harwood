@@ -86,7 +86,7 @@ def test_psfmatch_is_iraf(tag, work, monkeypatch):
             Psfmatch().execute(params)
         return
     result = Psfmatch().execute(params)
-    stdout = "".join(s + "\n" for s in result.stdout or [])
+    stdout = "".join(s + "\n" for s in result.stdout or []).replace("\\", "/")
     assert stdout == (PM / "iraf" / f"{tag}.out").read_text().replace("iraf/", "hw/")
     for want_name, got in images.items():
         want = OUTPUTS[want_name]

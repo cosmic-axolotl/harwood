@@ -188,11 +188,13 @@ def test_the_documentation_is_built_in_three_languages(built):
         page = (root / "tasks" / "fitcoords.html").read_text(encoding="utf-8")
         assert f'<html lang="{code}"' in page
         assert (root / "search-index.js").exists()
-    assert "Parâmetros" in (built / "pt" / "tasks" / "fitcoords.html").read_text()
-    assert "Parámetros" in (built / "es" / "tasks" / "fitcoords.html").read_text()
+    assert "Parâmetros" in (built / "pt" / "tasks" / "fitcoords.html").read_text(
+        encoding="utf-8")
+    assert "Parámetros" in (built / "es" / "tasks" / "fitcoords.html").read_text(
+        encoding="utf-8")
     # the parameters' own descriptions are English in every language
     assert "Order of the surface in x" in (built / "pt" / "tasks" / "fitcoords.html"
-                                           ).read_text()
+                                           ).read_text(encoding="utf-8")
 
 
 def test_each_page_links_to_itself_in_the_other_languages(built):
@@ -209,7 +211,7 @@ def test_a_page_not_translated_says_so_in_the_language(built):
 
     for code in ("pt", "es"):
         for name in ("concepts/outputs.md", "tasks/fitcoords.md"):
-            page = (built / code / name.replace(".md", ".html")).read_text()
+            page = (built / code / name.replace(".md", ".html")).read_text(encoding="utf-8")
             translated = builder.translation(name, code).exists()
             said = i18n.tr("This page has not been translated yet; it is shown in English.",
                            code)

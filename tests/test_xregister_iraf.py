@@ -92,7 +92,7 @@ def test_xregister_is_iraf(tag, work, monkeypatch):
             Xregister().execute(params)
         return
     result = Xregister().execute(params)
-    stdout = "".join(s + "\n" for s in result.stdout or [])
+    stdout = "".join(s + "\n" for s in result.stdout or []).replace("\\", "/")
     assert stdout == (XR / "iraf" / f"{tag}.out").read_text().replace("iraf/", "hw/")
     stderr = "".join(w.message + "\n" for w in result.warnings)
     assert stderr == (XR / "iraf" / f"{tag}.err").read_text()

@@ -448,7 +448,8 @@ def test_a_long_command_wraps_and_the_box_grows(window):
     one = prompt.height()
     long = ("reidentify cuar_btpf_bp.fits cuar_btpf_bp.fits --section 'middle column' "
             "--newaps --override --refit --no-trace --step 10 --nsum 10 --shift 0 "
-            "--search 0 --nlost 3 --cradius 5 --threshold 10 --no-addfeatures")
+            "--search 0 --nlost 3 --cradius 5 --threshold 10 --no-addfeatures "
+            "--database database --coordlist linelists$idhenear.dat --match -3")
     prompt.setText(long)
     QtWidgets.QApplication.processEvents()
     assert prompt.height() > one, "the box grew"

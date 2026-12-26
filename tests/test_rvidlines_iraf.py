@@ -83,7 +83,7 @@ def test_it_says_warns_logs_and_records_what_iraf_does(case, scratch):
     gold = GOLD[case]
     for number, (session, run) in enumerate(zip(sessions, gold["runs"], strict=True)):
         assert _lines(session.stdout) == _lines(run["out"]), f"run {number}"
-        assert _lines(session.stderr) == _lines(run["err"]), f"run {number}"
+        assert _lines(session.stderr.replace("\\", "/")) == _lines(run["err"]), f"run {number}"
     log = work / "rvid.log"
     assert _lines(log.read_text(encoding="utf-8") if log.exists() else None) == \
         _lines(gold["log"])

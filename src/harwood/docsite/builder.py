@@ -65,7 +65,7 @@ def _tf(text: str, *values) -> str:
 
 def source_stamp(name: str) -> str:
     """What a translation of the written page `name` records it was made from."""
-    return hashlib.sha256((PAGES / name).read_bytes()).hexdigest()[:12]
+    return hashlib.sha256((PAGES / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:12]
 
 
 def translation(name: str, code: str) -> Path:

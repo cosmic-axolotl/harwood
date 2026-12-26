@@ -97,7 +97,7 @@ def test_iraf_refuses_eight_bit_and_scaled_images_and_harwood_writes_them(images
 
 
 def test_in_place_when_output_names_the_input(images_here):
-    before = fits.getdata("r32.fits")
+    before = fits.getdata("r32.fits", memmap=False)      # Windows keeps a mapped file
     harwood.run("imreplace", images=["r32.fits"], value=0.0, upper=0.0, output="r32.fits",
                 format="iraf")
     after = fits.getdata("r32.fits")

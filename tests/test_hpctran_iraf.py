@@ -6,7 +6,10 @@ ang2row its echo of lng and lat is the CL's reading of them, so only the row
 is compared there."""
 
 import importlib.util
+import sys
 from pathlib import Path
+
+import numpy as np
 
 from harwood.core.registry import get_task
 
@@ -28,6 +31,9 @@ def test_hpctran_is_iraf_s():
             r = get_task("hpctran").run(dict(row=v, nside=nside, maptype=mt, cunits=cu,
                                              direction=d))
             ok = r.stdout[0] == iraf
+            if sys.platform == "win32" and not ok:      # its sines end in another bit
+                ok = np.allclose(np.array(r.stdout[0].split(), float),
+                                 np.array(iraf.split(), float), rtol=1e-12, atol=0)
         if not ok:
             wrong.append((d, nside, mt, cu, v, r.stdout[0], iraf))
     assert not wrong, wrong[:5]

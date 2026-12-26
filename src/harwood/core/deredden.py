@@ -39,7 +39,7 @@ def ccm(wavelength, rv) -> np.ndarray:
     a = np.empty_like(x)
     b = np.empty_like(x)
     ir = x < r(1.1)
-    y = x[ir] ** r(1.61)
+    y = (x[ir].astype(np.float64) ** float(r(1.61))).astype(r)
     a[ir], b[ir] = r(0.574) * y, r(-0.527) * y
     opt = (x >= r(1.1)) & (x < r(3.3))
     y = x[opt] - r(1.82)
@@ -78,7 +78,8 @@ def correct(wavelength, flux, av, rv, avold=0.0, rvold=None) -> np.ndarray:
             power = r(0.4) * (av - avold) * ccm(wavelength, rv)
     else:
         power = r(0.4) * av * ccm(wavelength, rv)
-    cor = r(10.0) ** power.astype(r)
+    # C's pow is of doubles; numpy's own real power changes with the processor.
+    cor = (10.0 ** power.astype(r).astype(np.float64)).astype(r)
     return np.asarray(flux, dtype=r) * cor
 
 

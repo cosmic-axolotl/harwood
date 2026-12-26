@@ -125,5 +125,5 @@ def test_sregister_is_iraf_s(tag, sr):
             if card.keyword not in KERNEL:
                 assert card.image in cards
     assert not Path("sregister.db").exists()
-    assert [x for x in "\n".join(r.stdout).splitlines() if x] == \
+    assert [x for x in "\n".join(r.stdout).replace("\\", "/").splitlines() if x] == \
         [x for x in _text(SR / "iraf" / f"{tag}.out") if x]

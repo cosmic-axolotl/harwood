@@ -78,7 +78,7 @@ def test_geomap_is_iraf_s(tag, tmp_path, monkeypatch):
     source, kw = CASES[tag]
     r = get_task("geomap").run(dict(input=[source], database=f"iraf/{tag}.db",
                                     results=[f"iraf/{tag}.res"], **kw))
-    ours = {"out": "\n".join(r.stdout) + "\n"}
+    ours = {"out": "\n".join(r.stdout).replace("\\", "/") + "\n"}
     for kind in ("db", "res"):
         p = Path(f"iraf/{tag}.{kind}")
         ours[kind] = p.read_text() if p.exists() else ""

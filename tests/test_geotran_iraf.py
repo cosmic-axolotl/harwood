@@ -54,7 +54,7 @@ def test_geotran_is_iraf_s(tag, tmp_path, monkeypatch):
         input=[f"{image}.fits"], output=f"iraf/{tag}.fits",
         database=f"iraf/{db}.db" if db else "", transforms=[record] if record else [],
         **{k: _value(v) for k, v in kw.items()}))
-    assert "\n".join(r.stdout) + "\n" == (REF / f"{tag}.out").read_text()
+    assert "\n".join(r.stdout).replace("\\", "/") + "\n" == (REF / f"{tag}.out").read_text()
     ref = IMAGES[f"{tag}.fits"]
     d = fits.getdata(f"iraf/{tag}.fits")
     h = fits.getheader(f"iraf/{tag}.fits")

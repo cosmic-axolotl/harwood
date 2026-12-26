@@ -26,12 +26,14 @@ from harwood.core import database
 from harwood.core.registry import get_task
 
 DATA = Path(__file__).parent / "data" / "iraf_reidentify_interactive"
+# YES.out and yes.out would be one file on Windows
+NAMES = {"yes": "yes", "YES": "always"}
 
 
 def _start(tmp_path, monkeypatch, mode):
     write_night(tmp_path)
     (tmp_path / "database").mkdir()
-    autoidentified = re.split(r"(?m)^(?=# )", (DATA / f"{mode}.db").read_text(
+    autoidentified = re.split(r"(?m)^(?=# )", (DATA / f"{NAMES[mode]}.db").read_text(
         encoding="utf-8"))[1]
     (tmp_path / "database" / "idarc3").write_text(autoidentified, encoding="utf-8")
     monkeypatch.chdir(tmp_path)
@@ -43,18 +45,18 @@ def test_each_fit_is_looked_at_as_iraf_shows_it(tmp_path, monkeypatch, mode):
     result = get_task("reidentify").run(reference="arc3", images="arc3,arc3b",
                                         coordlist="arc_lines.dat", logfiles="",
                                         interactive=mode, nlost=40,
-                                        gcommands=str(DATA / f"{mode}.cur"))
+                                        gcommands=str(DATA / f"{NAMES[mode]}.cur"))
     ours = result.data["stdout"].splitlines()
-    theirs = (DATA / f"{mode}.out").read_text(encoding="utf-8").splitlines()
+    theirs = (DATA / f"{NAMES[mode]}.out").read_text(encoding="utf-8").splitlines()
     assert len(ours) == len(theirs)
     for mine, iraf_s in zip(ours, theirs, strict=True):
         assert _same(mine, iraf_s), (mine, iraf_s)
-    assert result.data["text"] == (DATA / f"{mode}.log").read_text(
+    assert result.data["text"] == (DATA / f"{NAMES[mode]}.log").read_text(
         encoding="utf-8").splitlines()
 
     theirs_dir = tmp_path / "iraf"
     (theirs_dir / "database").mkdir(parents=True)
-    for image, name in (("arc3", f"{mode}.db"), ("arc3b", f"{mode}.dbb")):
+    for image, name in (("arc3", f"{NAMES[mode]}.db"), ("arc3b", f"{NAMES[mode]}.dbb")):
         shutil.copy(DATA / name, theirs_dir / "database" / f"id{image}")
         ours_r = {r.section: r for r in database.read_all(image, tmp_path)}
         theirs_r = {r.section: r for r in database.read_all(image, theirs_dir)}

@@ -77,4 +77,5 @@ def test_wregister_is_iraf_s(tag, here):
             if card.keyword not in KERNEL:
                 assert card.image in cards
     assert not Path("wregister.db").exists()
-    assert _lines("\n".join(r.stdout)) == _lines((REF / "iraf" / f"{tag}.out").read_text())
+    assert _lines("\n".join(r.stdout).replace("\\", "/")) == \
+        _lines((REF / "iraf" / f"{tag}.out").read_text())

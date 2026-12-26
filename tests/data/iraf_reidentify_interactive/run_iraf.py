@@ -6,7 +6,7 @@ identify's keys read from NAME.cur, MODE the interactive parameter (yes or YES).
 asks a query parameter on the process's standard input, so with /dev/null every "Fit
 dispersion function interactively?" takes its value, yes. What it prints is in NAME.out and
 NAME.err, its log in NAME.log, the records in NAME.db and NAME.dbb. The cases ran as
-yes yes and YES YES."""
+yes yes and always YES."""
 import shutil
 import sys
 from pathlib import Path

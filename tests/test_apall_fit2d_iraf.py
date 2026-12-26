@@ -15,7 +15,8 @@ answer depends on the last bit of every input -- the aperture limits too,
 which agree with IRAF's to the seventh figure. There harwood and IRAF agree
 as well as either agrees with itself: to a fifth of the uncertainty of each
 point at the median and three of it at worst, the total flux to 3e-5 and the
-uncertainty itself to 1e-3.
+uncertainty itself to 1e-3. With cleaning, which pixels are rejected hangs on those
+bits too, and changes with the processor: the total flux to 3e-4.
 """
 
 import json
@@ -57,5 +58,6 @@ def test_marshs_profile_extracts_what_iraf_extracts(tmp_path, case):
         return
     z = np.abs(flux - theirs) / sigma
     assert np.median(z) < 0.3 and np.max(z) < 3.0
-    assert np.all(np.abs(flux.sum(axis=1) / theirs.sum(axis=1) - 1) < 3e-5)
+    total = np.abs(flux.sum(axis=1) / theirs.sum(axis=1) - 1)
+    assert np.all(total < (3e-4 if case == "f2_clean" else 3e-5))
     assert np.all(np.abs(np.median(error / sigma, axis=1) - 1) < 1e-3)

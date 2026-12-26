@@ -80,8 +80,11 @@ def test_the_image_is_irafs(folder, case):
                                                             - theirs).max()))
         for key in set(got["header"]) | set(wanted["header"]):
             default = 1.0 if key[:3] == "LTM" and key[3] == key[5] else 0.0
-            assert got["header"].get(key, default) == pytest.approx(
-                wanted["header"].get(key, default), rel=1e-9), key
+            mine, his = got["header"].get(key, default), wanted["header"].get(key, default)
+            if isinstance(his, str) or isinstance(mine, str):
+                assert mine == his, key
+            else:
+                assert mine == pytest.approx(his, rel=1e-9), key
     if CASES[case][0] == "imsurfit":
         assert result.data.get("text", []) == GOLD[case]["err"]
 

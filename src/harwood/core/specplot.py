@@ -224,7 +224,7 @@ class Specplot:
                     pos = y[y > 0]
                     if pos.size:
                         lo = f32(pos.min())
-                        y = np.log10(np.maximum(y, lo)).astype(f32)
+                        y = np.log10(np.maximum(y, lo).astype(float)).astype(f32)
                         sh.y = y
                 total = f32(0)
                 for v in sh.y:

@@ -41,7 +41,7 @@ def test_imcctran_is_iraf_s(tag, tmp_path, monkeypatch):
     out = f"iraf/{tag}.fits"
     shutil.copy(f"{image}.fits", out)
     r = get_task("imcctran").run(dict(image=[out], outsystem=outsys, **kw))
-    printed = "".join(s + "\n" for s in (r.stdout or []))
+    printed = "".join(s + "\n" for s in (r.stdout or [])).replace("\\", "/")
     assert printed == (REF / "iraf" / f"{tag}.out").read_text()
     assert _cards(out) == _cards(REF / "iraf" / f"{tag}.fits")
 

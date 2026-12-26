@@ -245,7 +245,9 @@ def test_imexamine_measures_a_cube_one_plane_deep_as_its_plane(star_image, tmp_p
     (a,), (b,) = plane.data["measurements"], stacked.data["measurements"]
     assert a.keys() == b.keys()
     for name in a.keys() - {"image"}:
-        assert a[name] == pytest.approx(b[name], nan_ok=True, rel=0, abs=0), name
+        same = a[name] == b[name] if isinstance(b[name], str) else \
+            a[name] == pytest.approx(b[name], nan_ok=True, rel=0, abs=0)
+        assert same, name
     assert stacked.data["measurements"][0]["fwhm"] == pytest.approx(FWHM, abs=0.1)
 
 
