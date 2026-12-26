@@ -332,6 +332,23 @@ msgstr "plantilla de PSF no encontrada"
 msgid "{0} has no numbers"
 msgstr "{0} no tiene números"
 
+#: harwood/core/bscale.py:126
+msgid "no pixel of the sample is within the limits"
+msgstr "ningún píxel de la muestra está dentro de los límites"
+
+#: harwood/core/bscale.py:126
+msgid "widen --lower and --upper, or sample more pixels with --step 1"
+msgstr "amplíe --lower y --upper, o muestree más píxeles con --step 1"
+
+#: harwood/core/bscale.py:68
+#, python-brace-format
+msgid "Error in image section specification: {0}"
+msgstr "Error en la especificación de la sección de la imagen: {0}"
+
+#: harwood/core/bscale.py:68
+msgid "write it as '[x1:x2,y1:y2]' or, with a step, '[x1:x2:step,*]', inside the image"
+msgstr "escríbala como '[x1:x2,y1:y2]' o, con un paso, '[x1:x2:paso,*]', dentro de la imagen"
+
 #: harwood/core/ccdsections.py:101
 #: harwood/core/ccdsections.py:241
 msgid "the sizes of DATASEC and CCDSEC do not agree"
@@ -4052,8 +4069,8 @@ msgid "give the image's name, and the part to write in --trim"
 msgstr "dé el nombre de la imagen, y en --trim la parte que se guarda"
 
 #: harwood/tasks/bias.py:129
+#: harwood/tasks/irred.py:462
 #: harwood/tasks/longslit.py:129
-#: harwood/tasks/longslit.py:945
 #, python-brace-format
 msgid "{0} is not a 2-D image"
 msgstr "{0} no es una imagen 2-D"
@@ -6024,83 +6041,100 @@ msgstr "{0}: imsurfit guarda imágenes enteras"
 msgid "give a name without a section"
 msgstr "dé un nombre sin sección"
 
-#: harwood/tasks/imgeom.py:102
-#, python-brace-format
-msgid "The input images have different dimensions: {0} has {1} axes and {2} has {3}"
-msgstr "Las imágenes de entrada tienen dimensiones distintas: {0} tiene {1} ejes y {2} tiene {3}"
-
-#: harwood/tasks/imgeom.py:102
-msgid "join images with the same number of axes"
-msgstr "una imágenes con el mismo número de ejes"
-
-#: harwood/tasks/imgeom.py:109
-#, python-brace-format
-msgid "The input images have unequal sizes in the non-join dimension: axis {0} is {1} pixels long in {2} and {3} in {4}"
-msgstr "Las imágenes de entrada tienen tamaños distintos fuera del eje de la unión: el eje {0} tiene {1} píxeles en {2} y {3} en {4}"
-
-#: harwood/tasks/imgeom.py:109
-msgid "cut them to the same size with a section, as in 'image.fits[1:100,*]'"
-msgstr "recórtelas al mismo tamaño con una sección, como en 'image.fits[1:100,*]'"
-
-#: harwood/tasks/imgeom.py:152
-msgid "Put a cube's axes in another order."
-msgstr "Pone los ejes de un cubo en otro orden."
-
-#: harwood/tasks/imgeom.py:165
-#, python-brace-format
-msgid "Invalid mapping of new_x, new_y, or new_z: {0}"
-msgstr "Orden no válido en new_x, new_y o new_z: {0}"
-
-#: harwood/tasks/imgeom.py:165
-msgid "each of 1, 2 and 3 must be used once, as in --new-x 2 --new-y 3 --new-z 1"
-msgstr "use 1, 2 y 3 una vez cada uno, como en --new-x 2 --new-y 3 --new-z 1"
-
-#: harwood/tasks/imgeom.py:174
-#, python-brace-format
-msgid "Number of input and output images not the same: {0} and {1}"
-msgstr "El número de imágenes de entrada y de salida no es el mismo: {0} y {1}"
-
-#: harwood/tasks/imgeom.py:174
-msgid "give a name for each cube, separated by commas"
-msgstr "dé un nombre para cada cubo, separados por comas"
-
-#: harwood/tasks/imgeom.py:182
-#, python-brace-format
-msgid "{0} is not 3D: it has {1} axes"
-msgstr "{0} no es 3D: tiene {1} ejes"
-
-#: harwood/tasks/imgeom.py:182
-msgid "imtranspose is IRAF's task for two; the others were turned"
-msgstr "para dos ejes la tarea de IRAF es imtranspose; los demás se giraron"
-
-#: harwood/tasks/imgeom.py:20
-msgid "The images must have the same number of axes and the same size on every axis but the one they are joined on: nothing is padded or resampled. The pixels are stored in the type that holds them all -- short, ushort, int, real, double, in that order -- unless --pixtype names one."
-msgstr "Las imágenes deben tener el mismo número de ejes y el mismo tamaño en todos, salvo en el de la unión: nada se rellena ni se remuestrea. Los píxeles se guardan en el tipo que los admite a todos -- short, ushort, int, real, double, en ese orden -- salvo que --pixtype indique otro."
-
-#: harwood/tasks/imgeom.py:20
-msgid "The header, and so the world coordinates, are the first image's. They are right for its own pixels, and beyond them only if the next images carry on where it ends."
-msgstr "La cabecera, y con ella las coordenadas del mundo, es la de la primera imagen. Vale para sus píxeles; para los demás, solo si las imágenes siguientes continúan donde ella termina."
-
-#: harwood/tasks/imgeom.py:20
-msgid "Each new axis is an old one: --new-x 3 puts the old z along x. The pixels are moved, not resampled, so nothing is lost and the inverse order undoes it."
-msgstr "Cada eje nuevo es uno de los antiguos: --new-x 3 pone el z antiguo a lo largo de x. Los píxeles cambian de lugar, sin remuestreo; nada se pierde, y el orden inverso lo deshace."
-
-#: harwood/tasks/imgeom.py:20
-msgid "The world coordinates go with the axes: reference pixel, CD matrix, the axes' names, units and projections. The physical coordinates still say which pixel of the input each one was."
-msgstr "Las coordenadas del mundo acompañan a los ejes: píxel de referencia, matriz CD, nombres, unidades y proyecciones. Las coordenadas físicas siguen diciendo de qué píxel de la entrada vino cada uno."
-
-#: harwood/tasks/imgeom.py:76
-msgid "Join images end to end along an axis."
-msgstr "Une imágenes de extremo a extremo a lo largo de un eje."
-
-#: harwood/tasks/imgeom.py:97
+#: harwood/tasks/imgeom.py:101
 #, python-brace-format
 msgid "{0} has {1} axes: it cannot be joined along axis {2}"
 msgstr "{0} tiene {1} ejes: no se puede unir a lo largo del eje {2}"
 
-#: harwood/tasks/imgeom.py:97
+#: harwood/tasks/imgeom.py:101
 msgid "join along one of its axes; to pile images up in a new one, imstack is IRAF's task"
 msgstr "únala a lo largo de uno de sus ejes; para apilar imágenes en un eje nuevo, la tarea de IRAF es imstack"
+
+#: harwood/tasks/imgeom.py:106
+#, python-brace-format
+msgid "The input images have different dimensions: {0} has {1} axes and {2} has {3}"
+msgstr "Las imágenes de entrada tienen dimensiones distintas: {0} tiene {1} ejes y {2} tiene {3}"
+
+#: harwood/tasks/imgeom.py:106
+msgid "join images with the same number of axes"
+msgstr "una imágenes con el mismo número de ejes"
+
+#: harwood/tasks/imgeom.py:113
+#, python-brace-format
+msgid "The input images have unequal sizes in the non-join dimension: axis {0} is {1} pixels long in {2} and {3} in {4}"
+msgstr "Las imágenes de entrada tienen tamaños distintos fuera del eje de la unión: el eje {0} tiene {1} píxeles en {2} y {3} en {4}"
+
+#: harwood/tasks/imgeom.py:113
+msgid "cut them to the same size with a section, as in 'image.fits[1:100,*]'"
+msgstr "recórtelas al mismo tamaño con una sección, como en 'image.fits[1:100,*]'"
+
+#: harwood/tasks/imgeom.py:156
+msgid "Put a cube's axes in another order."
+msgstr "Pone los ejes de un cubo en otro orden."
+
+#: harwood/tasks/imgeom.py:169
+#, python-brace-format
+msgid "Invalid mapping of new_x, new_y, or new_z: {0}"
+msgstr "Orden no válido en new_x, new_y o new_z: {0}"
+
+#: harwood/tasks/imgeom.py:169
+msgid "each of 1, 2 and 3 must be used once, as in --new-x 2 --new-y 3 --new-z 1"
+msgstr "use 1, 2 y 3 una vez cada uno, como en --new-x 2 --new-y 3 --new-z 1"
+
+#: harwood/tasks/imgeom.py:178
+#, python-brace-format
+msgid "Number of input and output images not the same: {0} and {1}"
+msgstr "El número de imágenes de entrada y de salida no es el mismo: {0} y {1}"
+
+#: harwood/tasks/imgeom.py:178
+msgid "give a name for each cube, separated by commas"
+msgstr "dé un nombre para cada cubo, separados por comas"
+
+#: harwood/tasks/imgeom.py:186
+#, python-brace-format
+msgid "{0} is not 3D: it has {1} axes"
+msgstr "{0} no es 3D: tiene {1} ejes"
+
+#: harwood/tasks/imgeom.py:186
+msgid "imtranspose is IRAF's task for two; the others were turned"
+msgstr "para dos ejes la tarea de IRAF es imtranspose; los demás se giraron"
+
+#: harwood/tasks/imgeom.py:21
+msgid "The images must have the same number of axes and the same size on every axis but the one they are joined on: nothing is padded or resampled. The pixels are stored in the type that holds them all -- short, ushort, int, real, double, in that order -- unless --pixtype names one."
+msgstr "Las imágenes deben tener el mismo número de ejes y el mismo tamaño en todos, salvo en el de la unión: nada se rellena ni se remuestrea. Los píxeles se guardan en el tipo que los admite a todos -- short, ushort, int, real, double, en ese orden -- salvo que --pixtype indique otro."
+
+#: harwood/tasks/imgeom.py:21
+msgid "The header, and so the world coordinates, are the first image's. They are right for its own pixels, and beyond them only if the next images carry on where it ends."
+msgstr "La cabecera, y con ella las coordenadas del mundo, es la de la primera imagen. Vale para sus píxeles; para los demás, solo si las imágenes siguientes continúan donde ella termina."
+
+#: harwood/tasks/imgeom.py:21
+msgid "Each new axis is an old one: --new-x 3 puts the old z along x. The pixels are moved, not resampled, so nothing is lost and the inverse order undoes it."
+msgstr "Cada eje nuevo es uno de los antiguos: --new-x 3 pone el z antiguo a lo largo de x. Los píxeles cambian de lugar, sin remuestreo; nada se pierde, y el orden inverso lo deshace."
+
+#: harwood/tasks/imgeom.py:21
+msgid "Line j of the input is column j of the output. With a section that runs backwards it is a quarter turn: '[*,-*]' turns the image counterclockwise, '[-*,*]' clockwise."
+msgstr "La línea j de la entrada es la columna j de la salida. Con una sección que va hacia atrás es un cuarto de vuelta: '[*,-*]' gira la imagen en sentido antihorario, '[-*,*]' en el horario."
+
+#: harwood/tasks/imgeom.py:21
+msgid "The world coordinates go with the axes: reference pixel, CD matrix, the axes' names, units and projections. The physical coordinates still say which pixel of the input each one was."
+msgstr "Las coordenadas del mundo acompañan a los ejes: píxel de referencia, matriz CD, nombres, unidades y proyecciones. Las coordenadas físicas siguen diciendo de qué píxel de la entrada vino cada uno."
+
+#: harwood/tasks/imgeom.py:217
+msgid "Transpose images: lines become columns."
+msgstr "Transpone imágenes: las líneas pasan a ser columnas."
+
+#: harwood/tasks/imgeom.py:239
+#, python-brace-format
+msgid "{0} has one axis: there is nothing to transpose"
+msgstr "{0} tiene un solo eje: no hay nada que transponer"
+
+#: harwood/tasks/imgeom.py:239
+msgid "imtranspose is for images; a spectrum stays as it is"
+msgstr "imtranspose es para imágenes; un espectro queda como está"
+
+#: harwood/tasks/imgeom.py:80
+msgid "Join images end to end along an axis."
+msgstr "Une imágenes de extremo a extremo a lo largo de un eje."
 
 #: harwood/tasks/immatch.py:1012
 msgid "Transform coordinate lists with geomap's transformation."
@@ -7122,6 +7156,217 @@ msgstr "En el lugar. No hay copia de salida, porque una edición de cabecera en 
 #: harwood/tasks/imutil.py:97
 msgid "Print image headers, or selected keywords."
 msgstr "Imprimir cabeceras de imágenes, o palabras clave elegidas."
+
+#: harwood/tasks/irred.py:124
+msgid "Correct an infrared array's frames for non-linearity."
+msgstr "Corrige la no linealidad de las tomas de un detector infrarrojo."
+
+#: harwood/tasks/irred.py:159
+#, python-brace-format
+msgid "{0} has counts up to {1}, beyond the {2} the coefficients are normalised to"
+msgstr "{0} tiene cuentas de hasta {1}, por encima de los {2} a los que se normalizan los coeficientes"
+
+#: harwood/tasks/irred.py:159
+msgid "check that the coefficients were measured with this --maxadu, and up to these counts"
+msgstr "compruebe que los coeficientes se midieron con este --maxadu, y hasta estas cuentas"
+
+#: harwood/tasks/irred.py:206
+#, python-brace-format
+msgid "Invalid `{0}' parameter: {1}"
+msgstr "Parámetro `{0}' no válido: {1}"
+
+#: harwood/tasks/irred.py:206
+msgid "give a number, or mean, median or mode"
+msgstr "dé un número, o mean, median o mode"
+
+#: harwood/tasks/irred.py:221
+#, python-brace-format
+msgid "{0}: the scale is 0"
+msgstr "{0}: la escala es 0"
+
+#: harwood/tasks/irred.py:221
+msgid "give another --bscale, or another --section to measure it in"
+msgstr "dé otro --bscale, u otra --section donde medirlo"
+
+#: harwood/tasks/irred.py:243
+msgid "Take a zero point off images and divide them by a scale."
+msgstr "Resta un punto cero a las imágenes y las divide por una escala."
+
+#: harwood/tasks/irred.py:26
+msgid "An infrared pixel fills up as charge collects in it, and each new electron counts a little less than the one before. The polynomial, measured from exposures of a steady lamp, gives back what is missing. It works on the counts as they were read, so it goes before the sky and the flat."
+msgstr "Un píxel infrarrojo se va llenando de carga, y cada electrón nuevo cuenta un poco menos que el anterior. El polinomio, medido en exposiciones de una lámpara estable, devuelve lo que falta. Vale para las cuentas tal como se leyeron, por eso va antes del cielo y del flat."
+
+#: harwood/tasks/irred.py:26
+msgid "The zero point is taken off, then the scale divides. With the mode or the median as scale a frame of sky becomes a flat field with a level of 1."
+msgstr "Se resta el punto cero y después se divide por la escala. Con la moda o la mediana como escala, una toma de cielo se vuelve un flat field de nivel 1."
+
+#: harwood/tasks/irred.py:26
+msgid "The statistics come from a sample, one pixel in every --step along each axis: enough for a level, and fast."
+msgstr "Las estadísticas vienen de una muestra, un píxel cada --step en cada eje: basta para un nivel, y es rápido."
+
+#: harwood/tasks/irred.py:26
+msgid "Each pixel answers to light in its own measure; the flat field is that measure, and dividing by it makes them alike."
+msgstr "Cada píxel responde a la luz en su propia medida; el flat field es esa medida, y dividir por él los iguala."
+
+#: harwood/tasks/irred.py:26
+msgid "A pixel that is almost dead in the flat would become a huge number. Those at or below --minflat count as 1, and keep their own value."
+msgstr "Un píxel casi muerto en el flat se volvería un número enorme. Los que tienen --minflat o menos cuentan como 1, y conservan su valor."
+
+#: harwood/tasks/irred.py:26
+msgid "The frames go side by side in the order they were taken, to be looked at together or put in register. No pixel is resampled, and the grid has no world coordinates: neighbours in it are not neighbours in the sky."
+msgstr "Las tomas van lado a lado en el orden en que se hicieron, para verlas juntas o alinearlas después. Ningún píxel se remuestrea, y la cuadrícula no tiene coordenadas del mundo: vecinos en ella no son vecinos en el cielo."
+
+#: harwood/tasks/irred.py:26
+msgid "The database says where each frame went and what was taken off it: iralign, irmatch1d and irmatch2d start from it."
+msgstr "La base de datos dice adónde fue cada toma y qué se le restó: iralign, irmatch1d e irmatch2d parten de ella."
+
+#: harwood/tasks/irred.py:26
+msgid "The median of each frame says its sky level; taking it off puts frames with different skies on one level."
+msgstr "La mediana de cada toma dice el nivel de su cielo; restarla pone tomas con cielos distintos en un mismo nivel."
+
+#: harwood/tasks/irred.py:26
+msgid "The telescope moved between frames and the sky did not: the median of the frames, scaled by their exposure times, has the sky and none of the objects. Leave out with --exclude the frames where an object fills the field."
+msgstr "El telescopio se movió entre toma y toma y el cielo no: la mediana de las tomas, escaladas por su tiempo de exposición, tiene el cielo y ningún objeto. Deje fuera con --exclude las tomas en que un objeto llena el campo."
+
+#: harwood/tasks/irred.py:26
+msgid "The same sky frame goes from every image."
+msgstr "La misma toma de cielo se resta de todas las imágenes."
+
+#: harwood/tasks/irred.py:26
+msgid "The sky lights the whole array evenly, so the sky frame over its mode is a flat field."
+msgstr "El cielo ilumina todo el detector por igual, así que la toma de cielo dividida por su moda es un flat field."
+
+#: harwood/tasks/irred.py:26
+msgid "The lines become columns before the frames are placed."
+msgstr "Las líneas pasan a ser columnas antes de colocar las tomas."
+
+#: harwood/tasks/irred.py:279
+#, python-brace-format
+msgid "{0} is stored in whole numbers, as {1} is, and its values span only {2}: the fractions are lost"
+msgstr "{0} se guarda en números enteros, como {1}, y sus valores abarcan solo {2}: las fracciones se pierden"
+
+#: harwood/tasks/irred.py:279
+msgid "make the input real first (imcopy --pixtype real)"
+msgstr "pase antes la entrada a real (imcopy --pixtype real)"
+
+#: harwood/tasks/irred.py:327
+msgid "Divide images by a flat field."
+msgstr "Divide imágenes por un flat field."
+
+#: harwood/tasks/irred.py:358
+#: harwood/tasks/irred.py:674
+#, python-brace-format
+msgid "{0} and {1} have different sizes: {2} and {3}"
+msgstr "{0} y {1} tienen tamaños distintos: {2} y {3}"
+
+#: harwood/tasks/irred.py:358
+msgid "trim both to the same section"
+msgstr "recorte ambas en la misma sección"
+
+#: harwood/tasks/irred.py:442
+#, python-brace-format
+msgid "The number of input images is not equal to nxsub * nysub: {0} images, {1} places left empty, and a grid of {2} x {3}"
+msgstr "El número de imágenes de entrada no es nxsub * nysub: {0} imágenes, {1} lugares dejados vacíos, y una cuadrícula de {2} x {3}"
+
+#: harwood/tasks/irred.py:442
+msgid "change the grid, or name the places with no frame in --null-input"
+msgstr "cambie la cuadrícula, o diga en --null-input los lugares sin toma"
+
+#: harwood/tasks/irred.py:462
+msgid "take one plane of it, with a section"
+msgstr "tome un plano de ella, con una sección"
+
+#: harwood/tasks/irred.py:468
+#, python-brace-format
+msgid "{0} is {1} x {2} pixels, and the first frame {3} x {4}"
+msgstr "{0} tiene {1} x {2} píxeles, y la primera toma {3} x {4}"
+
+#: harwood/tasks/irred.py:468
+msgid "all the frames of a mosaic have one size: cut them with --trim-section"
+msgstr "todas las tomas de un mosaico tienen el mismo tamaño: recórtelas con --trim-section"
+
+#: harwood/tasks/irred.py:476
+msgid "there is no frame to place"
+msgstr "no hay ninguna toma que colocar"
+
+#: harwood/tasks/irred.py:476
+msgid "give at least one image"
+msgstr "dé al menos una imagen"
+
+#: harwood/tasks/irred.py:478
+#, python-brace-format
+msgid "frames of {0} x {1} pixels cannot overlap by {2} x {3}"
+msgstr "tomas de {0} x {1} píxeles no pueden solaparse en {2} x {3}"
+
+#: harwood/tasks/irred.py:478
+msgid "give a smaller --nxoverlap and --nyoverlap"
+msgstr "dé --nxoverlap y --nyoverlap menores"
+
+#: harwood/tasks/irred.py:518
+msgid "Put frames side by side on a grid, in the order they were taken."
+msgstr "Pone tomas lado a lado en una cuadrícula, en el orden en que se hicieron."
+
+#: harwood/tasks/irred.py:595
+msgid "Sky-subtract, flatten and lay out infrared frames for a quick look."
+msgstr "Resta el cielo, corrige por el flat y ordena tomas infrarrojas para un vistazo rápido."
+
+#: harwood/tasks/irred.py:627
+#, python-brace-format
+msgid "--exclude {0} leaves no frame for the sky"
+msgstr "--exclude {0} no deja ninguna toma para el cielo"
+
+#: harwood/tasks/irred.py:627
+msgid "leave some in, or give a sky frame in --sky"
+msgstr "deje algunas, o dé una toma de cielo en --sky"
+
+#: harwood/tasks/irred.py:63
+#, python-brace-format
+msgid "{0}: an output takes no image section"
+msgstr "{0}: una salida no admite sección de imagen"
+
+#: harwood/tasks/irred.py:63
+#, python-brace-format
+msgid "give the image's name alone in --{0}"
+msgstr "dé solo el nombre de la imagen en --{0}"
+
+#: harwood/tasks/irred.py:637
+#, python-brace-format
+msgid "not every frame has {0} in its header: the sky is their median with no scaling"
+msgstr "no todas las tomas tienen {0} en la cabecera: el cielo es su mediana sin escalar"
+
+#: harwood/tasks/irred.py:637
+msgid "name the exposure time's keyword in --expname, if the times differ"
+msgstr "dé en --expname la palabra clave del tiempo de exposición, si los tiempos difieren"
+
+#: harwood/tasks/irred.py:642
+msgid "the frames have different exposure times, and the sky has the level of the first one that made it: it is right only for frames with that time"
+msgstr "las tomas tienen tiempos de exposición distintos, y el cielo tiene el nivel de la primera que entró en él: solo es correcto para las tomas con ese tiempo"
+
+#: harwood/tasks/irred.py:642
+msgid "run mosproc on the frames of each exposure time apart"
+msgstr "ejecute mosproc por separado con las tomas de cada tiempo de exposición"
+
+#: harwood/tasks/irred.py:660
+#, python-brace-format
+msgid "The number of input images is not equal to nxsub * nysub: {0} images, 0 places left empty, and a grid of {1} x {2}"
+msgstr "El número de imágenes de entrada no es nxsub * nysub: {0} imágenes, 0 lugares dejados vacíos, y una cuadrícula de {1} x {2}"
+
+#: harwood/tasks/irred.py:660
+msgid "give NXSUB and NYSUB, the frames along x and along y"
+msgstr "dé NXSUB y NYSUB, las tomas a lo largo de x y de y"
+
+#: harwood/tasks/irred.py:674
+msgid "trim them to the same section"
+msgstr "recórtelos en la misma sección"
+
+#: harwood/tasks/irred.py:706
+#, python-brace-format
+msgid "the mode of the sky is {0}: it cannot be a flat field"
+msgstr "la moda del cielo es {0}: no puede ser un flat field"
+
+#: harwood/tasks/irred.py:706
+msgid "give a flat field in --flat, or leave it out with --no-flatten"
+msgstr "dé un flat field en --flat, o prescinda de él con --no-flatten"
 
 #: harwood/tasks/longslit.py:129
 msgid "response and illumination calibrate long-slit frames"

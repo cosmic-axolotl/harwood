@@ -2,6 +2,7 @@
 
 ``imjoin``     images end to end along an axis (images.imutil in IRAF)
 ``im3dtran``   a cube's axes in another order
+``imtranspose``  an image's lines made columns
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ from pydantic import Field
 
 from ..core import advice
 from ..core.registry import register
-from ..core.task import Step, Task, TaskParams, TaskResult
+from ..core.task import Step, Task, TaskParams, TaskResult, format_field, uncertainty_field
 
 PIXTYPE = Literal["", "short", "ushort", "int", "long", "real", "double"]
 
@@ -27,6 +28,9 @@ WHY = {
                   "on where it ends.",
     "turn": "Each new axis is an old one: --new-x 3 puts the old z along x. The pixels are "
             "moved, not resampled, so nothing is lost and the inverse order undoes it.",
+    "transpose": "Line j of the input is column j of the output. With a section that runs "
+                 "backwards it is a quarter turn: '[*,-*]' turns the image "
+                 "counterclockwise, '[-*,*]' clockwise.",
     "turned wcs": "The world coordinates go with the axes: reference pixel, CD matrix, the "
                   "axes' names, units and projections. The physical coordinates still say "
                   "which pixel of the input each one was.",
@@ -192,3 +196,60 @@ class Im3dtran(Task[Im3dtranParams]):
             outputs.append(target)
         return TaskResult(outputs=outputs, steps=self.plan(params), warnings=warnings,
                           data={"text": said} if params.verbose else {"images": len(outputs)})
+
+
+class ImtransposeParams(TaskParams):
+    input: str = Field(..., description="The images to transpose. Lists, globs and sections "
+                                        "expand.")
+    output: str = Field(..., description="One image for each input; the input's own name "
+                                         "writes over it.")
+    uncertainty: Literal["VAR", "ERR", "UNCERT"] = uncertainty_field()
+    format: Literal["harwood", "iraf"] = format_field()
+
+
+@register
+class Imtranspose(Task[ImtransposeParams]):
+    """IRAF's imtranspose, from images/imgeom/src/imtrans.gx: pixels and world system as
+    IRAF 2.18's."""
+
+    name = "imtranspose"
+    package = "imgeom"
+    description = "Transpose images: lines become columns."
+    Params = ImtransposeParams
+
+    def plan(self, params: ImtransposeParams) -> list[Step]:
+        return [Step("transpose", params.input, why=WHY["transpose"]),
+                Step("write", params.output, why=WHY["turned wcs"])]
+
+    def execute(self, params: ImtransposeParams) -> TaskResult:
+        import numpy as np
+
+        from ..core import im3dtran, images, mef, provenance
+        from .imfit import _output, _pairs
+
+        specs, _, names = _pairs([params.input], [params.output])
+        outputs, warnings = [], []
+
+        def turned(array):
+            return None if array is None else np.ascontiguousarray(np.swapaxes(array, -1, -2))
+
+        for spec, name in zip(specs, names, strict=True):
+            data, header, var, quality = mef.load(spec)
+            if data.ndim < 2:
+                advice.fail(f"{spec} has one axis: there is nothing to transpose",
+                            "imtranspose is for images; a spectrum stays as it is")
+            kind, source = _type(spec), header.copy()
+            source.insert(0, ("NAXIS", data.ndim))
+            im3dtran.wcs(source, header, (2, 1))
+            for key in ("BSCALE", "BZERO"):
+                header.remove(key, ignore_missing=True)
+            provenance.stamp_header(header, [f"imtranspose: {spec}"])
+            target, _ = _output(name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            written, notes = mef.save(target, images.as_type(turned(data), kind), header,
+                                      turned(var), turned(quality), params.uncertainty,
+                                      params.format, keep_type=True)
+            outputs += written
+            warnings += [n for n in notes if n not in warnings]
+        return TaskResult(outputs=outputs, steps=self.plan(params), warnings=warnings,
+                          data={"images": len(outputs)})

@@ -1,5 +1,5 @@
 """IRAF's images.imgeom.im3dtran, pkg/images/imgeom/src/t_im3dtran.x: the axes of a cube
-in another order, and its world system with them.
+in another order, and its world system with them; and the same for imtranspose (imtrans.gx).
 
 Translated from IRAF, Copyright (c) 1986 Association of Universities for
 Research in Astronomy Inc.; the notice it is distributed under is in
@@ -22,16 +22,19 @@ def transpose(data: np.ndarray, order: tuple[int, int, int]) -> np.ndarray:
         data, [3 - order[2], 3 - order[1], 3 - order[0]]))
 
 
-def wcs(source, header, order: tuple[int, int, int]) -> None:
+def wcs(source, header, order: tuple[int, ...]) -> None:
     """im3dtrmw and mw_saveim: the world system of `source`, its axes in the new order,
-    into `header`.
+    into `header`. For two axes, (2, 1), it is imtranspose's imtrmw.
 
     IRAF writes the inverse permutation as the Lterm (LTMi_j) when the three axes go round
     -- 231 and 312, the only two that are not their own inverse -- so its physical
     coordinates come out on the wrong axes; here they are the input's, as in the others."""
+    if "NAXIS" not in source:           # a header without its structural cards, as mef's
+        source = source.copy()
+        source.insert(0, ("NAXIS", len(order)))
     mw = imwcs.loadim(source)
     pdim = mw.ndim
-    old = [k - 1 for k in order] + list(range(3, pdim))
+    old = [k - 1 for k in order] + list(range(len(order), pdim))
     wp = mw.wcs
     r = wp.r if wp.r is not None else np.zeros(pdim)
     w = wp.w if wp.w is not None else np.zeros(pdim)

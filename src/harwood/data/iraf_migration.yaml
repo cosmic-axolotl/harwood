@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 190, partial: 0, planned: 168, replaced: 94, wontport: 162
+#   available: 196, partial: 0, planned: 162, replaced: 94, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 298
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -428,7 +428,8 @@ tasks:
 
   # --- arithmetic (core, 25 tasks) ------------------------------
   bitcount: {pkg: obsutil, domain: arithmetic, status: planned, milestone: later}
-  bscale: {pkg: proto, domain: arithmetic, status: planned, milestone: later}
+  bscale: {pkg: proto, domain: arithmetic, status: available, milestone: later, harwood: bscale,
+    note: "pixels and lines IRAF's, 17 sessions; sections that run backwards and axes shorter than the step are sampled right"}
   chpixtype: {pkg: images.imutil, domain: arithmetic, status: planned, milestone: later}
   files: {pkg: system, domain: arithmetic, status: wontport,
     note: the shell does this; harwood tasks run from bash (S4)}
@@ -515,15 +516,18 @@ tasks:
   imlintran: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
   imshift: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: imshift,
     note: "every interpolant (nearest, linear, poly3, poly5, spline3, sinc, lsinc, drizzle with its pixfrac) and boundary, ported and checked against IRAF's output; IRAF 2.18's sinc builds its kernel from a double read as a real (wrong values) -- harwood's sinc is the correct one, and reproduces IRAF's exactly when that mistake is put back in the tests"}
-  imtranspose: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
+  imtranspose: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: imtranspose,
+    note: "pixels and world system IRAF's; every plane of a cube, where IRAF does the first"}
   iralign: {pkg: nproto, domain: geometry, status: planned, milestone: later}
   irmatch1d: {pkg: nproto, domain: geometry, status: planned, milestone: later}
   irmatch2d: {pkg: nproto, domain: geometry, status: planned, milestone: later}
-  irmosaic: {pkg: nproto, domain: geometry, status: planned, milestone: later}
+  irmosaic: {pkg: nproto, domain: geometry, status: available, milestone: later, harwood: irmosaic,
+    note: "pixels and database IRAF's, 32 sessions; with a larger nimrows the last line has oval, where IRAF leaves zeros"}
   linmatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: linmatch,
     note: "batch mode: mean, median, mode, fit, photometry, numbers and the database read back; sections, grids, centres and files of regions; shifts; rejection; the database and the scaled images as IRAF's (42 cases); no cursor mode"}
   magnify: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
-  mosproc: {pkg: imred.irred, domain: geometry, status: planned, milestone: later}
+  mosproc: {pkg: imred.irred, domain: geometry, status: available, milestone: later, harwood: mosproc,
+    note: "IRAF 2.18's stops when it makes the sky (imcombine lost plfile); identical to its script without that word, 14 sessions"}
   pmmatch: {pkg: images.immatch, domain: geometry, status: replaced, milestone: later,
     note: "only a help topic in IRAF 2.18; pixel masks are matched in physical coordinates by every task that reads them (core.pixmask, as pmmatch=physical)"}
   psfmatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: psfmatch,
@@ -591,7 +595,8 @@ tasks:
   findgain: {pkg: obsutil, domain: ccd-reduction, status: planned, milestone: later}
   findthresh: {pkg: nproto, domain: ccd-reduction, status: planned, milestone: later}
   flat1d: {pkg: imred.generic, domain: ccd-reduction, status: planned, milestone: later}
-  flatten: {pkg: imred.generic, domain: ccd-reduction, status: planned, milestone: later}
+  flatten: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: flatten,
+    note: "imarith's division, minflat and the log as IRAF's; without output it does not write over the images"}
   gainmeasure: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
   hdfit: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,
     note: "photographic plate density-to-intensity: out of scope"}
@@ -599,7 +604,8 @@ tasks:
     note: "photographic plate density-to-intensity: out of scope"}
   hdtoi: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,
     note: "photographic plate density-to-intensity: out of scope"}
-  irlincor: {pkg: imred.irred, domain: ccd-reduction, status: planned, milestone: later}
+  irlincor: {pkg: imred.irred, domain: ccd-reduction, status: available, milestone: later, harwood: irlincor,
+    note: "every pixel type, sections and cubes bit for bit; maxadu is harwood's"}
   mkfringecor: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
   mkillumcor: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
   mkillumflat: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
