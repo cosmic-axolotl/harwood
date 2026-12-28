@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 196, partial: 0, planned: 162, replaced: 94, wontport: 162
+#   available: 198, partial: 0, planned: 160, replaced: 94, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 298
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -631,11 +631,13 @@ tasks:
 
   # --- masks (core, 9 tasks) -----------------------------------
   apmask: {pkg: twodspec.apextract, domain: masks, status: planned, milestone: later}
-  bpmedit: {pkg: images.tv, domain: masks, status: planned, milestone: later}
+  bpmedit: {pkg: images.tv, domain: masks, status: available, milestone: later, harwood: bpmedit,
+    note: "imedit's keys on the mask the image's BPM names, drawn over the image; the old mask is kept in the run's directory. IRAF 2.18 loses part of the regions next to the one edited in a .pl, and stops with display=no"}
   epix: {pkg: proto, domain: masks, status: planned, milestone: later}
   fixpix: {pkg: proto, domain: masks, status: available, milestone: mvp,
     note: "IRAF's interpolation, ported and identical to IRAF's output; masks as FITS, .pl, BPM/!KEY, sections or region files (IRAF's 2/3 values), matched by LTV; verbose and the pixels listing, and the FIXPIX keyword, as IRAF writes them. Writes a new file unless --output names the input's directory"}
-  imedit: {pkg: images.tv, domain: masks, status: planned, milestone: later}
+  imedit: {pkg: images.tv, domain: masks, status: available, milestone: later, harwood: imedit,
+    note: "every editing key and colon command, in the window or from --cursor: IRAF's pixels, random noise included, its statistics and its log. =, < and > also work without maxvalue, where IRAF's change nothing. Writes a new file unless --output names the input"}
   mskexpr: {pkg: proto, domain: masks, status: available, milestone: mvp, harwood: mskexpr,
     note: "IRAF's bytes for every region and operand; more than 8 vertices allowed"}
   mskregions: {pkg: proto, domain: masks, status: planned, milestone: later}

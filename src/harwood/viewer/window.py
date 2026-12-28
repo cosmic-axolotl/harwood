@@ -108,8 +108,8 @@ def _wireframe(plot: dict) -> list[tuple[np.ndarray, np.ndarray]]:
     axis, angv tilts the view down onto it."""
     z = np.asarray(plot["z"], dtype=float)
     ny, nx = z.shape
-    span = float(np.ptp(z)) or 1.0
-    height = (z - z.min()) / span * max(nx, ny) * 0.6
+    low, high = plot.get("limits") or (z.min(), z.max())
+    height = (z - low) / (float(high - low) or 1.0) * max(nx, ny) * 0.6
     h, v = np.radians(plot["angh"]), np.radians(plot["angv"])
     jj, ii = np.mgrid[0:ny, 0:nx].astype(float)
     ii -= (nx - 1) / 2
@@ -119,6 +119,10 @@ def _wireframe(plot: dict) -> list[tuple[np.ndarray, np.ndarray]]:
     up = height * np.cos(v) + depth * np.sin(v)
     lines = [(across[j], up[j]) for j in range(ny)]
     lines += [(across[:, i], up[:, i]) for i in range(nx)]
+    if plot.get("after") is not None:       # imedit's: what it became, on the right
+        aside = 1.1 * float(np.ptp(across))
+        lines += [(xs + aside, ys)
+                  for xs, ys in _wireframe({**plot, "z": plot["after"], "after": None})]
     return lines
 
 
@@ -179,6 +183,8 @@ class HarwoodWindow(QtWidgets.QMainWindow):
     #: commands. None leaves them to imexamine.
     key_hook = None
     colon_hook = None
+    #: The capitals the task answers too (imedit's Q), of those the window leaves free.
+    hook_capitals = ""
 
     def __init__(self) -> None:
         super().__init__()
@@ -1615,6 +1621,8 @@ class HarwoodWindow(QtWidgets.QMainWindow):
             self.prompt.setFocus()
             self.prompt.setText(":")
             return True
+        if self.key_hook is not None and key in self.hook_capitals and position is not None:
+            return self.key_hook(key, *position)
         if key.isupper():
             if key == "Z":
                 self.view.autoRange(padding=0.02)

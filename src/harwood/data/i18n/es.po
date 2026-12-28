@@ -99,7 +99,7 @@ msgstr "Ahora: {0}. Guardado: {1}. El del sistema: {2}."
 
 #: harwood/cli/main.py:125
 #: harwood/cli/main.py:120
-#: harwood/viewer/window.py:573
+#: harwood/viewer/window.py:579
 msgid "the system's"
 msgstr "el del sistema"
 
@@ -1460,6 +1460,141 @@ msgstr "'{0}' es una pixel list de IRAF, que harwood lee pero no modifica en su 
 #, python-brace-format
 msgid "write a copy first (imcopy {0} {1}.fits) and work on that"
 msgstr "haz primero una copia (imcopy {0} {1}.fits) y trabaja sobre ella"
+
+#: harwood/core/imedit.py:177
+#, python-brace-format
+msgid "{0}:{1}: '{2}' is not 'x y wcs key'"
+msgstr "{0}:{1}: '{2}' no es 'x y wcs tecla'"
+
+#: harwood/core/imedit.py:177
+msgid "write a position, 1 and a key on each line, as in '612 540 1 b', or a position alone for the default key"
+msgstr "escriba una posición, 1 y una tecla en cada línea, como en '612 540 1 b', o solo la posición para la tecla por defecto"
+
+#: harwood/core/imedit.py:211
+#, python-brace-format
+msgid "{0}:{1}: '{2}' is not a region"
+msgstr "{0}:{1}: '{2}' no es una región"
+
+#: harwood/core/imedit.py:211
+msgid "write 'x1 x2 y1 y2', or 'x y' for one pixel"
+msgstr "escriba 'x1 x2 y1 y2', o 'x y' para un solo píxel"
+
+#: harwood/core/imedit.py:56
+msgid "replace a rectangle by its background (two corners)"
+msgstr "reemplaza un rectángulo por el fondo que lo rodea (dos esquinas)"
+
+#: harwood/core/imedit.py:56
+msgid "replace the aperture by its background"
+msgstr "reemplaza la apertura por el fondo que la rodea"
+
+#: harwood/core/imedit.py:56
+msgid "interpolate a rectangle across columns (two corners)"
+msgstr "interpola un rectángulo a través de las columnas (dos esquinas)"
+
+#: harwood/core/imedit.py:56
+msgid "interpolate a rectangle across lines (two corners)"
+msgstr "interpola un rectángulo a través de las líneas (dos esquinas)"
+
+#: harwood/core/imedit.py:56
+msgid "interpolate across a line drawn between two points"
+msgstr "interpola a través de una recta trazada entre dos puntos"
+
+#: harwood/core/imedit.py:56
+msgid "set a rectangle to value (two corners)"
+msgstr "pone value en un rectángulo (dos esquinas)"
+
+#: harwood/core/imedit.py:56
+msgid "set the aperture to value"
+msgstr "pone value en la apertura"
+
+#: harwood/core/imedit.py:56
+msgid "set a line between two points to value"
+msgstr "pone value en una recta entre dos puntos"
+
+#: harwood/core/imedit.py:56
+msgid "set every pixel equal to this one to value"
+msgstr "pone value en todos los píxeles iguales a este"
+
+#: harwood/core/imedit.py:56
+msgid "set every pixel as low as this one, or lower, to value"
+msgstr "pone value en todos los píxeles iguales a este o menores"
+
+#: harwood/core/imedit.py:56
+msgid "set every pixel as high as this one, or higher, to value"
+msgstr "pone value en todos los píxeles iguales a este o mayores"
+
+#: harwood/core/imedit.py:56
+msgid "copy the aperture here to a second position, in place of what is there"
+msgstr "copia la apertura de aquí a una segunda posición, en lugar de lo que hay allí"
+
+#: harwood/core/imedit.py:56
+msgid "copy the aperture here to a second position, added to what is there"
+msgstr "copia la apertura de aquí a una segunda posición, sumada a lo que hay allí"
+
+#: harwood/core/imedit.py:56
+msgid "put the input's pixels back in a rectangle (two corners)"
+msgstr "devuelve a un rectángulo los píxeles de la entrada (dos esquinas)"
+
+#: harwood/core/imedit.py:56
+msgid "put the input's pixels back in the aperture"
+msgstr "devuelve a la apertura los píxeles de la entrada"
+
+#: harwood/core/imedit.py:56
+msgid "undo the last change; again, redo it"
+msgstr "deshace el último cambio; otra vez, lo rehace"
+
+#: harwood/core/imedit.py:56
+msgid "start over from the input"
+msgstr "vuelve a empezar desde la imagen de entrada"
+
+#: harwood/core/imedit.py:56
+msgid "statistics of the aperture and its background"
+msgstr "estadística de la apertura y de su fondo"
+
+#: harwood/core/imedit.py:56
+msgid "statistics and the pixels, printed"
+msgstr "estadística y los píxeles, escritos"
+
+#: harwood/core/imedit.py:56
+msgid "surface plot around the cursor"
+msgstr "gráfico de superficie alrededor del cursor"
+
+#: harwood/core/imedit.py:56
+msgid "surface plot of the last change, before and after"
+msgstr "gráfico de superficie del último cambio, antes y después"
+
+#: harwood/core/imedit.py:56
+msgid "search for a minimum instead of a maximum, and back"
+msgstr "busca un mínimo en vez de un máximo, y viceversa"
+
+#: harwood/core/imedit.py:56
+msgid "a radius one pixel larger, smaller"
+msgstr "radio un píxel mayor, menor"
+
+#: harwood/core/imedit.py:56
+msgid "a parameter: :radius 3, :value 1, :search 0, :sigma 5 ..."
+msgstr "un parámetro: :radius 3, :value 1, :search 0, :sigma 5 ..."
+
+#: harwood/core/imedit.py:56
+msgid "zoom into a rectangle (two corners)"
+msgstr "amplía un rectángulo (dos esquinas)"
+
+#: harwood/core/imedit.py:56
+msgid "zoom out by two"
+msgstr "aleja la vista por un factor de dos"
+
+#: harwood/core/imedit.py:56
+#: harwood/viewer/xstarfinder_panel.py:26
+msgid "the whole image"
+msgstr "la imagen entera"
+
+#: harwood/core/imedit.py:56
+msgid "end and save"
+msgstr "termina y guarda"
+
+#: harwood/core/imedit.py:56
+msgid "end without saving"
+msgstr "termina sin guardar"
 
 #: harwood/core/imexpr.py:114
 #: harwood/core/imexpr.py:410
@@ -3155,7 +3290,7 @@ msgstr "Enlace a esta sección"
 
 #: harwood/docsite/builder.py:569
 #: harwood/docsite/builder.py:571
-#: harwood/viewer/window.py:1315
+#: harwood/viewer/window.py:1321
 msgid "Command line"
 msgstr "Línea de comandos"
 
@@ -3289,7 +3424,7 @@ msgid "status"
 msgstr "estado"
 
 #: harwood/docsite/builder.py:733
-#: harwood/viewer/window.py:478
+#: harwood/viewer/window.py:484
 msgid "Language"
 msgstr "Idioma"
 
@@ -5788,24 +5923,151 @@ msgstr "Error: Cannot decode the input coordinate system"
 msgid "give a sky system such as j2000, fk4 b1950 or galactic"
 msgstr "dé un sistema celeste como j2000, fk4 b1950 o galactic"
 
+#: harwood/tasks/imedit.py:104
+msgid "write 'x y 1 key' lines in it, or leave --cursor out for the window"
+msgstr "escriba en él líneas 'x y 1 tecla', o deje fuera --cursor para usar la ventana"
+
+#: harwood/tasks/imedit.py:141
+msgid "Edit the pixels of an image at the cursor."
+msgstr "Edita los píxeles de una imagen con el cursor."
+
+#: harwood/tasks/imedit.py:159
+#: harwood/tasks/imedit.py:481
+#: harwood/tasks/imfilter.py:193
+#, python-brace-format
+msgid "'{0}' matches no image"
+msgstr "'{0}' no coincide con ninguna imagen"
+
+#: harwood/tasks/imedit.py:159
+#: harwood/tasks/imedit.py:481
+#: harwood/tasks/imfilter.py:193
+msgid "check the name, or run `harwood sections` on the template"
+msgstr "compruebe el nombre, o ejecute `harwood sections` sobre el patrón"
+
+#: harwood/tasks/imedit.py:18
+msgid "Each key replaces a region: b by a surface fitted to the ring around it, c, l and f by a line drawn across its narrow side, e by a constant. The numbers are invented: they make a frame easier to look at or to fit, and carry no information about the sky."
+msgstr "Cada tecla reemplaza una región: b por una superficie ajustada al anillo que la rodea, c, l y f por una recta que cruza su lado estrecho, e por una constante. Los números son inventados: hacen la imagen más fácil de ver o de ajustar y no traen información sobre el cielo."
+
+#: harwood/tasks/imedit.py:18
+msgid "The region is moved onto the brightest pixel within the search radius, so the cursor only has to land near a cosmic ray. A negative radius looks for the faintest, and 0 leaves the region where it was put."
+msgstr "La región se mueve al píxel más brillante dentro del radio de búsqueda, así que basta con que el cursor caiga cerca del rayo cósmico. Un radio negativo busca el más débil, y 0 deja la región donde se puso."
+
+#: harwood/tasks/imedit.py:18
+msgid "With no sigma, the residuals of the background around it are drawn at random and added, so that the patch has the grain of its surroundings; its noise is not a measurement either."
+msgstr "Sin sigma, residuos del fondo que la rodea se sortean y se suman, para que el parche tenga el mismo grano que su entorno; ese ruido tampoco es una medida."
+
+#: harwood/tasks/imedit.py:18
+msgid "Only an image that was changed is written. The pixels keep their type, and the ones that were changed are flagged in the DQ, so that photometry can leave them out."
+msgstr "Solo se guarda la imagen que cambió. Los píxeles conservan su tipo, y los modificados quedan marcados en el DQ, para que la fotometría pueda dejarlos fuera."
+
+#: harwood/tasks/imedit.py:18
+msgid "The mask is the one the image's keyword names. Its values are the user's: zero is a good pixel, and anything else is a bad one."
+msgstr "La máscara es la que indica la palabra clave de la imagen. Los valores son de quien la usa: cero es un píxel bueno, y cualquier otro es malo."
+
+#: harwood/tasks/imedit.py:18
+msgid "The image points to its mask by name, so the edited mask takes the old one's place. The old one is kept in this run's directory."
+msgstr "La imagen apunta a su máscara por el nombre, así que la máscara editada ocupa el lugar de la antigua. La antigua se guarda en la carpeta de esta ejecución."
+
+#: harwood/tasks/imedit.py:289
+#: harwood/tasks/imedit.py:515
+#, python-brace-format
+msgid "{0} was left waiting for its second position, and did nothing."
+msgstr "{0} se quedó esperando la segunda posición y no hizo nada."
+
+#: harwood/tasks/imedit.py:289
+#: harwood/tasks/imedit.py:515
+msgid "give the two positions, one line each, with the same key."
+msgstr "dé las dos posiciones, una por línea, con la misma tecla."
+
+#: harwood/tasks/imedit.py:297
+#, python-brace-format
+msgid "{0}: Q threw the changes away; nothing was written."
+msgstr "{0}: Q descartó los cambios; no se guardó nada."
+
+#: harwood/tasks/imedit.py:297
+msgid "end with q to save them."
+msgstr "termine con q para guardarlos."
+
+#: harwood/tasks/imedit.py:301
+#, python-brace-format
+msgid "{0} was not changed, so nothing was written."
+msgstr "{0} no cambió, así que no se guardó nada."
+
+#: harwood/tasks/imedit.py:301
+msgid "b at a cosmic ray replaces it by the background; ? lists the keys."
+msgstr "b en un rayo cósmico lo reemplaza por el fondo; ? lista las teclas."
+
+#: harwood/tasks/imedit.py:332
+#, python-brace-format
+msgid "{0} needs the window to edit at the cursor"
+msgstr "{0} necesita la ventana para editar con el cursor"
+
+#: harwood/tasks/imedit.py:332
+msgid "run it where there is a screen, or give the keys in a file with --cursor"
+msgstr "ejecútelo donde haya una pantalla, o dé las teclas en un archivo con --cursor"
+
+#: harwood/tasks/imedit.py:466
+msgid "Edit the bad pixel mask of an image at the cursor."
+msgstr "Edita con el cursor la máscara de píxeles malos de una imagen."
+
+#: harwood/tasks/imedit.py:485
+#, python-brace-format
+msgid "--output names one mask, and there are {0} images"
+msgstr "--output da nombre a una máscara, y hay {0} imágenes"
+
+#: harwood/tasks/imedit.py:485
+msgid "edit them one at a time, or leave it out"
+msgstr "edítelas de una en una, o déjelo fuera"
+
+#: harwood/tasks/imedit.py:509
+#, python-brace-format
+msgid "{0} is {1} by {2} pixels, and {3} is not"
+msgstr "{0} tiene {1} por {2} píxeles, y {3} no"
+
+#: harwood/tasks/imedit.py:509
+msgid "name a mask of the image's size in its keyword"
+msgstr "indique en la palabra clave una máscara del tamaño de la imagen"
+
+#: harwood/tasks/imedit.py:519
+#, python-brace-format
+msgid "{0} was left as it was."
+msgstr "{0} quedó como estaba."
+
+#: harwood/tasks/imedit.py:519
+msgid ":value 1 and then e at a bad pixel marks it."
+msgstr ":value 1 y luego e en un píxel malo lo marca."
+
+#: harwood/tasks/imedit.py:531
+msgid "none of the images has a mask to edit"
+msgstr "ninguna de las imágenes tiene una máscara para editar"
+
+#: harwood/tasks/imedit.py:531
+msgid "make one with text2mask or mskexpr, and name it with hedit image.fits BPM --value mask.pl --add"
+msgstr "haga una con text2mask o mskexpr e indíquela con hedit image.fits BPM --value mask.pl --add"
+
+#: harwood/tasks/imedit.py:555
+#, python-brace-format
+msgid "No {0} keyword ({1})"
+msgstr "Sin la palabra clave {0} ({1})"
+
+#: harwood/tasks/imedit.py:555
+msgid "name the mask with hedit, or its keyword with --bpmkey."
+msgstr "indique la máscara con hedit, o su palabra clave con --bpmkey."
+
+#: harwood/tasks/imedit.py:564
+#, python-brace-format
+msgid "Can't access mask ({0})"
+msgstr "No puedo abrir la máscara ({0})"
+
+#: harwood/tasks/imedit.py:564
+msgid "check the name in the image's header."
+msgstr "compruebe el nombre en la cabecera de la imagen."
+
 #: harwood/tasks/imfilter.py:122
 #: harwood/tasks/imfilter.py:313
 #, python-brace-format
 msgid "Error median filtering image: {0}: {1}"
 msgstr "Error median filtering image: {0}: {1}"
-
-#: harwood/tasks/imfilter.py:193
-#: harwood/tasks/imutil.py:905
-#: harwood/tasks/imutil.py:1726
-#, python-brace-format
-msgid "'{0}' matches no image"
-msgstr "'{0}' no coincide con ninguna imagen"
-
-#: harwood/tasks/imfilter.py:193
-#: harwood/tasks/imutil.py:905
-#: harwood/tasks/imutil.py:2159
-msgid "check the name, or run `harwood sections` on the template"
-msgstr "compruebe el nombre, o ejecute `harwood sections` sobre el patrón"
 
 #: harwood/tasks/imfilter.py:204
 msgid "Number of input and output images not the same."
@@ -11473,7 +11735,7 @@ msgid "Restore the session harwood had open when it closed?"
 msgstr "¿Restaurar la sesión que harwood tenía abierta cuando se cerró?"
 
 #: harwood/viewer/session.py:443
-#: harwood/viewer/window.py:426
+#: harwood/viewer/window.py:432
 msgid "Restore previous session"
 msgstr "Restaurar sesión anterior"
 
@@ -11561,239 +11823,243 @@ msgstr "candidatos por escala"
 msgid ":shift 0.5   ·   :scale 1.1   ·   :sample 6850:6900   ·   press a key over the graphs, or type a colon command here"
 msgstr ":shift 0.5   ·   :scale 1.1   ·   :sample 6850:6900   ·   pulse una tecla sobre los gráficos, o escriba aquí un comando de dos puntos"
 
-#: harwood/viewer/window.py:1012
+#: harwood/viewer/window.py:1000
+msgid "  {0} opened; press q there when you are done"
+msgstr "  {0} abierto; pulse q allí cuando termine"
+
+#: harwood/viewer/window.py:1018
 msgid "nothing to save: load an image first"
 msgstr "nada que guardar: carga una imagen antes"
 
-#: harwood/viewer/window.py:1015
+#: harwood/viewer/window.py:1021
 msgid "Image as displayed (its own pixels)..."
 msgstr "Imagen como se muestra (en sus píxeles)..."
 
-#: harwood/viewer/window.py:1017
+#: harwood/viewer/window.py:1023
 msgid "The view, with its marks..."
 msgstr "La vista, con sus marcas..."
 
-#: harwood/viewer/window.py:1027
+#: harwood/viewer/window.py:1033
 msgid "nothing here to save"
 msgstr "nada aquí que guardar"
 
-#: harwood/viewer/window.py:1035
+#: harwood/viewer/window.py:1041
 msgid "saved: {0}"
 msgstr "guardado: {0}"
 
-#: harwood/viewer/window.py:1050
+#: harwood/viewer/window.py:1056
 msgid "Save..."
 msgstr "Guardar..."
 
-#: harwood/viewer/window.py:1069
+#: harwood/viewer/window.py:1075
 msgid "  {0} opened in a tab of its own"
 msgstr "  {0} abierto en una pestaña propia"
 
-#: harwood/viewer/window.py:1098
+#: harwood/viewer/window.py:1104
 msgid "the session could not be kept: {0}"
 msgstr "la sesión no se pudo guardar: {0}"
 
-#: harwood/viewer/window.py:1110
+#: harwood/viewer/window.py:1116
 msgid "  a task is still running; finish it first (q in its tab)"
 msgstr "  una tarea todavía está en marcha; termínala antes (q en su pestaña)"
 
-#: harwood/viewer/window.py:1140
+#: harwood/viewer/window.py:1146
 msgid "New session. File > Restore previous session brings the last one back."
 msgstr "Sesión nueva. Archivo > Restaurar sesión anterior trae la última de vuelta."
 
-#: harwood/viewer/window.py:1149
+#: harwood/viewer/window.py:1155
 msgid "  there is no previous session to restore"
 msgstr "  no hay una sesión anterior para restaurar"
 
-#: harwood/viewer/window.py:1160
+#: harwood/viewer/window.py:1166
 msgid "Session of {0} restored, in {1}"
 msgstr "Sesión del {0} restaurada, en la carpeta {1}"
 
-#: harwood/viewer/window.py:1243
+#: harwood/viewer/window.py:1249
 msgid "Files"
 msgstr "Archivos"
 
-#: harwood/viewer/window.py:1344
+#: harwood/viewer/window.py:1350
 msgid "hw>  display obj.fits · imexamine · ccdproc --plan · help phot"
 msgstr "hw>  display obj.fits · imexamine · ccdproc --plan · help phot"
 
-#: harwood/viewer/window.py:1351
+#: harwood/viewer/window.py:1357
 msgid "🕘 History"
 msgstr "🕘 Historial"
 
-#: harwood/viewer/window.py:1353
+#: harwood/viewer/window.py:1359
 msgid "Search what was typed before, here and in the terminal (Ctrl+R at the prompt)"
 msgstr "Busca lo que se escribió antes, aquí y en la terminal (Ctrl+R en el prompt)"
 
-#: harwood/viewer/window.py:1358
+#: harwood/viewer/window.py:1364
 msgid "Tab completes · ↑ ↓ walk the history, Ctrl+R searches it · ; runs the next command anyway, && only if this one worked"
 msgstr "Tab completa · ↑ ↓ recorren el historial, Ctrl+R busca en él · ; ejecuta el siguiente comando de todos modos, && solo si este salió bien"
 
-#: harwood/viewer/window.py:1449
+#: harwood/viewer/window.py:1455
 msgid "  frame {0} ({1}) taken off the display; its file is untouched"
 msgstr "  cuadro {0} ({1}) quitado del visor; el archivo no se tocó"
 
-#: harwood/viewer/window.py:265
+#: harwood/viewer/window.py:271
 msgid "harwood viewer. Hover for coordinates; the Keys panel under the image lists what each key does (F2 hides it)."
 msgstr "visor de harwood. Pase el ratón para ver las coordenadas; el panel Teclas, bajo la imagen, lista lo que hace cada tecla (F2 lo oculta)."
 
-#: harwood/viewer/window.py:267
+#: harwood/viewer/window.py:273
 msgid "Ctrl+ and Ctrl- resize the text, Ctrl+0 resets it. F11 full screen, Ctrl+M maximise, Ctrl+Shift+R puts the panels back where they started."
 msgstr "Ctrl+ y Ctrl- cambian el tamaño del texto, Ctrl+0 lo restablece. F11 pantalla completa, Ctrl+M maximiza, Ctrl+Shift+R devuelve los paneles a su lugar inicial."
 
-#: harwood/viewer/window.py:415
+#: harwood/viewer/window.py:421
 msgid "&File"
 msgstr "&Archivo"
 
-#: harwood/viewer/window.py:417
+#: harwood/viewer/window.py:423
 msgid "Export image..."
 msgstr "Exportar imagen..."
 
-#: harwood/viewer/window.py:418
+#: harwood/viewer/window.py:424
 msgid "Export view (with marks)..."
 msgstr "Exportar vista (con marcas)..."
 
-#: harwood/viewer/window.py:419
+#: harwood/viewer/window.py:425
 msgid "Export plot..."
 msgstr "Exportar gráfico..."
 
-#: harwood/viewer/window.py:423
+#: harwood/viewer/window.py:429
 msgid "Open text files..."
 msgstr "Abrir archivos de texto..."
 
-#: harwood/viewer/window.py:425
+#: harwood/viewer/window.py:431
 msgid "New session"
 msgstr "Sesión nueva"
 
-#: harwood/viewer/window.py:430
+#: harwood/viewer/window.py:436
 msgid "Close window"
 msgstr "Cerrar ventana"
 
-#: harwood/viewer/window.py:433
+#: harwood/viewer/window.py:439
 msgid "&View"
 msgstr "&Ver"
 
-#: harwood/viewer/window.py:436
+#: harwood/viewer/window.py:442
 msgid "Dark"
 msgstr "Oscuro"
 
-#: harwood/viewer/window.py:436
+#: harwood/viewer/window.py:442
 msgid "Light"
 msgstr "Claro"
 
-#: harwood/viewer/window.py:437
-#: harwood/viewer/window.py:481
+#: harwood/viewer/window.py:443
+#: harwood/viewer/window.py:487
 msgid "Follow the system"
 msgstr "Seguir el sistema"
 
-#: harwood/viewer/window.py:438
+#: harwood/viewer/window.py:444
 msgid "By the hour: dark at night"
 msgstr "Por horario: oscuro de noche"
 
-#: harwood/viewer/window.py:444
+#: harwood/viewer/window.py:450
 msgid "Night hours..."
 msgstr "Horario de la noche..."
 
-#: harwood/viewer/window.py:448
+#: harwood/viewer/window.py:454
 msgid "Colour-blind safe colours"
 msgstr "Colores seguros para daltonismo"
 
-#: harwood/viewer/window.py:449
+#: harwood/viewer/window.py:455
 msgid "Okabe-Ito colours for data and warnings; colour is never the only sign"
 msgstr "Colores Okabe-Ito para datos y avisos; el color nunca es la única señal"
 
-#: harwood/viewer/window.py:450
+#: harwood/viewer/window.py:456
 msgid "Dyslexia-friendly text"
 msgstr "Texto para dislexia"
 
-#: harwood/viewer/window.py:451
+#: harwood/viewer/window.py:457
 msgid "Atkinson Hyperlegible, wider spacing, cream ground in the light theme"
 msgstr "Atkinson Hyperlegible, espaciado mayor, fondo crema en el tema claro"
 
-#: harwood/viewer/window.py:452
+#: harwood/viewer/window.py:458
 msgid "Text follows the window size"
 msgstr "El texto sigue el tamaño de la ventana"
 
-#: harwood/viewer/window.py:453
+#: harwood/viewer/window.py:459
 msgid "Text grows and shrinks with the window, on top of Ctrl+ and Ctrl-"
 msgstr "El texto crece y se achica con la ventana, además de Ctrl+ y Ctrl-"
 
-#: harwood/viewer/window.py:454
+#: harwood/viewer/window.py:460
 msgid "Reduce motion"
 msgstr "Reducir movimiento"
 
-#: harwood/viewer/window.py:454
+#: harwood/viewer/window.py:460
 msgid "No animations; blink steps slower"
 msgstr "Sin animaciones; el parpadeo alterna más despacio"
 
-#: harwood/viewer/window.py:461
+#: harwood/viewer/window.py:467
 msgid "Dyslexia font"
 msgstr "Fuente para dislexia"
 
-#: harwood/viewer/window.py:472
-#: harwood/viewer/window.py:715
+#: harwood/viewer/window.py:478
+#: harwood/viewer/window.py:721
 msgid "Larger text  (Ctrl+)"
 msgstr "Texto más grande  (Ctrl+)"
 
-#: harwood/viewer/window.py:473
-#: harwood/viewer/window.py:714
+#: harwood/viewer/window.py:479
+#: harwood/viewer/window.py:720
 msgid "Smaller text  (Ctrl-)"
 msgstr "Texto más chico  (Ctrl-)"
 
-#: harwood/viewer/window.py:474
+#: harwood/viewer/window.py:480
 msgid "Normal text  (Ctrl+0)"
 msgstr "Texto normal  (Ctrl+0)"
 
-#: harwood/viewer/window.py:488
+#: harwood/viewer/window.py:494
 msgid "Where these choices are kept"
 msgstr "Dónde se guardan estas elecciones"
 
-#: harwood/viewer/window.py:494
+#: harwood/viewer/window.py:500
 msgid "&Panels"
 msgstr "&Paneles"
 
-#: harwood/viewer/window.py:498
+#: harwood/viewer/window.py:504
 msgid "Tasks (the package tree)"
 msgstr "Tareas (el árbol de paquetes)"
 
-#: harwood/viewer/window.py:501
+#: harwood/viewer/window.py:507
 msgid "Command line (the hw> prompt)"
 msgstr "Línea de comandos (el prompt hw>)"
 
-#: harwood/viewer/window.py:503
+#: harwood/viewer/window.py:509
 msgid "Files (the text editor)"
 msgstr "Archivos (el editor de texto)"
 
-#: harwood/viewer/window.py:505
+#: harwood/viewer/window.py:511
 msgid "Documentation (F1)"
 msgstr "Documentación (F1)"
 
-#: harwood/viewer/window.py:507
+#: harwood/viewer/window.py:513
 msgid "Keys (what works on the image now)"
 msgstr "Teclas (lo que funciona en la imagen ahora)"
 
-#: harwood/viewer/window.py:510
+#: harwood/viewer/window.py:516
 msgid "Go to the prompt"
 msgstr "Ir al prompt"
 
-#: harwood/viewer/window.py:512
+#: harwood/viewer/window.py:518
 msgid "Put the panels back  (Ctrl+Shift+R)"
 msgstr "Devolver los paneles  (Ctrl+Shift+R)"
 
-#: harwood/viewer/window.py:515
+#: harwood/viewer/window.py:521
 msgid "&Help"
 msgstr "Ay&uda"
 
-#: harwood/viewer/window.py:516
-#: harwood/viewer/window.py:1255
+#: harwood/viewer/window.py:522
+#: harwood/viewer/window.py:1261
 msgid "Documentation"
 msgstr "Documentación"
 
-#: harwood/viewer/window.py:517
+#: harwood/viewer/window.py:523
 msgid "Documentation in the browser"
 msgstr "Documentación en el navegador"
 
-#: harwood/viewer/window.py:519
+#: harwood/viewer/window.py:525
 msgid "The sample night (try the examples)"
 msgstr "La noche de ejemplo (pruebe los ejemplos)"
 
@@ -11805,31 +12071,31 @@ msgstr "Cursor en cruz"
 msgid "A horizontal and a vertical line across the plot, crossing at the mouse, as IRAF's cursor"
 msgstr "Una línea horizontal y una vertical que cruzan el gráfico, cortándose en el ratón, como el cursor de IRAF"
 
-#: harwood/viewer/window.py:546
+#: harwood/viewer/window.py:552
 msgid "Night hours"
 msgstr "Horario de la noche"
 
-#: harwood/viewer/window.py:549
+#: harwood/viewer/window.py:555
 msgid "Dark from"
 msgstr "Oscuro desde"
 
-#: harwood/viewer/window.py:549
+#: harwood/viewer/window.py:555
 msgid "Light from"
 msgstr "Claro desde"
-
-#: harwood/viewer/window.py:554
-msgid "Used when the theme is 'By the hour'; local time."
-msgstr "Se usa cuando el tema es 'Por horario'; hora local."
 
 #: harwood/viewer/window.py:56
 msgid "Values on the axes"
 msgstr "Valores en los ejes"
 
+#: harwood/viewer/window.py:560
+msgid "Used when the theme is 'By the hour'; local time."
+msgstr "Se usa cuando el tema es 'Por horario'; hora local."
+
 #: harwood/viewer/window.py:57
 msgid "With the crosshair: where its lines meet the plot's edges, the values there (on the image, the pixel's x and y)"
 msgstr "Con el cursor en cruz: donde sus líneas tocan los bordes del gráfico, los valores allí (en la imagen, la x y la y del píxel)"
 
-#: harwood/viewer/window.py:574
+#: harwood/viewer/window.py:580
 msgid "language: {0}  (saved in {1})"
 msgstr "idioma: {0}  (guardado en {1})"
 
@@ -11857,102 +12123,102 @@ msgstr "Centro"
 msgid "Where r would centre the star near the mouse: the moments of the marginals, as IRAF's ie_center"
 msgstr "Donde r centraría la estrella cerca del ratón: los momentos de las marginales, como el ie_center de IRAF"
 
-#: harwood/viewer/window.py:682
+#: harwood/viewer/window.py:688
 msgid "frame"
 msgstr "cuadro"
 
-#: harwood/viewer/window.py:688
+#: harwood/viewer/window.py:694
 msgid "The frame before  (p over the image)"
 msgstr "El cuadro anterior  (p sobre la imagen)"
 
-#: harwood/viewer/window.py:690
+#: harwood/viewer/window.py:696
 msgid "The frame after  (n over the image)"
 msgstr "El cuadro siguiente  (n sobre la imagen)"
 
-#: harwood/viewer/window.py:692
+#: harwood/viewer/window.py:698
 msgid "Take this frame off the display (the file is not touched)"
 msgstr "Quitar este cuadro del visor (el archivo no se toca)"
 
-#: harwood/viewer/window.py:702
+#: harwood/viewer/window.py:708
 msgid "scale"
 msgstr "escala"
 
-#: harwood/viewer/window.py:704
+#: harwood/viewer/window.py:710
 #: harwood/viewer/xstarfinder_panel.py:300
 msgid "stretch"
 msgstr "contraste"
 
-#: harwood/viewer/window.py:706
+#: harwood/viewer/window.py:712
 msgid "colours"
 msgstr "colores"
 
-#: harwood/viewer/window.py:710
+#: harwood/viewer/window.py:716
 msgid "blink"
 msgstr "parpadeo"
 
-#: harwood/viewer/window.py:710
+#: harwood/viewer/window.py:716
 msgid "Alternate between loaded frames"
 msgstr "Alterna entre los cuadros cargados"
 
-#: harwood/viewer/window.py:711
+#: harwood/viewer/window.py:717
 msgid "tile"
 msgstr "mosaico"
 
-#: harwood/viewer/window.py:711
+#: harwood/viewer/window.py:717
 msgid "Show every frame side by side"
 msgstr "Muestra todos los cuadros uno al lado del otro"
 
-#: harwood/viewer/window.py:712
+#: harwood/viewer/window.py:718
 msgid "header"
 msgstr "cabecera"
 
-#: harwood/viewer/window.py:712
+#: harwood/viewer/window.py:718
 msgid "Show this frame's FITS header"
 msgstr "Muestra la cabecera FITS de este cuadro"
 
-#: harwood/viewer/window.py:713
+#: harwood/viewer/window.py:719
 msgid "regions"
 msgstr "marcas"
 
-#: harwood/viewer/window.py:713
+#: harwood/viewer/window.py:719
 msgid "Clear the overlays on this frame"
 msgstr "Limpia las marcas sobre este cuadro"
 
-#: harwood/viewer/window.py:716
+#: harwood/viewer/window.py:722
 msgid "reset"
 msgstr "restablecer"
 
-#: harwood/viewer/window.py:717
+#: harwood/viewer/window.py:723
 msgid "Put the panels back where they started  (Ctrl+Shift+R)"
 msgstr "Devuelve los paneles a su lugar inicial  (Ctrl+Shift+R)"
 
-#: harwood/viewer/window.py:769
-#: harwood/viewer/window.py:768
+#: harwood/viewer/window.py:775
+#: harwood/viewer/window.py:774
 #: harwood/viewer/xstarfinder_panel.py:34
 msgid "Image"
 msgstr "Imagen"
 
-#: harwood/viewer/window.py:791
+#: harwood/viewer/window.py:797
 msgid "💾  Save"
 msgstr "💾  Guardar"
 
-#: harwood/viewer/window.py:792
+#: harwood/viewer/window.py:798
 msgid "Save what is in view: the image (as displayed, or with its marks), or the graph (PNG, SVG, PDF or its numbers as CSV)  (Ctrl+S)"
 msgstr "Guardar lo que está a la vista: la imagen (como se muestra, o con sus marcas) o el gráfico (PNG, SVG, PDF o sus números en CSV)  (Ctrl+S)"
 
-#: harwood/viewer/window.py:837
+#: harwood/viewer/window.py:843
 msgid "Examine"
 msgstr "Examinar"
 
-#: harwood/viewer/window.py:850
+#: harwood/viewer/window.py:856
 msgid "nothing examined yet"
 msgstr "nada examinado todavía"
 
-#: harwood/viewer/window.py:853
+#: harwood/viewer/window.py:859
 msgid "press r over a star"
 msgstr "pulse r sobre una estrella"
 
-#: harwood/viewer/window.py:864
+#: harwood/viewer/window.py:870
 msgid "Keys"
 msgstr "Teclas"
 
@@ -11976,46 +12242,42 @@ msgstr "terminar imexamine, cuando se ejecuta como tarea"
 msgid "reset the view to the whole image"
 msgstr "volver la vista a la imagen entera"
 
-#: harwood/viewer/window.py:888
-#: harwood/viewer/window.py:891
+#: harwood/viewer/window.py:894
+#: harwood/viewer/window.py:897
 msgid "{0}: the keys at the cursor"
 msgstr "{0}: las teclas en el cursor"
 
-#: harwood/viewer/window.py:889
+#: harwood/viewer/window.py:895
 msgid "{0} (lower case)"
 msgstr "{0} (minúsculas)"
 
-#: harwood/viewer/window.py:892
+#: harwood/viewer/window.py:898
 msgid "measure (lower case)"
 msgstr "medir (minúsculas)"
 
-#: harwood/viewer/window.py:895
+#: harwood/viewer/window.py:901
 msgid "Display an image to measure it"
 msgstr "Muestre una imagen para medirla"
 
-#: harwood/viewer/window.py:896
+#: harwood/viewer/window.py:902
 msgid "measure, once an image is shown"
 msgstr "medir, cuando haya una imagen en pantalla"
 
-#: harwood/viewer/window.py:904
+#: harwood/viewer/window.py:910
 msgid ", hidden"
 msgstr ", oculta"
 
-#: harwood/viewer/window.py:907
+#: harwood/viewer/window.py:913
 msgid "the window (upper case)"
 msgstr "la ventana (mayúsculas)"
 
-#: harwood/viewer/window.py:908
+#: harwood/viewer/window.py:914
 msgid "the mouse"
 msgstr "el ratón"
 
-#: harwood/viewer/window.py:917
+#: harwood/viewer/window.py:923
 msgid "Parameters · rimexam"
 msgstr "Parámetros · rimexam"
-
-#: harwood/viewer/window.py:994
-msgid "  {0} opened; press q there when you are done"
-msgstr "  {0} abierto; pulse q allí cuando termine"
 
 #: harwood/viewer/xstarfinder_panel.py:106
 msgid "1 · Image"
@@ -12288,10 +12550,6 @@ msgstr "imagen, PSF, fondo, estrellas, campo sintético, residuo"
 #: harwood/viewer/xstarfinder_panel.py:26
 msgid "show or hide the stars found"
 msgstr "mostrar u ocultar las estrellas halladas"
-
-#: harwood/viewer/xstarfinder_panel.py:26
-msgid "the whole image"
-msgstr "la imagen entera"
 
 #: harwood/viewer/xstarfinder_panel.py:268
 msgid "A click on the image adds to this list"
