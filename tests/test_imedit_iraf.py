@@ -118,8 +118,10 @@ def test_the_pixels_are_irafs(folder, case):
             # not replace as it was.
             before = fresh["d.fits"]["data"]
             same = ours == before
+            # The input is computed here, and another processor's last bit may differ.
+            left = np.isclose(theirs[same], before[same], rtol=1e-15, atol=0)
             np.testing.assert_array_equal(theirs[same], np.where(
-                theirs[same] == before[same], before[same], before[same].astype(np.float32)))
+                left, theirs[same], before[same].astype(np.float32)))
             ours, theirs = ours[~same], theirs[~same]
         np.testing.assert_array_equal(ours, theirs, err_msg=name)
     written = {p.name for p in folder.iterdir() if p.suffix in (".fits", ".pl")
