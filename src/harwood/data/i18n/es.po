@@ -1872,6 +1872,102 @@ msgstr "Bad record specification"
 msgid "give the records as 1-5,7 or 10-20x2: whole numbers, from 1."
 msgstr "dé los registros como 1-5,7 o 10-20x2: números enteros, desde 1."
 
+#: harwood/core/pexamine.py:120
+#, python-brace-format
+msgid "{0} is not a parameter of pexamine's plots"
+msgstr "{0} no es un parámetro de los gráficos de pexamine"
+
+#: harwood/core/pexamine.py:120
+#, python-brace-format
+msgid "write plot.name=value, as in histplot.nbins=20; the plots are {0}"
+msgstr "escribe gráfico.nombre=valor, como en histplot.nbins=20; los gráficos son {0}"
+
+#: harwood/core/pexamine.py:125
+#, python-brace-format
+msgid "{0} cannot be {1}"
+msgstr "{0} no puede ser {1}"
+
+#: harwood/core/pexamine.py:125
+#, python-brace-format
+msgid "it is {0} by default"
+msgstr "el valor por defecto es {0}"
+
+#: harwood/core/pexamine.py:82
+msgid "plot one column against another, or a histogram"
+msgstr "una columna contra otra, o un histograma"
+
+#: harwood/core/pexamine.py:82
+msgid "the values of the star nearest the cursor"
+msgstr "los valores de la estrella más cercana al cursor"
+
+#: harwood/core/pexamine.py:82
+msgid "radial profile, surface or contours of the star"
+msgstr "perfil radial, superficie o contornos de la estrella"
+
+#: harwood/core/pexamine.py:82
+msgid "the pixels around the star"
+msgstr "los píxeles alrededor de la estrella"
+
+#: harwood/core/pexamine.py:82
+msgid "the columns of the catalogue"
+msgstr "las columnas del catálogo"
+
+#: harwood/core/pexamine.py:82
+msgid "mark the star for deletion, or unmark it"
+msgstr "marcar la estrella para borrarla, o desmarcarla"
+
+#: harwood/core/pexamine.py:82
+msgid "mark every star to the left, or to the right"
+msgstr "marcar todas las estrellas a la izquierda, o a la derecha"
+
+#: harwood/core/pexamine.py:82
+msgid "mark every star below, or above"
+msgstr "marcar todas las estrellas por debajo, o por encima"
+
+#: harwood/core/pexamine.py:82
+msgid "mark the stars in a box, a corner at each b"
+msgstr "marcar las estrellas en un rectángulo, una esquina con cada b"
+
+#: harwood/core/pexamine.py:82
+msgid "the keys above mark, or unmark"
+msgstr "las teclas de arriba marcan, o desmarcan"
+
+#: harwood/core/pexamine.py:82
+msgid "delete the marked stars"
+msgstr "borrar las estrellas marcadas"
+
+#: harwood/core/pexamine.py:82
+msgid "bring every star back"
+msgstr "recuperar todas las estrellas"
+
+#: harwood/core/pexamine.py:82
+msgid "draw the plot again"
+msgstr "dibujar el gráfico de nuevo"
+
+#: harwood/core/pexamine.py:82
+msgid "use the plot's cursor, or the image's"
+msgstr "usar el cursor del gráfico, o el de la imagen"
+
+#: harwood/core/pexamine.py:82
+msgid "end, and write the catalogue"
+msgstr "terminar, y escribir el catálogo"
+
+#: harwood/core/pexamine.py:82
+msgid "end, and write nothing"
+msgstr "terminar, sin escribir nada"
+
+#: harwood/core/pexamine.py:82
+msgid "and :ycolumn, :hcolumn: what is plotted"
+msgstr "y :ycolumn, :hcolumn: lo que va en el gráfico"
+
+#: harwood/core/pexamine.py:82
+msgid "read more columns"
+msgstr "leer más columnas"
+
+#: harwood/core/pexamine.py:82
+msgid "and the other parameters of the plot, by name"
+msgstr "y los demás parámetros del gráfico, por su nombre"
+
 #: harwood/core/photcal/apsession.py:53
 msgid "the observed and model curve of growth, by radius"
 msgstr "la curva de crecimiento observada y la del modelo, por radio"
@@ -2111,6 +2207,205 @@ msgstr "ningún servicio dio el catálogo: {0}"
 #: harwood/core/platesolve.py:344
 msgid "try again later, or give a table of ra and dec with --catalog."
 msgstr "pruebe más tarde, o dé una tabla de ra y dec con --catalog."
+
+#: harwood/core/ptables.py:130
+#, python-brace-format
+msgid "{0} is not a FITS or ECSV table"
+msgstr "{0} no es una tabla FITS ni ECSV"
+
+#: harwood/core/ptables.py:130
+msgid "make one with pconvert; a .tab of IRAF's, with its tcopy x.tab x.fits"
+msgstr "haz una con pconvert; un .tab de IRAF, con su tcopy x.tab x.fits"
+
+#: harwood/core/ptables.py:296
+#: harwood/core/ptools.py:560
+#, python-brace-format
+msgid "'{0}' names no field of the catalogue"
+msgstr "'{0}' no nombra ningún campo del catálogo"
+
+#: harwood/core/ptables.py:330
+#, python-brace-format
+msgid "{0} is {1} in one and {2} in the other"
+msgstr "{0} es {1} en uno y {2} en el otro"
+
+#: harwood/core/ptables.py:330
+msgid "the two have to come from the same kind of catalogue"
+msgstr "los dos tienen que venir del mismo tipo de catálogo"
+
+#: harwood/core/ptables.py:344
+msgid "there is only one table to join"
+msgstr "solo hay una tabla para unir"
+
+#: harwood/core/ptables.py:344
+#: harwood/core/ptools.py:339
+msgid "give two or more, separated by commas"
+msgstr "da dos o más, separadas por comas"
+
+#: harwood/core/ptables.py:351
+#, python-brace-format
+msgid "{0} is not an apphot or daophot table"
+msgstr "{0} no es una tabla de apphot ni de daophot"
+
+#: harwood/core/ptables.py:351
+#: harwood/core/ptools.py:345
+msgid "it has to be a file of phot, psf, allstar and the like, untouched"
+msgstr "tiene que ser un archivo de phot, psf, allstar y similares, sin modificar"
+
+#: harwood/core/ptables.py:355
+#: harwood/core/ptools.py:349
+#, python-brace-format
+msgid "{0} is from {1} and {2} is from {3}"
+msgstr "{0} es de {1} y {2} es de {3}"
+
+#: harwood/core/ptables.py:355
+#: harwood/core/ptools.py:349
+msgid "join files of one task; pfmerge joins daophot's of several"
+msgstr "une archivos de una sola tarea; pfmerge une los de varias de daophot"
+
+#: harwood/core/ptables.py:359
+#, python-brace-format
+msgid "{0} has {1} parameters and {2} has {3}"
+msgstr "{0} tiene {1} parámetros y {2} tiene {3}"
+
+#: harwood/core/ptables.py:359
+msgid "join files made by the same version of a task"
+msgstr "une archivos hechos por la misma versión de una tarea"
+
+#: harwood/core/ptables.py:363
+#, python-brace-format
+msgid "{0} has {1} columns and {2} has {3}"
+msgstr "{0} tiene {1} columnas y {2} tiene {3}"
+
+#: harwood/core/ptables.py:363
+msgid "join files with the same fields: pconvert chooses them"
+msgstr "une archivos con los mismos campos: pconvert los elige"
+
+#: harwood/core/ptables.py:423
+#: harwood/core/ptools.py:228
+#, python-brace-format
+msgid "'{0}' is not true or false"
+msgstr "'{0}' no es verdadero ni falso"
+
+#: harwood/core/ptables.py:423
+#: harwood/core/ptools.py:228
+msgid "write a comparison, as in mag < 18 or mag != INDEF"
+msgstr "escribe una comparación, como mag < 18 o mag != INDEF"
+
+#: harwood/core/ptables.py:478
+#, python-brace-format
+msgid "'{0}' names no column of the table"
+msgstr "'{0}' no nombra ninguna columna de la tabla"
+
+#: harwood/core/ptables.py:478
+#: harwood/core/ptables.py:87
+#: harwood/core/ptables.py:404
+msgid "harwood pdump file '*' --headers shows its names"
+msgstr "harwood pdump archivo '*' --headers muestra los nombres"
+
+#: harwood/core/ptables.py:513
+#, python-brace-format
+msgid "'{0}' is not understood in '{1}'"
+msgstr "'{0}' no se entiende en '{1}'"
+
+#: harwood/core/ptables.py:513
+msgid "it takes column names, numbers, + - * / ** and sqrt, log..."
+msgstr "acepta nombres de columnas, números, + - * / ** y sqrt, log..."
+
+#: harwood/core/ptables.py:526
+#, python-brace-format
+msgid "'{0}' is not an expression"
+msgstr "'{0}' no es una expresión"
+
+#: harwood/core/ptables.py:526
+msgid "check the parentheses and the operators"
+msgstr "revisa los paréntesis y los operadores"
+
+#: harwood/core/ptables.py:736
+#: harwood/core/ptools.py:403
+#, python-brace-format
+msgid "{0} is not a number"
+msgstr "{0} no es un número"
+
+#: harwood/core/ptables.py:736
+#: harwood/core/ptools.py:403
+msgid "choose a field whose format is a number's"
+msgstr "elige un campo con formato de número"
+
+#: harwood/core/ptables.py:87
+#: harwood/core/ptables.py:404
+#: harwood/core/ptables.py:442
+#, python-brace-format
+msgid "{0} is not a column of the table"
+msgstr "{0} no es una columna de la tabla"
+
+#: harwood/core/ptools.py:214
+#, python-brace-format
+msgid "{0} has {1} values: say which one, as in {2}[1]"
+msgstr "{0} tiene {1} valores: di cuál, como en {2}[1]"
+
+#: harwood/core/ptools.py:214
+msgid "write the number of the aperture in brackets"
+msgstr "escribe el número de la apertura entre corchetes"
+
+#: harwood/core/ptools.py:238
+#, python-brace-format
+msgid "'{0}' cannot be evaluated: {1}"
+msgstr "'{0}' no se puede calcular: {1}"
+
+#: harwood/core/ptools.py:238
+msgid "check its operators, and put text in quotes"
+msgstr "revisa los operadores, y pon los textos entre comillas"
+
+#: harwood/core/ptools.py:272
+#, python-brace-format
+msgid "'{0}' is not a list of numbers"
+msgstr "'{0}' no es una lista de números"
+
+#: harwood/core/ptools.py:272
+msgid "write it as 1-3,7 or 1-9x2"
+msgstr "escríbela como 1-3,7 o 1-9x2"
+
+#: harwood/core/ptools.py:339
+msgid "there is only one catalogue to join"
+msgstr "solo hay un catálogo para unir"
+
+#: harwood/core/ptools.py:345
+#, python-brace-format
+msgid "{0} is not an apphot or daophot catalogue"
+msgstr "{0} no es un catálogo de apphot ni de daophot"
+
+#: harwood/core/ptools.py:367
+#: harwood/core/ptools.py:209
+#, python-brace-format
+msgid "{0} is not in the catalogue"
+msgstr "{0} no está en el catálogo"
+
+#: harwood/core/ptools.py:410
+#, python-brace-format
+msgid "{0} is {1} and '{2}' is {3}"
+msgstr "{0} es {1} y '{2}' es {3}"
+
+#: harwood/core/ptools.py:410
+msgid "int(...) and real(...) change the kind of a value"
+msgstr "int(...) y real(...) cambian el tipo de un valor"
+
+#: harwood/core/ptools.py:448
+#, python-brace-format
+msgid "{0} is not an integer"
+msgstr "{0} no es un entero"
+
+#: harwood/core/ptools.py:448
+msgid "--id names the field to number; it is an integer one, as ID"
+msgstr "--id dice qué campo numerar; es un campo entero, como ID"
+
+#: harwood/core/ptools.py:74
+#, python-brace-format
+msgid "{0} has {1} values, and no {2}"
+msgstr "{0} tiene {1} valores, y no el {2}"
+
+#: harwood/core/ptools.py:74
+msgid "the number in brackets is the aperture, from 1"
+msgstr "el número entre corchetes es el de la apertura, desde 1"
 
 #: harwood/core/ranges.py:66
 #, python-brace-format
@@ -9352,6 +9647,110 @@ msgstr "Interpolar una tabla de x e y: en ciertos x, a lo largo de un intervalo,
 msgid "linear is a straight line between the two points around x; curves blends the two parabolas through the points around it by how far apart they are; the others fit a curve of the order through every point and evaluate it. In real, as IRAF's."
 msgstr "linear es una recta entre los dos puntos alrededor de x; curves mezcla las dos parábolas por los puntos a su alrededor según cuán separados están; los demás ajustan una curva del orden por todos los puntos y la evalúan. En real, como en IRAF."
 
+#: harwood/tasks/pexamine.py:115
+msgid "the cursor file ended without e or q, so no catalogue was written"
+msgstr "el archivo de cursor terminó sin e ni q, así que no se escribió ningún catálogo"
+
+#: harwood/tasks/pexamine.py:115
+msgid "end it with a line '0 0 1 e'"
+msgstr "termínalo con una línea '0 0 1 e'"
+
+#: harwood/tasks/pexamine.py:122
+#, python-brace-format
+msgid "{0} stars were marked and not deleted: they are still in the catalogue"
+msgstr "{0} estrellas se marcaron y no se borraron: siguen en el catálogo"
+
+#: harwood/tasks/pexamine.py:122
+msgid "press f before e to delete what is marked"
+msgstr "pulsa f antes de e para borrar lo marcado"
+
+#: harwood/tasks/pexamine.py:131
+msgid "no star was deleted, so nothing was written"
+msgstr "no se borró ninguna estrella, así que no se escribió nada"
+
+#: harwood/tasks/pexamine.py:131
+msgid "d marks the star nearest the cursor, and f deletes what is marked"
+msgstr "d marca la estrella más cercana al cursor, y f borra lo marcado"
+
+#: harwood/tasks/pexamine.py:162
+msgid "write 'x y 1 key' lines in it, or leave the cursor files out for the window"
+msgstr "escribe en él líneas 'x y 1 tecla', o no des archivos de cursor para usar la ventana"
+
+#: harwood/tasks/pexamine.py:174
+#, python-brace-format
+msgid "'{0}' is not plot.name=value"
+msgstr "'{0}' no es gráfico.nombre=valor"
+
+#: harwood/tasks/pexamine.py:174
+msgid "write it as in --set histplot.nbins=20"
+msgstr "escríbelo como en --set histplot.nbins=20"
+
+#: harwood/tasks/pexamine.py:184
+msgid "pexamine needs the window for its cursors"
+msgstr "pexamine necesita la ventana para sus cursores"
+
+#: harwood/tasks/pexamine.py:184
+msgid "run it where there is a screen, or give the keys in files with --gcommands and --icommands"
+msgstr "ejecútalo donde haya una pantalla, o da las teclas en archivos con --gcommands y --icommands"
+
+#: harwood/tasks/pexamine.py:20
+msgid "One quantity against another shows what a table hides: the error against the magnitude is a narrow band, and a star off it was measured badly -- a neighbour, a cosmic ray, the edge of the image."
+msgstr "Una cantidad contra otra muestra lo que la tabla esconde: el error contra la magnitud es una banda estrecha, y una estrella fuera de ella se midió mal -- una vecina, un rayo cósmico, el borde de la imagen."
+
+#: harwood/tasks/pexamine.py:20
+msgid "With the image, a strange point can be looked at: its profile, its surface and its pixels say why it is strange before it is thrown away."
+msgstr "Con la imagen se puede mirar un punto extraño: su perfil, su superficie y sus píxeles dicen por qué es extraño antes de desecharlo."
+
+#: harwood/tasks/pexamine.py:20
+msgid "A star is marked first (d, or a side of the plot at a time) and deleted by f. Marked and not deleted, it stays in the catalogue."
+msgstr "Primero se marca la estrella (d, o un lado entero del gráfico) y después se borra con f. Marcada y no borrada, se queda en el catálogo."
+
+#: harwood/tasks/pexamine.py:20
+msgid "Two new catalogues, the stars kept and the ones deleted; the input is not changed."
+msgstr "Dos catálogos nuevos, el de las estrellas que quedan y el de las borradas; la entrada no cambia."
+
+#: harwood/tasks/pexamine.py:20
+msgid "Every task of ptools runs on two of IRAF's own catalogues, and what they write goes to one log, to compare with IRAF's."
+msgstr "Todas las tareas de ptools se ejecutan sobre dos catálogos del propio IRAF, y lo que escriben va a un solo log, para compararlo con el de IRAF."
+
+#: harwood/tasks/pexamine.py:227
+msgid "Run the ptools package on IRAF's test catalogues."
+msgstr "Ejecuta el paquete ptools sobre los catálogos de prueba de IRAF."
+
+#: harwood/tasks/pexamine.py:244
+#, python-brace-format
+msgid "{0} already exists"
+msgstr "{0} ya existe"
+
+#: harwood/tasks/pexamine.py:244
+msgid "give another rootname, or delete it"
+msgstr "da otro rootname, o bórralo"
+
+#: harwood/tasks/pexamine.py:74
+msgid "Examine a photometry catalogue on plots and delete stars from it."
+msgstr "Examina un catálogo de fotometría en gráficos y borra estrellas de él."
+
+#: harwood/tasks/pexamine.py:91
+#: harwood/tasks/ptools.py:78
+#, python-brace-format
+msgid "catalogue '{0}' does not exist"
+msgstr "el catálogo '{0}' no existe"
+
+#: harwood/tasks/pexamine.py:91
+#: harwood/tasks/ptools.py:69
+#: harwood/tasks/ptools.py:78
+msgid "check its name"
+msgstr "revisa el nombre"
+
+#: harwood/tasks/pexamine.py:98
+#, python-brace-format
+msgid "{0} has {1} dimensions, and pexamine takes an image of two"
+msgstr "{0} tiene {1} dimensiones, y pexamine usa una imagen de dos"
+
+#: harwood/tasks/pexamine.py:98
+msgid "name a plane, as in cube.fits[*,*,1]"
+msgstr "nombra un plano, como en cubo.fits[*,*,1]"
+
 #: harwood/tasks/photcal.py:1013
 msgid "the inputs must be phot's output, or use --aperture to name one it measured."
 msgstr "las entradas tienen que ser la salida de phot, o use --aperture para nombrar una que midió."
@@ -10171,6 +10570,216 @@ msgstr "una máscara guarda enteros, no textos"
 #: harwood/tasks/proto.py:92
 msgid "Replace bad pixels by interpolating across them, as IRAF's fixpix."
 msgstr "Reemplazar píxeles malos interpolando a través de ellos, como el fixpix de IRAF."
+
+#: harwood/tasks/ptools.py:100
+#, python-brace-format
+msgid "{0} is a text catalogue, and this task takes tables"
+msgstr "{0} es un catálogo de texto, y esta tarea usa tablas"
+
+#: harwood/tasks/ptools.py:100
+msgid "the p task of the same name takes either, and pconvert makes a table"
+msgstr "la tarea p del mismo nombre acepta los dos, y pconvert hace una tabla"
+
+#: harwood/tasks/ptools.py:103
+#, python-brace-format
+msgid "{0} is a table, and this task takes text catalogues"
+msgstr "{0} es una tabla, y esta tarea usa catálogos de texto"
+
+#: harwood/tasks/ptools.py:103
+msgid "the p task of the same name takes either"
+msgstr "la tarea p del mismo nombre acepta los dos"
+
+#: harwood/tasks/ptools.py:106
+#, python-brace-format
+msgid "{0} is a table in STSDAS' own format, which harwood does not read"
+msgstr "{0} es una tabla en el formato propio de STSDAS, que harwood no lee"
+
+#: harwood/tasks/ptools.py:106
+msgid "in IRAF, tcopy file.tab file.fits makes it one that it does"
+msgstr "en IRAF, tcopy archivo.tab archivo.fits hace una que sí lee"
+
+#: harwood/tasks/ptools.py:108
+#, python-brace-format
+msgid "{0} is neither an apphot or daophot catalogue nor a table"
+msgstr "{0} no es un catálogo de apphot ni de daophot, ni una tabla"
+
+#: harwood/tasks/ptools.py:108
+msgid "the first line of a text one is #K IRAF; a table is FITS or ECSV"
+msgstr "la primera línea de uno de texto es #K IRAF; una tabla es FITS o ECSV"
+
+#: harwood/tasks/ptools.py:133
+#, python-brace-format
+msgid "{0} catalogues and {1} names to write"
+msgstr "{0} catálogos y {1} nombres para escribir"
+
+#: harwood/tasks/ptools.py:133
+msgid "give one name for each, a directory ending in /, or %old%new%"
+msgstr "da un nombre para cada uno, una carpeta terminada en /, o %viejo%nuevo%"
+
+#: harwood/tasks/ptools.py:142
+msgid "two catalogues would be written with the same name"
+msgstr "dos catálogos se escribirían con el mismo nombre"
+
+#: harwood/tasks/ptools.py:142
+msgid "name each one with --output, or run them apart"
+msgstr "nombra cada uno con --output, o ejecútalos por separado"
+
+#: harwood/tasks/ptools.py:24
+msgid "The values are cut from the catalogue as they are written, not rounded again. An expression chooses the stars, on any field or parameter of the file."
+msgstr "Los valores se recortan del catálogo tal como están escritos, sin redondear de nuevo. Una expresión elige las estrellas, con cualquier campo o parámetro del archivo."
+
+#: harwood/tasks/ptools.py:24
+msgid "A star is kept, whole, if the expression is true for it; the header is copied. A comparison with INDEF is worth thinking about: in a text catalogue INDEF is larger than any number, and in a table it is never selected."
+msgstr "Una estrella se queda, entera, si la expresión es verdadera para ella; la cabecera se copia. Conviene pensar en las comparaciones con INDEF: en un catálogo de texto INDEF es mayor que cualquier número, y en una tabla nunca se elige."
+
+#: harwood/tasks/ptools.py:24
+msgid "The stars change places and nothing in them changes. INDEF comes last, being the largest number, and descending is the same order turned round."
+msgstr "Las estrellas cambian de lugar y nada en ellas cambia. INDEF queda al final, por ser el número mayor, y el orden descendente es el mismo al revés."
+
+#: harwood/tasks/ptools.py:24
+msgid "The numbers follow the order of the file. The new ones no longer match those of the catalogues this one came from."
+msgstr "Los números siguen el orden del archivo. Los nuevos ya no corresponden a los de los catálogos de los que vino este."
+
+#: harwood/tasks/ptools.py:24
+msgid "The field is written over in every star, in its own format: what the format does not show is lost. Only this field changes, so an error or a sky that depended on it is as it was."
+msgstr "El campo se reescribe en todas las estrellas, en su propio formato: lo que el formato no muestra se pierde. Solo cambia ese campo, así que un error o un cielo que dependía de él queda como estaba."
+
+#: harwood/tasks/ptools.py:24
+msgid "The catalogues are put one after the other, headers included, so they have to come from the same task. The numbers of the stars repeat: renumber afterwards."
+msgstr "Los catálogos se ponen uno tras otro, con sus cabeceras, así que tienen que venir de la misma tarea. Los números de las estrellas se repiten: renuméralas después."
+
+#: harwood/tasks/ptools.py:24
+msgid "One column per field, and one per aperture for the arrays, MAG[1] and MAG[2]; the parameters become keywords. A table opens in astropy and TOPCAT, and takes new columns."
+msgstr "Una columna por campo, y una por apertura en los vectores, MAG[1] y MAG[2]; los parámetros pasan a ser palabras clave. Una tabla se abre en astropy y TOPCAT, y acepta columnas nuevas."
+
+#: harwood/tasks/ptools.py:24
+msgid "A new file, with the input left as it was."
+msgstr "Un archivo nuevo, con la entrada tal como estaba."
+
+#: harwood/tasks/ptools.py:257
+msgid "Print chosen fields of a text photometry catalogue."
+msgstr "Imprime campos elegidos de un catálogo de fotometría en texto."
+
+#: harwood/tasks/ptools.py:266
+msgid "Print chosen fields of a photometry catalogue, text or table."
+msgstr "Imprime campos elegidos de un catálogo de fotometría, texto o tabla."
+
+#: harwood/tasks/ptools.py:276
+msgid "Print chosen columns of a photometry table."
+msgstr "Imprime columnas elegidas de una tabla de fotometría."
+
+#: harwood/tasks/ptools.py:338
+#, python-brace-format
+msgid "no star of {0} passes '{1}'"
+msgstr "ninguna estrella de {0} cumple '{1}'"
+
+#: harwood/tasks/ptools.py:338
+msgid "look at the values with pdump; the catalogue written has only a header"
+msgstr "mira los valores con pdump; el catálogo escrito solo tiene la cabecera"
+
+#: harwood/tasks/ptools.py:350
+msgid "Keep the stars of a text catalogue that pass an expression."
+msgstr "Se queda con las estrellas de un catálogo de texto que cumplen una expresión."
+
+#: harwood/tasks/ptools.py:359
+msgid "Keep the rows of a photometry table that pass an expression."
+msgstr "Se queda con las filas de una tabla de fotometría que cumplen una expresión."
+
+#: harwood/tasks/ptools.py:367
+msgid "Keep the stars of a catalogue, text or table, that pass an expression."
+msgstr "Se queda con las estrellas de un catálogo, texto o tabla, que cumplen una expresión."
+
+#: harwood/tasks/ptools.py:415
+msgid "Sort a text photometry catalogue on a field."
+msgstr "Ordena un catálogo de fotometría en texto por un campo."
+
+#: harwood/tasks/ptools.py:424
+msgid "Sort a photometry table on its columns."
+msgstr "Ordena una tabla de fotometría por sus columnas."
+
+#: harwood/tasks/ptools.py:432
+msgid "Sort a photometry catalogue, text or table, on a field."
+msgstr "Ordena un catálogo de fotometría, texto o tabla, por un campo."
+
+#: harwood/tasks/ptools.py:475
+msgid "Number the stars of a text catalogue in order."
+msgstr "Numera en orden las estrellas de un catálogo de texto."
+
+#: harwood/tasks/ptools.py:484
+msgid "Number the rows of a photometry table in order."
+msgstr "Numera en orden las filas de una tabla de fotometría."
+
+#: harwood/tasks/ptools.py:492
+msgid "Number the stars of a catalogue, text or table, in order."
+msgstr "Numera en orden las estrellas de un catálogo, texto o tabla."
+
+#: harwood/tasks/ptools.py:537
+msgid "Compute a field of a text photometry catalogue."
+msgstr "Calcula un campo de un catálogo de fotometría en texto."
+
+#: harwood/tasks/ptools.py:546
+msgid "Compute a column of a photometry table."
+msgstr "Calcula una columna de una tabla de fotometría."
+
+#: harwood/tasks/ptools.py:554
+msgid "Compute a field of a photometry catalogue, text or table."
+msgstr "Calcula un campo de un catálogo de fotometría, texto o tabla."
+
+#: harwood/tasks/ptools.py:580
+msgid "some of the catalogues are text and some are tables"
+msgstr "algunos de los catálogos son de texto y otros son tablas"
+
+#: harwood/tasks/ptools.py:580
+msgid "make tables of the text ones with pconvert"
+msgstr "haz tablas de los de texto con pconvert"
+
+#: harwood/tasks/ptools.py:606
+msgid "Join text photometry catalogues of the same task."
+msgstr "Une catálogos de fotometría en texto de la misma tarea."
+
+#: harwood/tasks/ptools.py:615
+msgid "Join photometry tables of the same task."
+msgstr "Une tablas de fotometría de la misma tarea."
+
+#: harwood/tasks/ptools.py:623
+msgid "Join photometry catalogues, text or tables, of the same task."
+msgstr "Une catálogos de fotometría, texto o tablas, de la misma tarea."
+
+#: harwood/tasks/ptools.py:644
+msgid "Make a FITS or ECSV table of a text photometry catalogue."
+msgstr "Hace una tabla FITS o ECSV de un catálogo de fotometría en texto."
+
+#: harwood/tasks/ptools.py:662
+#, python-brace-format
+msgid "there is no table {0} to append to"
+msgstr "no hay tabla {0} a la que añadir"
+
+#: harwood/tasks/ptools.py:662
+msgid "leave --append out to make it"
+msgstr "quita --append para crearla"
+
+#: harwood/tasks/ptools.py:667
+#, python-brace-format
+msgid "{0} has no column for {1}: they were left out"
+msgstr "{0} no tiene columna para {1}: se dejaron fuera"
+
+#: harwood/tasks/ptools.py:667
+msgid "a catalogue with one aperture has MAG, and with several MAG[1]; make a table of its own if they do not match"
+msgstr "un catálogo con una apertura tiene MAG, y con varias, MAG[1]; haz una tabla propia si no coinciden"
+
+#: harwood/tasks/ptools.py:685
+msgid "Say whether a file is a photometry table, a text catalogue or neither."
+msgstr "Dice si un archivo es una tabla de fotometría, un catálogo de texto o ninguno de los dos."
+
+#: harwood/tasks/ptools.py:689
+msgid "The first line of a text catalogue is #K IRAF, and a table is FITS or ECSV: what is inside counts, not the name."
+msgstr "La primera línea de un catálogo de texto es #K IRAF, y una tabla es FITS o ECSV: cuenta lo que hay dentro, no el nombre."
+
+#: harwood/tasks/ptools.py:69
+#: harwood/tasks/ptools.py:127
+#, python-brace-format
+msgid "list file '{0}' does not exist"
+msgstr "el archivo de lista '{0}' no existe"
 
 #: harwood/tasks/rv.py:114
 msgid "Radial velocities from lines marked by hand (IRAF's rvidlines)."
@@ -11669,6 +12278,10 @@ msgstr "estirar un eje"
 #: harwood/viewer/keyguide.py:30
 msgid "position, value, DQ"
 msgstr "posición, valor, DQ"
+
+#: harwood/viewer/pexamine_panel.py:185
+msgid "the other corner goes on the same picture"
+msgstr "la otra esquina va en la misma figura"
 
 #: harwood/viewer/sensfunc_panel.py:20
 msgid "delete, undelete: then p, s or w"

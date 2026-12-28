@@ -445,8 +445,9 @@ def contour(data: np.ndarray, image: str, title_param: str = "imtitle",
             ncontours: int = 0, interval: float = 0.0, nhi: int = -1,
             dashpat: int = 528, label: bool = True, xres: int = 64, yres: int = 64,
             subsample: bool = False, preserve: bool = True,
-            perimeter: bool = True, fill: bool = False) -> ContourMap:
-    """t_contour: the grid, the levels, their labels, and NCAR's drawing of them."""
+            perimeter: bool = True, fill: bool = False, viewport=None) -> ContourMap:
+    """t_contour: the grid, the levels, their labels, and NCAR's drawing of them, on the
+    viewport given or on the one t_contour would choose."""
     finc = f32(-abs(ncontours)) if ncontours > 0 else f32(interval if interval > 0 else 0)
     data = np.asarray(data, f32)
     if data.ndim == 1:
@@ -480,7 +481,7 @@ def contour(data: np.ndarray, image: str, title_param: str = "imtitle",
         grid_marks = []
     drawn = [(value, encd(value, ash, ioffdt) if k < nml else "", k < nml)
              for k, value in enumerate(levels)]
-    viewport = ncar.map_viewport(nx, ny, fill, perimeter)
+    viewport = viewport or ncar.map_viewport(nx, ny, fill, perimeter)
     out.drawing = d = ncar.conrec(z, drawn, viewport, dashpat, nhi, grid_marks)
     bounds = [*d.starts, len(d.lines)]
     for k, (value, text, major) in enumerate(drawn):

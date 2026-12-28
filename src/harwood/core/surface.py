@@ -87,6 +87,8 @@ class Surface:
     angh: float
     angv: float
     message: str = ""
+    #: The first and last column and line that perimeter writes; 1 and the size, if None.
+    ends: tuple[int, int, int, int] | None = None
 
     @property
     def m1(self) -> np.ndarray:
@@ -225,8 +227,8 @@ def draw(s: Surface, label: bool = False) -> ncar.Gio:
 
 def perimeter(s: Surface, gio: ncar.Gio, horizon: ncar.Horizon, vp) -> None:
     """srf_perimeter: the two axes along the base of the surface on the sides toward
-    the eye, their ticks, and the labels X-AXIS, Y-AXIS, 1 and the last column and
-    line, in IRAF's order, clipping off (t_surface's G_CLIP no)."""
+    the eye, their ticks, and the labels X-AXIS, Y-AXIS and the first and last column
+    and line, in IRAF's order, clipping off (t_surface's G_CLIP no)."""
     z = s.z
     nlines, ncols = z.shape
     flo, hi = f32(z.min()), f32(z.max())
@@ -254,7 +256,7 @@ def perimeter(s: Surface, gio: ncar.Gio, horizon: ncar.Horizon, vp) -> None:
     gio.set_window(WINDOW)
     spps = ncar.Spps(vp, WINDOW, gio=gio)
     fr = s.to_frame
-    wc2, wl2 = str(int(s.ncols)), str(int(s.nlines))
+    wc1, wc2, wl1, wl2 = (str(int(v)) for v in s.ends or (1, s.ncols, 1, s.nlines))
 
     def axis(xs, ys):
         pts = [fr(a, b, flo) for a, b in zip(xs, ys, strict=True)]
@@ -289,12 +291,12 @@ def perimeter(s: Surface, gio: ncar.Gio, horizon: ncar.Horizon, vp) -> None:
     axis(xs, [side] * len(xs))
     lab(xcen, sx, "X-AXIS", xpath, xup)
     ticks(((xv[i], side), (xv[i], tx)) for i in range(1, ncols + 1))
-    lab(xmin, sx, "1", xpath, xup)
+    lab(xmin, sx, wc1, xpath, xup)
     lab(xv[ncols], sx, wc2, xpath, xup)
     axis([yside] * len(ys), ys)
     lab(sy, ycen, "Y-AXIS", 2, yup)
     ticks(((yside, yv[j]), (ty, yv[j])) for j in range(1, nlines + 1))
-    lab(sy, ymin, "1", 2, yup)
+    lab(sy, ymin, wl1, 2, yup)
     lab(sy, yv[nlines], wl2, 2, yup)
     spps.plotit(0, 0, 2)
     gio.flush()

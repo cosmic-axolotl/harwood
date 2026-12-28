@@ -22,8 +22,8 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 198, partial: 0, planned: 160, replaced: 94, wontport: 162
-#   milestone mvp: 57 (57 of them running), later: 298
+#   available: 220, partial: 0, planned: 158, replaced: 74, wontport: 162
+#   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
 # through the MVP can still be counted. Dropping it on completion --
@@ -843,7 +843,8 @@ tasks:
     note: "the .grp and the messages identical to IRAF's"}
   invertfit: {pkg: digiphot.photcal, domain: photometry, status: available, milestone: later, harwood: invertfit,
     note: "IRAF's inversion and both error methods, ported and checked against IRAF's output to the seventh decimal"}
-  istable: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
+  istable: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: istable,
+    note: "IRAF's three answers, for FITS and ECSV tables and text catalogues"}
   mkapfile: {pkg: digiphot.photcal, domain: photometry, status: available, milestone: later, harwood: mkapfile,
     note: "DAOGROW: the curve-of-growth model, the adopted curves, the corrections, the best magnitudes and the log, byte for byte IRAF's on twelve images alone and together; the interactive graphs and keys in a tab, held to IRAF on 21 cursor files; obsparams from a file or typed (STDIN), IRAF's but for the time IRAF writes uninitialised where no column gives it"}
   mkcatalog: {pkg: digiphot.photcal, domain: photometry, status: available, milestone: later, harwood: mkcatalog,
@@ -862,13 +863,18 @@ tasks:
     note: "the group fit, deletions and rejects, ported; the .nst and .nrj identical to IRAF's"}
   obsfile: {pkg: digiphot.photcal, domain: photometry, status: available, milestone: later, harwood: obsfile,
     note: "matching by position or by order, the corrections, shifts and obsparams, byte for byte IRAF's output, format file, messages and warnings; the sets, obsparams, shifts or corrections typed at the terminal (STDIN), with verify, IRAF's prompts and results on 5 sessions"}
-  pcalc: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  pconcat: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  pconvert: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  pdump: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
+  pcalc: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: pcalc,
+    note: "txcalc for a text catalogue and tbcalc for a table, as in IRAF"}
+  pconcat: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: pconcat,
+    note: "txconcat for a text catalogue and tbconcat for a table, as in IRAF"}
+  pconvert: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: pconvert,
+    note: "the same columns, types and values as IRAF's table, in FITS or ECSV"}
+  pdump: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: pdump,
+    note: "txdump for a text catalogue and tbdump for a table, as in IRAF"}
   peak: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: peak,
     note: "the single-star fit, ported; the .pk and .prj identical to IRAF's"}
-  pexamine: {pkg: digiphot.ptools, domain: photometry, status: planned, milestone: later}
+  pexamine: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: pexamine,
+    note: "IRAF's keys, colon commands and five plots, held to IRAF's text, catalogues and metacode on 39 sessions; the plot and the image side by side in one window, or cursor files; IRAF's wrong stars deleted with first_star above 1 are not reproduced"}
   pfmerge: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: pfmerge,
     note: "the merged file identical to IRAF's"}
   phot: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: mvp, harwood: phot,
@@ -879,11 +885,14 @@ tasks:
   polypars: {pkg: digiphot.apphot, domain: photometry, status: replaced,
     note: "absorbed into the task's Pydantic parameter model"}
   polyphot: {pkg: digiphot.apphot, domain: photometry, status: planned, milestone: later}
-  prenumber: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  pselect: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
+  prenumber: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: prenumber,
+    note: "txrenumber for a text catalogue and tbrenumber for a table, as in IRAF"}
+  pselect: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: pselect,
+    note: "txselect for a text catalogue and tbselect for a table, as in IRAF"}
   psf: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: psf,
     note: "all six functions and auto, varorder -1 to 2, nclean, saturated stars, the .psf image, .pso and .psg identical to IRAF's; IRAF's keys from a cursor file (icommands), held to IRAF on 4 files"}
-  psort: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
+  psort: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: psort,
+    note: "txsort for a text catalogue and tbsort for a table, as in IRAF"}
   pstselect: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: pstselect,
     note: "IRAF's selection, messages and .pst identical"}
   qphot: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: mvp, harwood: qphot,
@@ -896,20 +905,30 @@ tasks:
     note: "the .pars file written and read as IRAF's dparam does; the values go into harwood.yaml for daophot, daofind and phot"}
   substar: {pkg: digiphot.daophot, domain: photometry, status: available, milestone: later, harwood: substar,
     note: "the subtraction, exfile and datamax as IRAF's, pixels identical"}
-  tbcalc: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  tbconcat: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  tbdump: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  tbrenumber: {pkg: digiphot.ptools, domain: photometry, status: replaced,
-    note: astropy.table over the ECSV catalogue}
-  tbselect: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  tbsort: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  txcalc: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  txconcat: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  txdump: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  txrenumber: {pkg: digiphot.ptools, domain: photometry, status: replaced,
-    note: astropy.table over the ECSV catalogue}
-  txselect: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
-  txsort: {pkg: digiphot.ptools, domain: photometry, status: replaced, note: astropy.table over the ECSV catalogue}
+  tbcalc: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: tbcalc,
+    note: "the table identical to IRAF's, with IRAF's expressions; elements of arrays too; FITS and ECSV tables, not .tab"}
+  tbconcat: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: tbconcat,
+    note: "the table identical to IRAF's; the same task is asked of all of them; FITS and ECSV tables, not .tab"}
+  tbdump: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: tbdump,
+    note: "the lines identical to IRAF's; ranges and patterns of names, headers and parameters; FITS and ECSV tables, not .tab"}
+  tbrenumber: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: tbrenumber,
+    note: "the table identical to IRAF's; FITS and ECSV tables, not .tab"}
+  tbselect: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: tbselect,
+    note: "the table identical to IRAF's, with IRAF's expressions; FITS and ECSV tables, not .tab"}
+  tbsort: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: tbsort,
+    note: "the table identical to IRAF's; every star is kept when the field is text; FITS and ECSV tables, not .tab"}
+  txcalc: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: txcalc,
+    note: "the catalogue identical to IRAF's, with IRAF's expressions; elements of arrays too"}
+  txconcat: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: txconcat,
+    note: "the catalogue identical to IRAF's; the same task is asked of all of them"}
+  txdump: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: txdump,
+    note: "the text identical to IRAF's; ranges and patterns of names, headers and parameters"}
+  txrenumber: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: txrenumber,
+    note: "the catalogue identical to IRAF's"}
+  txselect: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: txselect,
+    note: "the catalogue identical to IRAF's, with IRAF's expressions"}
+  txsort: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: txsort,
+    note: "the catalogue identical to IRAF's; every star is kept when the field is text"}
   wphot: {pkg: digiphot.apphot, domain: photometry, status: planned, milestone: later}
 
   # --- spec-2d (later, 30 tasks) --------------------------------
@@ -1108,7 +1127,8 @@ tasks:
     note: "IRAF's bits for a seed, with stars and galaxies by formula, from an image or from a text file"}
   mkpattern: {pkg: artdata, domain: synthetic-data, status: available, milestone: mvp, harwood: mkpattern,
     note: "IRAF's pixels for every pattern and type"}
-  pttest: {pkg: digiphot.ptools, domain: synthetic-data, status: planned, milestone: later}
+  pttest: {pkg: digiphot.ptools, domain: synthetic-data, status: available, milestone: later, harwood: pttest,
+    note: "IRAF's log line for line, on IRAF's two catalogues; IRAF 2.18's own stops half way"}
   starlist: {pkg: artdata, domain: synthetic-data, status: available, milestone: mvp, harwood: starlist,
     note: "IRAF's lines for a seed, with every spatial and luminosity function, files too; its interactive plots are not here"}
 

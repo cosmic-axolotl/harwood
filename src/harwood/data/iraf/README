@@ -18,6 +18,8 @@ installed -- or available anywhere -- to run.
                defaults setimpars writes an image's .pars file with
   daotest/     fits3.fits and cmds.dat, daophot$test/: the image daotest makes
                its test frame from, and the cursor file psf reads there
+  ptoolstest/  test1.dat and test2.dat, phot's catalogues that pttest works on, and
+               the two cursor files pexamine reads there, from ptools$test/
   lib/         units.dat, the abbreviations of IRAF's dispersion units (nm,
                Hz, wn...), from noao$lib/
 

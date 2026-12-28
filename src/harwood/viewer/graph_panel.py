@@ -30,6 +30,12 @@ class GraphPanel(QtWidgets.QWidget):
             item.enableAutoSIPrefix(False)
         self.graph = graph
         self.plot.setTitle("<br>".join(graph.title), color=_c().muted, size="10pt")
+        # pyqtgraph gives a title one line and a half, whatever it has
+        if len(graph.title) > 1:
+            item = self.plot.getPlotItem()
+            height = item.titleLabel.item.boundingRect().height()
+            item.titleLabel.setMaximumHeight(height)
+            item.layout.setRowFixedHeight(0, height)
         self.plot.setLabel("bottom", graph.xlabel, color=_c().muted)
         self.plot.setLabel("left", graph.ylabel, color=_c().muted)
         self.plot.setLogMode(x=graph.logx and not graph.xelog,

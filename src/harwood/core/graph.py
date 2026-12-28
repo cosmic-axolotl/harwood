@@ -117,6 +117,8 @@ class Graph:
         self.texts: list[tuple[float, float, str, int]] = []
         #: One unit of x as long as one of y (an image's pixels).
         self.lock_aspect = False
+        #: The box of the axes as wide as it is high.
+        self.square = False
         #: Draw the axes, their labels and the title (IRAF's perimeter).
         self.frame = True
         #: Closed polygons painted in this order, each filled with the page's ground
@@ -259,6 +261,8 @@ class Graph:
             left += (w - scale * abs(x2 - x1)) / 2
             top += (h - scale * abs(y2 - y1)) / 2
             w, h = scale * abs(x2 - x1), scale * abs(y2 - y1)
+        elif getattr(self, "square", False):
+            left, w = left + (w - h) / 2, h
 
         def px(x):
             return left + (self._axis_values(x, self.logx, self.xelog) - x1) / (x2 - x1) * w

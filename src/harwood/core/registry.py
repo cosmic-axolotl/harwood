@@ -38,6 +38,8 @@ _MODULES = (
     "harwood.tasks.photometry",
     "harwood.tasks.daophot",
     "harwood.tasks.photcal",
+    "harwood.tasks.ptools",
+    "harwood.tasks.pexamine",
     "harwood.tasks.onedspec",
     "harwood.tasks.onedtools",
     "harwood.tasks.apextract",

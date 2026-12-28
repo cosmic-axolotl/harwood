@@ -243,7 +243,8 @@ class Gio:
         for i in range(2):
             if sizes[i] > 0:
                 if f32(sizes[i] - f32(1)) > -f32(1.192e-7):
-                    ndc = self.marker_size * (self.aspect if i == 0 else f32(1))
+                    ndc = f32(self.marker_size * f32(min(4, int(sizes[i])))
+                              * (self.aspect if i == 0 else f32(1)))
                 else:
                     ndc = sizes[i]
                 if d is None:
