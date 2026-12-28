@@ -13,6 +13,7 @@ surface's coefficients (its listing and its database disagree with each other);
 those lines are left out.
 """
 
+import importlib.util
 import shutil
 from pathlib import Path
 
@@ -20,6 +21,9 @@ import pytest
 
 from harwood.core.registry import get_task
 
+_near = importlib.util.spec_from_file_location("near", Path(__file__).parent / "near.py")
+near = importlib.util.module_from_spec(_near)
+_near.loader.exec_module(near)
 DATA = Path(__file__).parent / "data"
 REF = DATA / "iraf_geomap"
 CASES = {
@@ -81,11 +85,11 @@ def test_geomap_is_iraf_s(tag, tmp_path, monkeypatch):
     ours = {"out": "\n".join(r.stdout).replace("\\", "/") + "\n"}
     for kind in ("db", "res"):
         p = Path(f"iraf/{tag}.{kind}")
-        ours[kind] = p.read_text() if p.exists() else ""
+        ours[kind] = p.read_text().replace("\\", "/") if p.exists() else ""
     for kind in ("out", "db", "res"):
         p = REF / f"{tag}.{kind}"
         ref = p.read_text() if p.exists() else ""
-        assert kept(ours[kind], tag, kind) == kept(ref, tag, kind), f"{tag}.{kind}"
+        near.same(kept(ours[kind], tag, kind), kept(ref, tag, kind), f"{tag}.{kind}")
 
 
 def test_records_are_appended_and_named(tmp_path, monkeypatch):

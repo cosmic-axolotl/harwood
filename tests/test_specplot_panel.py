@@ -37,6 +37,7 @@ def _wait(panel, app):
 def test_the_window_sends_keys_as_a_cursor_file_does(tmp_path, monkeypatch):
     write(tmp_path)
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(specplot, "sysid", lambda: "harwood, at some time")
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     from harwood.viewer._qt import application
     from harwood.viewer.specplot_panel import SpecplotPanel
@@ -70,8 +71,7 @@ def test_the_window_sends_keys_as_a_cursor_file_does(tmp_path, monkeypatch):
     text = "".join(f"{x} {y} 1 {k}\n" for (x, y), k in KEYS) + ":show\n0 0 1 q\n"
     reference = specplot.Specplot({}, iter(["one"]))
     reference.run(["ms.fits"], splot.cursor_reads(text))
-    strip = specplot.sysid
-    assert panel.session.out.replace(strip(), "") == reference.out.replace(strip(), "")
+    assert panel.session.out == reference.out
     assert len(panel.session.graphs) == len(reference.graphs)
 
 

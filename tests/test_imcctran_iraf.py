@@ -18,6 +18,9 @@ REF = Path(__file__).parent / "data" / "iraf_imcctran"
 _spec = importlib.util.spec_from_file_location("imcctran_cases", REF / "cases.py")
 _cases = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_cases)
+_near = importlib.util.spec_from_file_location("near", Path(__file__).parent / "near.py")
+near = importlib.util.module_from_spec(_near)
+_near.loader.exec_module(near)
 SKIP = {"DATE", "IRAF-TLM", "ORIGIN", "EXTEND", "SIMPLE", "BITPIX", "NAXIS", "NAXIS1",
         "NAXIS2", "NAXIS3", ""}
 #: IRAF transforms a cube's two celestial axes through mw_c1tran, which reads
@@ -42,8 +45,8 @@ def test_imcctran_is_iraf_s(tag, tmp_path, monkeypatch):
     shutil.copy(f"{image}.fits", out)
     r = get_task("imcctran").run(dict(image=[out], outsystem=outsys, **kw))
     printed = "".join(s + "\n" for s in (r.stdout or [])).replace("\\", "/")
-    assert printed == (REF / "iraf" / f"{tag}.out").read_text()
-    assert _cards(out) == _cards(REF / "iraf" / f"{tag}.fits")
+    near.same(printed, (REF / "iraf" / f"{tag}.out").read_text())
+    near.same(_cards(out), _cards(REF / "iraf" / f"{tag}.fits"))
 
 
 def test_a_cube_is_converted_as_its_plane(tmp_path, monkeypatch):

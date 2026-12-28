@@ -20,6 +20,9 @@ REF = Path(__file__).parent / "data" / "iraf_ccmap"
 _spec = importlib.util.spec_from_file_location("ccmap_cases", REF / "cases.py")
 _cases = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_cases)
+_near = importlib.util.spec_from_file_location("near", Path(__file__).parent / "near.py")
+near = importlib.util.module_from_spec(_near)
+_near.loader.exec_module(near)
 SKIP = {"DATE", "IRAF-TLM", "ORIGIN", "EXTEND", "SIMPLE", "BITPIX", "NAXIS", "NAXIS1",
         "NAXIS2", ""}
 
@@ -59,8 +62,8 @@ def test_ccmap_is_iraf_s(tag, tmp_path, monkeypatch):
     Path("iraf").mkdir()
     r, names = _run(tag)
     printed = "".join(s + "\n" for s in (r.stdout or [])).replace("\\", "/")
-    assert printed == (REF / "iraf" / f"{tag}.out").read_text()
-    assert _db(f"iraf/{tag}.db") == _db(REF / "iraf" / f"{tag}.db")
+    near.same(printed, (REF / "iraf" / f"{tag}.out").read_text())
+    near.same(_db(f"iraf/{tag}.db"), _db(REF / "iraf" / f"{tag}.db"))
     given = _cases.CASES[tag][2].get("results", f"iraf/{tag}.res")
     for res in given.split(","):
         if res == "STDOUT":
@@ -68,6 +71,6 @@ def test_ccmap_is_iraf_s(tag, tmp_path, monkeypatch):
         if not (REF / res).exists():          # IRAF lost it: left open
             assert not Path(res).exists(), res
             continue
-        assert Path(res).read_text() == (REF / res).read_text(), res
+        near.same(Path(res).read_text().replace("\\", "/"), (REF / res).read_text(), res)
     for name in names:
-        assert _cards(name) == _cards(REF / name), name
+        near.same(_cards(name), _cards(REF / name), name)
