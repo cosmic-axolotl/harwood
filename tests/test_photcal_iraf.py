@@ -185,7 +185,9 @@ def test_evalfit_on_the_automatico_equations(here):
     assert done.stars == 24 and done.undefined == 9
 
 
-def test_evalfit_appends(here):
+def test_evalfit_appends(here, monkeypatch):
+    # The header has the time: one second for both, whenever they run.
+    monkeypatch.setattr(evalfit.io, "cnvtime", lambda when=None: "Wed 15:49:56 21-Oct-2026")
     cfg = config.parse("config3.cfg")
     evalfit.evalfit(cfg, ["observations.obsfile"], "fit3.txt", "out.cal")
     once = (here / "out.cal").read_text(encoding="utf-8")

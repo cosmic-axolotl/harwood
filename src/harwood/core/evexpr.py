@@ -37,6 +37,7 @@ from . import iraffmt
 
 f32 = np.float32
 INDEFR = f32(1.6e38)
+LOG10E = 0.43429448190325182765      # libf2c's
 IDENT_CHARS = "_.$@#%&;[]\\^{}~"
 
 
@@ -377,7 +378,9 @@ def _apply(op: str, a: Operand, b: Operand) -> Operand:
     x, y = _r(a), _r(b)
     with np.errstate(all="ignore"):
         if op == "**":
-            value = f32(x ** f32(b.value)) if b.type == "int" else f32(x ** y)
+            # f2c's pow_ri and pow_dd: the power in double, rounded where it is stored.
+            value = f32(iraffmt.pow_di(np.float64(x), b.value)) if b.type == "int" \
+                else f32(np.float64(x) ** np.float64(y))
         else:
             value = {"+": x + y, "-": x - y, "*": x * y, "/": x / y}[op]
     return Operand("real", f32(value))
@@ -436,16 +439,21 @@ def call(name: str, args: list[Operand]) -> Operand:
                 raise ExprError(f"bad argument to function `{name}'")
     first = args[0]
     rval = [f32(o.value) for o in args[:2]] if name not in ("str", "bool") else []
-    dtor, rtod = (lambda x: f32(x / f32(57.2957795))), (lambda x: f32(x * f32(57.2957795)))
+    # The functions as f2c compiles them: the argument is a real, the function and what
+    # multiplies it are in double, and only what is stored is rounded to a real. numpy's
+    # own functions of a float32 are a last bit away on some processors and not on others.
+    wide = [np.float64(v) for v in rval]
+    dtor = lambda x: np.float64(f32(x / f32(57.2957795)))  # noqa: E731
+    rtod = lambda x: x * np.float64(f32(57.2957795))  # noqa: E731
     real = lambda x: Operand("real", f32(x))  # noqa: E731
     with np.errstate(all="ignore"):
         if name == "abs":
             return Operand("int", abs(first.value)) if first.type == "int" \
                 else real(abs(rval[0]))
         if name == "acos":
-            return real(rtod(np.arccos(rval[0])))
+            return real(rtod(np.arccos(wide[0])))
         if name == "asin":
-            return real(rtod(np.arcsin(rval[0])))
+            return real(rtod(np.arcsin(wide[0])))
         if name == "cos":
             return real(np.cos(dtor(rval[0])))
         if name == "sin":
@@ -453,15 +461,15 @@ def call(name: str, args: list[Operand]) -> Operand:
         if name == "tan":
             return real(np.tan(dtor(rval[0])))
         if name == "exp":
-            return real(np.exp(rval[0]))
+            return real(np.exp(wide[0]))
         if name == "log":
-            return real(np.log(rval[0]))
+            return real(np.log(wide[0]))
         if name == "log10":
-            return real(np.log10(rval[0]))
+            return real(LOG10E * np.log(wide[0]))        # r_lg10
         if name == "sqrt":
-            return real(np.sqrt(rval[0]))
+            return real(np.sqrt(wide[0]))
         if name in ("atan", "atan2"):
-            return real(rtod(np.arctan(rval[0]) if n == 1 else np.arctan2(rval[0], rval[1])))
+            return real(rtod(np.arctan(wide[0]) if n == 1 else np.arctan2(wide[0], wide[1])))
     if name == "mod":
         if "real" in (args[0].type, args[1].type):
             return real(math.fmod(float(rval[0]), float(rval[1])))
