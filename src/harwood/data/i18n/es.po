@@ -1927,6 +1927,79 @@ msgstr "el sistema de coordenadas de una imagen multispec no se lee aquí"
 msgid "use --wcs physical, or take the wavelengths from `wspectext`"
 msgstr "use --wcs physical, o tome las longitudes de onda de `wspectext`"
 
+#: harwood/core/objmasks.py:263
+msgid "too few pixels to fit the sky to (IRAF's 'Fitting error')"
+msgstr "muy pocos píxeles para ajustar el cielo (el 'Fitting error' de IRAF)"
+
+#: harwood/core/objmasks.py:263
+msgid "check the bad pixel mask, or give the sky and its sigma with --skys and --sigmas"
+msgstr "revise la máscara de píxeles malos, o dé el cielo y su sigma con --skys y --sigmas"
+
+#: harwood/core/objmasks.py:500
+#: harwood/core/objmasks.py:520
+#, python-brace-format
+msgid "Unrecognized convolution: '{0}'"
+msgstr "Unrecognized convolution: '{0}'"
+
+#: harwood/core/objmasks.py:513
+#: harwood/tasks/iralign.py:93
+#: harwood/tasks/nproto.py:247
+#, python-brace-format
+msgid "Cannot open file ({0}): {1}"
+msgstr "Cannot open file ({0}): {1}"
+
+#: harwood/core/objmasks.py:522
+msgid "Number of convolution elements inconsistent"
+msgstr "Number of convolution elements inconsistent"
+
+#: harwood/core/objmasks.py:522
+msgid "give as many weights in each line"
+msgstr "dé el mismo número de pesos en cada línea"
+
+#: harwood/core/objmasks.py:526
+msgid "Convolution size must be odd"
+msgstr "Convolution size must be odd"
+
+#: harwood/core/objmasks.py:526
+msgid "use 3, 5, 7..."
+msgstr "use 3, 5, 7..."
+
+#: harwood/core/objmasks.py:528
+msgid "the weights of the convolution add up to nothing"
+msgstr "los pesos de la convolución suman cero"
+
+#: harwood/core/objmasks.py:606
+msgid "the convolution is larger than the image"
+msgstr "la convolución es mayor que la imagen"
+
+#: harwood/core/objmasks.py:606
+msgid "use a smaller --convolve"
+msgstr "use un --convolve menor"
+
+#: harwood/core/objmasks.py:863
+msgid "no block of the image has enough sky: more than a third of every one is objects or bad pixels"
+msgstr "ningún bloque de la imagen tiene cielo suficiente: más de un tercio de cada uno son objetos o píxeles malos"
+
+#: harwood/core/objmasks.py:863
+msgid "use larger blocks (--blksize -3), --skytype fit, or give the sky and its sigma with --skys and --sigmas"
+msgstr "use bloques mayores (--blksize -3), --skytype fit, o dé el cielo y su sigma con --skys y --sigmas"
+
+#: harwood/core/objmasks.py:873
+msgid "the sigma of the sky is not positive everywhere"
+msgstr "el sigma del cielo no es positivo en todas partes"
+
+#: harwood/core/objmasks.py:873
+msgid "give it with --sigmas: a number, or a map"
+msgstr "indíquelo con --sigmas: un número o un mapa"
+
+#: harwood/core/objmasks.py:889
+msgid "too little sky is left to measure it again without the objects: the maps are the first ones"
+msgstr "queda poco cielo para medirlo de nuevo sin los objetos: los mapas son los primeros"
+
+#: harwood/core/objmasks.py:889
+msgid "use larger blocks, --blksize -3"
+msgstr "use bloques mayores, --blksize -3"
+
 #: harwood/core/odrecords.py:122
 msgid "Too many records"
 msgstr "Too many records"
@@ -4207,6 +4280,7 @@ msgstr "dé una lista de objetos para cada imagen"
 
 #: harwood/tasks/artdata.py:632
 #: harwood/tasks/astutil.py:1144
+#: harwood/tasks/nproto.py:247
 msgid "check the name of the list"
 msgstr "compruebe el nombre de la lista"
 
@@ -7912,11 +7986,6 @@ msgstr "Alinea los cuadros de un mosaico e iguala los niveles en las dos direcci
 msgid "no text file given in --{0}"
 msgstr "no se dio ningún archivo de texto en --{0}"
 
-#: harwood/tasks/iralign.py:93
-#, python-brace-format
-msgid "Cannot open file ({0}): {1}"
-msgstr "Cannot open file ({0}): {1}"
-
 #: harwood/tasks/irred.py:124
 msgid "Correct an infrared array's frames for non-linearity."
 msgstr "Corrige la no linealidad de las tomas de un detector infrarrojo."
@@ -8795,6 +8864,249 @@ msgstr "{0} estrellas en {1}"
 #: harwood/tasks/modern.py:996
 msgid "it takes more; lower daofind's threshold"
 msgstr "hacen falta más; baje el umbral de daofind"
+
+#: harwood/tasks/nproto.py:113
+#, python-brace-format
+msgid "a level of {0} counts has no noise to compute"
+msgstr "un nivel de {0} cuentas no tiene ruido que calcular"
+
+#: harwood/tasks/nproto.py:113
+msgid "give the level before the sky or the overscan was taken off"
+msgstr "dé el nivel de antes de quitar el cielo o el overscan"
+
+#: harwood/tasks/nproto.py:118
+msgid "no level and no image given"
+msgstr "no se dio ni un nivel ni una imagen"
+
+#: harwood/tasks/nproto.py:118
+msgid "findthresh 100 --gain 2.3 --readnoise 13, or --images 'data*.fits'"
+msgstr "findthresh 100 --gain 2.3 --readnoise 13, o --images 'data*.fits'"
+
+#: harwood/tasks/nproto.py:125
+#, python-brace-format
+msgid "a gain of {0} and a read noise of {1} cannot be"
+msgstr "una ganancia de {0} y un ruido de lectura de {1} no existen"
+
+#: harwood/tasks/nproto.py:125
+msgid "the gain is above zero, and the read noise is not below it"
+msgstr "la ganancia es mayor que cero, y el ruido de lectura no es negativo"
+
+#: harwood/tasks/nproto.py:149
+#, python-brace-format
+msgid "cannot measure the {0} of {1}"
+msgstr "no se puede medir {0} de {1}"
+
+#: harwood/tasks/nproto.py:149
+msgid "give a section with more pixels, or --center mean"
+msgstr "dé una sección con más píxeles, o --center mean"
+
+#: harwood/tasks/nproto.py:15
+msgid "The sky's photons and the detector's reading add up in quadrature: sqrt(level x gain + readnoise^2) / gain, in counts. It is the sigma daofind and phot want, before there is an image to measure it in."
+msgstr "Los fotones del cielo y la lectura del detector se suman en cuadratura: sqrt(nivel x ganancia + ruido de lectura^2) / ganancia, en cuentas. Es el sigma que piden daofind y phot, antes de que haya una imagen donde medirlo."
+
+#: harwood/tasks/nproto.py:15
+msgid "A measured sigma larger than the computed one says that something else is in the section: stars, a gradient, fringes, or a gain that is not right."
+msgstr "Un sigma medido mayor que el calculado dice que hay algo más en la sección: estrellas, un gradiente, franjas, o una ganancia que no es correcta."
+
+#: harwood/tasks/nproto.py:15
+msgid "From the chord between the two directions, which stays exact for points very close together and across 0h."
+msgstr "Por la cuerda entre las dos direcciones, que sigue siendo exacta para puntos muy cercanos y a ambos lados de 0h."
+
+#: harwood/tasks/nproto.py:15
+msgid "Each member is within the separation of another, so a group may be much wider than the separation: a row of fields that overlap is one group."
+msgstr "Cada miembro está a menos de la separación de algún otro, así que un grupo puede ser mucho más ancho que ella: una fila de campos que se superponen es un solo grupo."
+
+#: harwood/tasks/nproto.py:184
+msgid "The separation of two points of the sky, in arcseconds."
+msgstr "La separación entre dos puntos del cielo, en segundos de arco."
+
+#: harwood/tasks/nproto.py:234
+msgid "Divide a list of coordinates into groups that are close on the sky."
+msgstr "Divide una lista de coordenadas en grupos cercanos en el cielo."
+
+#: harwood/tasks/nproto.py:255
+#, python-brace-format
+msgid "{0}, line {1}: no declination"
+msgstr "{0}, línea {1}: falta la declinación"
+
+#: harwood/tasks/nproto.py:260
+#, python-brace-format
+msgid "{0}, line {1}: ({2}, {3}) is not on the sky"
+msgstr "{0}, línea {1}: ({2}, {3}) no está en el cielo"
+
+#: harwood/tasks/nproto.py:260
+#, python-brace-format
+msgid "the right ascension goes from 0 to {0} with --raunit {1}"
+msgstr "la ascensión recta va de 0 a {0} con --raunit {1}"
+
+#: harwood/tasks/nproto.py:265
+msgid "No data or badly formated data"
+msgstr "No data or badly formated data"
+
+#: harwood/tasks/nproto.py:265
+#: harwood/tasks/nproto.py:255
+msgid "write the right ascension, the declination and then the rest"
+msgstr "escriba la ascensión recta, la declinación y después el resto"
+
+#: harwood/tasks/nproto.py:276
+msgid "the defaults are %.2h and %.1h"
+msgstr "los valores por defecto son %.2h y %.1h"
+
+#: harwood/tasks/nproto.py:283
+#, python-brace-format
+msgid "Output files already exist: {0}"
+msgstr "Output files already exist: {0}"
+
+#: harwood/tasks/nproto.py:283
+msgid "remove them, or give another output name"
+msgstr "borre esos archivos, o dé otro nombre de salida"
+
+#: harwood/tasks/nproto.py:36
+#, python-brace-format
+msgid "cannot read the {0} '{1}'"
+msgstr "no se puede leer {0} '{1}'"
+
+#: harwood/tasks/nproto.py:36
+msgid "write it as 12:30:45.6 or 12.5127"
+msgstr "escríbalo como 12:30:45.6 o 12.5127"
+
+#: harwood/tasks/nproto.py:72
+msgid "The noise a level of sky should have, from the gain and the read noise."
+msgstr "El ruido que debe tener un nivel de cielo, a partir de la ganancia y del ruido de lectura."
+
+#: harwood/tasks/nproto.py:96
+#, python-brace-format
+msgid "--{0} not given"
+msgstr "no se dio --{0}"
+
+#: harwood/tasks/nproto.py:96
+#, python-brace-format
+msgid "--{0} {1}: not a number, nor a keyword of the image"
+msgstr "--{0} {1}: no es un número ni una palabra clave de la imagen"
+
+#: harwood/tasks/nproto.py:96
+msgid "both are in the detector's sheet: --gain 2.3 --readnoise 13"
+msgstr "ambos están en la hoja del detector: --gain 2.3 --readnoise 13"
+
+#: harwood/tasks/objmasks.py:110
+#, python-brace-format
+msgid "{0} image(s) and {1} {2}"
+msgstr "{0} imagen(es) y {1} {2}"
+
+#: harwood/tasks/objmasks.py:110
+msgid "give as many as there are images"
+msgstr "dé tantos como imágenes haya"
+
+#: harwood/tasks/objmasks.py:119
+msgid "check the list's name"
+msgstr "revise el nombre de la lista"
+
+#: harwood/tasks/objmasks.py:14
+msgid "What is an object depends on what the sky is there and on how much it varies. Both are measured in blocks, from the peak of the histogram, so that the stars do not pull them."
+msgstr "Qué es un objeto depende de cuánto vale el cielo allí y de cuánto varía. Ambos se miden en bloques, por el pico del histograma, para que las estrellas no los desplacen."
+
+#: harwood/tasks/objmasks.py:14
+msgid "Averaging a pixel with its neighbours lowers the noise and not the light of a faint extended object, so it is compared with the sky after the convolution. Pixels that touch are one object."
+msgstr "Promediar un píxel con sus vecinos reduce el ruido y no la luz de un objeto extenso y débil; por eso la comparación con el cielo viene después de la convolución. Los píxeles que se tocan son un solo objeto."
+
+#: harwood/tasks/objmasks.py:14
+msgid "The light of a star goes on beyond the last pixel above the threshold: the rings take the wings, which spoil a sky or a flat as the core does."
+msgstr "La luz de una estrella sigue más allá del último píxel sobre el umbral: los anillos toman las alas, que estropean un cielo o un flat tanto como el centro."
+
+#: harwood/tasks/objmasks.py:14
+msgid "The mask has the image's size: 0 is sky, and 11 and above are objects."
+msgstr "La máscara tiene el tamaño de la imagen: 0 es cielo, y de 11 en adelante son objetos."
+
+#: harwood/tasks/objmasks.py:147
+#, python-brace-format
+msgid "no extension of {0} is called {1}"
+msgstr "ninguna extensión de {0} se llama {1}"
+
+#: harwood/tasks/objmasks.py:147
+msgid "see their names with imextensions"
+msgstr "vea sus nombres con imextensions"
+
+#: harwood/tasks/objmasks.py:160
+msgid "Find the objects of images, and make masks of them and maps of the sky."
+msgstr "Encuentra los objetos de las imágenes y hace máscaras de ellos y mapas del cielo."
+
+#: harwood/tasks/objmasks.py:194
+#, python-brace-format
+msgid "no keyword {0} in the image"
+msgstr "la imagen no tiene la palabra clave {0}"
+
+#: harwood/tasks/objmasks.py:194
+msgid "give a number or a map"
+msgstr "dé un número o un mapa"
+
+#: harwood/tasks/objmasks.py:210
+msgid "give a map this task wrote, or a number"
+msgstr "dé un mapa que esta tarea haya escrito, o un número"
+
+#: harwood/tasks/objmasks.py:258
+msgid "name a plane of it: cube.fits[*,*,1]"
+msgstr "indique un plano: cube.fits[*,*,1]"
+
+#: harwood/tasks/objmasks.py:268
+#, python-brace-format
+msgid "Can't open map ({0})"
+msgstr "Can't open map ({0})"
+
+#: harwood/tasks/objmasks.py:268
+msgid "give an exposure map or a number"
+msgstr "dé un mapa de exposición o un número"
+
+#: harwood/tasks/objmasks.py:327
+#, python-brace-format
+msgid "{0}: a pixel list holds one mask, and {1} has several images"
+msgstr "{0}: una lista de píxeles guarda una sola máscara, y {1} tiene varias imágenes"
+
+#: harwood/tasks/objmasks.py:327
+msgid "give a name that ends in .fits"
+msgstr "dé un nombre que termine en .fits"
+
+#: harwood/tasks/objmasks.py:338
+msgid "neither --hdetect nor --ldetect: nothing to look for"
+msgstr "ni --hdetect ni --ldetect: nada que buscar"
+
+#: harwood/tasks/objmasks.py:338
+msgid "leave --hdetect on, or add --ldetect"
+msgstr "deje --hdetect activado, o añada --ldetect"
+
+#: harwood/tasks/objmasks.py:341
+msgid "--blksize 0 is no size"
+msgstr "--blksize 0 no es un tamaño"
+
+#: harwood/tasks/objmasks.py:341
+msgid "-10 is ten blocks across; 200 is 200 pixels"
+msgstr "-10 son diez bloques de lado a lado; 200 son 200 píxeles"
+
+#: harwood/tasks/objmasks.py:357
+#, python-brace-format
+msgid "--{0} {1} would be written once for each image"
+msgstr "--{0} {1} se escribiría una vez por cada imagen"
+
+#: harwood/tasks/objmasks.py:357
+msgid "give as many names as there are images"
+msgstr "dé tantos nombres como imágenes haya"
+
+#: harwood/tasks/objmasks.py:364
+#, python-brace-format
+msgid "the mask would be written over {0}"
+msgstr "la máscara se escribiría encima de {0}"
+
+#: harwood/tasks/objmasks.py:364
+msgid "give the mask another name"
+msgstr "dé otro nombre a la máscara"
+
+#: harwood/tasks/objmasks.py:378
+#, python-brace-format
+msgid "{0}% of {1} is masked: the sky was not found, or its sigma is too small"
+msgstr "el {0}% de {1} está enmascarado: no se encontró el cielo, o su sigma es demasiado pequeño"
+
+#: harwood/tasks/objmasks.py:378
+msgid "look at the maps (--skys, --sigmas), and try larger blocks: --blksize -3"
+msgstr "mire los mapas (--skys, --sigmas) y pruebe bloques mayores: --blksize -3"
 
 #: harwood/tasks/onedspec.py:1091
 msgid "Every frame is placed by its sort keyword -- by default JD, the Julian date of mid-exposure setjd writes, worked out the same way when the header has none -- and grouped by its night, LJD, so an arc from another night is never used. With --time the keyword is an hour, wrapped at --timewrap so a night that crosses midnight sorts in the order it happened."

@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 223, partial: 0, planned: 155, replaced: 74, wontport: 162
+#   available: 227, partial: 0, planned: 151, replaced: 74, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -596,7 +596,8 @@ tasks:
   dematch: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,
     note: "photographic plate density-to-intensity: out of scope"}
   findgain: {pkg: obsutil, domain: ccd-reduction, status: planned, milestone: later}
-  findthresh: {pkg: nproto, domain: ccd-reduction, status: planned, milestone: later}
+  findthresh: {pkg: nproto, domain: ccd-reduction, status: available, milestone: later, harwood: findthresh,
+    note: "IRAF's numbers and lines; the gain and the read noise from the header too"}
   flat1d: {pkg: imred.generic, domain: ccd-reduction, status: planned, milestone: later}
   flatten: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: flatten,
     note: "imarith's division, minflat and the log as IRAF's; without output it does not write over the images"}
@@ -644,7 +645,8 @@ tasks:
   mskexpr: {pkg: proto, domain: masks, status: available, milestone: mvp, harwood: mskexpr,
     note: "IRAF's bytes for every region and operand; more than 8 vertices allowed"}
   mskregions: {pkg: proto, domain: masks, status: planned, milestone: later}
-  objmasks: {pkg: nproto, domain: masks, status: planned, milestone: later}
+  objmasks: {pkg: nproto, domain: masks, status: available, milestone: later, harwood: objmasks,
+    note: "masks and sky maps pixel for pixel as IRAF's (47 cases), with the kernels, the noise and one-block maps it gets wrong put right; objmasks1's hidden parameters are its own; no splitting of objects, catalogues, gains or reference image, which IRAF's objmasks leaves off or out"}
   text2mask: {pkg: proto, domain: masks, status: available, milestone: mvp, harwood: text2mask,
     note: "IRAF's bytes for regions of a line; a rectangle of several lines is whole, where IRAF's loses most of it"}
 
@@ -705,8 +707,10 @@ tasks:
     note: "IRAF's lines"}
   skyctran: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: skyctran,
     note: "every system, proper motion, parallax and radial velocity, grid input, through SLALIB as ported; every line as IRAF's (44 cases); no imcursor input"}
-  skygroup: {pkg: nproto, domain: astrometry, status: planned, milestone: later}
-  skysep: {pkg: nproto, domain: astrometry, status: planned, milestone: later}
+  skygroup: {pkg: nproto, domain: astrometry, status: available, milestone: later, harwood: skygroup,
+    note: "a member within sep of another, as the manual says, also across 0h and in rows of fields, where IRAF's script splits groups"}
+  skysep: {pkg: nproto, domain: astrometry, status: available, milestone: later, harwood: skysep,
+    note: "IRAF's separation and line"}
   starfind: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: starfind,
     note: "sfconvolve and sffind ported in IRAF's single precision: blocks, the four boundaries, datamin/datamax renormalisation, the world columns, verbose and the image.obj.N name, byte for byte (20 cases)"}
   wcsctran: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: wcsctran,

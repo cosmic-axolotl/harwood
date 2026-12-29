@@ -72,7 +72,22 @@ class TaskCommand(click.Command):
     def parse_args(self, ctx, args):
         lists = {name for param in self.params if getattr(param, "number_list", False)
                  for name in param.opts}
-        return super().parse_args(ctx, _spread_numbers(args, lists))
+        args = _spread_numbers(args, lists)
+        try:
+            return super().parse_args(ctx, list(args))
+        except click.NoSuchOption as error:
+            # A declination of -20:30 is a value, not an option: no option's name
+            # starts with a digit. The parser then keeps what it does not know, and
+            # a mistyped --option still ends as one argument too many.
+            if not re.match(r"-\.?\d", error.option_name):
+                raise
+            unknown = [a for a in args if a.startswith("--") and len(a) > 2
+                       and a.split("=", 1)[0] not in
+                       {o for p in self.get_params(ctx) for o in (*p.opts, *p.secondary_opts)}]
+            if unknown:
+                raise click.NoSuchOption(unknown[0].split("=", 1)[0], ctx=ctx) from None
+            ctx.ignore_unknown_options = True
+            return super().parse_args(ctx, list(args))
 
 
 def _spread_numbers(args: list[str], lists: set[str]) -> list[str]:
