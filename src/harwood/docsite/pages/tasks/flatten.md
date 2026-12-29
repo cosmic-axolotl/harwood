@@ -11,7 +11,7 @@ the images; naming them as the output does the same.
 `--minflat` is for dead pixels: where the flat is that or less, the image is
 divided by 1. Where the flat is 0 the output is 0, and the DQ says there is no
 data. The flat is used as it is: give one with a level near 1, which
-[bscale](task:bscale) `--bscale mode` makes. `--logfile` appends the log IRAF
+[normflat](task:normflat) makes. `--logfile` appends the log IRAF
 keeps.
 
 [ccdproc](task:ccdproc) does this as one of its steps, scales by the flat's mean

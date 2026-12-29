@@ -1,7 +1,7 @@
 """images.imfit's fit1d without the task: pkg/images/imfit/src/fit1d.x, as IRAF 2.18
 runs it, and what imred.generic's background makes of it (a fit1d of type
 difference); and lineclean, which fits the same way and puts the fit where a point was
-rejected (ic_clean).
+rejected (ic_clean); and imred.generic's flat1d, a ratio that is 1 where the fit is low.
 
 Every line (axis 1) or column (axis 2) of the image is fitted with ICFIT, and the
 output is the fit, the data minus the fit, or the data over it. The fits are
@@ -27,7 +27,7 @@ from . import icfitbits, sfit
 from .curfit import CHEBYSHEV, LEGENDRE, NO_DEG_FREEDOM, SINGULAR
 
 f32 = np.float32
-TYPES = ("fit", "difference", "ratio", "clean")
+TYPES = ("fit", "difference", "ratio", "clean", "flat")
 
 
 class Fitter:
@@ -136,9 +136,17 @@ def vectors(data: np.ndarray, axis: int):
     return data if axis == 1 else data.T
 
 
-def fit1d(data: np.ndarray, axis: int, kind: str, spec: dict, mask=None):
+def _over(line, fit, minflat):
+    """f1d_flat: the data over the fit, and 1 where the fit is below minflat. IRAF looks at
+    the fit only when some pixel of the line is below minflat, though its manual does not
+    say so: a fit that dips under good data gives a flat that is negative or huge."""
+    good = (fit >= minflat) & (fit != 0)
+    return np.divide(line, fit, out=np.ones_like(line), where=good)
+
+
+def fit1d(data: np.ndarray, axis: int, kind: str, spec: dict, mask=None, minflat=0.0):
     """f1d_fit1d over the whole image (or section): the output values and what
-    ic_fit printed."""
+    ic_fit printed. A flat's line with no pixel up to minflat is 1, and is not fitted."""
     data = np.asarray(data, f32)
     lines = vectors(data, axis)
     weights = None if mask is None else vectors(np.asarray(mask), axis)
@@ -147,12 +155,17 @@ def fit1d(data: np.ndarray, axis: int, kind: str, spec: dict, mask=None):
     fitter = Fitter(spec)
     out = np.empty_like(lines)
     for j in range(lines.shape[0]):
+        if kind == "flat" and not lines[j].max() >= f32(minflat):
+            out[j] = 1
+            continue
         y = lines[j].copy()
         w = np.ones(nx, f32) if weights is None else np.where(weights[j] == 0, f32(1),
                                                               f32(0)).astype(f32)
         curve = fitter.fit(x, y, w)
         if kind == "fit":
             out[j] = np.asarray(curve.vector_at(x), f32)
+        elif kind == "flat":
+            out[j] = _over(lines[j], np.asarray(curve.vector_at(x), f32), f32(minflat))
         elif kind == "difference":
             out[j] = (lines[j] - evaluate(curve, x)).astype(f32)
         elif kind == "clean":

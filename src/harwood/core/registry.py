@@ -54,6 +54,7 @@ _MODULES = (
     "harwood.tasks.imfit",
     "harwood.tasks.bias",
     "harwood.tasks.irred",
+    "harwood.tasks.generic",
     "harwood.tasks.iralign",
     "harwood.tasks.nproto",
     "harwood.tasks.objmasks",

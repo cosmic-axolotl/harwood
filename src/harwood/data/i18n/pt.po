@@ -5792,6 +5792,130 @@ msgstr "--no-flux foi dado, então este espectro são contagens corrigidas da ex
 msgid "run standard and sensfunc on a flux standard, then drop --no-flux, to get a physical flux."
 msgstr "rode o standard e o sensfunc numa padrão de fluxo, depois tire o --no-flux, para ter um fluxo físico."
 
+#: harwood/tasks/generic.py:100
+#, python-brace-format
+msgid "Exposure time for {0} is zero."
+msgstr "Exposure time for {0} is zero."
+
+#: harwood/tasks/generic.py:100
+msgid "correct it with hedit, or name another keyword with --exposure"
+msgstr "corrija com hedit, ou indique outra palavra-chave com --exposure"
+
+#: harwood/tasks/generic.py:109
+#, python-brace-format
+msgid "Exposure time for {0} not found: the image was left out"
+msgstr "Exposure time for {0} not found: a imagem ficou de fora"
+
+#: harwood/tasks/generic.py:111
+#, python-brace-format
+msgid "Exposure time for {0} is zero: the image was left out"
+msgstr "Exposure time for {0} is zero: a imagem ficou de fora"
+
+#: harwood/tasks/generic.py:115
+#: harwood/tasks/irred.py:358
+#: harwood/tasks/irred.py:674
+#, python-brace-format
+msgid "{0} and {1} have different sizes: {2} and {3}"
+msgstr "{0} e {1} têm tamanhos diferentes: {2} e {3}"
+
+#: harwood/tasks/generic.py:115
+#: harwood/tasks/irred.py:358
+msgid "trim both to the same section"
+msgstr "corte as duas na mesma seção"
+
+#: harwood/tasks/generic.py:121
+#, python-brace-format
+msgid "{0} had its bias subtracted and {1} did not"
+msgstr "{0} teve o bias subtraído e {1} não"
+
+#: harwood/tasks/generic.py:121
+msgid "subtract it from both, with ccdproc, before the dark"
+msgstr "subtraia dos dois, com ccdproc, antes do dark"
+
+#: harwood/tasks/generic.py:160
+#, python-brace-format
+msgid "cannot read the section '{0}' of {1}"
+msgstr "não dá para ler a seção '{0}' de {1}"
+
+#: harwood/tasks/generic.py:160
+msgid "write it as '[100:900,100:900]', inside the image"
+msgstr "escreva como '[100:900,100:900]', dentro da imagem"
+
+#: harwood/tasks/generic.py:164
+#, python-brace-format
+msgid "no pixel of {0} is in the sample"
+msgstr "nenhum pixel de {0} está na amostra"
+
+#: harwood/tasks/generic.py:164
+msgid "give a wider --sample-section, or other limits"
+msgstr "dê um --sample-section maior, ou outros limites"
+
+#: harwood/tasks/generic.py:18
+msgid "The dark current builds up with time, so the dark is multiplied by the ratio of the two exposure times. Only the dark current does: take the bias off the dark and the images first, or it is scaled too."
+msgstr "A corrente de escuro cresce com o tempo; por isso o dark é multiplicado pela razão entre os dois tempos de exposição. Só ela cresce: tire antes o bias do dark e das imagens, ou ele será escalado junto."
+
+#: harwood/tasks/generic.py:18
+msgid "What is left was made by light."
+msgstr "O que sobra foi feito pela luz."
+
+#: harwood/tasks/generic.py:18
+msgid "The mean of the sample: pixels known to be bad are left out of it."
+msgstr "A média da amostra: os pixels que se sabe serem ruins ficam de fora."
+
+#: harwood/tasks/generic.py:18
+msgid "The level is the one you gave."
+msgstr "O nível é o que você deu."
+
+#: harwood/tasks/generic.py:18
+msgid "A flat with a level of 1 divides an image and leaves its counts as they were."
+msgstr "Um flat com nível 1 divide uma imagem e deixa as contagens dela como estavam."
+
+#: harwood/tasks/generic.py:18
+msgid "Pixels with almost no signal would divide by almost nothing: they become 1, and do not count for the level."
+msgstr "Pixels quase sem sinal dividiriam por quase nada: eles viram 1 e não contam para o nível."
+
+#: harwood/tasks/generic.py:212
+msgid "Divide images by their mean."
+msgstr "Divide imagens pela média delas."
+
+#: harwood/tasks/generic.py:230
+#: harwood/tasks/imedit.py:159
+#: harwood/tasks/imedit.py:481
+#, python-brace-format
+msgid "'{0}' matches no image"
+msgstr "'{0}' não casa com nenhuma imagem"
+
+#: harwood/tasks/generic.py:242
+#, python-brace-format
+msgid "Cannot normalize {0}: its level is 0"
+msgstr "Cannot normalize {0}: o nível é 0"
+
+#: harwood/tasks/generic.py:292
+msgid "Make a flat field: an image over its mean, and 1 where it has no signal."
+msgstr "Faz um flat: a imagem dividida pela média, e 1 onde ela não tem sinal."
+
+#: harwood/tasks/generic.py:318
+msgid "Cannot normalize calibration image: its level is 0"
+msgstr "Cannot normalize calibration image: o nível é 0"
+
+#: harwood/tasks/generic.py:318
+#: harwood/tasks/generic.py:242
+msgid "give another --sample-section, or --norm"
+msgstr "dê outro --sample-section, ou --norm"
+
+#: harwood/tasks/generic.py:80
+msgid "Subtract a dark, scaled to each image's exposure time."
+msgstr "Subtrai um dark, escalado para o tempo de exposição de cada imagem."
+
+#: harwood/tasks/generic.py:97
+#, python-brace-format
+msgid "Exposure time for {0} not found."
+msgstr "Exposure time for {0} not found."
+
+#: harwood/tasks/generic.py:97
+msgid "name its keyword with --exposure"
+msgstr "indique a palavra-chave com --exposure"
+
 #: harwood/tasks/imcombine.py:1034
 msgid "Combine bias frames. Preset of imcombine."
 msgstr "Combinar quadros de bias. Predefinição do imcombine."
@@ -6375,13 +6499,6 @@ msgstr "Edita os pixels de uma imagem com o cursor."
 #: harwood/tasks/imedit.py:159
 #: harwood/tasks/imedit.py:481
 #: harwood/tasks/imfilter.py:193
-#, python-brace-format
-msgid "'{0}' matches no image"
-msgstr "'{0}' não casa com nenhuma imagem"
-
-#: harwood/tasks/imedit.py:159
-#: harwood/tasks/imedit.py:481
-#: harwood/tasks/imfilter.py:193
 msgid "check the name, or run `harwood sections` on the template"
 msgstr "confira o nome, ou rode `harwood sections` no modelo"
 
@@ -6560,47 +6677,29 @@ msgstr "Error smoothing image: {0}: {1}"
 msgid "Median filter images over a rectangular window."
 msgstr "Filtro de mediana em imagens, sobre uma janela retangular."
 
-#: harwood/tasks/imfit.py:164
+#: harwood/tasks/imfit.py:177
 #, python-brace-format
 msgid "{0} matches no image"
 msgstr "{0} não casa com nenhuma imagem"
 
-#: harwood/tasks/imfit.py:170
+#: harwood/tasks/imfit.py:183
 #: harwood/tasks/onedtools.py:2467
 msgid "Input and output image lists do not match"
 msgstr "Input and output image lists do not match"
 
-#: harwood/tasks/imfit.py:170
+#: harwood/tasks/imfit.py:183
 #: harwood/tasks/longslit.py:903
 #, python-brace-format
 msgid "{0} inputs and {1} outputs: give one each"
 msgstr "{0} entradas e {1} saídas: dê uma de cada"
 
-#: harwood/tasks/imfit.py:196
+#: harwood/tasks/imfit.py:209
 msgid "Input and mask lists do not match"
 msgstr "Input and mask lists do not match"
 
-#: harwood/tasks/imfit.py:196
+#: harwood/tasks/imfit.py:209
 msgid "give one mask, or one each"
 msgstr "dê uma máscara, ou uma para cada"
-
-#: harwood/tasks/imfit.py:213
-#, python-brace-format
-msgid "{0}: Image dimensions > 2 are not implemented"
-msgstr "{0}: Image dimensions > 2 are not implemented"
-
-#: harwood/tasks/imfit.py:213
-msgid "fit a 1-D or 2-D image"
-msgstr "ajuste uma imagem 1-D ou 2-D"
-
-#: harwood/tasks/imfit.py:217
-#, python-brace-format
-msgid "{0}: Axis exceeds image dimension"
-msgstr "{0}: Axis exceeds image dimension"
-
-#: harwood/tasks/imfit.py:217
-msgid "use --axis 1 for a 1-D image"
-msgstr "use --axis 1 para uma imagem 1-D"
 
 #: harwood/tasks/imfit.py:22
 msgid "Each line (axis 1) or column (axis 2) fitted with ICFIT on the sample points -- for a sky, the columns off the object -- with rejection of what stands out."
@@ -6613,6 +6712,14 @@ msgstr "O próprio ajuste, os dados menos ele (um fundo subtraído), ou os dados
 #: harwood/tasks/imfit.py:22
 msgid "In real, a new image the size of the whole input -- zeros outside a section (ones for a ratio). An image that already exists is written in place only when a section says where, as IRAF writes it; without one it is made anew, so that no header of an earlier run is left in it."
 msgstr "Em real, uma imagem nova do tamanho da entrada inteira -- zeros fora de uma seção (uns para uma razão). Uma imagem que já existe só é gravada no lugar quando uma seção diz onde, como o IRAF grava; sem seção ela é feita de novo, para que nenhum cabeçalho de uma execução anterior fique nela."
+
+#: harwood/tasks/imfit.py:22
+msgid "The lamp's own shape is not the detector's. The fit follows the lamp along the line, and what is left over it is how much each pixel answers."
+msgstr "A forma da lâmpada não é do detector. O ajuste acompanha a lâmpada ao longo da linha, e o que sobra da divisão é o quanto cada pixel responde."
+
+#: harwood/tasks/imfit.py:22
+msgid "Where the fit is below --minflat there is too little light to say anything: the flat is 1, which changes nothing."
+msgstr "Onde o ajuste fica abaixo de --minflat há pouca luz para dizer alguma coisa: o flat é 1, que não muda nada."
 
 #: harwood/tasks/imfit.py:22
 msgid "Each line fitted with ICFIT; what stands out by more than the limits is rejected, and the line fitted again without it."
@@ -6638,109 +6745,131 @@ msgstr "Os pixels mais longe da superfície que os limites, em sigmas dos resíd
 msgid "The surface; the image less it; the image over it (1 where the surface is below --div-min); or the image with the rejected pixels replaced by the surface."
 msgstr "A superfície; a imagem menos ela; a imagem dividida por ela (1 onde a superfície fica abaixo de --div-min); ou a imagem com os pixels rejeitados trocados pela superfície."
 
-#: harwood/tasks/imfit.py:244
+#: harwood/tasks/imfit.py:226
+#, python-brace-format
+msgid "{0}: Image dimensions > 2 are not implemented"
+msgstr "{0}: Image dimensions > 2 are not implemented"
+
+#: harwood/tasks/imfit.py:226
+msgid "fit a 1-D or 2-D image"
+msgstr "ajuste uma imagem 1-D ou 2-D"
+
+#: harwood/tasks/imfit.py:230
+#, python-brace-format
+msgid "{0}: Axis exceeds image dimension"
+msgstr "{0}: Axis exceeds image dimension"
+
+#: harwood/tasks/imfit.py:230
+msgid "use --axis 1 for a 1-D image"
+msgstr "use --axis 1 para uma imagem 1-D"
+
+#: harwood/tasks/imfit.py:257
 #, python-brace-format
 msgid "{0} already existed and the fit was written into its section, its header kept, as IRAF does; its world coordinates are not {1}'s ({2})"
 msgstr "{0} já existia e o ajuste foi gravado na seção dela, mantendo o cabeçalho, como faz o IRAF; as coordenadas do mundo dela não são as de {1} ({2})"
 
-#: harwood/tasks/imfit.py:244
+#: harwood/tasks/imfit.py:257
 #, python-brace-format
 msgid "delete {0} and run again, unless you meant to write into it"
 msgstr "apague {0} e rode de novo, a menos que a intenção fosse gravar dentro dela"
 
-#: harwood/tasks/imfit.py:259
+#: harwood/tasks/imfit.py:272
 #, python-brace-format
 msgid "{0}: Input and output images have different sizes"
 msgstr "{0}: Input and output images have different sizes"
 
-#: harwood/tasks/imfit.py:259
+#: harwood/tasks/imfit.py:272
 msgid "give an output section the size of the input's"
 msgstr "dê uma seção de saída do tamanho da entrada"
 
-#: harwood/tasks/imfit.py:326
+#: harwood/tasks/imfit.py:343
 msgid "a line, or two for their average (275, or 270 280); empty or Cancel fits every line with what was set"
 msgstr "uma linha, ou duas para a média entre elas (275, ou 270 280); vazio ou Cancelar ajusta todas as linhas com o que foi definido"
 
-#: harwood/tasks/imfit.py:418
+#: harwood/tasks/imfit.py:435
 msgid "Fit a function to each line or column of images."
 msgstr "Ajustar uma função a cada linha ou coluna de imagens."
 
-#: harwood/tasks/imfit.py:448
+#: harwood/tasks/imfit.py:464
+msgid "Make a flat field by dividing each line or column by its own fit."
+msgstr "Faz um flat dividindo cada linha ou coluna pelo próprio ajuste."
+
+#: harwood/tasks/imfit.py:493
 msgid "Subtract a background fitted along the lines or columns."
 msgstr "Subtrair um fundo ajustado ao longo das linhas ou colunas."
 
-#: harwood/tasks/imfit.py:475
+#: harwood/tasks/imfit.py:520
 msgid "Replace the points that stand out of each line by a fit to it."
 msgstr "Troca os pontos que destoam em cada linha por um ajuste a ela."
 
-#: harwood/tasks/imfit.py:489
+#: harwood/tasks/imfit.py:534
 msgid "nothing was rejected: both limits are 0"
 msgstr "nada foi rejeitado: os dois limites são 0"
 
-#: harwood/tasks/imfit.py:489
+#: harwood/tasks/imfit.py:534
 msgid "give --low-reject, --high-reject or both"
 msgstr "dê --low-reject, --high-reject ou os dois"
 
-#: harwood/tasks/imfit.py:505
+#: harwood/tasks/imfit.py:550
 msgid "Fit a surface to images: write it, or take it off, or divide by it."
 msgstr "Ajusta uma superfície a imagens: grava, subtrai ou divide por ela."
 
-#: harwood/tasks/imfit.py:537
+#: harwood/tasks/imfit.py:582
 msgid "Clean option and median processing are exclusive."
 msgstr "A opção clean e as medianas não podem ser usadas juntas."
 
-#: harwood/tasks/imfit.py:537
+#: harwood/tasks/imfit.py:582
 msgid "leave --xmedian and --ymedian at 1 to clean"
 msgstr "deixe --xmedian e --ymedian em 1 para limpar"
 
-#: harwood/tasks/imfit.py:540
+#: harwood/tasks/imfit.py:585
 msgid "Clean option requires non-zero niter."
 msgstr "A opção clean precisa de niter diferente de zero."
 
-#: harwood/tasks/imfit.py:540
+#: harwood/tasks/imfit.py:585
 msgid "give --niter 1 or more"
 msgstr "dê --niter 1 ou mais"
 
-#: harwood/tasks/imfit.py:542
+#: harwood/tasks/imfit.py:587
 msgid "Clean option requires non-zero sigma."
 msgstr "A opção clean precisa de um limite em sigmas diferente de zero."
 
-#: harwood/tasks/imfit.py:542
+#: harwood/tasks/imfit.py:587
 msgid "give --lower, --upper or both"
 msgstr "dê --lower, --upper ou os dois"
 
-#: harwood/tasks/imfit.py:545
+#: harwood/tasks/imfit.py:590
 msgid "no pixel was rejected: medians and rejection do not go together"
 msgstr "nenhum pixel foi rejeitado: medianas e rejeição não funcionam juntas"
 
-#: harwood/tasks/imfit.py:545
+#: harwood/tasks/imfit.py:590
 msgid "the medians already leave out what stands out; or leave --xmedian and --ymedian at 1 to reject"
 msgstr "as medianas já deixam de fora o que destoa; ou deixe --xmedian e --ymedian em 1 para rejeitar"
 
-#: harwood/tasks/imfit.py:564
+#: harwood/tasks/imfit.py:609
 #, python-brace-format
 msgid "{0} has {1} axes: a surface is fitted to an image"
 msgstr "{0} tem {1} eixos: a superfície é ajustada a uma imagem"
 
-#: harwood/tasks/imfit.py:564
+#: harwood/tasks/imfit.py:609
 msgid "give one plane, as in 'cube.fits[*,*,1]'"
 msgstr "dê um plano, como em 'cube.fits[*,*,1]'"
 
-#: harwood/tasks/imfit.py:575
+#: harwood/tasks/imfit.py:620
 #, python-brace-format
 msgid "{0}: the ratio was written in integers, as {1} is, and lost its decimals"
 msgstr "{0}: a razão foi gravada em inteiros, como {1}, e perdeu as casas decimais"
 
-#: harwood/tasks/imfit.py:575
+#: harwood/tasks/imfit.py:620
 msgid "run again with --pixtype real"
 msgstr "rode de novo com --pixtype real"
 
-#: harwood/tasks/imfit.py:583
+#: harwood/tasks/imfit.py:628
 #, python-brace-format
 msgid "{0}: imsurfit writes whole images"
 msgstr "{0}: o imsurfit grava imagens inteiras"
 
-#: harwood/tasks/imfit.py:583
+#: harwood/tasks/imfit.py:628
 msgid "give a name without a section"
 msgstr "dê um nome sem seção"
 
@@ -8081,16 +8210,6 @@ msgstr "passe a entrada para real antes (imcopy --pixtype real)"
 #: harwood/tasks/irred.py:327
 msgid "Divide images by a flat field."
 msgstr "Divide imagens por um flat field."
-
-#: harwood/tasks/irred.py:358
-#: harwood/tasks/irred.py:674
-#, python-brace-format
-msgid "{0} and {1} have different sizes: {2} and {3}"
-msgstr "{0} e {1} têm tamanhos diferentes: {2} e {3}"
-
-#: harwood/tasks/irred.py:358
-msgid "trim both to the same section"
-msgstr "corte as duas na mesma seção"
 
 #: harwood/tasks/irred.py:442
 #, python-brace-format

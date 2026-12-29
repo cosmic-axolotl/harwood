@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 227, partial: 0, planned: 151, replaced: 74, wontport: 162
+#   available: 231, partial: 0, planned: 147, replaced: 74, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -592,13 +592,15 @@ tasks:
   crgrow: {pkg: imred.crutil, domain: ccd-reduction, status: planned, milestone: later}
   crmedian: {pkg: imred.crutil, domain: ccd-reduction, status: planned, milestone: later}
   crnebula: {pkg: imred.crutil, domain: ccd-reduction, status: planned, milestone: later}
-  darksub: {pkg: imred.generic, domain: ccd-reduction, status: planned, milestone: later}
+  darksub: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: darksub,
+    note: "IRAF's pixels in real; into whole counts it rounds, where IRAF truncates the dark; DARKTIME or EXPTIME when no keyword is named"}
   dematch: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,
     note: "photographic plate density-to-intensity: out of scope"}
   findgain: {pkg: obsutil, domain: ccd-reduction, status: planned, milestone: later}
   findthresh: {pkg: nproto, domain: ccd-reduction, status: available, milestone: later, harwood: findthresh,
     note: "IRAF's numbers and lines; the gain and the read noise from the header too"}
-  flat1d: {pkg: imred.generic, domain: ccd-reduction, status: planned, milestone: later}
+  flat1d: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: flat1d,
+    note: "IRAF's pixels (14 cases), interactive too; slits go into one flat, which IRAF 2.18 refuses, and minflat holds in every line"}
   flatten: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: flatten,
     note: "imarith's division, minflat and the log as IRAF's; without output it does not write over the images"}
   gainmeasure: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
@@ -615,8 +617,10 @@ tasks:
   mkillumflat: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
   mkskycor: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
   mkskyflat: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
-  normalize: {pkg: imred.generic, domain: ccd-reduction, status: planned, milestone: later}
-  normflat: {pkg: imred.generic, domain: ccd-reduction, status: planned, milestone: later}
+  normalize: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: normalize,
+    note: "IRAF's pixels and log; without output it does not write over the images"}
+  normflat: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: normflat,
+    note: "IRAF's pixels and log; low pixels are exactly 1 and are out of the mean, as its manual says"}
   qdarkcombine: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
   qflatcombine: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
   qhistogram: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}

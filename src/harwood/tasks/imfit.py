@@ -1,5 +1,5 @@
 """imfit -- IRAF's images.imfit (fit1d, lineclean, imsurfit), and imred.generic's
-background, which is a fit1d of type difference.
+background and flat1d, which are a fit1d of type difference and of type ratio.
 
 `background` is what the long-slit course runs after transform: each line of the
 rectified frame fitted across the slit on the sky's columns only (--sample), and
@@ -29,6 +29,10 @@ WHY = {
              "section (ones for a ratio). An image that already exists is written in "
              "place only when a section says where, as IRAF writes it; without one it "
              "is made anew, so that no header of an earlier run is left in it.",
+    "flat": "The lamp's own shape is not the detector's. The fit follows the lamp along the "
+            "line, and what is left over it is how much each pixel answers.",
+    "low": "Where the fit is below --minflat there is too little light to say anything: the "
+           "flat is 1, which changes nothing.",
     "clean": "Each line fitted with ICFIT; what stands out by more than the limits is "
              "rejected, and the line fitted again without it.",
     "replace": "Only the rejected points change: they take the fit's value. Every other "
@@ -94,6 +98,15 @@ class Fit1dParams(_FitFields):
 
 class BackgroundParams(_FitFields):
     function: FUNCTIONS = Field("chebyshev", description="The fitting function.")
+
+
+class Flat1dParams(_FitFields):
+    function: FUNCTIONS = Field("spline3", description="The fitting function.")
+    low_reject: float = Field(2.5, ge=0.0, description="Low rejection, in sigmas. 0: none.")
+    high_reject: float = Field(2.5, ge=0.0, description="High rejection, in sigmas. "
+                                                        "0: none.")
+    grow: float = Field(1.0, ge=0.0, description="Rejection growing radius, in pixels.")
+    minflat: float = Field(0.0, description="Where the fit is below this, the flat is 1.")
 
 
 class LinecleanParams(_LineFields):
@@ -248,7 +261,7 @@ def run_fit1d(params, kind: str, function: str, bpms: list[str], task: str):
                     f"delete {output} and run again, unless you meant to write into "
                     f"it"))
         else:
-            fill = 1.0 if kind == "ratio" else 0.0
+            fill = 1.0 if kind in ("ratio", "flat") else 0.0
             # lineclean's output is a copy of the whole input, in its pixel type
             target = (np.array(stored) if kind == "clean"
                       else np.full(stored.shape, fill, np.float32))
@@ -271,11 +284,15 @@ def run_fit1d(params, kind: str, function: str, bpms: list[str], task: str):
         data2 = data if data.ndim == 2 else data.reshape(-1, data.shape[-1])
         mask2 = None if mask is None else (mask if mask.ndim == 2 else mask[None, :])
         axis = getattr(params, "axis", 1) if data.ndim == 2 else 1
-        values, messages = fit1d.fit1d(data2, axis, kind, spec, mask2)
+        values, messages = fit1d.fit1d(data2, axis, kind, spec, mask2,
+                                       getattr(params, "minflat", 0.0))
         text += messages
         values = values.reshape(data.shape)
         out = np.array(target)
         out[ocut] = imsum.convert(values, out.dtype)
+        if kind == "flat":
+            theader["CCDMEAN"] = (1.0, "the flat's level")
+            theader.remove("CCDMEANT", ignore_missing=True)
         theader["IRAF-TLM"] = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime())
         theader.add_history(f"{task}: {kind} of a {function} order {params.order} along "
                             f"axis {getattr(params, 'axis', 1)}")
@@ -435,6 +452,34 @@ class Fit1d(Task[Fit1dParams]):
             data["text"] = text
         return TaskResult(outputs=written, steps=self.plan(params), data=data,
                           warnings=warnings, history=[f"fit1d: {len(rows)} image(s)"])
+
+
+@register
+class Flat1d(Task[Flat1dParams]):
+    """IRAF's flat1d, from noao/imred/generic/flat1d.x: fit1d's ratio, with a floor for the
+    fit. Checked pixel for pixel against IRAF 2.18."""
+
+    name = "flat1d"
+    package = "generic"
+    description = "Make a flat field by dividing each line or column by its own fit."
+    Params = Flat1dParams
+
+    def plan(self, params: Flat1dParams) -> list[Step]:
+        return [Step("fit", f"{params.function} order {params.order} along axis "
+                            f"{params.axis}, sample {params.sample}", why=WHY["flat"]),
+                Step("floor", f"1 where the fit is below {params.minflat:g}", why=WHY["low"]),
+                Step("write", ", ".join(params.output), why=WHY["write"])]
+
+    def execute(self, params: Flat1dParams) -> TaskResult:
+        written, warnings, rows, text = run_fit1d(params, "flat", params.function, [],
+                                                  "flat1d")
+        data: dict = {"rows": rows}
+        if text:
+            data["text"] = text
+        # Slits written one by one into the same flat are one output.
+        return TaskResult(outputs=list(dict.fromkeys(written)), steps=self.plan(params),
+                          data=data, warnings=warnings,
+                          history=[f"flat1d: {len(rows)} image(s)"])
 
 
 @register
