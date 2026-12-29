@@ -1,4 +1,4 @@
-"""The frames of the skysub and msresp1d cases: python sp_inputs.py <folder> writes them as
+"""The frames of the skysub and msresp1d cases: python sr_inputs.py <folder> writes them as
 IRAF's multispec, and spectra(folder) as harwood's tables.
 
 `obj`, `obj2`: eight fibres, 2, 5 and 8 on the sky (beam 0), the 8 with a star in it; `own`:

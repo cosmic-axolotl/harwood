@@ -111,3 +111,23 @@ def test_an_editor_with_spaces_and_backslashes_in_its_path_on_windows(monkeypatc
     assert seen == [f'{editor} "{tmp_path / "a.par"}"']
     main.run_editor("vi -n", tmp_path / "a.par", windows=False)
     assert seen[1] == ["vi", "-n", str(tmp_path / "a.par")]
+
+
+def test_a_plain_import_of_a_tests_data_has_one_meaning():
+    """The suite is one process: of two sp_inputs.py in different folders, the first one
+    imported answers for both."""
+    here = Path(__file__).parent
+    folders: dict[str, list[str]] = {}
+    for path in (here / "data").rglob("*.py"):
+        folders.setdefault(path.stem, []).append(path.parent.name)
+    users: dict[str, set[str]] = {}
+    for path in here.glob("test_*.py"):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            names = [node.module] if isinstance(node, ast.ImportFrom) else \
+                [a.name for a in node.names] if isinstance(node, ast.Import) else []
+            for name in names:
+                if len(folders.get(name, [])) > 1:
+                    users.setdefault(name, set()).add(path.name)
+    wrong = [f"{name} (in {', '.join(sorted(folders[name]))}, used by "
+             f"{', '.join(sorted(tests))})" for name, tests in users.items() if len(tests) > 1]
+    assert not wrong, "give these files names of their own: " + "; ".join(sorted(wrong))

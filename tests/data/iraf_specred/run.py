@@ -1,6 +1,6 @@
 """IRAF 2.18's skysub and msresp1d, for tests/test_specred_iraf.py:
 
-    python sp_inputs.py <folder>/fresh                                  (harwood's)
+    python sr_inputs.py <folder>/fresh                                  (harwood's)
     HOME=<scratch with .iraf/uparm> python3 run.py <folder> [K N]       (PyRAF)
     python run.py --collect <folder>                                    (harwood's)
 
@@ -17,7 +17,7 @@ import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("specred_cases", HERE / "sp_cases.py")
+spec = importlib.util.spec_from_file_location("specred_cases", HERE / "sr_cases.py")
 cases = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cases)
 

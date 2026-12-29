@@ -1,6 +1,6 @@
 """skysub and msresp1d against IRAF 2.18's.
 
-tests/data/iraf_specred holds the frames (sp_inputs.py), the cases (sp_cases.py) and IRAF's
+tests/data/iraf_specred holds the frames (sr_inputs.py), the cases (sr_cases.py) and IRAF's
 results (specred.json, from run.py)."""
 
 from __future__ import annotations
@@ -21,8 +21,8 @@ from harwood.core.registry import get_task
 HERE = Path(__file__).parent / "data" / "iraf_specred"
 GOLD = json.loads((HERE / "specred.json").read_text(encoding="utf-8"))
 sys.path.insert(0, str(HERE))
-from sp_cases import CASES  # noqa: E402
-from sp_inputs import spectra  # noqa: E402
+from sr_cases import CASES  # noqa: E402
+from sr_inputs import spectra  # noqa: E402
 
 DATE = re.compile(r"^[A-Z][a-z]{2} [ \d]\d [ \d]\d:\d\d: SCOMBINE$")
 
@@ -102,7 +102,7 @@ def test_msresp1d_as_iraf(folder, case):
 
 @pytest.mark.parametrize("case", [c for c in CASES if c.startswith("mx_")])
 def test_msresp1d_extracts_as_iraf(folder, case):
-    from sp_cases import APALL
+    from sr_cases import APALL
 
     for path in folder.glob("*.ms.fits"):
         path.unlink()
