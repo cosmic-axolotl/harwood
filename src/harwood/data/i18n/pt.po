@@ -1765,6 +1765,78 @@ msgstr "Não consegui ler os intervalos: {0}"
 msgid "write ranges, as in '1-50,80-120' or '10-200x2'"
 msgstr "escreva intervalos, como em '1-50,80-120' ou '10-200x2'"
 
+#: harwood/core/iralign.py:100
+#, python-brace-format
+msgid "Database record not found: {0} (the database has: {1})"
+msgstr "Registro não encontrado no banco de dados: {0} (ele tem: {1})"
+
+#: harwood/core/iralign.py:100
+msgid "give the mosaic by the name it was given to irmosaic, and the database irmosaic wrote"
+msgstr "dê o mosaico com o nome que ele teve no irmosaic, e o banco de dados que o irmosaic gravou"
+
+#: harwood/core/iralign.py:108
+#, python-brace-format
+msgid "Database field not found: {0}"
+msgstr "Campo não encontrado no banco de dados: {0}"
+
+#: harwood/core/iralign.py:108
+msgid "give a database that irmosaic wrote"
+msgstr "dê um banco de dados gravado pelo irmosaic"
+
+#: harwood/core/iralign.py:169
+#, python-brace-format
+msgid "line {0} of the coordinates, {1} {2}, is not on the mosaic"
+msgstr "a linha {0} das coordenadas, {1} {2}, não está no mosaico"
+
+#: harwood/core/iralign.py:169
+msgid "give the stars' pixels as they are in the mosaic"
+msgstr "dê os pixels das estrelas como estão no mosaico"
+
+#: harwood/core/iralign.py:204
+msgid "There are no legal shifts in the coords file."
+msgstr "There are no legal shifts in the coords file."
+
+#: harwood/core/iralign.py:204
+msgid "give pairs of lines, the same star in two frames that are next to each other in the mosaic"
+msgstr "dê pares de linhas, a mesma estrela em dois quadros vizinhos no mosaico"
+
+#: harwood/core/iralign.py:211
+#, python-brace-format
+msgid "no pair of coordinates ties two frames along {0}"
+msgstr "nenhum par de coordenadas liga dois quadros ao longo de {0}"
+
+#: harwood/core/iralign.py:211
+#, python-brace-format
+msgid "add a star seen in two frames that are neighbours along {0}, or use --alignment shifts"
+msgstr "acrescente uma estrela vista em dois quadros vizinhos ao longo de {0}, ou use --alignment shifts"
+
+#: harwood/core/iralign.py:286
+#, python-brace-format
+msgid "There are fewer shifts than subrasters: {0}, and {1} frames"
+msgstr "Há menos deslocamentos que quadros: {0}, e {1} quadros"
+
+#: harwood/core/iralign.py:286
+msgid "give a line with the x and y shifts of each frame, in the order they were placed"
+msgstr "dê uma linha com os deslocamentos x e y de cada quadro, na ordem em que foram colocados"
+
+#: harwood/core/iralign.py:419
+#, python-brace-format
+msgid "--trimlimits {0}: not [left:right,below:above]"
+msgstr "--trimlimits {0}: não é [esquerda:direita,embaixo:em cima]"
+
+#: harwood/core/iralign.py:419
+msgid "give how many pixels to leave out at each side: '[2:2,1:1]'"
+msgstr "diga quantos pixels deixar de fora de cada lado: '[2:2,1:1]'"
+
+#: harwood/core/iralign.py:424
+#, python-brace-format
+msgid "--trimlimits {0} leaves nothing of frames of {1} x {2} pixels"
+msgstr "--trimlimits {0} não deixa nada de quadros de {1} x {2} pixels"
+
+#: harwood/core/iralign.py:424
+msgid "it is how many pixels to leave out at each side, not a section"
+msgstr "são quantos pixels deixar de fora de cada lado, e não uma seção"
+
 #: harwood/core/longslit.py:275
 msgid "a bin from here to the next key's position, added to those there are"
 msgstr "um bin daqui até a posição da próxima tecla, somado aos que já existem"
@@ -4499,8 +4571,8 @@ msgid "give the image's name, and the part to write in --trim"
 msgstr "dê o nome da imagem, e em --trim a parte a gravar"
 
 #: harwood/tasks/bias.py:129
+#: harwood/tasks/iralign.py:182
 #: harwood/tasks/irred.py:462
-#: harwood/tasks/longslit.py:129
 #, python-brace-format
 msgid "{0} is not a 2-D image"
 msgstr "{0} não é uma imagem 2-D"
@@ -7714,6 +7786,137 @@ msgstr "No lugar. Não há cópia de saída, porque uma edição de cabeçalho e
 msgid "Print image headers, or selected keywords."
 msgstr "Imprimir cabeçalhos de imagens, ou palavras-chave escolhidas."
 
+#: harwood/tasks/iralign.py:112
+#, python-brace-format
+msgid "{0} pair(s) of coordinates not used, the first at line {1}: the two frames are not side by side, or are equally far from the reference one"
+msgstr "{0} par(es) de coordenadas sem uso, o primeiro na linha {1}: os dois quadros não estão lado a lado, ou estão à mesma distância do de referência"
+
+#: harwood/tasks/iralign.py:112
+msgid "check that the lines go two by two, a star in one frame and then in its neighbour"
+msgstr "confira se as linhas vão de duas em duas, a estrela em um quadro e depois no vizinho"
+
+#: harwood/tasks/iralign.py:128
+#, python-brace-format
+msgid "--{0} {1} is not in a grid of {2} x {3}: {4} used"
+msgstr "--{0} {1} não existe em uma grade de {2} x {3}: usado {4}"
+
+#: harwood/tasks/iralign.py:128
+#, python-brace-format
+msgid "give a number from 1 to {0}"
+msgstr "dê um número de 1 a {0}"
+
+#: harwood/tasks/iralign.py:144
+#, python-brace-format
+msgid "--{0} {1} is less than the input's {2}, which stays"
+msgstr "--{0} {1} é menor que o da entrada, {2}, que fica"
+
+#: harwood/tasks/iralign.py:144
+msgid "cut the output with imcopy and a section"
+msgstr "corte a saída com imcopy e uma seção"
+
+#: harwood/tasks/iralign.py:182
+msgid "give the mosaic irmosaic made"
+msgstr "dê o mosaico que o irmosaic fez"
+
+#: harwood/tasks/iralign.py:19
+msgid "The same star seen in two neighbouring frames says how far one is from the other. The shifts are added up from each frame to the reference one, so an error in one pair moves every frame beyond it."
+msgstr "A mesma estrela vista em dois quadros vizinhos diz quanto um está afastado do outro. Os deslocamentos se somam de cada quadro até o de referência, então um erro em um par move todos os quadros além dele."
+
+#: harwood/tasks/iralign.py:19
+msgid "One step between columns and one between rows is right when the telescope moved evenly; what it missed by stays in the mosaic."
+msgstr "Um passo entre colunas e outro entre fileiras serve quando o telescópio se moveu por igual; o que ele errou fica no mosaico."
+
+#: harwood/tasks/iralign.py:19
+msgid "The shifts are taken as they are, a line for each frame in the order they were placed."
+msgstr "Os deslocamentos são usados como estão, uma linha para cada quadro, na ordem em que foram colocados."
+
+#: harwood/tasks/iralign.py:19
+msgid "Two frames that share a piece of sky should have one level there. The difference of their medians is added to the later one, frame after frame in the order they were taken, so errors add up along the way."
+msgstr "Dois quadros que veem o mesmo pedaço de céu devem ter ali o mesmo nível. A diferença das medianas é somada ao que veio depois, quadro após quadro na ordem em que foram feitos, então os erros se acumulam pelo caminho."
+
+#: harwood/tasks/iralign.py:19
+msgid "The levels are matched along each row in the order the frames were taken, and then across the rows, frame by frame."
+msgstr "Os níveis são igualados ao longo de cada fileira, na ordem em que os quadros foram feitos, e depois de uma fileira para outra, quadro a quadro."
+
+#: harwood/tasks/iralign.py:19
+msgid "Each frame goes on its place by whole pixels, and the fraction that is left is interpolated. Where frames overlap the later one stays on top; they are not averaged."
+msgstr "Cada quadro vai para o seu lugar em pixels inteiros, e a fração que sobra é interpolada. Onde os quadros se sobrepõem, o que veio depois fica por cima; não se tira a média."
+
+#: harwood/tasks/iralign.py:193
+#, python-brace-format
+msgid "{0} has {1} x {2} pixels, and the database's grid needs more: {3} x {4} frames of {5} x {6}"
+msgstr "{0} tem {1} x {2} pixels, e a grade do banco de dados pede mais: {3} x {4} quadros de {5} x {6}"
+
+#: harwood/tasks/iralign.py:193
+msgid "give the database that was written with it"
+msgstr "dê o banco de dados que foi gravado junto com ele"
+
+#: harwood/tasks/iralign.py:198
+msgid "irmosaic put these frames on top of one another, and the pixels below are lost: the edges and the levels of the frames may be wrong"
+msgstr "o irmosaic pôs estes quadros uns sobre os outros, e os pixels de baixo se perderam: as bordas e os níveis dos quadros podem estar errados"
+
+#: harwood/tasks/iralign.py:198
+msgid "make the mosaic again with --nxoverlap -1 and --nyoverlap -1"
+msgstr "faça o mosaico de novo com --nxoverlap -1 e --nyoverlap -1"
+
+#: harwood/tasks/iralign.py:211
+#, python-brace-format
+msgid "frames of {0} x {1} pixels are too small for {2}"
+msgstr "quadros de {0} x {1} pixels são pequenos demais para {2}"
+
+#: harwood/tasks/iralign.py:211
+msgid "use --interpolant linear"
+msgstr "use --interpolant linear"
+
+#: harwood/tasks/iralign.py:214
+#, python-brace-format
+msgid "{0} frame(s) fell off the image: {1}"
+msgstr "{0} quadro(s) caíram fora da imagem: {1}"
+
+#: harwood/tasks/iralign.py:214
+msgid "give a larger --nimcols and --nimlines, or move the reference frame with --xref and --yref"
+msgstr "dê --nimcols e --nimlines maiores, ou mova o quadro de referência com --xref e --yref"
+
+#: harwood/tasks/iralign.py:240
+msgid "Cannot decode list of rasters to be intensity matched."
+msgstr "Cannot decode list of rasters to be intensity matched."
+
+#: harwood/tasks/iralign.py:240
+#, python-brace-format
+msgid "--match {0}: write it as '1-3,5-9', or '*' for all"
+msgstr "--match {0}: escreva como '1-3,5-9', ou '*' para todos"
+
+#: harwood/tasks/iralign.py:250
+#, python-brace-format
+msgid "no overlap with a neighbour for frame(s) {0}: their level could not be matched to it"
+msgstr "sem sobreposição com um vizinho no(s) quadro(s) {0}: o nível não pôde ser igualado ao dele"
+
+#: harwood/tasks/iralign.py:250
+msgid "check the shifts"
+msgstr "confira os deslocamentos"
+
+#: harwood/tasks/iralign.py:262
+msgid "Move the frames of a mosaic until they overlap as they do in the sky."
+msgstr "Move os quadros de um mosaico até se sobreporem como no céu."
+
+#: harwood/tasks/iralign.py:271
+msgid "Align the frames of a mosaic and match their levels in the order taken."
+msgstr "Alinha os quadros de um mosaico e iguala os níveis na ordem em que foram feitos."
+
+#: harwood/tasks/iralign.py:288
+msgid "Align the frames of a mosaic and match their levels in both directions."
+msgstr "Alinha os quadros de um mosaico e iguala os níveis nas duas direções."
+
+#: harwood/tasks/iralign.py:89
+#, python-brace-format
+msgid "no text file given in --{0}"
+msgstr "nenhum arquivo de texto dado em --{0}"
+
+#: harwood/tasks/iralign.py:93
+#, python-brace-format
+msgid "Cannot open file ({0}): {1}"
+msgstr "Cannot open file ({0}): {1}"
+
 #: harwood/tasks/irred.py:124
 msgid "Correct an infrared array's frames for non-linearity."
 msgstr "Corrige a não linearidade dos quadros de um detector infravermelho."
@@ -9647,49 +9850,49 @@ msgstr "Interpolar uma tabela de x e y: em certos x, ao longo de um intervalo, n
 msgid "linear is a straight line between the two points around x; curves blends the two parabolas through the points around it by how far apart they are; the others fit a curve of the order through every point and evaluate it. In real, as IRAF's."
 msgstr "linear é uma reta entre os dois pontos em volta de x; curves mistura as duas parábolas pelos pontos em volta dele conforme a distância entre eles; os outros ajustam uma curva da ordem por todos os pontos e a avaliam. Em real, como no IRAF."
 
-#: harwood/tasks/pexamine.py:115
+#: harwood/tasks/pexamine.py:116
 msgid "the cursor file ended without e or q, so no catalogue was written"
 msgstr "o arquivo de cursor acabou sem e nem q, então nenhum catálogo foi gravado"
 
-#: harwood/tasks/pexamine.py:115
+#: harwood/tasks/pexamine.py:116
 msgid "end it with a line '0 0 1 e'"
 msgstr "termine-o com uma linha '0 0 1 e'"
 
-#: harwood/tasks/pexamine.py:122
+#: harwood/tasks/pexamine.py:123
 #, python-brace-format
 msgid "{0} stars were marked and not deleted: they are still in the catalogue"
 msgstr "{0} estrelas foram marcadas e não apagadas: continuam no catálogo"
 
-#: harwood/tasks/pexamine.py:122
+#: harwood/tasks/pexamine.py:123
 msgid "press f before e to delete what is marked"
 msgstr "aperte f antes de e para apagar o que está marcado"
 
-#: harwood/tasks/pexamine.py:131
+#: harwood/tasks/pexamine.py:132
 msgid "no star was deleted, so nothing was written"
 msgstr "nenhuma estrela foi apagada, então nada foi gravado"
 
-#: harwood/tasks/pexamine.py:131
+#: harwood/tasks/pexamine.py:132
 msgid "d marks the star nearest the cursor, and f deletes what is marked"
 msgstr "d marca a estrela mais perto do cursor, e f apaga o que está marcado"
 
-#: harwood/tasks/pexamine.py:162
+#: harwood/tasks/pexamine.py:163
 msgid "write 'x y 1 key' lines in it, or leave the cursor files out for the window"
 msgstr "escreva nele linhas 'x y 1 tecla', ou deixe de fora os arquivos de cursor para usar a janela"
 
-#: harwood/tasks/pexamine.py:174
+#: harwood/tasks/pexamine.py:175
 #, python-brace-format
 msgid "'{0}' is not plot.name=value"
 msgstr "'{0}' não é gráfico.nome=valor"
 
-#: harwood/tasks/pexamine.py:174
+#: harwood/tasks/pexamine.py:175
 msgid "write it as in --set histplot.nbins=20"
 msgstr "escreva como em --set histplot.nbins=20"
 
-#: harwood/tasks/pexamine.py:184
+#: harwood/tasks/pexamine.py:185
 msgid "pexamine needs the window for its cursors"
 msgstr "o pexamine precisa da janela para os cursores"
 
-#: harwood/tasks/pexamine.py:184
+#: harwood/tasks/pexamine.py:185
 msgid "run it where there is a screen, or give the keys in files with --gcommands and --icommands"
 msgstr "rode onde houver uma tela, ou dê as teclas em arquivos com --gcommands e --icommands"
 
@@ -9713,41 +9916,41 @@ msgstr "Dois catálogos novos, o das estrelas que ficaram e o das apagadas; a en
 msgid "Every task of ptools runs on two of IRAF's own catalogues, and what they write goes to one log, to compare with IRAF's."
 msgstr "Todas as tarefas do ptools rodam em dois catálogos do próprio IRAF, e o que elas escrevem vai para um só log, para comparar com o do IRAF."
 
-#: harwood/tasks/pexamine.py:227
+#: harwood/tasks/pexamine.py:228
 msgid "Run the ptools package on IRAF's test catalogues."
 msgstr "Roda o pacote ptools nos catálogos de teste do IRAF."
 
-#: harwood/tasks/pexamine.py:244
+#: harwood/tasks/pexamine.py:245
 #, python-brace-format
 msgid "{0} already exists"
 msgstr "{0} já existe"
 
-#: harwood/tasks/pexamine.py:244
+#: harwood/tasks/pexamine.py:245
 msgid "give another rootname, or delete it"
 msgstr "dê outro rootname, ou apague-o"
 
-#: harwood/tasks/pexamine.py:74
+#: harwood/tasks/pexamine.py:75
 msgid "Examine a photometry catalogue on plots and delete stars from it."
 msgstr "Examina um catálogo de fotometria em gráficos e apaga estrelas dele."
 
-#: harwood/tasks/pexamine.py:91
+#: harwood/tasks/pexamine.py:92
 #: harwood/tasks/ptools.py:78
 #, python-brace-format
 msgid "catalogue '{0}' does not exist"
 msgstr "o catálogo '{0}' não existe"
 
-#: harwood/tasks/pexamine.py:91
+#: harwood/tasks/pexamine.py:92
 #: harwood/tasks/ptools.py:69
 #: harwood/tasks/ptools.py:78
 msgid "check its name"
 msgstr "confira o nome"
 
-#: harwood/tasks/pexamine.py:98
+#: harwood/tasks/pexamine.py:99
 #, python-brace-format
 msgid "{0} has {1} dimensions, and pexamine takes an image of two"
 msgstr "{0} tem {1} dimensões, e o pexamine usa uma imagem de duas"
 
-#: harwood/tasks/pexamine.py:98
+#: harwood/tasks/pexamine.py:99
 msgid "name a plane, as in cube.fits[*,*,1]"
 msgstr "nomeie um plano, como em cubo.fits[*,*,1]"
 

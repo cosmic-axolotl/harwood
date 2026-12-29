@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 220, partial: 0, planned: 158, replaced: 74, wontport: 162
+#   available: 223, partial: 0, planned: 155, replaced: 74, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -518,9 +518,12 @@ tasks:
     note: "every interpolant (nearest, linear, poly3, poly5, spline3, sinc, lsinc, drizzle with its pixfrac) and boundary, ported and checked against IRAF's output; IRAF 2.18's sinc builds its kernel from a double read as a real (wrong values) -- harwood's sinc is the correct one, and reproduces IRAF's exactly when that mistake is put back in the tests"}
   imtranspose: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: imtranspose,
     note: "pixels and world system IRAF's; every plane of a cube, where IRAF does the first"}
-  iralign: {pkg: nproto, domain: geometry, status: planned, milestone: later}
-  irmatch1d: {pkg: nproto, domain: geometry, status: planned, milestone: later}
-  irmatch2d: {pkg: nproto, domain: geometry, status: planned, milestone: later}
+  iralign: {pkg: nproto, domain: geometry, status: available, milestone: later, harwood: iralign,
+    note: "109 sessions of the three tasks, IRAF's pixels and lines wherever it is right; the last lines of a frame, frames with no star of their own and frames that irmosaic overlapped are not where IRAF puts them"}
+  irmatch1d: {pkg: nproto, domain: geometry, status: available, milestone: later, harwood: irmatch1d,
+    note: "iralign's, and the levels compared on the same piece of sky, where IRAF forgets the gap between frames; with that put back, IRAF's numbers"}
+  irmatch2d: {pkg: nproto, domain: geometry, status: available, milestone: later, harwood: irmatch2d,
+    note: "irmatch1d's, and rasters of more than three rows followed to the end"}
   irmosaic: {pkg: nproto, domain: geometry, status: available, milestone: later, harwood: irmosaic,
     note: "pixels and database IRAF's, 32 sessions; with a larger nimrows the last line has oval, where IRAF leaves zeros"}
   linmatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: linmatch,

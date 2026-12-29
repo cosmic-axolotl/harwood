@@ -17,8 +17,9 @@ frames there is a gap of one pixel with the value `--oval`; a positive
 `--nxoverlap` makes them share columns instead.
 
 No pixel is resampled, and the mosaic has no world coordinates. The database is
-the text file IRAF's iralign, irmatch1d and irmatch2d read; these are not in
-harwood yet. To combine frames by their coordinates, [imcombine](task:imcombine)
+the text file that [iralign](task:iralign), [irmatch1d](task:irmatch1d) and
+[irmatch2d](task:irmatch2d) start from; for them, leave the gap between frames.
+To combine frames by their coordinates, [imcombine](task:imcombine)
 with offsets.
 
 The pixels and the database are IRAF 2.18's in 32 sessions, the 16 ways of

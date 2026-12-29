@@ -1314,7 +1314,7 @@ def _run_task(name: str, kwargs: dict[str, Any]) -> None:
             # Text a task means to be read as it is -- a grid of pixel values,
             # say -- which a table cell would wrap into nonsense.
             for line in value:
-                console.print(line, markup=False, highlight=False)
+                console.print(line, markup=False, highlight=False, soft_wrap=True)
         elif isinstance(value, list) and value and all(isinstance(v, dict) for v in value):
             # Records for a program to use, not a person to read: printing a
             # list of dicts is a wall of reprs. They are in the JSON log.
