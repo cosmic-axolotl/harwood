@@ -9,7 +9,9 @@ $ harwood dispcor sp0019.ms.fits sp0019.w.fits
 [refspectra](task:refspectra) wrote into the spectrum's header -- and when
 it wrote two (`REFSPEC1`, `REFSPEC2`, with weights), the two solutions are
 combined in that proportion, the arc before and the arc after the exposure,
-so the flexure between them is followed.
+so the flexure between them is followed. For an echelle the solution is the one
+[ecidentify](task:ecidentify) made of all the orders, and each aperture gets the
+wavelengths of its order.
 
 **Resampling.** By default, as IRAF does, the spectrum is put on an evenly
 spaced grid (`--linearize`), from `--w1` to `--w2` in steps of `--dw` or in

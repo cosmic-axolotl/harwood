@@ -269,19 +269,19 @@ msgstr "todos, ou não: alterna"
 
 #: harwood/core/apeditsession.py:46
 #: harwood/core/crfind.py:32
-#: harwood/core/icfitsession.py:47
+#: harwood/core/ecsession.py:54
 msgid "redraw"
 msgstr "redesenhar"
 
 #: harwood/core/apeditsession.py:46
 #: harwood/core/crfind.py:32
-#: harwood/core/icfitsession.py:47
+#: harwood/core/ecsession.py:54
 msgid "window, then a key: a b c d e f g j k l m n p r t u x y z ?"
 msgstr "janela, depois uma tecla: a b c d e f g j k l m n p r t u x y z ?"
 
 #: harwood/core/apeditsession.py:46
 #: harwood/core/daofindsession.py:41
-#: harwood/core/icfitsession.py:47
+#: harwood/core/ecsession.py:54
 msgid "these keys"
 msgstr "estas teclas"
 
@@ -291,22 +291,22 @@ msgstr "show, line, nsum, center, lower, upper, title, e os parâmetros do apall
 
 #: harwood/core/apeditsession.py:46
 #: harwood/core/daofindsession.py:41
-#: harwood/core/identifysession.py:50
+#: harwood/core/ecsession.py:54
 msgid "finish"
 msgstr "terminar"
 
-#: harwood/core/apextract.py:606
+#: harwood/core/apextract.py:647
 #, python-brace-format
 msgid "aperture {0}, centred at {1} on line {2}, is off the frame on {3} of its {4} lines: its trace goes from {5} to {6}"
 msgstr "a abertura {0}, centrada em {1} na linha {2}, está fora do quadro em {3} das {4} linhas: o traço dela vai de {5} a {6}"
 
-#: harwood/core/apextract.py:606
+#: harwood/core/apextract.py:647
 msgid "it is probably noise taken for a spectrum: look at it with apedit, delete it, or ask for fewer spectra (--nfind, dofibers's --fibers)"
 msgstr "provavelmente é ruído tomado por espectro: olhe com o apedit, apague-a, ou peça menos espectros (--nfind, ou --fibers no dofibers)"
 
 #: harwood/core/apids.py:39
-#: harwood/tasks/doslit.py:279
-#: harwood/tasks/doslit.py:585
+#: harwood/tasks/doslit.py:282
+#: harwood/tasks/doslit.py:608
 #, python-brace-format
 msgid "{0} not found"
 msgstr "{0} não foi encontrado"
@@ -532,8 +532,8 @@ msgid "give its background noise, and its zero point as a factor"
 msgstr "dê o ruído de fundo dele, e o ponto zero como um fator"
 
 #: harwood/core/columns.py:258
+#: harwood/tasks/apextract.py:658
 #: harwood/tasks/astutil.py:192
-#: harwood/tasks/astutil.py:438
 #, python-brace-format
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
@@ -821,6 +821,161 @@ msgstr "Impossible redshift"
 #: harwood/core/dopcor.py:69
 msgid "a redshift is more than -1."
 msgstr "um redshift é maior que -1."
+
+#: harwood/core/ecidentify.py:607
+#, python-brace-format
+msgid "no echelle dispersion solution for '{0}'. Looked for {1}."
+msgstr "nenhuma solução de dispersão de echelle para '{0}'. Procurada em {1}."
+
+#: harwood/core/ecidentify.py:607
+msgid "run ecidentify on the arc first; its solution goes in database/ec<arc>."
+msgstr "rode antes o ecidentify no arco; a solução dele vai para database/ec<arco>."
+
+#: harwood/core/ecsession.py:412
+msgid "The surface has {0} coefficients and only {1} lines: it passes through them all, and its rms says nothing. Mark lines in more orders, or lower :xorder and :yorder."
+msgstr "A superfície tem {0} coeficientes e só {1} linhas: ela passa por todas, e o rms não diz nada. Marque linhas em mais ordens, ou diminua :xorder e :yorder."
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "mark the line at the cursor, then type its coordinate"
+msgstr "marcar a linha no cursor, depois digitar a coordenada dela"
+
+#: harwood/core/ecsession.py:54
+msgid "fit every order together: ecffit's keys, until its q"
+msgstr "ajustar todas as ordens juntas: as teclas do ecffit, até o q dele"
+
+#: harwood/core/ecsession.py:54
+msgid "the list's lines, in every order"
+msgstr "as linhas da lista, em todas as ordens"
+
+#: harwood/core/ecsession.py:54
+msgid "the previous order"
+msgstr "a ordem anterior"
+
+#: harwood/core/ecsession.py:54
+msgid "the next order"
+msgstr "a próxima ordem"
+
+#: harwood/core/ecsession.py:54
+msgid "the aperture typed"
+msgstr "a abertura digitada"
+
+#: harwood/core/ecsession.py:54
+msgid "every peak of this order"
+msgstr "todos os picos desta ordem"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "delete the nearest feature"
+msgstr "apagar a feição mais próxima"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "centre the nearest feature again"
+msgstr "centrar de novo a feição mais próxima"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "all, for the c or d that follows"
+msgstr "todos, para o c ou d que vier"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "the user coordinate of this feature"
+msgstr "a coordenada do usuário desta feição"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "move this feature to the cursor"
+msgstr "mover esta feição até o cursor"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "go to the nearest feature"
+msgstr "ir à feição mais próxima"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "the next feature"
+msgstr "a próxima feição"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "the previous feature"
+msgstr "a feição anterior"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "a shift to the user coordinates"
+msgstr "um deslocamento nas coordenadas do usuário"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "a shift: the cursor is at the coordinate typed"
+msgstr "um deslocamento: o cursor está na coordenada digitada"
+
+#: harwood/core/ecsession.py:54
+msgid "a shift by correlating the features with the peaks"
+msgstr "um deslocamento, correlacionando as linhas marcadas com os picos"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "start again: no features, no fit"
+msgstr "começar de novo: sem feições, sem ajuste"
+
+#: harwood/core/ecsession.py:54
+#: harwood/core/identifysession.py:50
+msgid "zoom on this feature"
+msgstr "zoom nesta feição"
+
+#: harwood/core/ecsession.py:54
+msgid "pan: the whole order"
+msgstr "mover: a ordem inteira"
+
+#: harwood/core/ecsession.py:54
+msgid "show, features, image, read, write, database, coordlist, match, maxfeatures, minsep, zwidth, labels, fwidth, ftype, cradius, threshold"
+msgstr "show, features, image, read, write, database, coordlist, match, maxfeatures, minsep, zwidth, labels, fwidth, ftype, cradius, threshold"
+
+#: harwood/core/ecsession.py:87
+msgid "fit, finding the order offset too"
+msgstr "ajustar, achando também o número das ordens"
+
+#: harwood/core/ecsession.py:87
+msgid "fit with the order offset typed"
+msgstr "ajustar com o número das ordens digitado"
+
+#: harwood/core/ecsession.py:87
+#: harwood/core/photcal/fitsession.py:62
+msgid "delete the nearest point"
+msgstr "apagar o ponto mais próximo"
+
+#: harwood/core/ecsession.py:87
+#: harwood/core/icfitsession.py:47
+#: harwood/core/photcal/fitsession.py:62
+msgid "undelete the nearest deleted point"
+msgstr "recuperar o ponto apagado mais próximo"
+
+#: harwood/core/ecsession.py:87
+msgid "what x is, then a key: p pixel, o order, w wavelength, r residual, v velocity"
+msgstr "o que é o x, e depois uma tecla: p pixel, o ordem, w comprimento de onda, r resíduo, v velocidade"
+
+#: harwood/core/ecsession.py:87
+msgid "what y is, then the same keys"
+msgstr "o que é o y, e depois as mesmas teclas"
+
+#: harwood/core/ecsession.py:87
+msgid "the point nearest the cursor"
+msgstr "o ponto mais perto do cursor"
+
+#: harwood/core/ecsession.py:87
+msgid "show, function, xorder, yorder, niterate, lowreject, highreject"
+msgstr "show, function, xorder, yorder, niterate, lowreject, highreject"
+
+#: harwood/core/ecsession.py:87
+msgid "back to the spectrum, with this fit"
+msgstr "voltar ao espectro, com este ajuste"
 
 #: harwood/core/epsf.py:146
 #, python-brace-format
@@ -1132,11 +1287,6 @@ msgid "delete the point nearest the cursor"
 msgstr "apagar o ponto mais próximo do cursor"
 
 #: harwood/core/icfitsession.py:47
-#: harwood/core/photcal/fitsession.py:62
-msgid "undelete the nearest deleted point"
-msgstr "recuperar o ponto apagado mais próximo"
-
-#: harwood/core/icfitsession.py:47
 msgid "graph h: y against x, as first set"
 msgstr "gráfico h: y contra x, como no começo"
 
@@ -1325,10 +1475,6 @@ msgid "Only {0} lines for a {1} of order {2} ({3} coefficients): the curve passe
 msgstr "Só {0} linhas para uma {1} de ordem {2} ({3} coeficientes): a curva passa por todas, então o RMS não prova nada. Tecle l para achar as outras linhas da lista e depois f para ajustar de novo."
 
 #: harwood/core/identifysession.py:50
-msgid "mark the line at the cursor, then type its coordinate"
-msgstr "marcar a linha no cursor, depois digitar a coordenada dela"
-
-#: harwood/core/identifysession.py:50
 msgid "fit the dispersion: icfit's keys, until its q"
 msgstr "ajustar a dispersão: as teclas do icfit, até o q dele"
 
@@ -1345,53 +1491,12 @@ msgid "every peak there is"
 msgstr "todos os picos que houver"
 
 #: harwood/core/identifysession.py:50
-msgid "delete the nearest feature"
-msgstr "apagar a feição mais próxima"
-
-#: harwood/core/identifysession.py:50
-msgid "centre the nearest feature again"
-msgstr "centrar de novo a feição mais próxima"
-
-#: harwood/core/identifysession.py:50
-msgid "all, for the c or d that follows"
-msgstr "todos, para o c ou d que vier"
-
-#: harwood/core/identifysession.py:50
-msgid "the user coordinate of this feature"
-msgstr "a coordenada do usuário desta feição"
-
-#: harwood/core/identifysession.py:50
-msgid "move this feature to the cursor"
-msgstr "mover esta feição até o cursor"
-
-#: harwood/core/identifysession.py:50
 msgid "the weight of this feature"
 msgstr "o peso desta feição"
 
 #: harwood/core/identifysession.py:50
-msgid "go to the nearest feature"
-msgstr "ir à feição mais próxima"
-
-#: harwood/core/identifysession.py:50
-#: harwood/core/identifysession.py:50
-msgid "the next feature"
-msgstr "a próxima feição"
-
-#: harwood/core/identifysession.py:50
-msgid "the previous feature"
-msgstr "a feição anterior"
-
-#: harwood/core/identifysession.py:50
 msgid "this feature"
 msgstr "esta feição"
-
-#: harwood/core/identifysession.py:50
-msgid "a shift to the user coordinates"
-msgstr "um deslocamento nas coordenadas do usuário"
-
-#: harwood/core/identifysession.py:50
-msgid "a shift: the cursor is at the coordinate typed"
-msgstr "um deslocamento: o cursor está na coordenada digitada"
 
 #: harwood/core/identifysession.py:50
 msgid "a shift by correlating the features"
@@ -1400,14 +1505,6 @@ msgstr "um deslocamento pela correlação das feições"
 #: harwood/core/identifysession.py:50
 msgid "identify automatically"
 msgstr "identificar automaticamente"
-
-#: harwood/core/identifysession.py:50
-msgid "start again: no features, no fit"
-msgstr "começar de novo: sem feições, sem ajuste"
-
-#: harwood/core/identifysession.py:50
-msgid "zoom on this feature"
-msgstr "zoom nesta feição"
 
 #: harwood/core/identifysession.py:50
 msgid "pan: the whole spectrum"
@@ -2214,10 +2311,6 @@ msgstr "terminar, e gravar os resultados"
 #: harwood/core/photcal/fitsession.py:62
 msgid "the star nearest the cursor"
 msgstr "a estrela mais próxima do cursor"
-
-#: harwood/core/photcal/fitsession.py:62
-msgid "delete the nearest point"
-msgstr "apagar o ponto mais próximo"
 
 #: harwood/core/photcal/fitsession.py:62
 msgid "function, fit"
@@ -4039,7 +4132,7 @@ msgstr "Vindo do IRAF"
 msgid "Recipes"
 msgstr "Receitas"
 
-#: harwood/tasks/apextract.py:241
+#: harwood/tasks/apextract.py:249
 msgid "Find, trace and extract spectra from a 2-D frame."
 msgstr "Achar, traçar e extrair espectros de um quadro 2-D."
 
@@ -4088,164 +4181,202 @@ msgid "Optimal extraction (Horne 1986): the profile is fitted along the dispersi
 msgstr "Extração ótima (Horne 1986): o perfil é ajustado ao longo da dispersão, cada pixel pesado por quanto do perfil ele tem e dividido pela variância dele, para que as bordas ruidosas parem de diluir o meio brilhante; depois o espectro inteiro é escalado ao total sem pesos, de modo que só o ruído muda. A limpeza substitui os pixels que o perfil diz serem raios cósmicos."
 
 #: harwood/tasks/apextract.py:27
+msgid "Light the optics spread over the whole detector lies under the spectra too, and only shows between them. Each line is fitted over the pixels no aperture reaches; the rejection takes off more above than below, because what sticks out there is the wing of a spectrum."
+msgstr "A luz que a óptica espalha pelo detector inteiro está também debaixo dos espectros, e só aparece entre eles. Cada linha é ajustada nos pixels que nenhuma abertura alcança; a rejeição tira mais acima do que abaixo, porque o que sobra ali é a asa de um espectro."
+
+#: harwood/tasks/apextract.py:27
+msgid "Each line was fitted by itself, and its noise is in the fit. Scattered light changes slowly along the dispersion, so the fits are fitted along it."
+msgstr "Cada linha foi ajustada sozinha, e o ruído dela está no ajuste. A luz espalhada muda devagar ao longo da dispersão, então os ajustes são ajustados ao longo dela."
+
+#: harwood/tasks/apextract.py:27
+msgid "The surface is taken off the whole frame, and APSCATTE in the header says so: taken off twice, it would leave the spectra too faint."
+msgstr "A superfície é tirada do quadro inteiro, e o APSCATTE no cabeçalho diz isso: tirada duas vezes, deixaria os espectros fracos demais."
+
+#: harwood/tasks/apextract.py:27
 msgid "One FITS file, one binary table per aperture, with the pixel, the flux, the uncertainty and the sky in it. Nothing has to be recomputed to read it, and `wspectext` turns it into text without knowing anything the file does not say."
 msgstr "Um arquivo FITS, uma tabela binária por abertura, com o pixel, o fluxo, a incerteza e o céu. Nada precisa ser recalculado para lê-lo, e o `wspectext` o transforma em texto sem saber nada que o arquivo não diga."
 
-#: harwood/tasks/apextract.py:295
+#: harwood/tasks/apextract.py:303
 #, python-brace-format
 msgid "'{0}' is {1}-dimensional; apall extracts spectra from a 2-D frame."
 msgstr "'{0}' tem {1} dimensões; o apall extrai espectros de um quadro 2-D."
 
-#: harwood/tasks/apextract.py:295
+#: harwood/tasks/apextract.py:303
 msgid "give a single frame, or a section of one, as in 'name.fits[*,*,1]'."
 msgstr "dê um só quadro, ou uma seção de um, como em 'nome.fits[*,*,1]'."
 
-#: harwood/tasks/apextract.py:302
+#: harwood/tasks/apextract.py:310
 #, python-brace-format
 msgid "DISPAXIS is {0}; it must be 1 or 2."
 msgstr "DISPAXIS é {0}; tem de ser 1 ou 2."
 
-#: harwood/tasks/apextract.py:302
+#: harwood/tasks/apextract.py:310
 msgid "give --dispaxis 1 or 2"
 msgstr "dê --dispaxis 1 ou 2"
 
-#: harwood/tasks/apextract.py:351
+#: harwood/tasks/apextract.py:359
 #, python-brace-format
 msgid "no spectrum found in {0}."
 msgstr "nenhum espectro achado em {0}."
 
-#: harwood/tasks/apextract.py:351
+#: harwood/tasks/apextract.py:359
 msgid "check --dispaxis: with the axes the wrong way round the profile is the spectrum rather than the slit; or set --edit and mark them; or give --references a frame whose apertures to use."
 msgstr "confira --dispaxis: com os eixos trocados o perfil é o espectro em vez da fenda; ou ponha --edit e marque-os; ou dê --references com um quadro cujas aberturas usar."
 
-#: harwood/tasks/apextract.py:382
+#: harwood/tasks/apextract.py:390
 #, python-brace-format
 msgid "not enough points traced for aperture(s) {0}."
 msgstr "poucos pontos traçados para a(s) abertura(s) {0}."
 
-#: harwood/tasks/apextract.py:382
+#: harwood/tasks/apextract.py:390
 msgid "raise --t-nsum so each step sees more signal, or lower --t-nlost's patience with --t-step."
 msgstr "aumente --t-nsum para cada passo ver mais sinal, ou diminua a paciência de --t-nlost com --t-step."
 
-#: harwood/tasks/apextract.py:396
+#: harwood/tasks/apextract.py:404
 msgid "strips of subapertures with variance weights are not written: IRAF builds every part's strip from the first part's spectrum."
 msgstr "faixas de subaberturas com pesos de variância não são gravadas: o IRAF monta a faixa de cada parte com o espectro da primeira parte."
 
-#: harwood/tasks/apextract.py:396
+#: harwood/tasks/apextract.py:404
 msgid "write the strips with --nsubaps 1, or with --weights none"
 msgstr "grave as faixas com --nsubaps 1, ou com --weights none"
 
-#: harwood/tasks/apextract.py:486
+#: harwood/tasks/apextract.py:501
+#: harwood/tasks/echelle.py:168
 #: harwood/tasks/onedspec.py:227
-#: harwood/tasks/photcal.py:1406
 #, python-brace-format
 msgid "graphics cursor file '{0}' does not exist"
 msgstr "o arquivo de cursor gráfico '{0}' não existe"
 
-#: harwood/tasks/apextract.py:486
+#: harwood/tasks/apextract.py:501
+#: harwood/tasks/echelle.py:168
 #: harwood/tasks/onedspec.py:227
-#: harwood/tasks/photcal.py:1406
 msgid "write 'x y 1 key' lines, q ending them"
 msgstr "escreva linhas 'x y 1 tecla', terminando com q"
 
-#: harwood/tasks/apextract.py:496
+#: harwood/tasks/apextract.py:511
 msgid "every aperture was deleted, so there is nothing to extract."
 msgstr "todas as aberturas foram apagadas, então não há nada para extrair."
 
-#: harwood/tasks/apextract.py:496
+#: harwood/tasks/apextract.py:511
 msgid "run it again and keep at least one aperture, or drop --edit to take the ones apfind proposes."
 msgstr "rode de novo e mantenha pelo menos uma abertura, ou tire o --edit para ficar com as que o apfind propõe."
 
-#: harwood/tasks/apextract.py:538
+#: harwood/tasks/apextract.py:553
 msgid "Find the spectra across the slit and write their apertures. Preset of apall."
 msgstr "Achar os espectros ao longo da fenda e gravar as aberturas deles. Predefinição do apall."
 
-#: harwood/tasks/apextract.py:541
+#: harwood/tasks/apextract.py:556
 msgid "Recenter stored apertures on this frame's profile. Preset of apall."
 msgstr "Recentrar as aberturas guardadas no perfil deste quadro. Predefinição do apall."
 
-#: harwood/tasks/apextract.py:544
+#: harwood/tasks/apextract.py:559
 msgid "Resize apertures to the profile. Preset of apall."
 msgstr "Redimensionar as aberturas pelo perfil. Predefinição do apall."
 
-#: harwood/tasks/apextract.py:547
+#: harwood/tasks/apextract.py:562
 msgid "Edit apertures by hand on the spatial profile. Preset of apall."
 msgstr "Editar aberturas à mão no perfil espacial. Predefinição do apall."
 
-#: harwood/tasks/apextract.py:550
+#: harwood/tasks/apextract.py:565
 msgid "Trace apertures along the dispersion and store the fit. Preset of apall."
 msgstr "Traçar as aberturas ao longo da dispersão e guardar o ajuste. Predefinição do apall."
 
-#: harwood/tasks/apextract.py:553
+#: harwood/tasks/apextract.py:568
 msgid "Extract spectra through the stored apertures. Preset of apall."
 msgstr "Extrair espectros pelas aberturas guardadas. Predefinição do apall."
 
-#: harwood/tasks/apextract.py:592
+#: harwood/tasks/apextract.py:613
+msgid "Subtract the light scattered between the apertures of a frame."
+msgstr "Subtrai de um quadro a luz espalhada entre as aberturas."
+
+#: harwood/tasks/apextract.py:658
+msgid "narrow the apertures, with --resize and a higher --ylevel or in apedit, or --buffer: scattered light can only be measured where there is no spectrum"
+msgstr "estreite as aberturas, com --resize e um --ylevel maior ou no apedit, ou o --buffer: a luz espalhada só pode ser medida onde não há espectro"
+
+#: harwood/tasks/apextract.py:668
+#, python-brace-format
+msgid "{0}: the pixels free of the apertures do not surround them: {1} of the {2} spectra lie outside, where the scattered light is a guess, from {3} to {4} counts"
+msgstr "{0}: os pixels livres das aberturas não as cercam: {1} dos {2} espectros ficam fora, onde a luz espalhada é um palpite, de {3} a {4} contagens"
+
+#: harwood/tasks/apextract.py:668
+msgid "narrow the apertures, with --resize and a higher --ylevel or in apedit, or --buffer, until there are free pixels between the spectra"
+msgstr "estreite as aberturas, com --resize e um --ylevel maior ou no apedit, ou o --buffer, até haver pixels livres entre os espectros"
+
+#: harwood/tasks/apextract.py:682
+#, python-brace-format
+msgid "{0} had its scattered light taken off already (APSCATTE)"
+msgstr "{0} já teve a luz espalhada subtraída (APSCATTE)"
+
+#: harwood/tasks/apextract.py:682
+msgid "use the frame from before that, unless a second pass is what you want"
+msgstr "use o quadro de antes disso, a não ser que queira mesmo uma segunda passada"
+
+#: harwood/tasks/apextract.py:738
 #, python-brace-format
 msgid "--{0} '{1}' is neither a number nor a keyword in the header."
 msgstr "--{0} '{1}' não é um número nem uma palavra-chave do cabeçalho."
 
-#: harwood/tasks/apextract.py:592
+#: harwood/tasks/apextract.py:738
 #, python-brace-format
 msgid "give the {0} as a number, or the keyword that holds it"
 msgstr "dê o {0} como número, ou a palavra-chave que o guarda"
 
-#: harwood/tasks/apextract.py:640
+#: harwood/tasks/apextract.py:786
 #, python-brace-format
 msgid "{0} has no apertures of its own (database/{1}), and --references OLD only takes frames that do."
 msgstr "{0} não tem aberturas próprias (database/{1}), e --references OLD só aceita quadros que tenham."
 
-#: harwood/tasks/apextract.py:640
+#: harwood/tasks/apextract.py:786
 msgid "drop --references to find them, or name the frame to take them from."
 msgstr "tire --references para achá-las, ou dê o quadro de onde tirá-las."
 
-#: harwood/tasks/apextract.py:646
+#: harwood/tasks/apextract.py:792
 #, python-brace-format
 msgid "{0} already has apertures (database/{1}), and --references NEW only takes frames that do not."
 msgstr "{0} já tem aberturas (database/{1}), e --references NEW só aceita quadros que não tenham."
 
-#: harwood/tasks/apextract.py:646
+#: harwood/tasks/apextract.py:792
 msgid "give the reference without NEW to replace them."
 msgstr "dê a referência sem NEW para substituí-las."
 
-#: harwood/tasks/apextract.py:659
+#: harwood/tasks/apextract.py:805
 #, python-brace-format
 msgid "Reference image ({0}) apertures not found: no database/{1}."
 msgstr "Reference image ({0}) apertures not found: no database/{1}."
 
-#: harwood/tasks/apextract.py:659
+#: harwood/tasks/apextract.py:805
 #, python-brace-format
 msgid "run apall on {0} first, so it has apertures to lend."
 msgstr "rode o apall em {0} antes, para ele ter aberturas a emprestar."
 
-#: harwood/tasks/apextract.py:731
+#: harwood/tasks/apextract.py:877
 msgid "Write an extracted spectrum out as text."
 msgstr "Gravar um espectro extraído como texto."
 
-#: harwood/tasks/apextract.py:736
+#: harwood/tasks/apextract.py:882
 msgid "A FITS table is self-describing but not readable without something that opens FITS. A file whose contents can only be seen through the program that wrote it is a smaller black box, not an open one."
 msgstr "Uma tabela FITS se descreve sozinha, mas não se lê sem algo que abra FITS. Um arquivo cujo conteúdo só se vê pelo programa que o gravou é uma caixa-preta menor, não uma aberta."
 
-#: harwood/tasks/apextract.py:741
+#: harwood/tasks/apextract.py:887
 msgid "Every column the spectrum has, as numbers, with a comment saying what each one is. Nothing is recomputed and nothing is left out."
 msgstr "Todas as colunas que o espectro tem, como números, com um comentário dizendo o que cada uma é. Nada é recalculado e nada fica de fora."
 
-#: harwood/tasks/apextract.py:756
-#: harwood/tasks/onedspec.py:2166
+#: harwood/tasks/apextract.py:902
+#: harwood/tasks/onedspec.py:2188
 #, python-brace-format
 msgid "'{0}' has no aperture {1}; it holds {2}."
 msgstr "'{0}' não tem a abertura {1}; ele tem {2}."
 
-#: harwood/tasks/apextract.py:756
+#: harwood/tasks/apextract.py:902
 msgid "use --aperture with a number in that range."
 msgstr "use --aperture com um número nesse intervalo."
 
-#: harwood/tasks/apextract.py:767
+#: harwood/tasks/apextract.py:913
 #, python-brace-format
 msgid "no column called {0}."
 msgstr "não há coluna chamada {0}."
 
-#: harwood/tasks/apextract.py:767
+#: harwood/tasks/apextract.py:913
 #, python-brace-format
 msgid "this spectrum has {0}; name one of those, or leave --columns out to write them all."
 msgstr "este espectro tem {0}; dê o nome de uma delas, ou deixe --columns de fora para gravar todas."
@@ -5524,6 +5655,163 @@ msgstr "estrelas aleatórias precisam de uma faixa de magnitudes"
 msgid "give --minmag and --maxmag, or a photfile"
 msgstr "dê --minmag e --maxmag, ou um photfile"
 
+#: harwood/tasks/doechelle.py:22
+msgid "Where each order falls on the detector, found on one bright frame. The orders do not move apart from each other, so the other frames start from them."
+msgstr "Onde cada ordem cai no detector, achada num quadro claro. As ordens não se afastam umas das outras, então os outros quadros partem delas."
+
+#: harwood/tasks/doechelle.py:22
+msgid "Between the orders there should be no light. What is there lies under them too, and is fitted and taken off the whole frame."
+msgstr "Entre as ordens não deveria haver luz. A que há está também debaixo delas, e é ajustada e tirada do quadro inteiro."
+
+#: harwood/tasks/doechelle.py:22
+msgid "How each pixel along each order answers: the flat's spectra over their own smooth shape, brought to a mean of 1."
+msgstr "Como cada pixel ao longo de cada ordem responde: os espectros do flat divididos pela própria forma suave, levados à média 1."
+
+#: harwood/tasks/doechelle.py:22
+msgid "The first arc gives the wavelength of each pixel, by one surface in pixel and order for all the orders. The other arcs start from its lines."
+msgstr "O primeiro arco dá o comprimento de onda de cada pixel, por uma só superfície em pixel e ordem para todas as ordens. Os outros arcos partem das linhas dele."
+
+#: harwood/tasks/doechelle.py:22
+msgid "The counts of the standard stars against their known fluxes, for each order by itself: the blaze makes each a curve of its own."
+msgstr "As contagens das estrelas padrão contra os fluxos conhecidos delas, cada ordem por si: o blaze faz de cada uma uma curva própria."
+
+#: harwood/tasks/doechelle.py:22
+msgid "The light across each order is summed at each wavelength."
+msgstr "A luz na largura de cada ordem é somada em cada comprimento de onda."
+
+#: harwood/tasks/doechelle.py:22
+#: harwood/tasks/dofibers.py:20
+msgid "The arcs before and after each exposure, with their lines found again, and the solution interpolated to its time."
+msgstr "Os arcos antes e depois de cada exposição, com as linhas achadas de novo, e a solução interpolada para a hora dela."
+
+#: harwood/tasks/doechelle.py:22
+msgid "The arc lamp shone through the second fibre during the exposure itself: how far its lines are from the arc's is how far the spectrograph had moved."
+msgstr "A lâmpada do arco passou pela segunda fibra durante a própria exposição: a distância entre as linhas dela e as do arco é o quanto o espectrógrafo andou."
+
+#: harwood/tasks/doechelle.py:22
+msgid "The extinction at the airmass of each exposure, and the sensitivity of each order."
+msgstr "A extinção na massa de ar de cada exposição, e a sensibilidade de cada ordem."
+
+#: harwood/tasks/doechelle.py:237
+#, python-brace-format
+msgid "{0} apertures were found on {1}, and {2} were asked for"
+msgstr "foram achadas {0} aberturas em {1}, e foram pedidas {2}"
+
+#: harwood/tasks/doechelle.py:237
+msgid "check them against the frame (apedit shows them), and --norders and --width"
+msgstr "confira-as no quadro (o apedit mostra), e --norders e --width"
+
+#: harwood/tasks/doechelle.py:276
+#, python-brace-format
+msgid "There is no database/ec{0}"
+msgstr "Não há database/ec{0}"
+
+#: harwood/tasks/doechelle.py:276
+msgid "copy it there from the night it was made in, or leave --solution out"
+msgstr "copie-o da noite em que foi feito, ou deixe --solution de fora"
+
+#: harwood/tasks/doechelle.py:282
+#, python-brace-format
+msgid "{0} has no dispersion solution yet, and an echelle's lines are marked by hand"
+msgstr "{0} ainda não tem solução de dispersão, e as linhas de um echelle são marcadas à mão"
+
+#: harwood/tasks/doechelle.py:282
+#, python-brace-format
+msgid "run it once with --interactive, or with --solution and an arc of another night; the solution stays in database/ec{0}"
+msgstr "rode uma vez com --interactive, ou com --solution e um arco de outra noite; a solução fica em database/ec{0}"
+
+#: harwood/tasks/doechelle.py:306
+#, python-brace-format
+msgid "None of the lines of {0} was found in {1}"
+msgstr "Nenhuma das linhas de {0} foi achada em {1}"
+
+#: harwood/tasks/doechelle.py:306
+msgid "check that it is an arc of the same lamp and the same setup, and --threshold"
+msgstr "confira se é um arco da mesma lâmpada e da mesma configuração, e --threshold"
+
+#: harwood/tasks/doechelle.py:335
+#, python-brace-format
+msgid "{0} was left without a dispersion solution"
+msgstr "{0} ficou sem solução de dispersão"
+
+#: harwood/tasks/doechelle.py:335
+msgid "mark at least two lines in each of three orders, f to fit them, q to leave the fit and q to leave"
+msgstr "marque ao menos duas linhas em cada uma de três ordens, f para ajustar, q para sair do ajuste e q para sair"
+
+#: harwood/tasks/doechelle.py:465
+#, python-brace-format
+msgid "The flat {0} has no light in its orders"
+msgstr "O flat {0} não tem luz nas ordens"
+
+#: harwood/tasks/doechelle.py:465
+msgid "check the frame"
+msgstr "confira o quadro"
+
+#: harwood/tasks/doechelle.py:487
+#, python-brace-format
+msgid "--arcaps {0} leaves no aperture for the arc's fibre"
+msgstr "--arcaps {0} não deixa nenhuma abertura para a fibra do arco"
+
+#: harwood/tasks/doechelle.py:487
+#, python-brace-format
+msgid "--arcaps {0} leaves no aperture for the object's fibre"
+msgstr "--arcaps {0} não deixa nenhuma abertura para a fibra do objeto"
+
+#: harwood/tasks/doechelle.py:487
+msgid "check it against the apertures: apedit shows them"
+msgstr "confira com as aberturas: o apedit as mostra"
+
+#: harwood/tasks/doechelle.py:557
+#: harwood/tasks/dofibers.py:602
+#: harwood/tasks/doslit.py:654
+msgid "No object spectra"
+msgstr "Nenhum espectro de objeto"
+
+#: harwood/tasks/doechelle.py:557
+#: harwood/tasks/dofibers.py:602
+#: harwood/tasks/doslit.py:654
+msgid "check the names, and their IMAGETYP"
+msgstr "confira os nomes, e o IMAGETYP deles"
+
+#: harwood/tasks/doechelle.py:559
+#: harwood/tasks/dofibers.py:604
+#: harwood/tasks/doslit.py:656
+msgid "No reference arcs"
+msgstr "Nenhum arco de referência"
+
+#: harwood/tasks/doechelle.py:559
+#: harwood/tasks/doslit.py:656
+msgid "give --arcs, or --no-dispcor to only extract"
+msgstr "dê --arcs, ou --no-dispcor para só extrair"
+
+#: harwood/tasks/doechelle.py:575
+msgid "Extract and calibrate slit echelle spectra, from the frames to flux."
+msgstr "Extrai e calibra espectros echelle de fenda, dos quadros até o fluxo."
+
+#: harwood/tasks/doechelle.py:603
+#: harwood/tasks/doslit.py:648
+msgid "Extinction and flux need wavelengths"
+msgstr "A extinção e o fluxo precisam de comprimentos de onda"
+
+#: harwood/tasks/doechelle.py:603
+#: harwood/tasks/doslit.py:648
+msgid "leave --no-dispcor out"
+msgstr "tire o --no-dispcor"
+
+#: harwood/tasks/doechelle.py:610
+#: harwood/tasks/doslit.py:659
+msgid "No standard stars"
+msgstr "Nenhuma estrela padrão"
+
+#: harwood/tasks/doechelle.py:610
+#: harwood/tasks/doslit.py:659
+msgid "give --standards, or leave --fluxcal out"
+msgstr "dê --standards, ou deixe --fluxcal de fora"
+
+#: harwood/tasks/doechelle.py:643
+msgid "Extract and calibrate fibre echelle spectra, with an arc fibre or not."
+msgstr "Extrai e calibra espectros echelle de fibra, com ou sem fibra de arco."
+
 #: harwood/tasks/dofibers.py:20
 msgid "Where each fibre falls on the detector, found on one bright frame and used for all: the fibres do not move, and a faint object's own light would not show where they are."
 msgstr "Onde cada fibra cai no detector, achada num quadro claro e usada para todos: as fibras não se mexem, e a luz de um objeto fraco não mostraria onde elas estão."
@@ -5541,10 +5829,6 @@ msgid "The light of each fibre summed across its width at each wavelength, and d
 msgstr "A luz de cada fibra somada na largura dela em cada comprimento de onda, e dividida pela resposta."
 
 #: harwood/tasks/dofibers.py:20
-msgid "The arcs before and after each exposure, with their lines found again, and the solution interpolated to its time."
-msgstr "Os arcos antes e depois de cada exposição, com as linhas achadas de novo, e a solução interpolada para a hora dela."
-
-#: harwood/tasks/dofibers.py:20
 msgid "The sky's own lines, in the same exposure as the objects, say how much the wavelengths moved since the arc."
 msgstr "As linhas do próprio céu, na mesma exposição dos objetos, dizem quanto os comprimentos de onda andaram desde o arco."
 
@@ -5552,93 +5836,78 @@ msgstr "As linhas do próprio céu, na mesma exposição dos objetos, dizem quan
 msgid "The fibres that were on empty sky, combined, taken off the others."
 msgstr "As fibras que estavam em céu vazio, combinadas, subtraídas das outras."
 
-#: harwood/tasks/dofibers.py:270
+#: harwood/tasks/dofibers.py:267
 #, python-brace-format
 msgid "{0} fibres were found on {1}, and --fibers is {2}"
 msgstr "foram achadas {0} fibras em {1}, e --fibers é {2}"
 
-#: harwood/tasks/dofibers.py:270
+#: harwood/tasks/dofibers.py:267
 msgid "check their numbers against the frame (apedit shows them), and --minsep, --maxsep and --fibers"
 msgstr "confira os números delas no quadro (o apedit mostra), e --minsep, --maxsep e --fibers"
 
-#: harwood/tasks/dofibers.py:425
+#: harwood/tasks/dofibers.py:422
 #, python-brace-format
 msgid "{0}: no lines found"
 msgstr "{0}: nenhuma linha achada"
 
-#: harwood/tasks/dofibers.py:425
+#: harwood/tasks/dofibers.py:422
 msgid "lower --threshold"
 msgstr "diminua --threshold"
 
-#: harwood/tasks/dofibers.py:472
+#: harwood/tasks/dofibers.py:469
 #, python-brace-format
 msgid "{0}: no arc fibres"
 msgstr "{0}: nenhuma fibra de arco"
 
-#: harwood/tasks/dofibers.py:472
+#: harwood/tasks/dofibers.py:469
 msgid "check --arcaps and --arcbeams"
 msgstr "confira --arcaps e --arcbeams"
 
-#: harwood/tasks/dofibers.py:540
+#: harwood/tasks/dofibers.py:537
 #, python-brace-format
 msgid "{0}: none of its fibres is on the sky"
 msgstr "{0}: nenhuma das fibras está no céu"
 
-#: harwood/tasks/dofibers.py:540
+#: harwood/tasks/dofibers.py:537
 #, python-brace-format
 msgid "check --skyaps, --skybeams and --apidtable: it has {0}"
 msgstr "confira --skyaps, --skybeams e --apidtable: ele tem {0}"
 
-#: harwood/tasks/dofibers.py:565
+#: harwood/tasks/dofibers.py:562
 msgid "Extract and calibrate multifibre spectra, from the frames to no sky."
 msgstr "Extrai e calibra espectros de muitas fibras, dos quadros até sem o céu."
 
-#: harwood/tasks/dofibers.py:592
+#: harwood/tasks/dofibers.py:589
 msgid "Which fibres are on the sky?"
 msgstr "Que fibras estão no céu?"
 
-#: harwood/tasks/dofibers.py:592
+#: harwood/tasks/dofibers.py:589
 msgid "give --skyaps, or --apidtable with beam 0 for them, or --no-skysubtract"
 msgstr "dê --skyaps, ou --apidtable com o feixe 0 para elas, ou --no-skysubtract"
 
-#: harwood/tasks/dofibers.py:605
-#: harwood/tasks/doslit.py:631
-msgid "No object spectra"
-msgstr "Nenhum espectro de objeto"
-
-#: harwood/tasks/dofibers.py:605
-#: harwood/tasks/doslit.py:631
-msgid "check the names, and their IMAGETYP"
-msgstr "confira os nomes, e o IMAGETYP deles"
-
-#: harwood/tasks/dofibers.py:607
-#: harwood/tasks/doslit.py:633
-msgid "No reference arcs"
-msgstr "Nenhum arco de referência"
-
-#: harwood/tasks/dofibers.py:607
+#: harwood/tasks/dofibers.py:604
 msgid "give --arcs1, or --no-dispcor to only extract"
 msgstr "dê --arcs1, ou --no-dispcor para só extrair"
 
-#: harwood/tasks/doslit.py:286
+#: harwood/tasks/doslit.py:289
 #, python-brace-format
 msgid "{0} is not a frame"
 msgstr "{0} não é um quadro"
 
-#: harwood/tasks/doslit.py:286
+#: harwood/tasks/doslit.py:289
 #: harwood/tasks/starfinder.py:112
 #: harwood/tasks/starfinder.py:107
 msgid "give a FITS image"
 msgstr "dê uma imagem FITS"
 
-#: harwood/tasks/doslit.py:288
-#: harwood/tasks/doslit.py:602
+#: harwood/tasks/doslit.py:291
+#: harwood/tasks/doslit.py:625
 #, python-brace-format
 msgid "Two frames are called {0}: {1} and {2}"
 msgstr "Dois quadros se chamam {0}: {1} e {2}"
 
-#: harwood/tasks/doslit.py:288
-#: harwood/tasks/doslit.py:602
+#: harwood/tasks/doslit.py:291
+#: harwood/tasks/doslit.py:625
 msgid "rename one: the spectra are named after them"
 msgstr "mude o nome de um: os espectros levam o nome deles"
 
@@ -5666,84 +5935,182 @@ msgstr "As contagens das estrelas padrão contra os fluxos conhecidos delas: o q
 msgid "The light the atmosphere took is put back, and the counts become a flux."
 msgstr "A luz que a atmosfera tirou é devolvida, e as contagens viram fluxo."
 
-#: harwood/tasks/doslit.py:383
+#: harwood/tasks/doslit.py:386
 #, python-brace-format
 msgid "{0}: no approximate wavelength or dispersion to start from"
 msgstr "{0}: nenhum comprimento de onda ou dispersão aproximados de onde partir"
 
-#: harwood/tasks/doslit.py:383
+#: harwood/tasks/doslit.py:386
 msgid "give --crval, the wavelength at the middle, and --cdelt, the step of a pixel; or mark the lines yourself with --interactive"
 msgstr "dê --crval, o comprimento de onda no meio, e --cdelt, o passo de um pixel; ou marque as linhas com --interactive"
 
-#: harwood/tasks/doslit.py:403
+#: harwood/tasks/doslit.py:406
 #, python-brace-format
 msgid "{0} gives no arc for {1}"
 msgstr "{0} não dá nenhum arco para {1}"
 
-#: harwood/tasks/doslit.py:403
+#: harwood/tasks/doslit.py:406
 msgid "add a line for it: object arc1,arc2"
 msgstr "acrescente uma linha para ele: objeto arco1,arco2"
 
-#: harwood/tasks/doslit.py:517
+#: harwood/tasks/doslit.py:536
 #, python-brace-format
 msgid "{0} standards and {1} names"
 msgstr "{0} padrões e {1} nomes"
 
-#: harwood/tasks/doslit.py:517
+#: harwood/tasks/doslit.py:536
 msgid "give --star-name one name for each standard"
 msgstr "dê em --star-name um nome para cada padrão"
 
-#: harwood/tasks/doslit.py:530
+#: harwood/tasks/doslit.py:549
 msgid "No standard star data"
 msgstr "Nenhum dado de estrela padrão"
 
-#: harwood/tasks/doslit.py:530
+#: harwood/tasks/doslit.py:549
 msgid "check the standards' arcs, or leave --fluxcal out"
 msgstr "confira os arcos das padrões, ou deixe --fluxcal de fora"
 
-#: harwood/tasks/doslit.py:552
+#: harwood/tasks/doslit.py:575
 msgid "Extract and calibrate long-slit spectra, from the frames to flux."
 msgstr "Extrai e calibra espectros de fenda longa, dos quadros até o fluxo."
 
-#: harwood/tasks/doslit.py:613
+#: harwood/tasks/doslit.py:636
 #, python-brace-format
 msgid "{0} was left out: its IMAGETYP is {1}"
 msgstr "{0} ficou de fora: o IMAGETYP dele é {1}"
 
-#: harwood/tasks/doslit.py:613
+#: harwood/tasks/doslit.py:636
 msgid "correct it with hedit if it is wrong"
 msgstr "corrija com o hedit se estiver errado"
 
-#: harwood/tasks/doslit.py:625
-msgid "Extinction and flux need wavelengths"
-msgstr "A extinção e o fluxo precisam de comprimentos de onda"
+#: harwood/tasks/echelle.py:135
+msgid "Identify the arc lines of an echelle and fit all its orders together."
+msgstr "Identifica as linhas do arco de um echelle e ajusta todas as ordens juntas."
 
-#: harwood/tasks/doslit.py:625
-msgid "leave --no-dispcor out"
-msgstr "tire o --no-dispcor"
+#: harwood/tasks/echelle.py:155
+#: harwood/tasks/echelle.py:291
+#: harwood/tasks/fluxcal.py:165
+#, python-brace-format
+msgid "'{0}' matches nothing."
+msgstr "'{0}' não casa com nada."
 
-#: harwood/tasks/doslit.py:633
-msgid "give --arcs, or --no-dispcor to only extract"
-msgstr "dê --arcs, ou --no-dispcor para só extrair"
+#: harwood/tasks/echelle.py:155
+#: harwood/tasks/echelle.py:291
+msgid "check the path"
+msgstr "confira o caminho"
 
-#: harwood/tasks/doslit.py:636
-msgid "No standard stars"
-msgstr "Nenhuma estrela padrão"
+#: harwood/tasks/echelle.py:22
+msgid "The orders of an extracted echelle spectrum, one aperture each: what apall makes with its echelle format. A frame not extracted yet has no orders to tell apart."
+msgstr "As ordens de um espectro echelle extraído, uma abertura cada: o que o apall faz com o formato echelle. Um quadro ainda não extraído não tem ordens para separar."
 
-#: harwood/tasks/doslit.py:636
-msgid "give --standards, or leave --fluxcal out"
-msgstr "dê --standards, ou deixe --fluxcal de fora"
+#: harwood/tasks/echelle.py:22
+msgid "The laboratory wavelengths of the lamp, in air. An echelle resolves so much that thorium-argon is nearly the only lamp with enough lines, some in every order."
+msgstr "Os comprimentos de onda de laboratório da lâmpada, no ar. Um echelle resolve tanto que o tório-argônio é quase a única lâmpada com linhas bastantes, algumas em cada ordem."
+
+#: harwood/tasks/echelle.py:22
+msgid "Two lines in each of three orders, one near each end of the range and one in the middle, are enough to start: j, k and o change order, and m marks. The surface then says where every line of the list falls in all of them."
+msgstr "Duas linhas em cada uma de três ordens, uma perto de cada ponta e uma no meio, bastam para começar: j, k e o mudam de ordem, e m marca. A superfície diz então onde cada linha da lista cai em todas elas."
+
+#: harwood/tasks/echelle.py:22
+msgid "order x wavelength against pixel and order. Which order an aperture is need not be known: only with the right offset do the products of all the orders fall on one smooth surface, so it is moved until the residuals are least."
+msgstr "ordem x comprimento de onda contra pixel e ordem. Não é preciso saber que ordem é cada abertura: só com o deslocamento certo os produtos de todas as ordens caem numa superfície suave, então ele é mudado até os resíduos serem os menores."
+
+#: harwood/tasks/echelle.py:22
+msgid "The features and the surface go to database/ec<image>. dispcor finds them through the REFSPEC1 keyword refspectra writes, or --reference."
+msgstr "As linhas e a superfície vão para database/ec<imagem>. O dispcor as acha pela palavra REFSPEC1, que o refspectra escreve, ou por --reference."
+
+#: harwood/tasks/echelle.py:22
+msgid "The arc already identified. Its features are where the lines were that night, on that exposure."
+msgstr "O arco já identificado. As linhas dele estão onde estavam naquela noite, naquela exposição."
+
+#: harwood/tasks/echelle.py:22
+msgid "The spectrograph flexes and the lamp stays the same: each line is looked for where it was, plus the shift. The shift is in order x wavelength, so one number serves every order."
+msgstr "O espectrógrafo flexiona e a lâmpada continua a mesma: cada linha é procurada onde estava, mais o deslocamento. Ele é em ordem x comprimento de onda, então um número serve para todas as ordens."
+
+#: harwood/tasks/echelle.py:22
+msgid "The surface is fitted again to the lines found, with the order offset kept: the orders have not changed their numbers overnight."
+msgstr "A superfície é ajustada de novo às linhas achadas, com o número das ordens mantido: as ordens não mudaram de número durante a noite."
+
+#: harwood/tasks/echelle.py:231
+#, python-brace-format
+msgid "the solution scatters by {0} px, looser than an arc line centre is measured. Something is matched to the wrong list entry, or the orders have the wrong numbers."
+msgstr "a solução espalha {0} px, mais do que o erro do centro de uma linha de arco. Algo casou com a entrada errada da lista, ou as ordens estão com os números errados."
+
+#: harwood/tasks/echelle.py:231
+msgid "mark two lines in each of three orders far apart, fit with :xorder 2 and :yorder 2, and raise them only after l has found the rest"
+msgstr "marque duas linhas em cada uma de três ordens distantes, ajuste com :xorder 2 e :yorder 2, e só os aumente depois que o l achar o resto"
+
+#: harwood/tasks/echelle.py:238
+#, python-brace-format
+msgid "{0} lines for the {1} coefficients of the surface: it passes through them all, and its rms says nothing."
+msgstr "{0} linhas para os {1} coeficientes da superfície: ela passa por todas, e o rms não diz nada."
+
+#: harwood/tasks/echelle.py:238
+msgid "mark lines in more orders, or lower --xorder and --yorder"
+msgstr "marque linhas em mais ordens, ou diminua --xorder e --yorder"
+
+#: harwood/tasks/echelle.py:243
+msgid "nothing was written to the database."
+msgstr "nada foi escrito no banco de dados."
+
+#: harwood/tasks/echelle.py:243
+msgid "answer yes at the end to keep the features, or give --autowrite"
+msgstr "responda yes no fim para guardar as linhas, ou dê --autowrite"
+
+#: harwood/tasks/echelle.py:272
+msgid "Carry an echelle arc's solution to other arcs."
+msgstr "Leva a solução de um arco echelle a outros arcos."
+
+#: harwood/tasks/echelle.py:314
+#, python-brace-format
+msgid "{0} has no features in the orders of {1}"
+msgstr "{0} não tem linhas nas ordens de {1}"
+
+#: harwood/tasks/echelle.py:314
+msgid "the apertures of both must have the same numbers"
+msgstr "as aberturas dos dois precisam ter os mesmos números"
+
+#: harwood/tasks/echelle.py:337
+#, python-brace-format
+msgid "{0}: {1}; it has no solution."
+msgstr "{0}: {1}; está sem solução."
+
+#: harwood/tasks/echelle.py:337
+msgid "too few lines were found: check the shift, or give INDEF"
+msgstr "foram achadas linhas de menos: confira o deslocamento, ou dê INDEF"
+
+#: harwood/tasks/echelle.py:359
+#, python-brace-format
+msgid "{0}: {1} of the reference's {2} lines were found. Those may be other lines, near where the right ones should have been."
+msgstr "{0}: foram achadas {1} das {2} linhas da referência. Podem ser outras linhas, perto de onde as certas deveriam estar."
+
+#: harwood/tasks/echelle.py:359
+msgid "give --shift INDEF, which finds the shift from the peaks, or identify this arc by hand with ecidentify"
+msgstr "dê --shift INDEF, que acha o deslocamento pelos picos, ou identifique este arco à mão com o ecidentify"
+
+#: harwood/tasks/echelle.py:66
+#: harwood/tasks/starfinder.py:107
+#: harwood/tasks/starfinder.py:127
+#, python-brace-format
+msgid "'{0}' does not exist"
+msgstr "'{0}' não existe"
+
+#: harwood/tasks/echelle.py:66
+msgid "check the name of the extracted arc"
+msgstr "confira o nome do arco extraído"
+
+#: harwood/tasks/echelle.py:77
+#, python-brace-format
+msgid "the orders of {0} are not all of the same length"
+msgstr "as ordens de {0} não têm todas o mesmo comprimento"
+
+#: harwood/tasks/echelle.py:77
+msgid "extract them again, without linearizing: an echelle solution is a function of the pixel of the detector"
+msgstr "extraia-as de novo, sem linearizar: uma solução de echelle é função do pixel do detector"
 
 #: harwood/tasks/fluxcal.py:146
 msgid "Measure a flux standard in bands, against its known flux."
 msgstr "Medir uma padrão de fluxo em bandas, contra o fluxo conhecido dela."
-
-#: harwood/tasks/fluxcal.py:165
-#: harwood/tasks/onedspec.py:633
-#: harwood/tasks/onedtools.py:103
-#, python-brace-format
-msgid "'{0}' matches nothing."
-msgstr "'{0}' não casa com nada."
 
 #: harwood/tasks/fluxcal.py:165
 #: harwood/tasks/onedspec.py:633
@@ -9655,131 +10022,131 @@ msgstr "{0}% de {1} está mascarado: o céu não foi encontrado, ou o sigma dele
 msgid "look at the maps (--skys, --sigmas), and try larger blocks: --blksize -3"
 msgstr "olhe os mapas (--skys, --sigmas) e tente blocos maiores: --blksize -3"
 
-#: harwood/tasks/onedspec.py:1035
+#: harwood/tasks/onedspec.py:1057
 msgid "Can't access wavelength table"
 msgstr "Can't access wavelength table"
 
-#: harwood/tasks/onedspec.py:1035
+#: harwood/tasks/onedspec.py:1057
 #, python-brace-format
 msgid "'{0}' is neither a table of 'aperture w1 w2 dw nw' lines nor a dispersion-corrected spectrum."
 msgstr "'{0}' não é uma tabela de linhas 'aperture w1 w2 dw nw' nem um espectro com dispersão corrigida."
 
-#: harwood/tasks/onedspec.py:1155
+#: harwood/tasks/onedspec.py:1177
 msgid "Every frame is placed by its sort keyword -- by default JD, the Julian date of mid-exposure setjd writes, worked out the same way when the header has none -- and grouped by its night, LJD, so an arc from another night is never used. With --time the keyword is an hour, wrapped at --timewrap so a night that crosses midnight sorts in the order it happened."
 msgstr "Cada quadro é posicionado pela palavra-chave de ordenação -- por padrão JD, a data juliana do meio da exposição que o setjd grava, calculada do mesmo jeito quando o cabeçalho não a tem -- e agrupado pela noite dele, LJD, de modo que um arco de outra noite nunca é usado. Com --time a palavra-chave é uma hora, que dá a volta em --timewrap para uma noite que passa da meia-noite ficar na ordem em que aconteceu."
 
-#: harwood/tasks/onedspec.py:1155
+#: harwood/tasks/onedspec.py:1177
 msgid "The arcs are put in time order. A dispersion solution is not a property of the spectrograph but of the spectrograph at a moment: the instrument flexes as the telescope tracks, and the wavelength landing on a given pixel moves with it. That is why a night has an arc at each end rather than one in the middle."
 msgstr "Os arcos são postos em ordem de tempo. Uma solução de dispersão não é uma propriedade do espectrógrafo, mas do espectrógrafo num instante: o instrumento flexiona enquanto o telescópio acompanha, e o comprimento de onda que cai num pixel se move com ele. É por isso que uma noite tem um arco em cada ponta em vez de um no meio."
 
-#: harwood/tasks/onedspec.py:1155
+#: harwood/tasks/onedspec.py:1177
 msgid "Each exposure is given the arc or arcs that bracket it. With 'interp' it gets both, weighted by how close each one is, which assumes the flexure between them is smooth -- the assumption the two arcs were taken to let you make. 'nearest' makes no such assumption and throws away half the information."
 msgstr "Cada exposição recebe o arco ou os arcos que a cercam. Com 'interp' ela recebe os dois, pesados pela proximidade de cada um, o que supõe que a flexão entre eles é suave -- a suposição que tirar os dois arcos permite fazer. 'nearest' não supõe nada disso e joga fora metade da informação."
 
-#: harwood/tasks/onedspec.py:1155
+#: harwood/tasks/onedspec.py:1177
 msgid "The assignment goes into the spectrum's own header as REFSPEC1 and REFSPEC2, the keywords IRAF uses, so dispcor needs no argument: the file says which arc calibrates it, and still says so next year."
 msgstr "A atribuição vai para o próprio cabeçalho do espectro como REFSPEC1 e REFSPEC2, as palavras-chave que o IRAF usa, então o dispcor não precisa de argumento: o arquivo diz qual arco o calibra, e continua dizendo no ano que vem."
 
-#: harwood/tasks/onedspec.py:1245
+#: harwood/tasks/onedspec.py:1267
 msgid "Assign arc spectra to the exposures they calibrate."
 msgstr "Atribuir os espectros de arco às exposições que eles calibram."
 
-#: harwood/tasks/onedspec.py:1270
+#: harwood/tasks/onedspec.py:1292
 #, python-brace-format
 msgid "check the path and the pattern with 'harwood sections {0}', which shows what a template expands to."
 msgstr "confira o caminho e o padrão com 'harwood sections {0}', que mostra no que um modelo se expande."
 
-#: harwood/tasks/onedspec.py:1276
+#: harwood/tasks/onedspec.py:1298
 #, python-brace-format
 msgid "there are no arcs to assign: --references names them, and database/ under {0} holds no solutions yet."
 msgstr "não há arcos para atribuir: --references os nomeia, e database/ em {0} ainda não tem soluções."
 
-#: harwood/tasks/onedspec.py:1276
+#: harwood/tasks/onedspec.py:1298
 msgid "run identify on an arc first, or name the arc frames directly with --references."
 msgstr "rode o identify num arco antes, ou dê os quadros de arco direto com --references."
 
-#: harwood/tasks/onedspec.py:1350
+#: harwood/tasks/onedspec.py:1372
 msgid "check the arcs are from the same night (the group keyword) and, with --no-ignoreaps, of the same aperture"
 msgstr "confira se os arcos são da mesma noite (a palavra-chave de grupo) e, com --no-ignoreaps, da mesma abertura"
 
-#: harwood/tasks/onedspec.py:1378
+#: harwood/tasks/onedspec.py:1400
 msgid "some spectra have no arc before them and were left unassigned: IRAF's preceding does not fall back on the following arc, though its manual says it does, and harwood does what IRAF does"
 msgstr "alguns espectros não têm arco antes deles e ficaram sem atribuição: o preceding do IRAF não recorre ao arco seguinte, embora o manual dele diga que sim, e o harwood faz o que o IRAF faz"
 
-#: harwood/tasks/onedspec.py:1378
+#: harwood/tasks/onedspec.py:1400
 msgid "assign those with --select following, or use interp"
 msgstr "atribua esses com --select following, ou use interp"
 
-#: harwood/tasks/onedspec.py:1384
+#: harwood/tasks/onedspec.py:1406
 #, python-brace-format
 msgid "{0} already name{1} reference spectra, so they were left alone"
 msgstr "{0} já nomeia{1} espectros de referência, então ficaram como estavam"
 
-#: harwood/tasks/onedspec.py:1384
+#: harwood/tasks/onedspec.py:1406
 msgid "add --override to replace the assignment, or leave it if the one already there is right"
 msgstr "acrescente --override para substituir a atribuição, ou deixe-a se a que está lá estiver certa"
 
-#: harwood/tasks/onedspec.py:1390
+#: harwood/tasks/onedspec.py:1412
 #, python-brace-format
 msgid "{0} not in every header, so worked out as setjd would, from DATE-OBS, UT and EXPTIME"
 msgstr "{0} não está em todos os cabeçalhos, então foi calculado como o setjd faria, a partir de DATE-OBS, UT e EXPTIME"
 
-#: harwood/tasks/onedspec.py:1390
+#: harwood/tasks/onedspec.py:1412
 msgid "run setjd first to keep them in the headers"
 msgstr "rode o setjd antes para mantê-los nos cabeçalhos"
 
-#: harwood/tasks/onedspec.py:1395
+#: harwood/tasks/onedspec.py:1417
 msgid "name the arcs with --references, in the order they should be used"
 msgstr "dê os arcos com --references, na ordem em que devem ser usados"
 
-#: harwood/tasks/onedspec.py:1435
+#: harwood/tasks/onedspec.py:1457
 #, python-brace-format
 msgid "[{0}] No reference spectrum found"
 msgstr "[{0}] No reference spectrum found"
 
-#: harwood/tasks/onedspec.py:1435
+#: harwood/tasks/onedspec.py:1457
 #, python-brace-format
 msgid "add a line for it to {0}"
 msgstr "acrescente uma linha para ele em {0}"
 
-#: harwood/tasks/onedspec.py:1603
+#: harwood/tasks/onedspec.py:1625
 msgid "Features are found against a running-median continuum, so a sloping spectrum does not tilt the threshold. The threshold is in units of the local noise rather than counts, which means the same thing on a bright spectrum and a faint one. Absorption and emission are the same arithmetic on a flipped residual."
 msgstr "As feições são achadas contra um contínuo de mediana corrida, então um espectro inclinado não inclina o limiar. O limiar está em unidades do ruído local e não em contagens, o que significa a mesma coisa num espectro brilhante e num fraco. Absorção e emissão são a mesma aritmética num resíduo invertido."
 
-#: harwood/tasks/onedspec.py:1603
+#: harwood/tasks/onedspec.py:1625
 msgid "The catalogue is curated, not complete, and that is deliberate: against a complete atomic line list every wavelength is within a hundredth of an Angstrom of something, so a complete list answers everything confidently and is useless. What is here are the lines that name themselves. A feature it cannot name is reported as unidentified rather than assigned to the nearest of a thousand possibilities."
 msgstr "O catálogo é curado, não completo, e isso é de propósito: contra uma lista atômica completa todo comprimento de onda está a um centésimo de Angstrom de alguma coisa, então uma lista completa responde tudo com confiança e não serve para nada. O que há aqui são as linhas que se nomeiam sozinhas. Uma feição que ele não consegue nomear é informada como não identificada em vez de atribuída à mais próxima de mil possibilidades."
 
-#: harwood/tasks/onedspec.py:1603
+#: harwood/tasks/onedspec.py:1625
 msgid "Candidates are ranked by how close they are and by how likely that line is to be the one somebody is looking at. Where two species fall within the tolerance both are kept and the identification is called ambiguous -- deciding between them needs something the spectrum does not contain."
 msgstr "Os candidatos são ordenados pela proximidade e pela probabilidade de aquela linha ser a que alguém está olhando. Onde duas espécies caem dentro da tolerância, as duas ficam e a identificação é dita ambígua -- decidir entre elas exige algo que o espectro não contém."
 
-#: harwood/tasks/onedspec.py:1603
+#: harwood/tasks/onedspec.py:1625
 msgid "A radial velocity moves every line in the object by the same fraction, so identifications that are right agree on one shift and identifications that are wrong do not. The scatter is the useful half. Telluric bands are excluded because they do not move: they are in the air above the telescope, which makes them the check on whether the shift is real."
 msgstr "Uma velocidade radial move todas as linhas do objeto pela mesma fração, então identificações certas concordam num deslocamento e as erradas não. A dispersão é a metade útil. As bandas telúricas ficam de fora porque não se movem: estão no ar acima do telescópio, o que as torna a verificação de que o deslocamento é real."
 
-#: harwood/tasks/onedspec.py:1630
+#: harwood/tasks/onedspec.py:1652
 msgid "The reference's solutions: the one identify made, and any it already has for its other apertures or lines."
 msgstr "As soluções da referência: a que o identify fez, e as que ela já tenha para as outras aberturas ou linhas."
 
-#: harwood/tasks/onedspec.py:1630
+#: harwood/tasks/onedspec.py:1652
 msgid "Each reference feature is put where the reference solution says its wavelength now falls, plus the shift, and centred on the new spectrum; the ones that cannot be centred are dropped. Apertures share an arc's lines but not its dispersion, so the solution is refitted from the features found rather than shifted."
 msgstr "Cada feição da referência é posta onde a solução da referência diz que o comprimento de onda dela cai agora, mais o deslocamento, e centrada no espectro novo; as que não podem ser centradas são descartadas. As aberturas compartilham as linhas de um arco mas não a dispersão dele, então a solução é reajustada pelas feições achadas em vez de deslocada."
 
-#: harwood/tasks/onedspec.py:1630
+#: harwood/tasks/onedspec.py:1652
 msgid "One record per aperture or line in database/id<image>, where dispcor finds the aperture's own."
 msgstr "Um registro por abertura ou linha em database/id<imagem>, onde o dispcor acha o da abertura."
 
-#: harwood/tasks/onedspec.py:1715
+#: harwood/tasks/onedspec.py:1737
 msgid "Carry an arc's solution to its other apertures and to other arcs."
 msgstr "Levar a solução de um arco às outras aberturas dele e a outros arcos."
 
-#: harwood/tasks/onedspec.py:1756
+#: harwood/tasks/onedspec.py:1778
 #, python-brace-format
 msgid "{0} spectra along the reference lost more features than nlost ({1}) allows, and have no solution."
 msgstr "{0} espectros ao longo da referência perderam mais feições do que nlost ({1}) permite, e não têm solução."
 
-#: harwood/tasks/onedspec.py:1756
+#: harwood/tasks/onedspec.py:1778
 msgid "raise --nlost, or check the shift: features that cannot be centred are usually ones the shift put more than cradius away."
 msgstr "aumente --nlost, ou confira o deslocamento: feições que não centram costumam ser as que o deslocamento pôs a mais de cradius."
 
@@ -9787,95 +10154,95 @@ msgstr "aumente --nlost, ou confira o deslocamento: feições que não centram c
 msgid "give --section 'line 2' or 'aperture 2'; 'middle line' is the middle aperture."
 msgstr "dê --section 'line 2' ou 'aperture 2'; 'middle line' é a abertura do meio."
 
-#: harwood/tasks/onedspec.py:1893
+#: harwood/tasks/onedspec.py:1915
 #, python-brace-format
 msgid "no solution for '{0}' in database/id{1}"
 msgstr "sem solução para '{0}' em database/id{1}"
 
-#: harwood/tasks/onedspec.py:1893
+#: harwood/tasks/onedspec.py:1915
 msgid "run identify or autoidentify on it first."
 msgstr "rode o identify ou o autoidentify nele antes."
 
-#: harwood/tasks/onedspec.py:1899
+#: harwood/tasks/onedspec.py:1921
 #, python-brace-format
 msgid "Entry not found: identify {0}{1}"
 msgstr "Entry not found: identify {0}{1}"
 
-#: harwood/tasks/onedspec.py:1899
+#: harwood/tasks/onedspec.py:1921
 msgid "identify that aperture or line of the reference, or give --section for the one identified."
 msgstr "identifique essa abertura ou linha da referência, ou dê --section para a que foi identificada."
 
-#: harwood/tasks/onedspec.py:1909
+#: harwood/tasks/onedspec.py:1931
 #, python-brace-format
 msgid "the reference solution of {0}{1} (database/id{2}) is not monotonic. {3}."
 msgstr "a solução de referência de {0}{1} (database/id{2}) não é monotônica. {3}."
 
-#: harwood/tasks/onedspec.py:1909
+#: harwood/tasks/onedspec.py:1931
 #, python-brace-format
 msgid "identify the reference again (harwood identify ... --section '{0}'): delete (d) or re-mark (m) the line with the wrong wavelength, fit (f), and write it to the database."
 msgstr "refaça o identify da referência (harwood identify ... --section '{0}'): apague (d) ou marque de novo (m) a linha com o comprimento de onda errado, ajuste (f) e grave no banco."
 
-#: harwood/tasks/onedspec.py:2144
+#: harwood/tasks/onedspec.py:2166
 msgid "Name the atoms, ions and molecules behind the features."
 msgstr "Dar nome aos átomos, íons e moléculas por trás das feições."
 
-#: harwood/tasks/onedspec.py:2166
+#: harwood/tasks/onedspec.py:2188
 msgid "use --aperture with a number in that range, or run wspectext to see what the file contains."
 msgstr "use --aperture com um número nesse intervalo, ou rode o wspectext para ver o que o arquivo contém."
 
-#: harwood/tasks/onedspec.py:2173
+#: harwood/tasks/onedspec.py:2195
 #, python-brace-format
 msgid "'{0}' has no wavelengths yet -- it is still in pixels, and naming a line needs to know what wavelength it is at."
 msgstr "'{0}' ainda não tem comprimentos de onda -- ainda está em pixels, e nomear uma linha exige saber em que comprimento de onda ela está."
 
-#: harwood/tasks/onedspec.py:2173
+#: harwood/tasks/onedspec.py:2195
 msgid "run dispcor on it first. That needs a dispersion solution, so identify on an arc comes before it."
 msgstr "rode o dispcor nele antes. Isso precisa de uma solução de dispersão, então o identify num arco vem antes."
 
-#: harwood/tasks/onedspec.py:2181
+#: harwood/tasks/onedspec.py:2203
 #, python-brace-format
 msgid "no origin called '{0}'."
 msgstr "não há origem chamada '{0}'."
 
-#: harwood/tasks/onedspec.py:2181
+#: harwood/tasks/onedspec.py:2203
 #, python-brace-format
 msgid "use one of {0}, or leave --origin out to consider every kind of line."
 msgstr "use um de {0}, ou deixe --origin de fora para considerar todo tipo de linha."
 
-#: harwood/tasks/onedspec.py:2263
+#: harwood/tasks/onedspec.py:2285
 #, python-brace-format
 msgid "the identified lines do not agree on a shift: {0} km/s with a scatter of {1}. Lines that are identified correctly agree on one velocity; this scatter says several of them are wrong."
 msgstr "as linhas identificadas não concordam num deslocamento: {0} km/s com dispersão de {1}. Linhas identificadas corretamente concordam numa velocidade; esta dispersão diz que várias delas estão erradas."
 
-#: harwood/tasks/onedspec.py:2263
+#: harwood/tasks/onedspec.py:2285
 msgid "narrow --tolerance, or raise --prominence to 2 so only the lines that name themselves are considered."
 msgstr "estreite --tolerance, ou suba --prominence para 2 para considerar só as linhas que se nomeiam sozinhas."
 
-#: harwood/tasks/onedspec.py:2271
+#: harwood/tasks/onedspec.py:2293
 #, python-brace-format
 msgid "the lines agree that everything is shifted by {0} km/s (scatter {1}). The shift is the object's radial velocity, give or take the wavelength calibration."
 msgstr "as linhas concordam que tudo está deslocado {0} km/s (dispersão {1}). O deslocamento é a velocidade radial do objeto, mais ou menos a calibração em comprimento de onda."
 
-#: harwood/tasks/onedspec.py:2271
+#: harwood/tasks/onedspec.py:2293
 #, python-brace-format
 msgid "run it again with --velocity {0} to centre the identifications."
 msgstr "rode de novo com --velocity {0} para centrar as identificações."
 
-#: harwood/tasks/onedspec.py:2281
+#: harwood/tasks/onedspec.py:2303
 #, python-brace-format
 msgid "{0} of {1} features are not in the catalogue, which holds only the lines that name themselves. Unidentified here means unnamed, not unreal."
 msgstr "{0} de {1} feições não estão no catálogo, que só tem as linhas que se nomeiam sozinhas. Não identificada aqui quer dizer sem nome, não irreal."
 
-#: harwood/tasks/onedspec.py:2281
+#: harwood/tasks/onedspec.py:2303
 msgid "nothing, usually. If you expected one of them to be named, widen --tolerance or lower --prominence, and check 'harwood lines --range' for what is catalogued there."
 msgstr "nada, em geral. Se você esperava que uma delas tivesse nome, aumente --tolerance ou baixe --prominence, e confira em 'harwood lines --range' o que está catalogado ali."
 
-#: harwood/tasks/onedspec.py:2292
+#: harwood/tasks/onedspec.py:2314
 #, python-brace-format
 msgid "{0} identifications are ambiguous -- at {1} A the catalogue offers {2}. Wavelength alone cannot choose between them."
 msgstr "{0} identificações são ambíguas -- em {1} A o catálogo oferece {2}. O comprimento de onda sozinho não escolhe entre elas."
 
-#: harwood/tasks/onedspec.py:2292
+#: harwood/tasks/onedspec.py:2314
 msgid "narrow it with --origin stellar, nebular, interstellar or telluric. What you pointed the telescope at is exactly the information the spectrum does not contain."
 msgstr "estreite com --origin stellar, nebular, interstellar ou telluric. Para onde você apontou o telescópio é exatamente a informação que o espectro não contém."
 
@@ -10058,31 +10425,40 @@ msgstr "a solução em database/id{0} não pôde ser reajustada: {1}"
 msgid "open the file and look at how many features it kept; a solution with too few surviving lines for its order cannot be rebuilt. Re-run identify on that arc."
 msgstr "abra o arquivo e veja quantas feições ele manteve; uma solução com poucas linhas sobreviventes para a ordem dela não pode ser refeita. Rode o identify de novo nesse arco."
 
-#: harwood/tasks/onedspec.py:891
+#: harwood/tasks/onedspec.py:893
+#, python-brace-format
+msgid "{0} - the echelle solution of {1} has no fit"
+msgstr "{0} - a solução de echelle de {1} não tem ajuste"
+
+#: harwood/tasks/onedspec.py:893
+msgid "fit it with f in ecidentify"
+msgstr "ajuste-a com f no ecidentify"
+
+#: harwood/tasks/onedspec.py:904
 #, python-brace-format
 msgid "{0} - Missing reference for aperture {1}"
 msgstr "{0} - Missing reference for aperture {1}"
 
-#: harwood/tasks/onedspec.py:891
+#: harwood/tasks/onedspec.py:904
 msgid "reidentify the arc so every aperture has a solution, or give --ignoreaps to use the arc's first one."
 msgstr "reidentifique o arco para toda abertura ter uma solução, ou dê --ignoreaps para usar a primeira do arco."
 
-#: harwood/tasks/onedspec.py:913
+#: harwood/tasks/onedspec.py:926
 #, python-brace-format
 msgid "'{0}' does not say which arc calibrates it, and there is no way to guess which arc belongs to which exposure."
 msgstr "'{0}' não diz qual arco o calibra, e não há como adivinhar qual arco pertence a qual exposição."
 
-#: harwood/tasks/onedspec.py:913
+#: harwood/tasks/onedspec.py:926
 #, python-brace-format
 msgid "name one with --reference, or run refspectra over the night to assign them by time. {0}"
 msgstr "dê um com --reference, ou rode o refspectra na noite para atribuí-los pelo tempo. {0}"
 
-#: harwood/tasks/onedspec.py:949
+#: harwood/tasks/onedspec.py:962
 #, python-brace-format
 msgid "the solution of {0} is a shift of the wavelengths it had, and it has none"
 msgstr "a solução de {0} é um deslocamento dos comprimentos de onda que ele tinha, e ele não tem nenhum"
 
-#: harwood/tasks/onedspec.py:949
+#: harwood/tasks/onedspec.py:962
 msgid "run dispcor on it with the arc first"
 msgstr "rode antes o dispcor nele com o arco"
 
@@ -12401,13 +12777,6 @@ msgstr "Gráfico e medição de espectros com as teclas do cursor."
 #: harwood/tasks/starfinder.py:1029
 msgid "Two lists of stars paired by distance."
 msgstr "Duas listas de estrelas emparelhadas pela distância."
-
-#: harwood/tasks/starfinder.py:107
-#: harwood/tasks/starfinder.py:127
-#: harwood/tasks/starfinder.py:1168
-#, python-brace-format
-msgid "'{0}' does not exist"
-msgstr "'{0}' não existe"
 
 #: harwood/tasks/starfinder.py:1093
 msgid "A list of stars brought onto another's frame, rotated and shifted."

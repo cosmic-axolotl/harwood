@@ -168,6 +168,9 @@ def _digest(*parts: Any) -> str:
 class _Run:
     """One doslit: the frames' copies, and what has been made."""
 
+    ext = "ms"              #: what the spectra's names end in
+    together = True         #: one sensitivity for every aperture, or one for each
+
     def __init__(self, params: DoslitParams, folder: Path) -> None:
         self.p, self.folder = params, folder
         self.home = Path(params.database)
@@ -191,10 +194,10 @@ class _Run:
         return result
 
     def say(self, line: str) -> None:
-        self.text.append(line.replace(self.here, "").replace(".w: ap", ".ms: ap"))
+        self.text.append(line.replace(self.here, "").replace(".w: ap", f".{self.ext}: ap"))
 
     def output(self, name: str) -> Path:
-        return self.home / f"{name}.ms.fits"
+        return self.home / f"{name}.{self.ext}.fits"
 
     def record(self, prefix: str, name: str) -> Path:
         return self.home / "database" / f"{prefix}{name}"
@@ -464,7 +467,7 @@ class _Run:
 
     def spectrum(self, name: str, arcs: list[str], **changes) -> Path | None:
         """One spectrum, extracted and in wavelength, in the folder."""
-        work = self.folder / f"{name}.ms.fits"
+        work = self.folder / f"{name}.{self.ext}.fits"
         work.unlink(missing_ok=True)
         self.say(f"Extract spectrum {name}")
         self.extract(name, work, **changes)
@@ -493,7 +496,7 @@ class _Run:
             self.say(f"Flux calibrate {name}")
         done = work.with_name(f"{name}.f.fits")
         self.task("calibrate", input=str(work), output=done, extinct=p.extcor, flux=p.fluxcal,
-                  extinction=p.extinction, ignoreaps=True, database=self.home,
+                  extinction=p.extinction, ignoreaps=self.together, database=self.home,
                   sensitivity=str(self.home / "sens"), fnu=p.fnu)
         done.replace(work)
 
@@ -504,12 +507,28 @@ class _Run:
         self.made.append(name)
         self.written.append(self.output(name))
 
+    def curves(self) -> list[Path]:
+        """The sensitivity functions there are."""
+        return [p for p in [self.home / "sens.fits"] if p.exists()] if self.together \
+            else sorted(self.home.glob("sens.[0-9][0-9][0-9][0-9].fits"))
+
+    def bands(self) -> dict:
+        """standard's own parameters, besides the star and the site."""
+        return {"samestar": False}
+
+    def ratio(self, path: Path, divisor: Path) -> None:
+        """The spectra over others, in their place."""
+        done = path.with_name("divided.fits")
+        self.task("sarith", input1=str(path), op="/", input2=str(divisor), output=str(done),
+                  clobber=True)
+        done.replace(path)
+
     def sensitivity(self, standards: list[str], arcs: list[str]) -> None:
         """sfluxcal: every standard measured, and the sensitivity function."""
         p = self.p
-        std, sens = self.home / "std", self.home / "sens.fits"
+        std = self.home / "std"
         keys = {name: self.key(name, arcs, standards) for name in standards}
-        if sens.exists() and std.exists() and all(self.same(n, k) for n, k in keys.items()):
+        if self.curves() and std.exists() and all(self.same(n, k) for n, k in keys.items()):
             return
         self.kept = [n for n in self.kept if n not in standards]
         given = [n.strip() for n in p.star_name.split(",") if n.strip()]
@@ -522,7 +541,7 @@ class _Run:
             if work is None:
                 continue
             self.say(f"Compile standard star fluxes for {name}")
-            self.task("standard", input=str(work), output=measured, samestar=False,
+            self.task("standard", input=str(work), output=measured, **self.bands(),
                       star_name=given[min(k, len(given) - 1)] if given else "",
                       caldir=p.caldir, extinction=p.extinction, observatory=p.observatory)
             ready[name] = work
@@ -531,13 +550,17 @@ class _Run:
                                                  "--fluxcal out")
         self.say("Compute sensitivity function")
         made = self.folder / "sens"
-        self.task("sensfunc", standards=measured, sensitivity=str(made), ignoreaps=True,
+        self.task("sensfunc", standards=measured, sensitivity=str(made),
+                  ignoreaps=self.together,
                   extinction=p.extinction, newextinction="", function=p.s_function,
                   order=p.s_order, interactive=p.interactive, database=self.folder,
                   logfile="")
         shutil.move(measured, std)
-        shutil.move(self.folder / "sens.fits", sens)
-        self.written += [std, sens]
+        for old in self.curves():
+            old.unlink()
+        for path in self.folder.glob("sens.*fits"):
+            shutil.move(path, self.home / path.name)
+        self.written += [std, *self.curves()]
         for name, work in ready.items():
             self.calibrate(name, work)
             self.finish(name, work, keys[name])

@@ -868,18 +868,31 @@ def _curve(solution):
     return lambda x, model=fitted: float(model(np.array([x]))[0]) - shift
 
 
-def _records(name: str, params, cache: dict) -> list:
-    from ..core import database
+def _records(name: str, params, cache: dict):
+    from ..core import database, ecidentify
 
     key = ("db", name)
     if key not in cache:
-        cache[key] = database.read_all(name, params.database)
+        # As t_dispcor tries them: identify's record, and with none ecidentify's.
+        if not database.path_for(name, params.database).exists() and \
+                ecidentify.path_for(name, params.database).exists():
+            cache[key] = ecidentify.read_record(name, params.database)
+        else:
+            cache[key] = database.read_all(name, params.database)
     return cache[key]
 
 
 def _find(records, number: int, ignoreaps: bool, spec: str):
     """dcio's lookup: the aperture's record, else one that belongs to no
-    aperture, else (ignoreaps) the first."""
+    aperture, else (ignoreaps) the first; of an echelle solution, the aperture's part."""
+    from ..core.ecidentify import EchelleRecord
+
+    if isinstance(records, EchelleRecord):
+        record = records.multispec(number)
+        if record is None:
+            advice.fail(f"{spec} - the echelle solution of {records.image} has no fit",
+                        "fit it with f in ecidentify", RuntimeError)
+        return record
     for record in records:
         if record.aperture == number:
             return record
@@ -909,7 +922,7 @@ def _dispersions(name: str, apertures, header, params, cache: dict, said: list) 
     if not names:
         if apertures[0].wavelength is None or not np.any(apertures[0].wavelength):
             known = [path.name[2:] for path in database.listing(params.database)
-                     if path.name.startswith("id")]
+                     if path.name.startswith(("id", "ec"))]
             advice.fail(
                 f"'{name}' does not say which arc calibrates it, and there is "
                 "no way to guess which arc belongs to which exposure.",
@@ -952,6 +965,7 @@ def _dispersions(name: str, apertures, header, params, cache: dict, said: list) 
                 terms.append((weight, shift, own.eval))
             else:
                 terms.append((weight, shift, _curve(record)))
+            aperture.beam = record.extra.get("beam", aperture.beam)     # dc_gecdb
             if covered is None and record.used is not None and np.any(record.used):
                 pix = record.pixel[record.used]
                 covered = (float(np.min(pix)), float(np.max(pix)))
@@ -967,10 +981,18 @@ def _refshift(header, keyword, ref, records, params, cache, said, spec):
     (interp), or the nearest one's. Gives back the shift of a reference's record."""
     import math
 
+    from ..core.ecidentify import EchelleRecord
+
     value = str(header.get(keyword, "")).split()
     if not value or value[0] == ref:
         return lambda record: 0.0
     other = _records(value[0], params, cache)
+    if isinstance(other, EchelleRecord):        # dc_gec adds the other's shift, by order
+        first = min(records.features, key=lambda f: f.ap).ap \
+            if isinstance(records, EchelleRecord) and records.features else 1
+        said.append(f"{spec}: {keyword} = '{value[0]}', shift = "
+                    f"{_g6(other.ecf.shift / other.ecf.order(first))}")
+        return lambda record: other.ecf.shift / other.ecf.order(record.aperture)
     shifts = [float(r.extra.get("shift", 0.0)) for r in other]
     mean = sum(shifts) / len(shifts)
     rms = math.sqrt(max(0.0, sum(s * s for s in shifts) / len(shifts) - mean ** 2))

@@ -38,6 +38,7 @@ class IdentifyPanel(QtWidgets.QWidget):
     def __init__(self, session: identifysession.IdentifySession, parent=None) -> None:
         super().__init__(parent)
         self.session = session
+        self.help = getattr(session, "help", HELP)
         self.said = ""
         self._cursor = (0.0, 0.0)
 
@@ -78,7 +79,8 @@ class IdentifyPanel(QtWidgets.QWidget):
         self.advice.hide()
         page.addWidget(self.advice)
 
-        self.keys = keyguide.strip([("space" if k == " " else k, what) for k, what in HELP])
+        self.keys = keyguide.strip([("space" if k == " " else k, what)
+                                    for k, what in self.help])
         page.addWidget(self.keys)
 
         self.command = QtWidgets.QLineEdit()
@@ -154,7 +156,7 @@ class IdentifyPanel(QtWidgets.QWidget):
             self.command.setFocus()
             self.command.setText(":")
             return True
-        if not (key in dict(HELP) or (self.session.pending and key.isprintable())):
+        if not (key in dict(self.help) or (self.session.pending and key.isprintable())):
             return False
         self.session.key(key, *self._cursor)
         self._after()

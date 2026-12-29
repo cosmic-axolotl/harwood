@@ -56,6 +56,8 @@ _MODULES = (
     "harwood.tasks.specred",
     "harwood.tasks.doslit",
     "harwood.tasks.dofibers",
+    "harwood.tasks.echelle",
+    "harwood.tasks.doechelle",
     "harwood.tasks.imfit",
     "harwood.tasks.bias",
     "harwood.tasks.irred",

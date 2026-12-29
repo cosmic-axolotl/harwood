@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 239, partial: 0, planned: 139, replaced: 74, wontport: 162
+#   available: 244, partial: 0, planned: 134, replaced: 74, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -959,7 +959,8 @@ tasks:
     note: "preset of apall with only the recentering on and aprecenter's nsum=1; the apertures and the RECENTER line identical to IRAF's"}
   apresize: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apresize,
     note: "preset of apall with only the resizing on and apresize's nsum=1; identical to IRAF's apresize"}
-  apscatter: {pkg: twodspec.apextract, domain: spec-2d, status: planned, milestone: later}
+  apscatter: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apscatter,
+    note: "ap_scatter.x: the fit across the free pixels and the one along; six frames held to IRAF's in single precision, both dispersion axes; without smoothing IRAF keeps an earlier line's positions when their number does not change, here each line has its own"}
   apsum: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apsum,
     note: "preset of apall without recentering or resizing, tracing again unless --no-trace, as apsum.par has it; identical to IRAF's apsum on stored, re-traced and referenced apertures"}
   aptrace: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: aptrace,
@@ -1015,8 +1016,10 @@ tasks:
     note: "t_disptrans.x with IRAF's units package ported (core/units.py, units.dat bundled): every unit class, log and inverse, velocities from a line, air to vacuum and back, the linear or spline3 dispersion within the error, linearize; held to IRAF's world coordinates and pixels. The wavelength column then holds the new units (APUNITS), which the other tasks do not read"}
   dopcor: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: dopcor,
     note: "t_dopcor.x ported: a redshift, a velocity or a header keyword (a minus undoes it), replaced or added, the fluxes by (1+z)^factor, by aperture, the DOPCORnn card and the verbose line, held to IRAF's runs; each aperture keeps its z (APZ), as IRAF's world coordinates do. IRAF's one-dimensional images (no apertures) are harwood's one-aperture spectra"}
-  ecidentify: {pkg: imred.echelle, domain: spec-1d, status: planned, milestone: later}
-  ecreidentify: {pkg: imred.echelle, domain: spec-1d, status: planned, milestone: later}
+  ecidentify: {pkg: imred.echelle, domain: spec-1d, status: available, milestone: later, harwood: ecidentify,
+    note: "t_ecidentify.x, its keys and colon commands, and ecffit's: 14 sessions held to IRAF's, prints and records; y counts only the features of its own order"}
+  ecreidentify: {pkg: imred.echelle, domain: spec-1d, status: available, milestone: later, harwood: ecreidentify,
+    note: "t_ecreidentify.x: the log and the records of 5 cases held to IRAF's, shift given, none or found, refitting or not"}
   fitprofs: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: fitprofs,
     note: "t_fitprofs.x and splot's deblend.x, voigt.x and gasdev in real as f2c compiles them: gaussian, lorentzian and voigt profiles, every constraint, the background's ways, Monte-Carlo errors, components, model and difference outputs, clobber, apertures and bands, the log; 40 sessions held to IRAF's to the bit, its reading of a lorentzian's width kept; merge (a segmentation violation in IRAF 2.18.1) and plotfile refused; a verbose output IRAF corrupts its memory on is written"}
   identify: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: identify,
@@ -1073,10 +1076,12 @@ tasks:
   coincor: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
   do3fiber: {pkg: imred.kpnocoude, domain: spec-pipelines, status: planned, milestone: later}
   doargus: {pkg: imred.argus, domain: spec-pipelines, status: planned, milestone: later}
-  doecslit: {pkg: imred.echelle, domain: spec-pipelines, status: planned, milestone: later}
+  doecslit: {pkg: imred.echelle, domain: spec-pipelines, status: available, milestone: later, harwood: doecslit,
+    note: "IRAF's whole reductions (6 cases): orders, scattered light or sky, arcs and flux by order; --solution starts from another night's arc; the frames are only read"}
   dofibers: {pkg: imred.specred, domain: spec-pipelines, status: available, milestone: later, harwood: dofibers,
-    note: "IRAF's whole reductions (20 cases): apertures, response, arcs, arc fibres, shift arcs, sky alignment and sky; scattered waits for apscatter; the frames are only read"}
-  dofoe: {pkg: imred.echelle, domain: spec-pipelines, status: planned, milestone: later}
+    note: "IRAF's whole reductions (20 cases): apertures, response, arcs, arc fibres, shift arcs, sky alignment and sky; scattered not taken: apscatter before it; the frames are only read"}
+  dofoe: {pkg: imred.echelle, domain: spec-pipelines, status: available, milestone: later, harwood: dofoe,
+    note: "IRAF's whole reductions (6 cases): orders, response, arc fibre and arcs; the second arc keeps its own shift, which IRAF's dispcor adds to the first's; --solution starts from another night's arc; the frames are only read"}
   dohydra: {pkg: imred.hydra, domain: spec-pipelines, status: planned, milestone: later}
   doslit: {pkg: imred.specred, domain: spec-pipelines, status: available, milestone: later, harwood: doslit,
     note: "IRAF's whole reductions (18 cases): extraction, arcs, dispersion, extinction and flux; the frames are only read, and what changed is made again"}

@@ -221,10 +221,7 @@ class _Fibres(_Run):
                                                part.high, pixel=part.pixel, flux=part.flux))
             divisor = path.with_name("parts.fits")
             spectrum.write(divisor, parts, header=fits.getheader(path), source=path.name)
-        done = path.with_name("divided.fits")
-        self.task("sarith", input1=str(path), op="/", input2=str(divisor), output=str(done),
-                  clobber=True)
-        done.replace(path)
+        self.ratio(path, divisor)
 
     def join(self, path: Path) -> None:
         """nsubaps: the parts of each fibre, now in wavelength, summed."""

@@ -44,6 +44,7 @@ class IcfitPanel(QtWidgets.QWidget):
         super().__init__(parent)
         self.session = session or icfitsession.IcfitSession(x, y, spec, weights, title, xlabel,
                                                             ylabel, kind, xrange)
+        self.help = getattr(self.session, "help", HELP)
         self._cursor = (float(np.mean(x)), float(np.mean(y))) if len(x) else (0.0, 0.0)
 
         layout = QtWidgets.QVBoxLayout(self)
@@ -69,7 +70,7 @@ class IcfitPanel(QtWidgets.QWidget):
         self.status.setWordWrap(True)
         layout.addWidget(self.status)
 
-        self.keys = keyguide.strip(HELP)
+        self.keys = keyguide.strip(self.help)
         layout.addWidget(self.keys)
 
         self.command = QtWidgets.QLineEdit()
@@ -177,7 +178,7 @@ class IcfitPanel(QtWidgets.QWidget):
             self.command.setFocus()
             self.command.setText(":")
             return True
-        if not (key in dict(HELP) or session.state == "second"
+        if not (key in dict(self.help) or session.state == "second"
                 or (session.pending and key.isprintable())):
             return False
         session.key(key, *self._cursor, scale=self._scale())

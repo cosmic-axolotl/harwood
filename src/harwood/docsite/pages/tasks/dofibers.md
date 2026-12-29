@@ -85,6 +85,6 @@ to 1 in 100 000. What differs:
   starts.
 - Your frames are only read, and the response, spectra and solutions are named without
   the table's name in the middle.
-- `scattered` is not here: `apscatter`, which it runs, is not ported
-  yet. If light between the fibres matters, take it off the frames before this. Nor are
-  `splot` and `batch`; `--plan` is `listonly`.
+- `scattered` is not here. If light between the fibres matters, take it off the frames
+  first, with [apscatter](task:apscatter). Nor are `splot` and `batch`; `--plan` is
+  `listonly`.

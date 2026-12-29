@@ -52,6 +52,47 @@ def frame(data: np.ndarray, dispaxis: int) -> np.ndarray:
     return data.T.copy() if dispaxis == 1 else data
 
 
+def between(apertures, line: int, npts: int, buffer: float = 1.0) -> np.ndarray:
+    """ap_gscatter1: which pixels of a line are outside every aperture and `buffer` of it."""
+    free = np.ones(npts, dtype=bool)
+    reach = f32(f32(buffer) + f32(0.5))
+    for ap in apertures:
+        centre = f32(f32(ap.centre) + f32(ap.trace(float(line))))
+        low = max(1, int(f32(centre + f32(ap.low)) - reach))
+        high = min(npts, int(f32(centre + f32(ap.high)) + reach))
+        free[low - 1:max(high, low - 1)] = False
+    return free
+
+
+def scattered(frame: np.ndarray, apertures, across: icfit.FitSpec,
+              along: icfit.FitSpec | None = None, buffer: float = 1.0) -> np.ndarray:
+    """ap_scatter and ap_smooth: the light between the apertures, as a surface.
+
+    Each line is fitted across the dispersion by `across`, over the pixels outside the
+    apertures; then, with `along`, each column of those fits along it. `frame` is
+    [dispersion, aperture axis], and so is the surface."""
+    lines, npts = frame.shape
+    x = np.arange(1.0, npts + 1)
+    surface = np.empty((lines, npts), dtype=f32)
+    for i in range(lines):
+        free = between(apertures, i + 1, npts, buffer)
+        found = icfit.fit(x[free], frame[i, free], across, xrange=(1.0, float(npts))) \
+            if free.any() else None
+        if found is None or found.model is None:
+            raise ValueError(f"line {i + 1}: {free.sum()} pixels are left between the "
+                             "apertures, too few to fit")
+        # ap_cveval keeps to the range fitted; without the smoothing, cvvector does not
+        surface[i] = found(x if along is None else np.clip(x, *icfit.cv_range(
+            x[free], across, (1.0, float(npts)))))
+    if along is None:
+        return surface
+    y = np.arange(1.0, lines + 1)
+    for j in range(npts):
+        surface[:, j] = icfit.fit(y, surface[:, j].astype(float), along,
+                                  xrange=(1.0, float(lines)))(y)
+    return surface
+
+
 # ------------------------------------------------------------------ apertures
 
 @dataclass

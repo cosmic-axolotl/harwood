@@ -16,7 +16,7 @@ already understands. See core/spectrum.py.
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import Field
 
@@ -76,6 +76,14 @@ WHY = {
                         "spectrum is scaled to the unweighted total, so only the "
                         "noise changes. Cleaning replaces pixels the profile "
                         "says are cosmic rays.",
+    "scatter": "Light the optics spread over the whole detector lies under the spectra too, "
+               "and only shows between them. Each line is fitted over the pixels no "
+               "aperture reaches; the rejection takes off more above than below, because "
+               "what sticks out there is the wing of a spectrum.",
+    "smooth": "Each line was fitted by itself, and its noise is in the fit. Scattered light "
+              "changes slowly along the dispersion, so the fits are fitted along it.",
+    "subtract": "The surface is taken off the whole frame, and APSCATTE in the header says "
+                "so: taken off twice, it would leave the spectra too faint.",
     "write": "One FITS file, one binary table per aperture, with the pixel, the "
              "flux, the uncertainty and the sky in it. Nothing has to be "
              "recomputed to read it, and `wspectext` turns it into text without "
@@ -455,6 +463,8 @@ class ApAll(Task[ApAllParams]):
                 by_action["background"].measured = {
                     "sky": f"{float(np.median(first.sky)):.1f} counts in the aperture"}
 
+        warnings: list = []
+        outputs.extend(self._after(params, frame, dispaxis, apertures, line, steps, warnings))
         stored = database.write(_solution(params, apertures), params.database, prefix="ap")
         outputs.append(stored)
         data = {"apertures": len(apertures),
@@ -463,12 +473,17 @@ class ApAll(Task[ApAllParams]):
         if recentred is not None:
             data["recenter"] = recentred
         return TaskResult(
-            outputs=outputs, steps=steps, data=data,
+            outputs=outputs, steps=steps, data=data, warnings=warnings,
             history=[f"{self.name}: {len(apertures)} aperture(s), background="
                      f"{params.background}, weights="
                      f"{'variance' if params.clean else params.weights}, trace "
                      f"{params.t_function} order {params.t_order}"],
         )
+
+    def _after(self, params, frame, dispaxis, apertures, line, steps,
+               warnings) -> list[Path]:
+        """What a task built on this one does with the apertures; the files it wrote."""
+        return []
 
     def _edit(self, params, frame, apertures, background, line):
         """apedit: the keys, in the panel or from a cursor file."""
@@ -553,6 +568,137 @@ ApTrace = _make_step(
 ApSum = _make_step(
     "apsum", "Extract spectra through the stored apertures. Preset of apall.",
     {**_ONLY, "trace": True, "extract": True, "extras": False})
+
+
+class ApScatterParams(ApStepParams):
+    output: Path | None = Field(
+        None, description="Where to write the frame without its scattered light. Left out, "
+                          "this run's own directory, named after the frame.",
+        json_schema_extra={"positional": True})
+    extract: bool = Field(False, description="Extract spectra too? They come out with the "
+                                             "scattered light still in them.")
+    scatter: Path | None = Field(None, description="Where to write the scattered light "
+                                                   "itself, if anywhere.")
+    smooth: bool = Field(True, description="Fit the scattered light along the dispersion "
+                                           "too?")
+    fitscatter: bool = Field(False, description="Choose the fit across the dispersion by "
+                                                "hand, on --line?")
+    fitsmooth: bool = Field(False, description="Choose the fit along it by hand, on the "
+                                               "middle column?")
+    buffer: float = Field(1.0, ge=0, description="Pixels left out beside each aperture.")
+    function1: FUNCTIONS = Field("spline3", description="Across the dispersion: function.")
+    order1: int = Field(1, ge=1, description="Its order.")
+    sample1: str = Field("*", description="Its sample regions.")
+    naverage1: int = Field(1, description="Points averaged (negative: median) before it.")
+    low_reject1: float = Field(5.0, ge=0, description="Rejected below it, in sigmas.")
+    high_reject1: float = Field(2.0, ge=0, description="Rejected above it, in sigmas.")
+    niterate1: int = Field(5, ge=0, description="Its rejection iterations.")
+    grow1: float = Field(0.0, ge=0, description="Its rejection growing radius.")
+    function2: FUNCTIONS = Field("spline3", description="Along the dispersion: function.")
+    order2: int = Field(1, ge=1, description="Its order.")
+    sample2: str = Field("*", description="Its sample regions.")
+    naverage2: int = Field(1, description="Points averaged (negative: median) before it.")
+    low_reject2: float = Field(3.0, ge=0, description="Rejected below it, in sigmas.")
+    high_reject2: float = Field(3.0, ge=0, description="Rejected above it, in sigmas.")
+    niterate2: int = Field(0, ge=0, description="Its rejection iterations.")
+    grow2: float = Field(0.0, ge=0, description="Its rejection growing radius.")
+
+
+@register
+class ApScatter(ApAll):
+    """IRAF's apscatter, noao/twodspec/apextract/apscatter.x. Checked against IRAF 2.18."""
+
+    name = "apscatter"
+    package = "apextract"
+    description = "Subtract the light scattered between the apertures of a frame."
+    Params = ApScatterParams
+    presets: ClassVar[dict] = {}
+    defaults: ClassVar[dict] = {"extract": False}
+
+    def plan(self, params: ApScatterParams) -> list[Step]:
+        steps = [s for s in super().plan(params) if params.extract
+                 or s.action != "background"]
+        steps.append(Step("scatter", f"{params.function1} order {params.order1} across, "
+                                     f"{params.buffer:g} px clear of the apertures",
+                          why=WHY["scatter"]))
+        if params.smooth:
+            steps.append(Step("smooth", f"{params.function2} order {params.order2} along the "
+                                        "dispersion", why=WHY["smooth"]))
+        return [*steps, Step("subtract", str(params.output or "this run's directory"),
+                             why=WHY["subtract"])]
+
+    def _after(self, params, frame, dispaxis, apertures, line, steps,
+               warnings) -> list[Path]:
+        import numpy as np
+
+        from ..core import apextract, icfit, mef, output
+
+        def spec(n):
+            return icfit.FitSpec(**{
+                key: getattr(params, f"{key}{n}") for key in
+                ("function", "order", "sample", "naverage", "low_reject", "high_reject",
+                 "niterate", "grow")})
+
+        across, along = spec(1), spec(2)
+        lines, npts = frame.shape
+        if params.fitscatter:
+            free = apextract.between(apertures, line, npts, params.buffer)
+            across = self._by_hand(np.arange(1.0, npts + 1)[free], frame[line - 1, free],
+                                   across, f"{params.input}: line {line}",
+                                   "across the dispersion (pixels)", npts)
+        if params.smooth and params.fitsmooth:
+            rough = apextract.scattered(frame, apertures, across, None, params.buffer)
+            along = self._by_hand(np.arange(1.0, lines + 1), rough[:, npts // 2 - 1], along,
+                                  f"{params.input}: column {npts // 2}",
+                                  "along the dispersion (pixels)", lines)
+        try:
+            light = apextract.scattered(frame, apertures, across,
+                                        along if params.smooth else None, params.buffer)
+        except ValueError as error:
+            advice.fail(f"{params.input}: {error}",
+                        "narrow the apertures, with --resize and a higher --ylevel or in "
+                        "apedit, or --buffer: scattered light can only be measured where "
+                        "there is no spectrum")
+        # Not in IRAF, which says nothing and takes the guess off the frame.
+        free = np.flatnonzero(apextract.between(apertures, line, npts, params.buffer)) + 1
+        beyond = sum(not free[0] <= a.centre + float(a.trace(line)) <= free[-1]
+                     for a in apertures) if free.size else len(apertures)
+        if beyond > len(apertures) / 3 or light.max() > frame.max() \
+                or light.min() < frame.min() - np.ptp(frame):
+            warnings.append(advice.warn(
+                f"{params.input}: the pixels free of the apertures do not surround them: "
+                f"{beyond} of the {len(apertures)} spectra lie outside, where the scattered "
+                f"light is a guess, from {float(light.min()):.0f} to "
+                f"{float(light.max()):.0f} counts",
+                "narrow the apertures, with --resize and a higher --ylevel or in apedit, or "
+                "--buffer, until there are free pixels between the spectra"))
+        by_action = {step.action: step for step in steps}
+        by_action["scatter"].measured = {
+            "light": f"{float(light.min()):.1f} to {float(light.max()):.1f} counts",
+            "pixels between": int(apextract.between(apertures, line, npts,
+                                                    params.buffer).sum())}
+        stored, header, var, quality = mef.load(params.input)
+        if "APSCATTE" in header:
+            warnings.append(advice.warn(
+                f"{params.input} had its scattered light taken off already (APSCATTE)",
+                "use the frame from before that, unless a second pass is what you want"))
+        if dispaxis == 1:
+            light = light.T
+        destination = params.output or output.named_for(params.input, ".noscat.fits")
+        clean = header.copy()
+        clean["APSCATTE"] = "Scattered light subtracted"
+        written, _ = mef.save(destination, np.asarray(stored, np.float32) - light, clean,
+                              var, quality if np.any(quality) else None)
+        if params.scatter is not None:
+            written += mef.save(params.scatter, light, header, None, None)[0]
+        return [Path(w) for w in written]
+
+    @staticmethod
+    def _by_hand(x, y, spec, title, xlabel, size):
+        from ..viewer.icfit_panel import run as run_icfit
+
+        return run_icfit(x, y, spec, title=f"apscatter · {title}", xlabel=xlabel,
+                         ylabel="counts", xrange=(1.0, float(size))).spec
 
 
 def _write_iraf(params, pairs, written, extracted, header) -> list[Path]:
