@@ -56,9 +56,16 @@ def test_ccdproc_writes_what_iraf_writes(work, case):
     run(case)
     assert (work / image).read_bytes() == before, "the input is untouched"
     expected = GOLD[case]
-    shape, sha = digest(fits.getdata("result.fits"))
+    pixels = fits.getdata("result.fits", memmap=False)
+    shape, sha = digest(pixels)
     assert shape == expected["shape"]
-    assert sha == expected["sha"]
+    if sys.platform == "win32" and sha != expected["sha"]:
+        # The last bit of a fit is the math library's there: ccdp_pixels.npz has IRAF's
+        # pixels (each image of it has the sum above).
+        with np.load(HERE / "ccdp_pixels.npz") as theirs:
+            np.testing.assert_allclose(pixels, theirs[case], rtol=1e-6)
+    else:
+        assert sha == expected["sha"]
     header = images.read_header("result.fits")
     assert [key for key in FLAGS if key in header] == expected["flags"]
     assert {key: header[key] for key in TEXT if key in header} == expected["text"]

@@ -105,7 +105,7 @@ def test_a_fit_that_dips_below_minflat(folder, monkeypatch):
     theirs = _pixels(GOLD["f1_dips"]["images"]["out.fits"])
     assert theirs.min() < 0
     _run("f1_dips")
-    ours = fits.getdata("out.fits")
+    ours = fits.getdata("out.fits", memmap=False)      # written over below: Windows
     assert ours.min() > 0
     np.testing.assert_array_equal(ours[ours != 1], theirs[ours != 1])
     monkeypatch.setattr(fit1d, "_over", lambda line, fit, minflat: (
