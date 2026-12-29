@@ -5916,19 +5916,19 @@ msgstr "Exposure time for {0} not found."
 msgid "name its keyword with --exposure"
 msgstr "indique a palavra-chave com --exposure"
 
-#: harwood/tasks/imcombine.py:1034
+#: harwood/tasks/imcombine.py:1064
 msgid "Combine bias frames. Preset of imcombine."
 msgstr "Combinar quadros de bias. Predefinição do imcombine."
 
-#: harwood/tasks/imcombine.py:1040
+#: harwood/tasks/imcombine.py:1070
 msgid "Combine dark frames, scaled by exposure time. Preset of imcombine."
 msgstr "Combinar quadros de dark, escalados pelo tempo de exposição. Predefinição do imcombine."
 
-#: harwood/tasks/imcombine.py:1046
+#: harwood/tasks/imcombine.py:1076
 msgid "Combine flat fields, one per filter, scaled to a common level. Preset of imcombine."
 msgstr "Combinar flats, um por filtro, escalados a um nível comum. Predefinição do imcombine."
 
-#: harwood/tasks/imcombine.py:1055
+#: harwood/tasks/imcombine.py:1085
 msgid "ccdred's combine: images of a type, by subset if asked, with ccdred's scaling. Preset of imcombine."
 msgstr "O combine do ccdred: imagens de um tipo, por subconjunto se pedido, com a escala do ccdred. Predefinição do imcombine."
 
@@ -6024,42 +6024,42 @@ msgstr "O ruído que o modelo do CCD dá a cada valor, a partir de rdnoise, gain
 msgid "The combined frame carries IMCMB cards naming every input, so what went into it survives being copied somewhere else."
 msgstr "O quadro combinado leva cartões IMCMB com o nome de cada entrada, então o que entrou nele sobrevive a ser copiado para outro lugar."
 
-#: harwood/tasks/imcombine.py:304
+#: harwood/tasks/imcombine.py:309
 msgid "Combine images pixel by pixel, with rejection."
 msgstr "Combinar imagens pixel a pixel, com rejeição."
 
-#: harwood/tasks/imcombine.py:456
+#: harwood/tasks/imcombine.py:484
 #, python-brace-format
 msgid "{0} has no grow or weight in IRAF -- ccdred's combine is called with grow=0 and weight=no"
 msgstr "{0} não tem grow nem peso no IRAF -- o combine do ccdred é chamado com grow=0 e weight=no"
 
-#: harwood/tasks/imcombine.py:456
+#: harwood/tasks/imcombine.py:484
 msgid "use imcombine for those, with this preset's other values"
 msgstr "use o imcombine para esses, com os outros valores desta predefinição"
 
-#: harwood/tasks/imcombine.py:695
+#: harwood/tasks/imcombine.py:725
 msgid "can't project one dimensional images"
 msgstr "can't project one dimensional images"
 
-#: harwood/tasks/imcombine.py:695
+#: harwood/tasks/imcombine.py:725
 msgid "--project is for a cube"
 msgstr "--project é para um cubo"
 
-#: harwood/tasks/imcombine.py:769
+#: harwood/tasks/imcombine.py:799
 #, python-brace-format
 msgid "an image has no keyword {0}"
 msgstr "uma imagem não tem a palavra-chave {0}"
 
-#: harwood/tasks/imcombine.py:769
+#: harwood/tasks/imcombine.py:799
 msgid "give the number, or a keyword every image has"
 msgstr "dê o número, ou uma palavra-chave que toda imagem tenha"
 
-#: harwood/tasks/imcombine.py:889
+#: harwood/tasks/imcombine.py:919
 #, python-brace-format
 msgid "{0} of the {1} images carry no variance ({2}{3}), so the combined one has none either."
 msgstr "{0} das {1} imagens não têm variância ({2}{3}), então a combinada também não tem."
 
-#: harwood/tasks/imcombine.py:889
+#: harwood/tasks/imcombine.py:919
 msgid "give them one: ccdproc writes it when it knows the gain."
 msgstr "dê-lhes uma: o ccdproc a grava quando sabe o ganho."
 
@@ -8536,6 +8536,191 @@ msgstr "o sistema de coordenadas da imagem tem de ser linear e inversível para 
 #: harwood/tasks/longslit.py:995
 msgid "give --dispaxis 2 (the dispersion along the columns) or 1 (along the lines), as IRAF's longslit.dispaxis, or add DISPAXIS with hedit"
 msgstr "dê --dispaxis 2 (a dispersão ao longo das colunas) ou 1 (ao longo das linhas), como o longslit.dispaxis do IRAF, ou acrescente DISPAXIS com o hedit"
+
+#: harwood/tasks/lscalib.py:146
+msgid "Correct long-slit frames for atmospheric extinction."
+msgstr "Corrige espectros de fenda longa da extinção atmosférica."
+
+#: harwood/tasks/lscalib.py:168
+#, python-brace-format
+msgid "{0} is extinction corrected already, and was left out"
+msgstr "{0} já teve a extinção corrigida, e ficou de fora"
+
+#: harwood/tasks/lscalib.py:168
+msgid "nothing, unless its EXTCOR or EX-FLAG is wrong; hedit can take it out"
+msgstr "nada, a menos que o EXTCOR ou o EX-FLAG esteja errado; o hedit pode tirá-lo"
+
+#: harwood/tasks/lscalib.py:175
+#, python-brace-format
+msgid "No extinction correction for {0}: {1}"
+msgstr "{0} ficou sem correção de extinção: {1}"
+
+#: harwood/tasks/lscalib.py:182
+#, python-brace-format
+msgid "No extinction correction for {0}: no airmass, and no {1} to work it out from"
+msgstr "{0} ficou sem correção de extinção: não há massa de ar, nem {1} para calculá-la"
+
+#: harwood/tasks/lscalib.py:182
+msgid "give --airmass, or run setairmass on it"
+msgstr "dê --airmass, ou rode setairmass nela"
+
+#: harwood/tasks/lscalib.py:197
+#, python-brace-format
+msgid "{0}: {1} of {2} wavelengths lie outside the extinction table ({3} to {4}). As in IRAF, the curve's end parabola is continued there, which can run away quickly."
+msgstr "{0}: {1} de {2} comprimentos de onda estão fora da tabela de extinção ({3} a {4}). Como no IRAF, a parábola da ponta da curva continua ali, e pode disparar depressa."
+
+#: harwood/tasks/lscalib.py:197
+msgid "use a table covering the whole spectrum, or trust only the part inside it"
+msgstr "use uma tabela que cubra o espectro inteiro, ou confie só na parte dentro dela"
+
+#: harwood/tasks/lscalib.py:20
+msgid "How much air the light came through: AIRMASS, or worked out from the zenith distance or the hour angle, the declination and the latitude."
+msgstr "Quanto ar a luz atravessou: AIRMASS, ou o que se calcula da distância zenital, ou do ângulo horário, da declinação e da latitude."
+
+#: harwood/tasks/lscalib.py:20
+msgid "10^(0.4 x airmass x extinction), interpolated at each pixel's wavelength: blue light is scattered more, so the blue end grows more."
+msgstr "10^(0.4 x massa de ar x extinção), interpolada no comprimento de onda de cada pixel: a luz azul é mais espalhada, e por isso a ponta azul cresce mais."
+
+#: harwood/tasks/lscalib.py:20
+msgid "sensfunc's curve says how many counts a known flux gave, in magnitudes. It is turned into a factor and interpolated at each pixel's wavelength."
+msgstr "A curva do sensfunc diz quantas contagens um fluxo conhecido deu, em magnitudes. Ela vira um fator, interpolado no comprimento de onda de cada pixel."
+
+#: harwood/tasks/lscalib.py:20
+msgid "Divided by the exposure time and the width of a pixel in wavelength, the counts become a flux."
+msgstr "Divididas pelo tempo de exposição e pela largura de um pixel em comprimento de onda, as contagens viram fluxo."
+
+#: harwood/tasks/lscalib.py:20
+msgid "The surfaces fitcoords wrote: the wavelength, or the position along the slit, of every pixel of the untransformed frame."
+msgstr "As superfícies que o fitcoords escreveu: o comprimento de onda, ou a posição ao longo da fenda, de cada pixel do quadro não transformado."
+
+#: harwood/tasks/lscalib.py:20
+msgid "Fits of the same axis are averaged, as transform does; an axis with no fit keeps the pixel's own coordinate."
+msgstr "Ajustes do mesmo eixo entram pela média, como no transform; um eixo sem ajuste fica com a coordenada do próprio pixel."
+
+#: harwood/tasks/lscalib.py:286
+msgid "Turn the counts of long-slit frames into flux."
+msgstr "Transforma em fluxo as contagens de espectros de fenda longa."
+
+#: harwood/tasks/lscalib.py:306
+msgid "give the sensitivity spectrum sensfunc wrote, <name>.fits"
+msgstr "dê o espectro de sensibilidade que o sensfunc escreveu, <nome>.fits"
+
+#: harwood/tasks/lscalib.py:316
+#, python-brace-format
+msgid "{0} is flux calibrated already, and was left out"
+msgstr "{0} já está calibrada em fluxo, e ficou de fora"
+
+#: harwood/tasks/lscalib.py:316
+msgid "nothing, unless its FLUXCOR or CA-FLAG is wrong; hedit can take it out"
+msgstr "nada, a menos que o FLUXCOR ou o CA-FLAG esteja errado; o hedit pode tirá-lo"
+
+#: harwood/tasks/lscalib.py:329
+#: harwood/tasks/lscalib.py:323
+#, python-brace-format
+msgid "No flux calibration for {0}: {1}"
+msgstr "{0} ficou sem calibração em fluxo: {1}"
+
+#: harwood/tasks/lscalib.py:329
+msgid "name its keyword with --exposure, or correct it with hedit"
+msgstr "indique a palavra-chave com --exposure, ou corrija com hedit"
+
+#: harwood/tasks/lscalib.py:341
+#, python-brace-format
+msgid "{0}: {1} of {2} wavelengths are beyond the sensitivity curve. As in IRAF, they get its value at the nearer end, which is a guess."
+msgstr "{0}: {1} de {2} comprimentos de onda estão além da curva de sensibilidade. Como no IRAF, eles recebem o valor da ponta mais próxima, que é um palpite."
+
+#: harwood/tasks/lscalib.py:341
+msgid "trust the flux only where the curve reaches, or observe a standard star that covers the rest"
+msgstr "confie no fluxo só onde a curva alcança, ou observe uma estrela padrão que cubra o resto"
+
+#: harwood/tasks/lscalib.py:347
+#, python-brace-format
+msgid "{0} was not corrected for extinction: its flux is what reached the ground, unless sensfunc's curve was made without the extinction too"
+msgstr "{0} não teve a extinção corrigida: o fluxo é o que chegou ao chão, a menos que a curva do sensfunc também tenha sido feita sem a extinção"
+
+#: harwood/tasks/lscalib.py:347
+msgid "run extinction on it first"
+msgstr "rode antes o extinction nela"
+
+#: harwood/tasks/lscalib.py:400
+msgid "Give the wavelength and slit position fitcoords fitted at given pixels."
+msgstr "Dá o comprimento de onda e a posição na fenda que o fitcoords ajustou em cada pixel pedido."
+
+#: harwood/tasks/lscalib.py:420
+msgid "run fitcoords first: fceval reads database/fc<fitname>"
+msgstr "rode antes o fitcoords: o fceval lê database/fc<fitname>"
+
+#: harwood/tasks/lscalib.py:426
+#, python-brace-format
+msgid "{0} not found"
+msgstr "{0} não foi encontrado"
+
+#: harwood/tasks/lscalib.py:426
+msgid "give a text file of x and y"
+msgstr "dê um arquivo de texto com x e y"
+
+#: harwood/tasks/lscalib.py:438
+#, python-brace-format
+msgid "{0} lines without two numbers were skipped"
+msgstr "{0} linhas sem dois números foram puladas"
+
+#: harwood/tasks/lscalib.py:438
+msgid "check the file, if they should have been points"
+msgstr "confira o arquivo, se elas deviam ser pontos"
+
+#: harwood/tasks/lscalib.py:444
+#, python-brace-format
+msgid "{0} of {1} points are outside the part of the frame that was fitted: a polynomial is not to be trusted there"
+msgstr "{0} de {1} pontos estão fora da parte do quadro que foi ajustada: ali não se deve confiar num polinômio"
+
+#: harwood/tasks/lscalib.py:444
+msgid "give pixels of the untransformed frame"
+msgstr "dê pixels do quadro não transformado"
+
+#: harwood/tasks/lscombine.py:137
+msgid "lscombine is for long-slit frames; scombine and odcombine take extracted spectra"
+msgstr "o lscombine é para quadros de fenda longa; scombine e odcombine recebem espectros extraídos"
+
+#: harwood/tasks/lscombine.py:14
+msgid "The frames' own world systems, from transform, say where each pixel falls on the slit and in wavelength. The output runs from the smallest to the largest of them all, in the finest step, unless you give it."
+msgstr "Os sistemas de coordenadas dos próprios quadros, vindos do transform, dizem onde cada pixel cai na fenda e em comprimento de onda. A saída vai do menor ao maior de todos, no passo mais fino, a menos que você os dê."
+
+#: harwood/tasks/lscombine.py:14
+msgid "Each frame interpolated onto that grid, its counts kept. When all of them are on it already, none is touched: interpolating smooths the noise and spreads a cosmic ray, so it is not done for nothing."
+msgstr "Cada quadro interpolado nessa grade, com as contagens conservadas. Quando todos já estão nela, nenhum é tocado: interpolar alisa o ruído e espalha um raio cósmico, e por isso não se faz à toa."
+
+#: harwood/tasks/lscombine.py:142
+msgid "its world system has to be linear, as transform leaves it"
+msgstr "o sistema de coordenadas dela tem de ser linear, como o transform deixa"
+
+#: harwood/tasks/lscombine.py:151
+msgid "A frame's axes are rotated against its world system"
+msgstr "Os eixos de um quadro estão girados em relação ao sistema de coordenadas dele"
+
+#: harwood/tasks/lscombine.py:151
+msgid "resample it with transform first"
+msgstr "passe-o antes pelo transform"
+
+#: harwood/tasks/lscombine.py:165
+#, python-brace-format
+msgid "{0}: no pixel falls on the output's grid"
+msgstr "{0}: nenhum pixel cai na grade da saída"
+
+#: harwood/tasks/lscombine.py:165
+msgid "leave it out, or widen --x1, --x2, --y1 and --y2"
+msgstr "deixe-a de fora, ou alargue --x1, --x2, --y1 e --y2"
+
+#: harwood/tasks/lscombine.py:74
+msgid "Combine long-slit frames matched in slit position and wavelength."
+msgstr "Combina quadros de fenda longa casados em posição na fenda e em comprimento de onda."
+
+#: harwood/tasks/lscombine.py:97
+msgid "No images to combine"
+msgstr "No images to combine"
+
+#: harwood/tasks/lscombine.py:97
+msgid "check the names given"
+msgstr "confira os nomes dados"
 
 #: harwood/tasks/modern.py:1006
 #, python-brace-format

@@ -208,7 +208,6 @@ def combine(placed: list[Placed], params: dict, header) -> Result:
     npts = int((offsets + lengths).max())
 
     # icmask: a mask empty on the output is no mask; with none left, masks are off.
-    has = [p.mask is not None for p in placed]
     marked = [p.mask is not None and bool(np.any(p.mask != 0)) for p in placed]
     masks_on = params["smasktype"] != "none" and any(marked)
     bad = [np.asarray(p.mask != 0) if masks_on and p.mask is not None
@@ -255,8 +254,11 @@ def combine(placed: list[Placed], params: dict, header) -> Result:
                         scaling)
     ncombine = int(header.get("NCOMBINE", 1)) if _is_int(header.get("NCOMBINE")) else 1
     result = Result(combined, sigma, used, rejected, keep, low, scaling, ncombine * n)
-    result.log = log_lines(placed, params, scaling, offsets, aligned, masks_on, has,
-                           header, ncombine, result.nout)
+    result.log = log_lines(
+        [f" {p.member.label:>21}" for p in placed],
+        [p.member.mask_label if p.mask is not None else None for p in placed]
+        if masks_on else [], params, scaling, offsets[:, None], aligned, headers,
+        [ncombine] * n, [0.0] * n, result.nout)
     return result
 
 
@@ -268,13 +270,14 @@ def _r(value, fmt: str, decpl=None, width=None) -> str:
     return scombine._r(value, fmt, decpl, width)
 
 
-def log_lines(placed, params, scaling, offsets, aligned, masks_on, has, header,
-              ncombine, nout) -> list[str]:
-    """ic_log, as odcombine's src has it."""
-    n = len(placed)
+def log_lines(names, masks, params, scaling, offsets, aligned, headers, ncombine, exptime,
+              nout, task: str = "ODCOMBINE") -> list[str]:
+    """ic_log, as the src of odcombine and of lscombine have it. `names`: each image as its
+    line begins; `masks`: each one's mask or None, or nothing at all with masks off."""
+    n = len(names)
     yes = lambda b: "yes" if b else "no"  # noqa: E731
     g = lambda v: _r(v, "g")  # noqa: E731
-    out = ["", f"{iraffmt.cnvdate()}: ODCOMBINE"]
+    out = ["", f"{iraffmt.cnvdate()}: {task}"]
     sname, zname, wname = (_scale_names(params[k]) for k in ("scale", "zero", "weight"))
     out.append(f"  combine = {params['combine']}, scale = {sname}, zero = {zname}, "
                f"weight = {wname}")
@@ -324,8 +327,9 @@ def log_lines(placed, params, scaling, offsets, aligned, masks_on, has, header,
     out.append(f"  blank = {g(params['blank'])}")
     if params["statsec"].strip():
         # iclog.x prints the buffer that holds the date, not the section.
-        out.append(f"  statsec = {iraffmt.cnvdate()}")
-    if masks_on:
+        out.append(f"  statsec = {iraffmt.cnvdate()}" if task == "ODCOMBINE"
+                   else f"  statsec = {params['statsec']}")
+    if masks:
         out.append("  masktype = goodval, maskval = 0")
 
     # The statistics as ic_scale keeps them: the values of the scale, zero or weight
@@ -340,10 +344,12 @@ def log_lines(placed, params, scaling, offsets, aligned, masks_on, has, header,
     prrdn = ccd and scombine._leading_number(params["rdnoise"]) is None
     prgain = ccd and scombine._leading_number(params["gain"]) is None
     prsn = ccd and scombine._leading_number(params["snoise"]) is None
-    prmask = masks_on and any(has)
+    prmask = any(mask is not None for mask in masks)
+    prn, prexp = differs(ncombine), differs(exptime)
     prmode, prmedian, prmean = differs(modes), differs(medians), differs(means)
     head = f"  {'Images':>20} "
-    for show, width, label in ((prmode, 7, "Mode"), (prmedian, 7, "Median"),
+    for show, width, label in ((prn, 6, "N"), (prexp, 6, "Exp"), (prmode, 7, "Mode"),
+                               (prmedian, 7, "Median"),
                                (prmean, 7, "Mean"), (prrdn, 7, "Rdnoise"),
                                (prgain, 6, "Gain"), (prsn, 6, "Snoise"),
                                (scaling.doscale, 6, "Scale"), (scaling.dozero, 7, "Zero"),
@@ -353,8 +359,11 @@ def log_lines(placed, params, scaling, offsets, aligned, masks_on, has, header,
     if prmask:
         head += " Maskfile"
     out.append(head)
-    for i, p in enumerate(placed):
-        row = f" {p.member.label:>21}"
+    for i, row in enumerate(names):
+        if prn:
+            row += f" {ncombine[i]:6d}"
+        if prexp:
+            row += " " + _r(exptime[i], "f", 1, 6)
         if prmode:
             row += " " + _r(modes[i], "g", 5, 7)
         if prmedian:
@@ -364,7 +373,8 @@ def log_lines(placed, params, scaling, offsets, aligned, masks_on, has, header,
         for show, key, width in ((prrdn, "rdnoise", 7), (prgain, "gain", 6),
                                  (prsn, "snoise", 6)):
             if show:
-                row += " " + _r(float(header[params[key].strip()]), "g", None, width)
+                row += " " + _r(float(headers[i][params[key].strip()]), "g", None,
+                                width)
         if scaling.doscale:
             row += " " + _r(f32(f32(1) / f32(scaling.scales[i])), "f", 3, 6)
         if scaling.dozero:
@@ -372,9 +382,10 @@ def log_lines(placed, params, scaling, offsets, aligned, masks_on, has, header,
         if scaling.dowts:
             row += " " + _r(scaling.weights[i], "f", 3, 6)
         if not aligned:
-            row += f" {int(offsets[i]):9d}"
-        if prmask and p.member.mask is not None:
-            row += f" {p.member.mask_label}"
+            row += f" {int(offsets[i][0]):9d}" if len(offsets[i]) == 1 else \
+                "".join(f" {int(v):4d}" for v in offsets[i])
+        if prmask and masks[i] is not None:
+            row += f" {masks[i]}"
         out.append(row)
     out += ["", f"  Output image = {params['output']}, ncombine = {nout}"]
     for key, label in (("bpmasks", "Bad pixel mask"), ("rejmasks", "Rejection mask"),

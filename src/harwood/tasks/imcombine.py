@@ -111,8 +111,8 @@ SCALES = ("none", "mode", "median", "mean", "exposure")
 ZEROS = ("none", "mode", "median", "mean")
 
 
-class ImCombineParams(TaskParams):
-    """Parameters of imcombine. Names follow IRAF; see `harwood help imcombine`."""
+class StackParams(TaskParams):
+    """What every task that combines images takes: imcombine and its presets, lscombine."""
 
     input: list[str] = Field(
         ...,
@@ -207,15 +207,6 @@ class ImCombineParams(TaskParams):
                     "output in the output's pixels, and overlap alone the part all share.",
     )
 
-    project: bool = Field(
-        False, description="The first image is a cube: combine its planes, along the last "
-                           "axis, into an image of one dimension less."
-    )
-    offsets: str = Field(
-        "none", description="Where each image goes in the output: none, wcs or world, "
-                            "physical, grid nx dx ny dy, or a file with x y for each image "
-                            "(a line '# absolute' makes them absolute)."
-    )
     outlimits: str = Field(
         "", description="Keep part of the output: x1 x2 y1 y2, in pixels of the output "
                         "before them, INDEF for an open end."
@@ -234,19 +225,6 @@ class ImCombineParams(TaskParams):
     exposure_key: str = Field(
         "EXPTIME",
         description="Header keyword holding the exposure time, for scale='exposure'.",
-    )
-    ccdtype: str = Field(
-        "",
-        description="Only combine images of this type: zero, dark, flat, object. "
-                    "Reads the instrument translation, so a whole night can be "
-                    "given and the right frames picked out.",
-    )
-    subsets: bool = Field(
-        False,
-        description="Combine each subset separately, appending its short name to "
-                    "the output: Flat becomes FlatB and FlatV. The names come from "
-                    "the `subsets` file, which you edit to say B and V rather than "
-                    "whatever the filter wheel reported.",
     )
     sigmas: Path | None = Field(
         None,
@@ -282,7 +260,7 @@ class ImCombineParams(TaskParams):
     format: Literal["harwood", "iraf"] = format_field()
 
     @model_validator(mode="after")
-    def _check(self) -> ImCombineParams:
+    def _check(self) -> StackParams:
         for name, value, allowed in (("scale", self.scale, SCALES), ("zero", self.zero, ZEROS),
                                      ("weight", self.weight, (*SCALES, "ivar"))):
             if value not in allowed and value[:1] not in ("@", "!"):
@@ -295,6 +273,33 @@ class ImCombineParams(TaskParams):
                 "or use --reject sigclip."
             )
         return self
+
+
+class ImCombineParams(StackParams):
+    """Parameters of imcombine. Names follow IRAF; see `harwood help imcombine`."""
+
+    project: bool = Field(
+        False, description="The first image is a cube: combine its planes, along the last "
+                           "axis, into an image of one dimension less."
+    )
+    offsets: str = Field(
+        "none", description="Where each image goes in the output: none, wcs or world, "
+                            "physical, grid nx dx ny dy, or a file with x y for each image "
+                            "(a line '# absolute' makes them absolute)."
+    )
+    ccdtype: str = Field(
+        "",
+        description="Only combine images of this type: zero, dark, flat, object. "
+                    "Reads the instrument translation, so a whole night can be "
+                    "given and the right frames picked out.",
+    )
+    subsets: bool = Field(
+        False,
+        description="Combine each subset separately, appending its short name to "
+                    "the output: Flat becomes FlatB and FlatV. The names come from "
+                    "the `subsets` file, which you edit to say B and V rather than "
+                    "whatever the filter wheel reported.",
+    )
 
 
 @register
@@ -419,13 +424,36 @@ class ImCombine(Task[ImCombineParams]):
             result.data["stdout"] = printed
         return result
 
+    # What lscombine, which resamples its images first, does its own way.
+
+    def _frames(self, specs, params):
+        return _frames(specs, params)
+
+    def _reaches(self, index: int, frame):
+        """Where an image has pixels: all of it."""
+        import numpy as np
+
+        return np.ones(frame.shape, dtype=bool)
+
+    def _raw_masks(self, kind, frames, headers, specs, params):
+        return _raw_masks(kind, frames, headers, specs, params)
+
+    def _planes(self, specs, frames, where, shape, project):
+        return _planes(specs, frames, where, shape, project)
+
+    def _log(self, specs, output, params, scaling, headers, geometry, nout, marked) -> str:
+        """IRAF's text log, of the tasks that keep one."""
+        if self.flavor != "ccdred" or not (params.logfile.strip() or params.verbose):
+            return ""
+        return _ccd_log(specs, output, params, scaling, headers, geometry, len(headers), nout)
+
     def _combine(self, specs, params: ImCombineParams, output) -> TaskResult:
         import numpy as np
 
         from ..core import mef, provenance
 
         output = Path(output)
-        frames, headers = _frames(specs, params)
+        frames, headers = self._frames(specs, params)
         nimages = len(frames)
 
         # minmax drops a fixed number of values whether or not they deserve it,
@@ -472,7 +500,7 @@ class ImCombine(Task[ImCombineParams]):
             where.append(spot)
             if spot is not None:
                 stack[index][spot[0]] = frame[spot[1]]
-                covered[index][spot[0]] = True
+                covered[index][spot[0]] = self._reaches(index, frame)[spot[1]]
 
         # A mask is in each image's own pixels, for the statistics, and in the output's.
         kind = None if params.masktype in ("dq", "") else icsetout.masktype(params.masktype,
@@ -483,7 +511,7 @@ class ImCombine(Task[ImCombineParams]):
         if kind is not None and kind.kind != "none":
             if kind.kind == "novalue":
                 fallback = np.zeros(stack.shape, dtype=bool)
-            raws = _raw_masks(kind, frames, headers, specs, params)
+            raws = self._raw_masks(kind, frames, headers, specs, params)
             for index, raw in enumerate(raws):
                 bad, gone = icsetout.bad_pixels(kind, raw, frames[index].shape)
                 masks[index] = bad
@@ -509,7 +537,8 @@ class ImCombine(Task[ImCombineParams]):
                 if spot is None:
                     fallback[index] = False
         valid &= ~over
-        variances, qualities, own = _planes(specs, frames, where, stack.shape, params.project)
+        variances, qualities, own = self._planes(specs, frames, where, stack.shape,
+                                                 params.project)
         flagged_everywhere = None
         if params.masktype == "dq":
             good = qualities == 0
@@ -540,7 +569,8 @@ class ImCombine(Task[ImCombineParams]):
             weight="none" if ivar else params.weight,
             exposure_key=params.exposure_key if uses_exposure else "",
             section=sections, lthresh=params.lthreshold, hthresh=params.hthreshold,
-            sigscale=params.sigscale, flavor=self.flavor, masks=masks)
+            sigscale=params.sigscale, flavor=self.flavor,
+            masks=[mask | ~self._reaches(index, mask) for index, mask in enumerate(masks)])
         lines = stack.reshape(nimages, -1, out_shape[-1])
         combined, sigma, used, rejected = engine.combine(
             lines, valid.reshape(lines.shape), scaling, combine=params.combine,
@@ -642,9 +672,9 @@ class ImCombine(Task[ImCombineParams]):
             _write_plane(params.expmasks, exposure, mask_header)
             outputs.append(params.expmasks)
 
-        if self.flavor == "ccdred" and (params.logfile.strip() or params.verbose):
-            text = _ccd_log(specs, output, params, scaling, headers, geometry,
-                            nimages, int(sum(ncombine)))
+        text = self._log(specs, output, params, scaling, headers, geometry,
+                         int(sum(ncombine)), marked)
+        if text:
             if params.verbose:
                 self._printed = [*getattr(self, "_printed", []), text]
             if params.logfile.strip():
