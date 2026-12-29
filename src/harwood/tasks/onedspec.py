@@ -175,6 +175,8 @@ class AutoIdentifyParams(_ArcParams):
 def _solve(task, params, maxfeatures: int, automatic: bool):
     """Read the arc, identify its lines (automatically or by hand), fit, and
     write database/id<image>. Shared by identify and autoidentify."""
+    import numpy as np
+
     from ..core import arc, database, icfit, images
     from ..core import identify as idn
 
@@ -190,7 +192,9 @@ def _solve(task, params, maxfeatures: int, automatic: bool):
     else:
         data, header = images.read(params.image)
         vector, where = idn.arc_vector(data, params.section, params.nsum)
-    linelist = idn.read_linelist(arc.resolve_linelist(params.coordlist))
+    # IRAF takes an empty name as no list: lines are marked, and named by hand.
+    linelist = idn.read_linelist(arc.resolve_linelist(params.coordlist)) \
+        if params.coordlist.strip() else idn.LineList(np.zeros(0), [], "Angstroms")
     units = params.units or linelist.units
     spec = icfit.FitSpec(function=params.function, order=params.order,
                          sample=params.sample, naverage=1, niterate=params.niterate,
@@ -199,7 +203,8 @@ def _solve(task, params, maxfeatures: int, automatic: bool):
     ident = idn.Identify(vector, linelist, spec, fwidth=params.fwidth,
                          ftype=params.ftype, cradius=params.cradius,
                          threshold=params.threshold, minsep=params.minsep,
-                         match=params.match, maxfeatures=maxfeatures)
+                         match=params.match, maxfeatures=maxfeatures,
+                         own=_own(aperture) if _by_hand(params) else None)
     steps = task.plan(params)
     by_action = {step.action: step for step in steps}
     by_action["read"].measured = {"pixels": vector.size,
@@ -265,7 +270,7 @@ def _solve(task, params, maxfeatures: int, automatic: bool):
                 RuntimeError)
 
     used = [f for f in ident.features if f.user is not None and f.wts != 0]
-    if len(used) < 2 or ident.fit is None:
+    if len(used) < 2 or (ident.fit is None and ident.own is None):
         advice.fail("fewer than two features are identified, so there is no "
                     "solution.", "mark more lines, or loosen --match", RuntimeError)
     rms = ident.rms()
@@ -291,7 +296,7 @@ def _solve(task, params, maxfeatures: int, automatic: bool):
         by_section = {f" - Ap {a.number}": a for a in extracted}
         destination = database.path_for(params.image, Path(session.database))
         for kept in session.records() if session.write else []:
-            ident.set_data(kept.data)
+            ident.set_data(kept.data, _own(by_section.get(kept.section)))
             ident.features, ident.fit, ident.shift = kept.features, kept.fit, kept.shift
             with contextlib.suppress(ValueError):
                 ident.update_fitdata()
@@ -384,7 +389,7 @@ def _write_solution(params, ident, spec, where, aperture, units, rms) -> Path:
     """database/id<image>'s record for one line or aperture."""
     import numpy as np
 
-    from ..core import database
+    from ..core import database, icfit
 
     extra_ap = {}
     if aperture is not None:
@@ -401,7 +406,10 @@ def _write_solution(params, ident, spec, where, aperture, units, rms) -> Path:
         extra={**extra_ap, "npts": int(ident.npts),
                "xrange": [1.0, float(ident.npts)], "niterate": spec.niterate,
                "low_reject": spec.low_reject, "high_reject": spec.high_reject,
-               "sample": spec.sample, "grow": spec.grow, "shift": float(ident.shift)})
+               "sample": spec.sample, "grow": spec.grow, "shift": float(ident.shift),
+               **({"curve": icfit.saved(ident.fit)}
+                  if ident.shift and ident.fit is not None else {}),
+               **({"own": True} if ident.fit is None and ident.own is not None else {})})
     return database.write(solution, params.database)
 
 
@@ -426,12 +434,12 @@ def _identify_lines(params, extracted, aperture, data, where, ident):
         return ri.reference_from(found[-1], (section,), ident.fwidth)
 
     def write(name, section, kept, directory):
-        copy = idn.Identify(kept.data, ident.linelist, kept.spec, fwidth=ident.fwidth)
+        chosen = next((a for a in extracted if section == f" - Ap {a.number}"), None)
+        copy = idn.Identify(kept.data, ident.linelist, kept.spec, fwidth=ident.fwidth,
+                            own=_own(chosen))
         copy.features, copy.fit, copy.shift = kept.features, kept.fit, kept.shift
         with contextlib.suppress(ValueError):
             copy.update_fitdata()
-        number = int(section.split()[-1]) if section.startswith(" - Ap") else None
-        chosen = next((a for a in extracted if a.number == number), None)
         _write_solution(params.model_copy(update={"image": name, "database": Path(directory)}),
                         copy, kept.spec, section, chosen, params.units or "Angstroms",
                         copy.rms())
@@ -445,7 +453,8 @@ def _identify_lines(params, extracted, aperture, data, where, ident):
 
         return identifysession.Lines((len(extracted), 1), (1, 1), (index, 1), load, read,
                                      kind="ms", numbers=[a.number for a in extracted],
-                                     write=write)
+                                     write=write,
+                                     own=lambda line: _own(extracted[line[0] - 1]))
     if np.ndim(data) != 2:
         return None
     kind, index = idn.parse_section(params.section, data.shape)
@@ -812,6 +821,21 @@ class _Solved:
         return self.make()
 
 
+def _by_hand(params) -> bool:
+    return bool(getattr(params, "interactive", False) or getattr(params, "gcommands", ""))
+
+
+def _own(aperture):
+    """The wavelengths a spectrum has already, where IRAF's identify starts; None without."""
+    import numpy as np
+
+    from ..core import dispcor
+
+    if aperture is None or aperture.wavelength is None or not np.any(aperture.wavelength):
+        return None
+    return dispcor.SpectrumDispersion(aperture.wavelength)
+
+
 def _curve(solution):
     """The solution's curve: IRAF's own coefficients, or harwood's fit
     refitted from the features it kept."""
@@ -834,7 +858,14 @@ def _curve(solution):
             "open the file and look at how many features it kept; a solution with "
             "too few surviving lines for its order cannot be rebuilt. Re-run "
             "identify on that arc.", RuntimeError)
-    return lambda x, model=fitted: float(model(np.array([x]))[0])
+    # The features are where the record's shift left them, so this curve has it already, and
+    # whoever asks adds it: taken off here. Records written since 2026-12-29 save the curve.
+    shift = float(solution.extra.get("shift", 0.0))
+    if hasattr(fitted.model, "get_knots"):
+        # scipy's spline, which stops at its ends. IRAF's goes on, to the outer edges of
+        # the first and last pixels: stopped there, those two would lose half their light.
+        return lambda x, model=fitted.model: float(model(x, ext="extrapolate")) - shift
+    return lambda x, model=fitted: float(model(np.array([x]))[0]) - shift
 
 
 def _records(name: str, params, cache: dict) -> list:
@@ -911,8 +942,16 @@ def _dispersions(name: str, apertures, header, params, cache: dict, said: list) 
         terms, covered = [], None
         for weight, records, extra in zip(weights, refs, shifts, strict=True):
             record = _find(records, number, params.ignoreaps, spec)
-            shift = float(record.extra.get("shift", 0.0)) + extra
-            terms.append((weight, shift, _curve(record)))
+            shift = float(record.extra.get("shift", 0.0)) + extra(record)
+            if record.extra.get("own"):     # dc_gms: its own wavelengths, and the shift
+                own = _own(aperture)
+                if own is None:
+                    advice.fail(f"the solution of {spec} is a shift of the wavelengths it "
+                                "had, and it has none", "run dispcor on it with the arc first",
+                                RuntimeError)
+                terms.append((weight, shift, own.eval))
+            else:
+                terms.append((weight, shift, _curve(record)))
             if covered is None and record.used is not None and np.any(record.used):
                 pix = record.pixel[record.used]
                 covered = (float(np.min(pix)), float(np.max(pix)))
@@ -922,14 +961,15 @@ def _dispersions(name: str, apertures, header, params, cache: dict, said: list) 
     return solved
 
 
-def _refshift(header, keyword, ref, records, params, cache, said, spec) -> float:
-    """dc_refshft, the plain (mean) form: the mean shift of another arc's
-    solutions added to every aperture."""
+def _refshift(header, keyword, ref, records, params, cache, said, spec):
+    """dc_refshft: another spectrum's shifts, such as those of the arc fibres in the object's
+    own exposure, for every aperture: their mean, a line through them across the slit
+    (interp), or the nearest one's. Gives back the shift of a reference's record."""
     import math
 
     value = str(header.get(keyword, "")).split()
     if not value or value[0] == ref:
-        return 0.0
+        return lambda record: 0.0
     other = _records(value[0], params, cache)
     shifts = [float(r.extra.get("shift", 0.0)) for r in other]
     mean = sum(shifts) / len(shifts)
@@ -937,7 +977,31 @@ def _refshift(header, keyword, ref, records, params, cache, said, spec) -> float
     option = value[1] if len(value) > 1 else ""
     said.append(f"{spec}: {keyword} = '{value[0]} {option}', shift = {_g6(mean)}, "
                 f"rms = {_g6(rms)}")
-    return mean
+    if option not in ("interp", "nearest"):
+        return lambda record: mean
+
+    def centre(record) -> float:
+        return (float(record.extra.get("aplow", 0.0))
+                + float(record.extra.get("aphigh", 0.0))) / 2
+
+    places = [centre(r) for r in other]
+    if option == "nearest":
+        def nearest(record) -> float:
+            here = centre(record)
+            k = min(range(len(places)), key=lambda i: abs(here - places[i]))
+            said.append(f"\t{record.aperture or 1:4d} {here:7.2f} {other[k].aperture or 1:4d} "
+                        f"{places[k]:7.2f} {_g6(shifts[k])}")
+            return shifts[k]
+        return nearest
+    slope = 0.0
+    n, sx, sxx = len(places), sum(places), sum(x * x for x in places)
+    across = n * sxx - sx * sx
+    if n > 1 and across > 0:
+        slope = (n * sum(x * s for x, s in zip(places, shifts, strict=True))
+                 - sx * sum(shifts)) / across
+    start = mean - slope * sx / n
+    said.append(f"\tintercept = {_g6(start)}, slope = {_g6(slope)}")
+    return lambda record: start + slope * centre(record)
 
 
 def _g8(value: float) -> str:
@@ -1881,7 +1945,7 @@ class _ReidState:
                     base, restored = self.current, self.restored
                 else:
                     base, restored = ref, True
-                ident = ri.start(base, vector, self.linelist, self.p, restored)
+                ident = ri.start(base, vector, self.linelist, self.p, restored, _own(aperture))
                 if loghdr:
                     self.log.extend(ri.header(bare, bare, self.p.refit))
                     loghdr = False
@@ -1951,7 +2015,7 @@ class _ReidState:
                     continue
                 if base is None:
                     raise RuntimeError("No features in reference")
-                ident = ri.start(base, vector, self.linelist, self.p, restored)
+                ident = ri.start(base, vector, self.linelist, self.p, restored, _own(aperture))
                 if loghdr:
                     self.log.extend(ri.header(_bare(reference), bare, self.p.refit))
                     loghdr = False
@@ -1978,7 +2042,8 @@ class _ReidState:
             _, section, vector, aperture = by_key[key]
             if not self.p.override and self._has(bare, section):
                 continue
-            ident = ri.start(self.refs[key], vector, self.linelist, self.p, True)
+            ident = ri.start(self.refs[key], vector, self.linelist, self.p, True,
+                             _own(aperture))
             if loghdr:
                 self.log.extend(ri.header(_bare(reference), bare, self.p.refit))
                 loghdr = False
@@ -1992,7 +2057,7 @@ class _ReidState:
     def _write(self, bare, section, aperture, ident, npts) -> None:
         import numpy as np
 
-        from ..core import database
+        from ..core import database, icfit
         from ..core import reidentify as ri
 
         spec = ident.spec
@@ -2002,8 +2067,11 @@ class _ReidState:
                  "grow": spec.grow, "naverage": spec.naverage, "fwidth": ident.fwidth}
         if ident.shift:
             extra["shift"] = float(ident.shift)
-        if isinstance(ident.fit, ri.SavedFit) and not self.p.refit:
-            extra["curve"] = list(ident.fit.curve_values)
+        if ident.fit is not None and (
+                ident.shift or (isinstance(ident.fit, ri.SavedFit) and not self.p.refit)):
+            extra["curve"] = icfit.saved(ident.fit)
+        if ident.fit is None and ident.own is not None:
+            extra["own"] = True
         if aperture is not None:
             extra["aplow"] = round(float(aperture.centre + aperture.low), 4)
             extra["aphigh"] = round(float(aperture.centre + aperture.high), 4)

@@ -80,7 +80,9 @@ def reference_from(record, key, fwidth: float = 4.0) -> Reference:
                         1.0 if u else 0.0)
                 for p, f, w, u in zip(record.pixel, fitted, record.wavelength, used,
                                       strict=True)]
-    if extra.get("curve"):
+    if extra.get("own"):                    # only a shift, of the wavelengths it came with
+        fit = None
+    elif extra.get("curve"):
         fit = SavedFit(extra["curve"], record.function, record.order)
     else:
         keep = [f for f in features if f.user is not None and f.wts != 0]
@@ -88,7 +90,11 @@ def reference_from(record, key, fwidth: float = 4.0) -> Reference:
         fit = icfit.fit(np.array([f.pix for f in keep]), np.array([f.user for f in keep]),
                         replace(spec, niterate=0),
                         xrange=tuple(xrange) if xrange else None)
-    return Reference(key, features, fit, float(extra.get("shift", 0.0)), spec,
+    # The curve above is through the features, which are where the shift left them: it is
+    # in already. Only a saved curve is the one from before the shift.
+    shift = float(extra.get("shift", 0.0)) if extra.get("curve") or extra.get("own") \
+        else 0.0
+    return Reference(key, features, fit, shift, spec,
                      float(extra.get("fwidth", fwidth)), record)
 
 
@@ -280,7 +286,8 @@ def header(reference: str, image: str, refit: bool) -> list[str]:
             f"{'User Shift':>10}  {'Z Shift':>7}  {'RMS':>7}"]
 
 
-def start(ref: Reference, data, linelist, params, restored: bool = False) -> Identify:
+def start(ref: Reference, data, linelist, params, restored: bool = False,
+          own=None) -> Identify:
     """id_gdata/id_fitdata: the reference's features and solution, on the
     new spectrum.
 
@@ -292,7 +299,7 @@ def start(ref: Reference, data, linelist, params, restored: bool = False) -> Ide
     ident = Identify(data, linelist, ref.spec, fwidth=ref.fwidth, ftype=params.ftype,
                      cradius=params.cradius, threshold=params.threshold,
                      minsep=params.minsep, match=params.match,
-                     maxfeatures=params.maxfeatures)
+                     maxfeatures=params.maxfeatures, own=own)
     ident.features = copy.deepcopy(ref.features)
     ident.fit = ref.fit
     ident.shift = ref.shift

@@ -287,8 +287,8 @@ class _CurfitSpline:
         self.singular = self.curve.solve() == SINGULAR
 
     def __call__(self, x) -> np.ndarray:
-        x = np.atleast_1d(np.asarray(x, dtype=float))
-        return np.asarray(self.curve.vector_at(x), dtype=float)
+        at = np.atleast_1d(np.asarray(x, dtype=float))
+        return np.asarray(self.curve.vector_at(at), dtype=float).reshape(np.shape(x))
 
 
 class _SingularSpline:
@@ -306,8 +306,8 @@ class _SingularSpline:
         self.curve.solve()
 
     def __call__(self, x) -> np.ndarray:
-        x = np.atleast_1d(np.asarray(x, dtype=np.float32))
-        return np.asarray(self.curve.vector_at(x), dtype=float)
+        at = np.atleast_1d(np.asarray(x, dtype=np.float32))
+        return np.asarray(self.curve.vector_at(at), dtype=float).reshape(np.shape(x))
 
 
 def fit(x, y, spec: FitSpec | None = None, deleted=None,
@@ -407,6 +407,35 @@ def fit(x, y, spec: FitSpec | None = None, deleted=None,
             return finished(used_points(), None, str(error))
 
     return finished(used_points(), model, _clamped(spec, wb, rejected))
+
+
+def saved(fit) -> list[float]:
+    """The curve as dcvsave writes it -- type, order, xmin, xmax, coefficients -- which is
+    what dispcor.Curve.from_saved reads. A spline's coefficients are found from its values:
+    scipy keeps others for the same curve."""
+    from .dispcor import CHEBYSHEV, LEGENDRE, SPLINE1, SPLINE3, Curve
+
+    values = getattr(fit, "curve_values", None)
+    if values is not None:
+        return list(values)
+    model = fit.model
+    if isinstance(model, (np.polynomial.Legendre, np.polynomial.Chebyshev)):
+        kind = LEGENDRE if isinstance(model, np.polynomial.Legendre) else CHEBYSHEV
+        return [float(v) for v in (kind, len(model.coef), *model.domain, *model.coef)]
+    kind = SPLINE1 if fit.spec.function == "spline1" else SPLINE3
+    if hasattr(model, "get_knots"):
+        knots = model.get_knots()
+        pieces, low, high = len(knots) - 1, float(knots[0]), float(knots[-1])
+    else:
+        curve = model.curve
+        pieces, low, high = curve.ncoeff - curve.order + 1, float(curve.xmin), \
+            float(curve.xmax)
+    n = pieces + (1 if kind == SPLINE1 else 3)
+    x = np.linspace(low, high, 8 * n)
+    basis = np.array([[Curve(kind, pieces, low, high, list(row))(v) for v in x]
+                      for row in np.eye(n)]).T
+    coefficients = np.linalg.lstsq(basis, np.asarray(model(x), dtype=float), rcond=None)[0]
+    return [float(v) for v in (kind, pieces, low, high, *coefficients)]
 
 
 def cv_range(x, spec: FitSpec, xrange: tuple[float, float] | None = None

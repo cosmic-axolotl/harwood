@@ -157,6 +157,8 @@ class Lines:
     kind: str = "line"
     numbers: list[int] | None = None
     write: Callable | None = None
+    #: The wavelengths a line came with (`own(line)`), or None.
+    own: Callable | None = None
 
 
 @dataclass
@@ -771,7 +773,7 @@ class IdentifySession:
         self._save()
         self.line = self._newline = line
         data, self.section = self.lines.load(line, self.nsum)
-        ident.set_data(data)
+        ident.set_data(data, self.lines.own(self.line) if self.lines.own else None)
         self.title = f"identify {self.image}{self.section}"
         kept = self.saved.get(line)
         if kept is not None:

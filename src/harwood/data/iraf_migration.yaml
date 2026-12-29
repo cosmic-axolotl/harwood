@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 237, partial: 0, planned: 141, replaced: 74, wontport: 162
+#   available: 239, partial: 0, planned: 139, replaced: 74, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -1074,10 +1074,12 @@ tasks:
   do3fiber: {pkg: imred.kpnocoude, domain: spec-pipelines, status: planned, milestone: later}
   doargus: {pkg: imred.argus, domain: spec-pipelines, status: planned, milestone: later}
   doecslit: {pkg: imred.echelle, domain: spec-pipelines, status: planned, milestone: later}
-  dofibers: {pkg: imred.specred, domain: spec-pipelines, status: planned, milestone: later}
+  dofibers: {pkg: imred.specred, domain: spec-pipelines, status: available, milestone: later, harwood: dofibers,
+    note: "IRAF's whole reductions (20 cases): apertures, response, arcs, arc fibres, shift arcs, sky alignment and sky; scattered waits for apscatter; the frames are only read"}
   dofoe: {pkg: imred.echelle, domain: spec-pipelines, status: planned, milestone: later}
   dohydra: {pkg: imred.hydra, domain: spec-pipelines, status: planned, milestone: later}
-  doslit: {pkg: imred.specred, domain: spec-pipelines, status: planned, milestone: later}
+  doslit: {pkg: imred.specred, domain: spec-pipelines, status: available, milestone: later, harwood: doslit,
+    note: "IRAF's whole reductions (18 cases): extraction, arcs, dispersion, extinction and flux; the frames are only read, and what changed is made again"}
   extinct: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
   flatdiv: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
   flatfit: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}

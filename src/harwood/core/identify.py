@@ -157,31 +157,42 @@ class Identify:
     #: last written -- set by reading a record, cleared by writing one.
     newfeatures: bool = False
     current: int = -1                       #: ID_CURRENT: the last one newfeature touched
+    #: The wavelengths the spectrum came with (dispcor.SpectrumDispersion), which are its
+    #: coordinates while there is no fit; None: pixels.
+    own: object = None
 
     def __post_init__(self):
         self.data = np.asarray(self.data, dtype=f32)
         self.npts = self.data.size
         self.pixdata = np.arange(1.0, self.npts + 1.0)
         if self.fitdata is None:
-            self.fitdata = self.pixdata.copy()
+            self.fitdata = self._unfitted()
 
-    def set_data(self, data) -> None:
+    def _unfitted(self) -> np.ndarray:
+        """The coordinates without a fit: the spectrum's own, or its pixels."""
+        return self.pixdata.copy() if self.own is None else self.own(self.pixdata)
+
+    def set_data(self, data, own=None) -> None:
         """id_gdata: another line's spectrum, same length, in place of this one."""
         self.data = np.asarray(data, dtype=f32)
         self.npts = self.data.size
         self.pixdata = np.arange(1.0, self.npts + 1.0)
-        self.fitdata = self.pixdata.copy()
+        self.own = own
+        self.fitdata = self._unfitted()
 
     # -- the coordinate function
     def fitpt(self, pix: float) -> float:
         """id_fitpt."""
-        value = pix if self.fit is None else float(self.fit(np.array([pix]))[0])
+        if self.fit is not None:
+            value = float(self.fit(np.array([pix]))[0])
+        else:
+            value = pix if self.own is None else self.own.eval(pix)
         return value + self.shift
 
     def update_fitdata(self) -> None:
         """id_fitdata: the fit at every pixel; not monotonic is an error."""
         if self.fit is None:
-            fitdata = self.pixdata.copy()
+            fitdata = self._unfitted()
         else:
             fitdata = np.asarray(self.fit(self.pixdata), dtype=float)
             d = np.diff(fitdata)
@@ -203,7 +214,8 @@ class Identify:
         """fit_to_pix: the pixel the fit puts `coord` at, to 0.01 px."""
         fd = self.fitdata
         if self.fit is None:
-            return coord - self.shift
+            coord = coord - self.shift
+            return coord if self.own is None else self.own.inverse(coord)
         if self.fit.spec.function in ("legendre", "chebyshev") and \
                 _cv_order(self.fit) == 2:
             dx = fd[0]
@@ -242,7 +254,9 @@ class Identify:
         coords = np.asarray(coords, dtype=float)
         fd = self.fitdata
         if self.fit is None:
-            return coords - self.shift
+            coords = coords - self.shift
+            return coords if self.own is None else \
+                np.array([self.own.inverse(float(c)) for c in coords])
         if self.fit.spec.function in ("legendre", "chebyshev") and \
                 _cv_order(self.fit) == 2:
             dx = fd[0]
@@ -366,7 +380,7 @@ class Identify:
         if good:
             fits[good] = np.asarray(self.fit(np.array([centres[k] for k in good])),
                                     dtype=float) + self.shift \
-                if self.fit is not None else np.array([centres[k] for k in good]) + self.shift
+                if self.fit is not None else np.array([self.fitpt(centres[k]) for k in good])
         for offset in range(hi - lo):
             user = values[lo + offset]
             label = self.linelist.labels[lo + offset]

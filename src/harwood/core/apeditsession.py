@@ -482,40 +482,11 @@ class ApeditSession:
             self.current = self.apertures.index(current) + 1
 
     def _number(self) -> None:
-        """ap_ids, with no table: from the first numbered one, by the gaps of maxsep."""
-        aps = self.apertures
-        if not aps:
-            return
-        used = [ap.number for ap in aps if ap.number is not None]
-        maxsep = f32(self.settings["maxsep"])
-        first = next((i for i, ap in enumerate(aps) if ap.number is not None), None)
-        if first is None:
-            first = 0
-            aps[0].number = aps[0].beam = 1
-            used.append(1)
-        elif aps[first].beam is None:
-            aps[first].beam = aps[first].number
+        """ap_ids: from the first numbered one, by the gaps of maxsep or the table."""
+        from . import apids
 
-        def free(start: int, step: int) -> int:
-            number = start
-            while True:
-                number += step
-                if number != 0 and abs(number) not in used:
-                    return number
-
-        for j in range(first - 1, -1, -1):
-            skip = int(abs(aps[j].centre - aps[j + 1].centre) / maxsep)
-            number = free(aps[j + 1].number - skip, -1)
-            aps[j].number = abs(number)
-            aps[j].beam = abs(number)
-            used.append(abs(number))
-        for i in range(first + 1, len(aps)):
-            if aps[i].number is None:
-                skip = int(abs(aps[i].centre - aps[i - 1].centre) / maxsep)
-                number = free(aps[i - 1].number + skip, 1)
-                aps[i].number = abs(number)
-                aps[i].beam = abs(number)
-                used.append(abs(number))
+        apids.assign(self.apertures, self.settings["maxsep"],
+                     apids.read(self.settings["apidtable"]))
 
     def _find_new(self) -> None:
         """ap_findnew: to nfind, the strongest not within minsep of what there is."""

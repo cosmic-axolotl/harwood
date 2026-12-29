@@ -52,6 +52,7 @@ class Part:
     sigma: np.ndarray | None = None
     strip: np.ndarray | None = None
     aperture: int = 0           # the aperture it is part of
+    title: str = ""             # its own, from the aperture table: APIDn
 
 
 def names(fmt: str, root: Path, parts: list[Part], nsubaps: int, default: bool) -> list[Path]:
@@ -179,6 +180,8 @@ def _image(path, parts, header, extras, background, weights, yesno, colon, subap
         # An echelle image of one part numbers its lines by aperture alone.
         number = part.aperture if subap is not None else part.number
         out[f"APNUM{index}"] = f"{number} {part.beam} {part.low:.2f} {part.high:.2f}"
+        if part.title:
+            out[f"APID{index}"] = part.title
     _wcs(out, data.ndim, "equispec", world)
     _save(path, data, out)
 

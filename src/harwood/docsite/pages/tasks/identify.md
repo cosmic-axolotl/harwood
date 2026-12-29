@@ -36,7 +36,9 @@ features in hand, which the solution of a neighbour usually needs only `a c` and
 `f` to fit; `q` writes every line changed. `:read` and `:add` take the features of
 another line's record (`:read arc 3`) or another image's, in place of these or among
 them, `:write` writes this one at once, and `:nsum` sets how many lines are summed.
-A session starts from the record the line already has, as IRAF's does. Five more
+A session starts from the record the line already has, as IRAF's does. A spectrum that has
+wavelengths already starts from them, and features marked without a new fit are kept as a
+shift of those: dispcor adds it. Five more
 sessions IRAF ran say and write the same. `w` and its second key set the graph's
 window as IRAF's gtools does (`w x` zooms in x about the cursor, `w f` flips the axis,
 `w e e` marks two corners), and so do the `/` commands -- `:/xwindow 4100 4200`,

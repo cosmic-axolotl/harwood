@@ -160,6 +160,13 @@ class ApAllParams(TaskParams):
     nfind: int = Field(
         1, description="How many spectra to find; negative divides the slit evenly.")
     minsep: float = Field(5.0, ge=1, description="Least separation between spectra.")
+    maxsep: float = Field(
+        100000.0, ge=1, description="Greatest separation between neighbouring spectra: "
+                                    "where the gap is wider one is missing, and its number "
+                                    "is passed over.")
+    apidtable: str = Field(
+        "", description="Aperture table: 'number beam title' on each line of a file, or in "
+                        "an image's SLFIB keywords. Fibre positioners write one.")
     order: Literal["increasing", "decreasing"] = Field(
         "increasing", description="Order the apertures are numbered in.")
 
@@ -281,7 +288,7 @@ class ApAll(Task[ApAllParams]):
     def execute(self, params: ApAllParams) -> TaskResult:
         import numpy as np
 
-        from ..core import apextract, database, icfit, images, mef, output, spectrum
+        from ..core import apextract, apids, database, icfit, images, mef, output, spectrum
 
         data, header = images.read(params.input)
         if data.ndim != 2:
@@ -336,9 +343,10 @@ class ApAll(Task[ApAllParams]):
                 by_action["find"].measured = {
                     "found": len(centres),
                     "at": ", ".join(f"{c:.2f}" for c in centres[:6])}
-            apertures = [apextract.Aperture(number, centre, params.lower, params.upper,
+            apertures = [apextract.Aperture(None, centre, params.lower, params.upper,
                                             float(line), background=background)
-                         for number, centre in enumerate(centres, start=1)]
+                         for centre in centres]
+            apids.assign(apertures, params.maxsep, apids.read(params.apidtable))
         if not apertures and not params.edit:
             advice.fail(
                 f"no spectrum found in {params.input}.",
@@ -416,7 +424,8 @@ class ApAll(Task[ApAllParams]):
                     raw=None if result.raw is None else np.asarray(result.raw, dtype=float),
                     dq=None if result.dq is None else np.asarray(result.dq, dtype=np.int32),
                     trace=aperture.centre_at(pixel),
-                    title=str(header.get("OBJECT", "")),
+                    title=aperture.title or str(header.get("OBJECT", "")),
+                    beam=aperture.beam,
                     meta={"EXPTIME": float(header.get("EXPTIME", 0.0)),
                           "EPADU": gain, "RDNOISE": readnoise,
                           "WEIGHTS": "variance" if params.clean else params.weights,
@@ -554,9 +563,10 @@ def _write_iraf(params, pairs, written, extracted, header) -> list[Path]:
     root = (Path(str(params.output).removesuffix(".fits")) if params.output
             else output.named_for(params.input, ""))
     parts = [multispec.Part(
-        number=w.number, beam=aperture.number, low=w.centre + w.low, high=w.centre + w.high,
+        number=w.number, beam=aperture.number if aperture.beam is None else aperture.beam,
+        low=w.centre + w.low, high=w.centre + w.high,
         spectrum=r.spec, raw=r.raw, sky=r.sky, sigma=r.sigma, strip=r.strip,
-        aperture=aperture.number)
+        aperture=aperture.number, title=aperture.title)
         for (aperture, _), w, r in zip(pairs, written, extracted, strict=True)]
     return multispec.write(
         params.format, root, parts, header, nsubaps=params.nsubaps, extras=params.extras,

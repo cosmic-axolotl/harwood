@@ -31,7 +31,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import icfit
+from . import advice, icfit
 from .asi import Interpolant
 from .center1d import center1d
 from .nlfit import square
@@ -120,6 +120,8 @@ def to_record(ap: Aperture) -> dict:
     record = {"number": ap.number, "centre": g(ap.centre), "low": g(ap.low),
               "high": g(ap.high),
               "line": float(ap.line),
+              **({"beam": int(ap.beam)} if ap.beam not in (None, ap.number) else {}),
+              **({"title": ap.title} if ap.title else {}),
               "background": {"function": bg.function, "order": bg.order,
                              "sample": bg.sample, "naverage": bg.naverage,
                              "niterate": bg.niterate, "low_reject": bg.low_reject,
@@ -158,7 +160,7 @@ def from_record(record: dict, length: int) -> Aperture:
                               deleted=deleted, xrange=(1.0, float(length)))
     return Aperture(int(record["number"]), float(record["centre"]), float(record["low"]),
                     float(record["high"]), float(record.get("line", 1.0)), trace,
-                    background)
+                    background, record.get("beam"), str(record.get("title", "")))
 
 
 def recenter(apertures: list[Aperture], profile, line: int, width: float = 5.0,
@@ -598,6 +600,15 @@ def extract(data: np.ndarray, apertures: list[Aperture], background: str = "none
     for ap in apertures:
         shifts = [float(f32(ap.trace(j))) for j in range(1, nb + 1)]
         cmin, cmax = min(shifts), max(shifts)
+        off = [j for j, s in enumerate(shifts, 1)
+               if ap.centre + ap.high + s < 0 or ap.centre + ap.low + s > namax + 1]
+        if off:
+            advice.fail(
+                f"aperture {ap.number}, centred at {ap.centre:.1f} on line {ap.line:.0f}, is "
+                f"off the frame on {len(off)} of its {nb} lines: its trace goes from "
+                f"{ap.centre + cmin:.0f} to {ap.centre + cmax:.0f}",
+                "it is probably noise taken for a spectrum: look at it with apedit, delete "
+                "it, or ask for fewer spectra (--nfind, dofibers's --fibers)")
         xmin, xmax = ap.low, ap.high
         if weights == "variance":
             xmin, xmax = xmin - 2, xmax + 2

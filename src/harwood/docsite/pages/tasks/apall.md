@@ -96,6 +96,10 @@ not.
   card says which part it is; the parts add up to the whole. IRAF, with
   variance weights and a gain other than 1, leaves every part but the first
   in photons instead of counts; harwood gives them all in counts.
+- **`--maxsep` and `--apidtable`** are for fibres. Between two spectra further apart than
+  `--maxsep` pixels a number is passed over, for the one that is missing. The table gives
+  each number its beam and its title, which go with the spectrum from then on; see
+  [dofibers](task:dofibers).
 
 ```warning
 The gain and read noise must be the detector's. Guessed, every uncertainty

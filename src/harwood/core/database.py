@@ -25,6 +25,8 @@ keeps the others.
 from __future__ import annotations
 
 import contextlib
+import copy
+import functools
 import re
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -233,10 +235,17 @@ def _read_harwood_all(path: Path, text: str) -> list[Solution]:
     return [_read_harwood(path, block) for block in blocks]
 
 
-def _read_harwood(path: Path, text: str) -> Solution:
+@functools.lru_cache(maxsize=1024)
+def _parsed(text: str) -> dict:
+    """A record's text. Kept, because a file is read again for each record that goes into it:
+    a hundred fibres would be ten thousand readings."""
     import yaml
 
-    document = yaml.safe_load(text) or {}
+    return yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}
+
+
+def _read_harwood(path: Path, text: str) -> Solution:
+    document = copy.deepcopy(_parsed(text.strip()))
     features = document.get("features") or []
     if not features:
         advice.fail(f"{path} lists no features.",
@@ -367,6 +376,8 @@ def _iraf_record(path: Path, lines: list[str]) -> Solution | None:
     extra: dict = {"from_iraf": str(path)}
     if coefficients:
         extra["curve"] = coefficients
+    elif "shift" in header:                 # no function: a shift of the spectrum's own
+        extra["own"] = True
     for key in ("aplow", "aphigh", "shift", "low_reject", "high_reject", "grow"):
         if key in header:
             with contextlib.suppress(ValueError):
