@@ -81,3 +81,14 @@ def test_sarith_does_what_iraf_does(start, case):
                 # second operand's, which a difference keeps as it is.
                 assert mine == pytest.approx(iraf_s, rel=2.5e-7, abs=1.5e-4,
                                              nan_ok=True), column
+
+
+def test_a_shorter_second_operand_lends_its_last_spectrum(start):
+    """--ignoreaps with fewer spectra in the second operand: IRAF goes on with its last, as
+    skysub needs (tests/data/iraf_specred, where IRAF subtracts one sky from eight)."""
+    from harwood.core import spectrum
+
+    get_task("scopy").run(input="in", output="one", apertures="1")
+    get_task("sarith").run(input1="in", op="-", input2="one", output="o", ignoreaps=True)
+    for before, after in zip(spectrum.read("in.fits"), spectrum.read("o.fits"), strict=True):
+        assert not (before.flux == after.flux).all()

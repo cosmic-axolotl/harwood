@@ -1561,7 +1561,7 @@ def _process(sh, params, operand, aperture, band_name, line, band):
         apertures, const, opname = operand
         if apertures is not None:
             if params.ignoreaps:
-                match = apertures[line - 1] if line - 1 < len(apertures) else None
+                match = apertures[min(line, len(apertures)) - 1]    # the last, for more
             else:
                 match = next((a for a in apertures if a.number == sh.ap), None)
             if match is None or (not params.ignoreaps and match.number != sh.ap):

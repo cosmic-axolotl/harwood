@@ -53,6 +53,7 @@ _MODULES = (
     "harwood.tasks.longslit",
     "harwood.tasks.lscalib",
     "harwood.tasks.lscombine",
+    "harwood.tasks.specred",
     "harwood.tasks.imfit",
     "harwood.tasks.bias",
     "harwood.tasks.irred",

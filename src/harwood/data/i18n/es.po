@@ -8651,6 +8651,8 @@ msgid "run fitcoords first: fceval reads database/fc<fitname>"
 msgstr "ejecute antes fitcoords: fceval lee database/fc<fitname>"
 
 #: harwood/tasks/lscalib.py:426
+#: harwood/tasks/specred.py:50
+#: harwood/tasks/specred.py:344
 #, python-brace-format
 msgid "{0} not found"
 msgstr "no se encontró {0}"
@@ -9987,6 +9989,7 @@ msgid "Bad {0} list"
 msgstr "Bad {0} list"
 
 #: harwood/tasks/onedtools.py:1511
+#: harwood/tasks/specred.py:161
 msgid "write it as 1,3-5."
 msgstr "escríbalo como 1,3-5."
 
@@ -11820,6 +11823,7 @@ msgid "the file is read-only: copy it, or give yourself write permission, and ru
 msgstr "el archivo es de solo lectura: cópielo, o dese permiso de escritura, y vuelva a ejecutar"
 
 #: harwood/tasks/specplot.py:113
+#: harwood/tasks/specred.py:145
 #: harwood/tasks/splot.py:107
 msgid "see the message above"
 msgstr "vea el mensaje de arriba"
@@ -11838,6 +11842,7 @@ msgstr "dé la ruta del archivo de cursor"
 
 #: harwood/tasks/specplot.py:125
 #: harwood/tasks/specplot.py:113
+#: harwood/tasks/specred.py:145
 #, python-brace-format
 msgid "specplot stopped: {0}"
 msgstr "specplot se detuvo: {0}"
@@ -11869,6 +11874,189 @@ msgstr "La tabla de las coordenadas, escala, desplazamiento y velocidad de cada 
 #: harwood/tasks/specplot.py:90
 msgid "Plot several spectra stacked, and arrange them with the cursor."
 msgstr "Graficar varios espectros apilados, y ordenarlos con el cursor."
+
+#: harwood/tasks/specred.py:112
+msgid "Subtract the sky fibres' mean from the spectra of the other fibres."
+msgstr "Resta de los espectros de las otras fibras la media de las fibras de cielo."
+
+#: harwood/tasks/specred.py:155
+#, python-brace-format
+msgid "{0} inputs and {1} outputs"
+msgstr "{0} entradas y {1} salidas"
+
+#: harwood/tasks/specred.py:155
+msgid "give one output for each input, or none to write over the inputs"
+msgstr "dé una salida por cada entrada, o ninguna para escribir sobre las entradas"
+
+#: harwood/tasks/specred.py:161
+msgid "Bad aperture or beam list"
+msgstr "Lista de aperturas o de haces no válida"
+
+#: harwood/tasks/specred.py:167
+msgid "No sky fibres were given: the mean of every spectrum is taken off"
+msgstr "No se indicó ninguna fibra de cielo: lo que se resta es la media de todos los espectros"
+
+#: harwood/tasks/specred.py:167
+msgid "say which are on the sky, with --skyaps or --skybeams"
+msgstr "diga cuáles están en el cielo, con --skyaps o --skybeams"
+
+#: harwood/tasks/specred.py:176
+#, python-brace-format
+msgid "The sky would be written over {0}"
+msgstr "El cielo se escribiría encima de {0}"
+
+#: harwood/tasks/specred.py:176
+msgid "give another --output, or --no-saveskys"
+msgstr "dé otro --output, o --no-saveskys"
+
+#: harwood/tasks/specred.py:183
+#, python-brace-format
+msgid "{0}: no sky spectra"
+msgstr "{0}: ningún espectro de cielo"
+
+#: harwood/tasks/specred.py:183
+msgid "check --skyaps and --skybeams; slist shows the apertures and beams"
+msgstr "revise --skyaps y --skybeams; slist muestra las aperturas y los haces"
+
+#: harwood/tasks/specred.py:195
+#, python-brace-format
+msgid "{0}: no object spectra"
+msgstr "{0}: ningún espectro de objeto"
+
+#: harwood/tasks/specred.py:195
+msgid "check --objaps and --objbeams"
+msgstr "revise --objaps y --objbeams"
+
+#: harwood/tasks/specred.py:21
+msgid "The fibres that were on empty sky: they saw the same sky as the others, at the same moment."
+msgstr "Las fibras que estaban en cielo vacío: vieron el mismo cielo que las otras, en el mismo momento."
+
+#: harwood/tasks/specred.py:21
+msgid "A fibre meant for the sky may have a star in it. Its spectrum stands out from the others: d takes it away, q goes on with those left."
+msgstr "Una fibra puesta en el cielo puede tener una estrella. Su espectro se aparta de los demás: d lo quita, y q sigue con los que quedan."
+
+#: harwood/tasks/specred.py:21
+msgid "The mean of many sky fibres has less noise than any of them, and the rejection leaves out a cosmic ray, or a star, that only one has."
+msgstr "La media de muchas fibras de cielo tiene menos ruido que cualquiera de ellas, y el rechazo deja fuera un rayo cósmico, o una estrella, que solo una tiene."
+
+#: harwood/tasks/specred.py:21
+msgid "The sky is resampled onto each spectrum's wavelengths before it is taken off."
+msgstr "El cielo se remuestrea en las longitudes de onda de cada espectro antes de restarlo."
+
+#: harwood/tasks/specred.py:21
+msgid "Each fibre's light summed across its width, in the apertures of the reference: the response has to be measured in the pixels the objects are."
+msgstr "La luz de cada fibra sumada a lo ancho, en las aperturas de la referencia: la respuesta tiene que medirse en los mismos píxeles en que están los objetos."
+
+#: harwood/tasks/specred.py:21
+msgid "The mean of all the fibres is fitted, and each is divided by that fit: the lamp's own colours go, and what differs from fibre to fibre stays."
+msgstr "Se ajusta la media de todas las fibras, y cada una se divide por ese ajuste: los colores de la lámpara se van, y queda lo que cambia de una fibra a otra."
+
+#: harwood/tasks/specred.py:21
+msgid "The twilight sky lights every fibre alike, which a lamp in the dome does not: the level of each fibre comes from it, and the detail from the flat."
+msgstr "El cielo del crepúsculo ilumina todas las fibras por igual, lo que una lámpara en la cúpula no hace: el nivel de cada fibra viene de él, y el detalle, del flat."
+
+#: harwood/tasks/specred.py:21
+msgid "Each fibre brought to a level of 1, and multiplied by its throughput in the file."
+msgstr "Cada fibra llevada al nivel 1, y multiplicada por su transmisión en el archivo."
+
+#: harwood/tasks/specred.py:21
+msgid "The whole response divided by its mean: dividing by it leaves the counts of a typical fibre as they were."
+msgstr "La respuesta entera dividida por su media: dividir por ella deja las cuentas de una fibra típica como estaban."
+
+#: harwood/tasks/specred.py:291
+#, python-brace-format
+msgid "{0}: not an aperture and a throughput: {1}"
+msgstr "{0}: no es una apertura y una transmisión: {1}"
+
+#: harwood/tasks/specred.py:291
+msgid "write a number and a value on each line"
+msgstr "escriba un número y un valor en cada línea"
+
+#: harwood/tasks/specred.py:294
+#, python-brace-format
+msgid "{0} has no throughputs"
+msgstr "{0} no tiene transmisiones"
+
+#: harwood/tasks/specred.py:294
+msgid "write an aperture and a value on each line"
+msgstr "escriba una apertura y un valor en cada línea"
+
+#: harwood/tasks/specred.py:305
+msgid "Make the response of each fibre, from a flat, the twilight sky or a file."
+msgstr "Hace la respuesta de cada fibra, a partir de un flat, del cielo del crepúsculo o de un archivo."
+
+#: harwood/tasks/specred.py:327
+#, python-brace-format
+msgid "Throughput file or image not found - {0}"
+msgstr "Throughput file or image not found - {0}"
+
+#: harwood/tasks/specred.py:373
+msgid "Bad response image name"
+msgstr "Bad response image name"
+
+#: harwood/tasks/specred.py:373
+msgid "it is one of the inputs: give another"
+msgstr "es una de las entradas: dé otro"
+
+#: harwood/tasks/specred.py:375
+msgid "No flat field or throughput specified"
+msgstr "No flat field or throughput specified"
+
+#: harwood/tasks/specred.py:375
+msgid "give a flat, --throughput or both"
+msgstr "dé un flat, --throughput o los dos"
+
+#: harwood/tasks/specred.py:382
+msgid "Aperture reference image required"
+msgstr "Aperture reference image required"
+
+#: harwood/tasks/specred.py:382
+msgid "give --apreference"
+msgstr "dé --apreference"
+
+#: harwood/tasks/specred.py:390
+#, python-brace-format
+msgid "{0}: the spectra have different lengths"
+msgstr "{0}: los espectros tienen longitudes distintas"
+
+#: harwood/tasks/specred.py:390
+msgid "give the frame, or spectra as apall writes them"
+msgstr "dé el cuadro, o espectros como los escribe apall"
+
+#: harwood/tasks/specred.py:418
+#, python-brace-format
+msgid "{0} and {1} do not have the same apertures: {2}"
+msgstr "{0} y {1} no tienen las mismas aperturas: {2}"
+
+#: harwood/tasks/specred.py:418
+msgid "extract both with the same --apreference"
+msgstr "extraiga los dos con el mismo --apreference"
+
+#: harwood/tasks/specred.py:442
+#, python-brace-format
+msgid "{0}: there is no aperture {1}"
+msgstr "{0}: no hay apertura {1}"
+
+#: harwood/tasks/specred.py:442
+msgid "check the file against slist"
+msgstr "compare el archivo con slist"
+
+#: harwood/tasks/specred.py:446
+#, python-brace-format
+msgid "{0} has no throughput for aperture(s) {1}: {2} was used"
+msgstr "{0} no tiene la transmisión de la(s) apertura(s) {1}: se usó {2}"
+
+#: harwood/tasks/specred.py:446
+msgid "add them to the file, one on each line"
+msgstr "añádalas al archivo, una en cada línea"
+
+#: harwood/tasks/specred.py:454
+msgid "The response is 0 everywhere"
+msgstr "La respuesta es 0 en todas partes"
+
+#: harwood/tasks/specred.py:454
+msgid "check the flat and the throughputs"
+msgstr "revise el flat y las transmisiones"
 
 #: harwood/tasks/splot.py:107
 #, python-brace-format

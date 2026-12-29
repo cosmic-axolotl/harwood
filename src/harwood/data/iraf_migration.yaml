@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 235, partial: 0, planned: 143, replaced: 74, wontport: 162
+#   available: 237, partial: 0, planned: 141, replaced: 74, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -1030,7 +1030,8 @@ tasks:
   mkechelle: {pkg: artdata, domain: spec-1d, status: planned, milestone: later}
   mkspec: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: mkspec,
     note: "t_mkspec.x: flat, ramp and blackbody, in real with f2c's pow_ri and a double exp, IRAF's pixels to the bit; one line a spectrum, more a frame"}
-  msresp1d: {pkg: imred.specred, domain: spec-1d, status: planned, milestone: later}
+  msresp1d: {pkg: imred.specred, domain: spec-1d, status: available, milestone: later, harwood: msresp1d,
+    note: "IRAF's pixels (16 cases, 5 of them extracting the frames): flat, twilight and throughput file, alone or together; the levels paired by aperture, not by line"}
   names: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: names,
     note: "t_names.x and odropenp.x, with onedspec's own decode_ranges (from 0, sorted, once each, at most 1000), the extension stripping that leaves .fits, append and check, held to IRAF's print line for line"}
   ndprep: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: ndprep,
@@ -1053,7 +1054,8 @@ tasks:
     note: "t_sfit.x on icfit in real: lines and bands, every output type, replace (ic_clean), sample, naverage, rejection and grow, wavescale and logscale, SFIT and SFITB with override, in place, existing outputs, listonly, the power series in the log files, its warnings and errors; 45 sessions held to IRAF's to the bit; interactive through the icfit panel or a cursor file, without IRAF's prompts"}
   sflip: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: sflip,
     note: "t_sflip.x: the data, the coordinates (wavelength and physical pixel), both or neither, held to IRAF's listpixels of its output"}
-  skysub: {pkg: imred.specred, domain: spec-1d, status: planned, milestone: later}
+  skysub: {pkg: imred.specred, domain: spec-1d, status: available, milestone: later, harwood: skysub,
+    note: "IRAF's pixels and log (21 cases); with no sky spectrum the input is left alone, where IRAF empties it; skyedit in specplot's window"}
   skytweak: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: skytweak,
     note: "t_tweak.x as telluric, subtracting; 5 sessions held to IRAF 2.18's to the bit, and by eye (twk_fit) 2 more from cursor files, graphs and all"}
   specshift: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: specshift,
