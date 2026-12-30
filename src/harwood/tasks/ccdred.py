@@ -1166,7 +1166,8 @@ def _extra(frame, key, image, params, inst, sec, region, warnings) -> Step:
     if needed not in cal.header:
         message = advice.warn(
             f"{needed} flag missing from the {key} image {Path(str(image)).name}, so it was "
-            "not used.", f"mark it with `hedit {Path(str(image)).name} {needed} yes` if it "
+            "not used.", "mark it with "
+            f"`hedit {Path(str(image)).name} {needed} --value yes --add` if it "
             f"is what mk{key}cor makes.")
         if warnings is not None:
             warnings.append(message)

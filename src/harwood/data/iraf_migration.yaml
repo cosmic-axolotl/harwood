@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 247, partial: 0, planned: 131, replaced: 74, wontport: 162
+#   available: 252, partial: 0, planned: 126, replaced: 74, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -613,11 +613,16 @@ tasks:
     note: "photographic plate density-to-intensity: out of scope"}
   irlincor: {pkg: imred.irred, domain: ccd-reduction, status: available, milestone: later, harwood: irlincor,
     note: "every pixel type, sections and cubes bit for bit; maxadu is harwood's"}
-  mkfringecor: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
-  mkillumcor: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
-  mkillumflat: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
-  mkskycor: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
-  mkskyflat: {pkg: imred.ccdred, domain: ccd-reduction, status: planned, milestone: later}
+  mkfringecor: {pkg: imred.ccdred, domain: ccd-reduction, status: available, milestone: later, harwood: mkfringecor,
+    note: "t_mkfringe.x ported, bit for bit (2 sessions); see mkskycor"}
+  mkillumcor: {pkg: imred.ccdred, domain: ccd-reduction, status: available, milestone: later, harwood: mkillumcor,
+    note: "t_mkillumcor.x ported, bit for bit (3 sessions); see mkskycor"}
+  mkillumflat: {pkg: imred.ccdred, domain: ccd-reduction, status: available, milestone: later, harwood: mkillumflat,
+    note: "t_mkillumft.x ported, bit for bit (3 sessions and a real flat); see mkskycor"}
+  mkskycor: {pkg: imred.ccdred, domain: ccd-reduction, status: available, milestone: later, harwood: mkskycor,
+    note: "t_mkskycor.x ported, bit for bit (13 sessions); IRAF keeps the first line in the average when the boxes in y differ by an odd number, as with the defaults: not here"}
+  mkskyflat: {pkg: imred.ccdred, domain: ccd-reduction, status: available, milestone: later, harwood: mkskyflat,
+    note: "t_mkskyflat.x ported, bit for bit (3 sessions); the flat's mean is taken out also when its header lacks it; see mkskycor"}
   normalize: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: normalize,
     note: "IRAF's pixels and log; without output it does not write over the images"}
   normflat: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: normflat,

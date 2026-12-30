@@ -34,6 +34,7 @@ _MODULES = (
     "harwood.tasks.imgeom",
     "harwood.tasks.imcoords",
     "harwood.tasks.ccdred",
+    "harwood.tasks.mkillum",
     "harwood.tasks.ccdtest",
     "harwood.tasks.photometry",
     "harwood.tasks.daophot",

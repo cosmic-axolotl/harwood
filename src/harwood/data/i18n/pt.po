@@ -4872,165 +4872,165 @@ msgstr "a marca {0} falta na imagem de {1} {2}, então ela não foi usada."
 
 #: harwood/tasks/ccdred.py:1167
 #, python-brace-format
-msgid "mark it with `hedit {0} {1} yes` if it is what mk{2}cor makes."
-msgstr "marque-a com `hedit {0} {1} yes` se ela for o que o mk{2}cor faz."
+msgid "mark it with `hedit {0} {1} --value yes --add` if it is what mk{2}cor makes."
+msgstr "marque-a com `hedit {0} {1} --value yes --add` se ela for o que o mk{2}cor faz."
 
-#: harwood/tasks/ccdred.py:1587
+#: harwood/tasks/ccdred.py:1588
 #, python-brace-format
 msgid "graphics '{0}': harwood fits the overscan by hand in its window, stdgraph"
 msgstr "graphics '{0}': o harwood ajusta o overscan à mão na sua janela, stdgraph"
 
-#: harwood/tasks/ccdred.py:1587
+#: harwood/tasks/ccdred.py:1588
 msgid "give --graphics stdgraph, or --cursor with a file of keys to fit without the window"
 msgstr "dê --graphics stdgraph, ou --cursor com um arquivo de teclas para ajustar sem a janela"
 
-#: harwood/tasks/ccdred.py:1799
+#: harwood/tasks/ccdred.py:1800
 msgid "Choose the header translation this reduction uses."
 msgstr "Escolher a tradução de cabeçalho que esta redução usa."
 
-#: harwood/tasks/ccdred.py:1806
+#: harwood/tasks/ccdred.py:1807
 msgid "A translation file says which keyword holds the filter, and what each IMAGETYP value means. Without one, harwood reads the common keywords and reports anything else as unknown."
 msgstr "Um arquivo de tradução diz qual palavra-chave guarda o filtro, e o que significa cada valor de IMAGETYP. Sem um, o harwood lê as palavras-chave comuns e informa qualquer outra coisa como desconhecida."
 
-#: harwood/tasks/ccdred.py:1810
+#: harwood/tasks/ccdred.py:1811
 msgid "It goes in the project file rather than a setting on the machine, so the reduction carries its own conventions and someone else can repeat it."
 msgstr "Ele vai no arquivo do projeto em vez de num ajuste da máquina, para que a redução leve as próprias convenções e outra pessoa possa repeti-la."
 
-#: harwood/tasks/ccdred.py:1869
+#: harwood/tasks/ccdred.py:1870
 #, python-brace-format
 msgid "{0} of the instrument's settings have no harwood counterpart and were not applied; the table says why"
 msgstr "{0} dos ajustes do instrumento não têm equivalente no harwood e não foram aplicados; a tabela diz por quê"
 
-#: harwood/tasks/ccdred.py:1869
+#: harwood/tasks/ccdred.py:1870
 msgid "nothing to do for the reduction: the table says what each was for"
 msgstr "nada a fazer para a redução: a tabela diz para que servia cada um"
 
-#: harwood/tasks/ccdred.py:2016
+#: harwood/tasks/ccdred.py:2017
 msgid "List images as the reduction sees them: type, subset, what is done."
 msgstr "Listar imagens como a redução as vê: tipo, subconjunto, o que já foi feito."
 
-#: harwood/tasks/ccdred.py:2020
+#: harwood/tasks/ccdred.py:2021
 msgid "This is the check to run before ccdproc: if a frame comes back 'unknown', ccdproc will not know what to do with it either, and the translation file is what to fix."
 msgstr "Esta é a verificação a fazer antes do ccdproc: se um quadro volta 'unknown', o ccdproc também não vai saber o que fazer com ele, e é o arquivo de tradução que se conserta."
 
-#: harwood/tasks/ccdred.py:2072
+#: harwood/tasks/ccdred.py:2073
 #, python-brace-format
 msgid "{0} image(s) came back 'unknown'. ccdproc will refuse them too, so they would drop out of the reduction silently."
 msgstr "{0} imagem(ns) voltaram 'unknown'. O ccdproc também vai recusá-las, então elas sairiam da redução em silêncio."
 
-#: harwood/tasks/ccdred.py:2072
+#: harwood/tasks/ccdred.py:2073
 #, python-brace-format
 msgid "add the missing IMAGETYP value to the '{0}' translation, or pick another with 'harwood setinstrument'. 'harwood imheader <image> IMAGETYP' shows what the frames actually say."
 msgstr "acrescente o valor de IMAGETYP que falta à tradução '{0}', ou escolha outra com 'harwood setinstrument'. 'harwood imheader <imagem> IMAGETYP' mostra o que os quadros dizem de fato."
 
-#: harwood/tasks/ccdred.py:2162
+#: harwood/tasks/ccdred.py:2163
 msgid "Group CCD images into lists by position, title, date, type or subset."
 msgstr "Agrupar imagens de CCD em listas por posição, título, data, tipo ou subconjunto."
 
-#: harwood/tasks/ccdred.py:2170
+#: harwood/tasks/ccdred.py:2171
 msgid "A night is easier to reduce as lists: the flats of one filter, the frames of one field, one date at a time."
 msgstr "Uma noite é mais fácil de reduzir em listas: os flats de um filtro, os quadros de um campo, uma data de cada vez."
 
-#: harwood/tasks/ccdred.py:2173
+#: harwood/tasks/ccdred.py:2174
 msgid "Each file lists one group's images, one per line, for any task's @list input."
 msgstr "Cada arquivo lista as imagens de um grupo, uma por linha, para a entrada @lista de qualquer tarefa."
 
-#: harwood/tasks/ccdred.py:2224
+#: harwood/tasks/ccdred.py:2225
 #, python-brace-format
 msgid "{0}: {1} -- not grouped"
 msgstr "{0}: {1} -- não agrupada"
 
-#: harwood/tasks/ccdred.py:2224
+#: harwood/tasks/ccdred.py:2225
 msgid "check the header with 'harwood imheader', or the keyword names in the instrument translation"
 msgstr "confira o cabeçalho com 'harwood imheader', ou os nomes das palavras-chave na tradução do instrumento"
 
-#: harwood/tasks/ccdred.py:2245
+#: harwood/tasks/ccdred.py:2246
 #, python-brace-format
 msgid "{0} already exists; the names are added to it, as IRAF does"
 msgstr "{0} já existe; os nomes são acrescentados a ele, como no IRAF"
 
-#: harwood/tasks/ccdred.py:2245
+#: harwood/tasks/ccdred.py:2246
 #, python-brace-format
 msgid "delete {0} first to start the list afresh"
 msgstr "apague {0} antes para começar a lista do zero"
 
-#: harwood/tasks/ccdred.py:2249
+#: harwood/tasks/ccdred.py:2250
 #, python-brace-format
 msgid "{0} already listed {1} of these images ({2}{3}): they were not added again, where IRAF would list them twice"
 msgstr "{0} já tinha {1} destas imagens ({2}{3}): elas não foram acrescentadas de novo, enquanto o IRAF as listaria duas vezes"
 
-#: harwood/tasks/ccdred.py:2249
+#: harwood/tasks/ccdred.py:2250
 #, python-brace-format
 msgid "nothing, unless the list should start afresh: then delete {0}"
 msgstr "nada, a menos que a lista deva começar do zero: então apague {0}"
 
-#: harwood/tasks/ccdred.py:2312
-#: harwood/tasks/ccdred.py:2317
+#: harwood/tasks/ccdred.py:2313
+#: harwood/tasks/ccdred.py:2318
 msgid "Parameter value is not a number"
 msgstr "Parameter value is not a number"
 
-#: harwood/tasks/ccdred.py:2312
-#: harwood/tasks/ccdred.py:2317
+#: harwood/tasks/ccdred.py:2313
+#: harwood/tasks/ccdred.py:2318
 #, python-brace-format
 msgid "give a number for {0}"
 msgstr "dê um número para {0}"
 
-#: harwood/tasks/ccdred.py:2341
+#: harwood/tasks/ccdred.py:2342
 msgid "Edit CCD image headers through the instrument's translation."
 msgstr "Edita cabeçalhos de imagens CCD pela tradução do instrumento."
 
-#: harwood/tasks/ccdred.py:2347
+#: harwood/tasks/ccdred.py:2348
 msgid "ccdred's name, not the keyword: the translation says which keyword and, for an image type, how this instrument writes it."
 msgstr "O nome do ccdred, não a palavra-chave: a tradução diz qual palavra-chave e, para um tipo de imagem, como este instrumento o escreve."
 
-#: harwood/tasks/ccdred.py:2378
+#: harwood/tasks/ccdred.py:2379
 msgid "An image of the bad pixels from a bad pixel file."
 msgstr "Uma imagem dos pixels ruins a partir de um arquivo de pixels ruins."
 
-#: harwood/tasks/ccdred.py:2382
+#: harwood/tasks/ccdred.py:2383
 msgid "To see the bad pixels against the data, blink one against the other, or to carry them through arithmetic."
 msgstr "Para ver os pixels ruins contra os dados, piscar um contra o outro, ou levá-los pela aritmética."
 
-#: harwood/tasks/ccdred.py:2397
+#: harwood/tasks/ccdred.py:2398
 msgid "check the bad pixel file's name"
 msgstr "confira o nome do arquivo de pixels ruins"
 
-#: harwood/tasks/ccdred.py:2480
+#: harwood/tasks/ccdred.py:2481
 msgid "A bad pixel mask from a flat field or a ratio of flats."
 msgstr "Uma máscara de pixels ruins a partir de um flat ou de uma razão de flats."
 
-#: harwood/tasks/ccdred.py:2484
+#: harwood/tasks/ccdred.py:2485
 msgid "A ratio of two flats at different levels leaves only what does not flat field, and what stands out from it is really bad."
 msgstr "Uma razão de dois flats em níveis diferentes deixa só o que não se corrige com flat, e o que se destaca disso é ruim de verdade."
 
-#: harwood/tasks/ccdred.py:2488
+#: harwood/tasks/ccdred.py:2489
 msgid "A mask, to give to fixpix or ccdproc."
 msgstr "Uma máscara, para dar ao fixpix ou ao ccdproc."
 
-#: harwood/tasks/ccdred.py:2498
+#: harwood/tasks/ccdred.py:2499
 #: harwood/tasks/immatch.py:913
 #, python-brace-format
 msgid "{0} is not two-dimensional"
 msgstr "{0} não é bidimensional"
 
-#: harwood/tasks/ccdred.py:2498
+#: harwood/tasks/ccdred.py:2499
 msgid "give a frame, or a section of one"
 msgstr "dê um quadro, ou uma seção de um"
 
-#: harwood/tasks/ccdred.py:2501
+#: harwood/tasks/ccdred.py:2502
 #, python-brace-format
 msgid "{0} is smaller than the box for the sigma, {1}x{2}"
 msgstr "{0} é menor que a caixa do sigma, {1}x{2}"
 
-#: harwood/tasks/ccdred.py:2501
+#: harwood/tasks/ccdred.py:2502
 msgid "use a larger frame, or a smaller --ncsig and --nlsig"
 msgstr "use um quadro maior, ou --ncsig e --nlsig menores"
 
-#: harwood/tasks/ccdred.py:2534
+#: harwood/tasks/ccdred.py:2535
 msgid "Review and edit instrument translation files."
 msgstr "Revisar e editar arquivos de tradução do instrumento."
 
-#: harwood/tasks/ccdred.py:2539
+#: harwood/tasks/ccdred.py:2540
 msgid "A wrong keyword here is a frame processed as what it is not."
 msgstr "Uma palavra-chave errada aqui é um quadro processado como o que ele não é."
 
@@ -9366,6 +9366,88 @@ msgstr "No images to combine"
 #: harwood/tasks/lscombine.py:97
 msgid "check the names given"
 msgstr "confira os nomes dados"
+
+#: harwood/tasks/mkillum.py:119
+#, python-brace-format
+msgid "{0} is already marked {1}, and was only copied."
+msgstr "{0} já está marcada com {1}, e só foi copiada."
+
+#: harwood/tasks/mkillum.py:119
+msgid "give the image it was made from"
+msgstr "dê a imagem de que ela foi feita"
+
+#: harwood/tasks/mkillum.py:171
+#, python-brace-format
+msgid "{0} has not been divided by a flat, so the flat's own pattern goes into the illumination."
+msgstr "{0} não foi dividida por um flat, então o padrão do próprio flat entra na iluminação."
+
+#: harwood/tasks/mkillum.py:171
+msgid "give --flatcor and --flat, or the image ccdproc has corrected"
+msgstr "dê --flatcor e --flat, ou a imagem que o ccdproc já corrigiu"
+
+#: harwood/tasks/mkillum.py:178
+#, python-brace-format
+msgid "{0}: {1} divisions by zero, replaced by {2}."
+msgstr "{0}: {1} divisões por zero, trocadas por {2}."
+
+#: harwood/tasks/mkillum.py:178
+msgid "look at the image: an illumination has no zeros unless part of the detector had no light; --trim leaves it out"
+msgstr "olhe a imagem: uma iluminação não tem zeros, a não ser que parte do detector tenha ficado sem luz; --trim a deixa de fora"
+
+#: harwood/tasks/mkillum.py:208
+#, python-brace-format
+msgid "{0}: a sky flat needs the flat, and none was given"
+msgstr "{0}: um flat de céu precisa do flat, e nenhum foi dado"
+
+#: harwood/tasks/mkillum.py:208
+msgid "give --flat"
+msgstr "dê --flat"
+
+#: harwood/tasks/mkillum.py:215
+#, python-brace-format
+msgid "the flat {0} has not the pixels of {1}"
+msgstr "o flat {0} não tem os mesmos pixels de {1}"
+
+#: harwood/tasks/mkillum.py:215
+msgid "trim both the same way: --trim"
+msgstr "corte os dois do mesmo jeito: --trim"
+
+#: harwood/tasks/mkillum.py:226
+msgid "Make an illumination correction from images of blank sky."
+msgstr "Faz uma correção de iluminação a partir de imagens de céu vazio."
+
+#: harwood/tasks/mkillum.py:248
+msgid "Make an illumination correction from flats, taking the lamp out of them."
+msgstr "Faz uma correção de iluminação a partir de flats, tirando a lâmpada deles."
+
+#: harwood/tasks/mkillum.py:276
+msgid "Take the large-scale illumination out of flats, leaving the pixels' part."
+msgstr "Tira dos flats a iluminação de grande escala e deixa a parte dos pixels."
+
+#: harwood/tasks/mkillum.py:308
+msgid "Make a sky flat: a flat with the illumination of blank sky images."
+msgstr "Faz um flat de céu: um flat com a iluminação de imagens de céu vazio."
+
+#: harwood/tasks/mkillum.py:341
+msgid "Make a fringe correction from images of blank sky."
+msgstr "Faz uma correção de franjas a partir de imagens de céu vazio."
+
+#: harwood/tasks/mkillum.py:94
+#, python-brace-format
+msgid "none of the {0} images is of type '{1}'"
+msgstr "nenhuma das {0} imagens é do tipo '{1}'"
+
+#: harwood/tasks/mkillum.py:94
+msgid "see their types with ccdlist; --ccdtype '' takes them all"
+msgstr "veja os tipos com o ccdlist; --ccdtype '' aceita todas"
+
+#: harwood/tasks/mkillum.py:97
+msgid "--inplace writes over the inputs, and --output names other files"
+msgstr "--inplace escreve por cima das entradas, e --output dá outros arquivos"
+
+#: harwood/tasks/mkillum.py:97
+msgid "give one or the other"
+msgstr "dê um ou o outro"
 
 #: harwood/tasks/modern.py:1006
 #, python-brace-format
