@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 274, partial: 0, planned: 103, replaced: 75, wontport: 162
+#   available: 281, partial: 0, planned: 96, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -378,8 +378,10 @@ tasks:
     note: "raster and text-image conversion: any image library does this. For pictures of an image as displayed (PNG, JPEG, TIFF, WebP), harwood has impicture"}
 
   # --- headers (core, 28 tasks) ---------------------------------
-  astcalc: {pkg: astutil, domain: headers, status: planned, milestone: later}
-  asthedit: {pkg: astutil, domain: headers, status: planned, milestone: later}
+  astcalc: {pkg: astutil, domain: headers, status: available, milestone: later, harwood: astcalc,
+    note: "t_astcalc.x on evvexpr: every function of astfunc.x, tables, images, if/else, printf and the scans; what 42 files of statements print and write is IRAF's, but for $D (day and month the right way round), quoted # and logical keywords, which IRAF gets wrong"}
+  asthedit: {pkg: astutil, domain: headers, status: available, milestone: later, harwood: asthedit,
+    note: "t_asthedit.x: the cards of 14 runs are IRAF's (tables, column names, oldstyle, deletions); what was there goes to HISTORY, and a run that fails leaves the image as it was"}
   ccdhedit: {pkg: imred.ccdred, domain: headers, status: available, milestone: later, harwood: ccdhedit,
     note: "t_ccdhedit.x through the instrument's translation (hdrmap): string, real or integer, deleted when empty, an imagetyp written backwards through it (hdmparm); held to IRAF 2.18's by artobs and subsection"}
   ccdinstrument: {pkg: imred.ccdred, domain: headers, status: available, milestone: mvp, harwood: ccdinstrument,
@@ -695,7 +697,8 @@ tasks:
     note: "absorbed into the task's Pydantic parameter model"}
   aslist: {pkg: astcat, domain: astrometry, status: replaced,
     note: "astroquery, as an optional extra; the IRAF catalogue servers are mostly dead and S1 makes harwood offline by default"}
-  astradius: {pkg: astutil, domain: astrometry, status: planned, milestone: later}
+  astradius: {pkg: astutil, domain: astrometry, status: available, milestone: later, harwood: astradius,
+    note: "astradius.dat, run by astcalc's engine; the lists are IRAF's"}
   awcspars: {pkg: astcat, domain: astrometry, status: replaced,
     note: "absorbed into the task's Pydantic parameter model"}
   ccfind: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: ccfind,
@@ -712,7 +715,8 @@ tasks:
     note: "forward and Newton-inverted transformation through a ccmap solution, linear or geometric, every line as IRAF's (45 cases)"}
   ccxymatch: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: ccxymatch,
     note: "triangles and tolerance, tie points, IRAF's in-place reference triangles across inputs, output and header as IRAF's (23 cases)"}
-  galactic: {pkg: astutil, domain: astrometry, status: planned, milestone: later}
+  galactic: {pkg: astutil, domain: astrometry, status: available, milestone: later, harwood: galactic,
+    note: "t_galactic.x and ast_galactic, both ways, to the last digit printed"}
   hpctran: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: hpctran,
     note: "ang2row and row2ang, nested and ring, nside 1 to 8192, IRAF's single precision, ~400 conversions identical to IRAF's"}
   imcctran: {pkg: images.imcoords, domain: astrometry, status: available, milestone: later, harwood: imcctran,
@@ -1141,14 +1145,17 @@ tasks:
     note: "IRAF's airmass at an elevation (--elevation, --scale, --radians), ported; and the airmass of an exposure from a header or coordinates, by setairmass's arithmetic"}
   asttimes: {pkg: astutil, domain: time-observatory, status: available, milestone: mvp, harwood: asttimes,
     note: "IRAF's zone time to UT, epoch, JD and LMST with the day of the week, from a date or files of dates, ported and checked against IRAF's output; plus a frame's header, and JD, epoch or LMST back to a time"}
-  gratings: {pkg: astutil, domain: time-observatory, status: planned, milestone: later}
+  gratings: {pkg: astutil, domain: time-observatory, status: available, milestone: later, harwood: gratings,
+    note: "ast_grating, whatever is missing, with IRAF's two refusals; it says when a wavelength or dispersion given is not what the others make"}
   observatory: {pkg: noao, domain: time-observatory, status: available, milestone: mvp, harwood: observatory,
     note: "IRAF's obsdb.dat, shipped; list, set (this reduction's default, and sites of its own in an obsdb.dat beside harwood.yaml) and images"}
   pairmass: {pkg: obsutil, domain: time-observatory, status: planned, milestone: later}
-  pdm: {pkg: astutil, domain: time-observatory, status: planned, milestone: later}
+  pdm: {pkg: astutil, domain: time-observatory, status: available, milestone: later, harwood: pdm,
+    note: "batch and all the keys and colon commands (window or cursor file), icfit in it, graphs in SVG; nine light curves and eight sessions are IRAF's to the digits printed. Phases start at the epoch, m gives the period on a frequency graph, and , and . set the right limit: IRAF does not"}
 
   # --- instrument (later, 7 tasks) -----------------------------
-  ccdtime: {pkg: astutil, domain: instrument, status: planned, milestone: later}
+  ccdtime: {pkg: astutil, domain: instrument, status: available, milestone: later, harwood: ccdtime,
+    note: "IRAF's kpno and ctio tables shipped, or a file; times, magnitudes and signal to noise are IRAF's line for line"}
   cgiparse: {pkg: obsutil, domain: instrument, status: planned, milestone: later}
   psfmeasure: {pkg: obsutil, domain: instrument, status: planned, milestone: later}
   specfocus: {pkg: obsutil, domain: instrument, status: planned, milestone: later}

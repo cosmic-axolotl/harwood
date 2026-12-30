@@ -370,6 +370,33 @@ msgstr "modelo de PSF não encontrado"
 msgid "{0} has no numbers"
 msgstr "{0} não tem números"
 
+#: harwood/core/astfunc.py:236
+#, python-brace-format
+msgid "{0} says what the image is, not what it is of, and cannot be set"
+msgstr "{0} diz o que a imagem é, não do que ela é, e não pode ser mudado"
+
+#: harwood/core/astfunc.py:236
+msgid "imcopy a section, or chpixtype's place, imcopy --pixtype"
+msgstr "copie uma seção com imcopy, ou, para o tipo dos pixels, imcopy --pixtype"
+
+#: harwood/core/astfunc.py:241
+#, python-brace-format
+msgid "'{0}' cannot be the name of a FITS keyword"
+msgstr "'{0}' não pode ser o nome de uma palavra-chave FITS"
+
+#: harwood/core/astfunc.py:241
+msgid "letters, digits, - and _, eight at most"
+msgstr "letras, algarismos, - e _, oito no máximo"
+
+#: harwood/core/astfunc.py:482
+#, python-brace-format
+msgid "'{0}' has more formats than there are values for"
+msgstr "'{0}' tem mais formatos do que valores"
+
+#: harwood/core/astfunc.py:482
+msgid "the text stops at the first without one; %% prints a %"
+msgstr "o texto para no primeiro que não tem valor; %% imprime um %"
+
 #: harwood/core/bscale.py:126
 msgid "no pixel of the sample is within the limits"
 msgstr "nenhum pixel da amostra está dentro dos limites"
@@ -2194,6 +2221,95 @@ msgstr "Bad record specification"
 #: harwood/core/odrecords.py:80
 msgid "give the records as 1-5,7 or 10-20x2: whole numbers, from 1."
 msgstr "dê os registros como 1-5,7 ou 10-20x2: números inteiros, a partir de 1."
+
+#: harwood/core/pdm.py:45
+msgid "the data against time"
+msgstr "os dados contra o tempo"
+
+#: harwood/core/pdm.py:45
+msgid "theta against period, worked out with the points and ranges there are"
+msgstr "teta contra o período, calculado com os pontos e intervalos que há"
+
+#: harwood/core/pdm.py:45
+msgid "theta against frequency"
+msgstr "teta contra a frequência"
+
+#: harwood/core/pdm.py:45
+msgid "the phase curve at the cursor's period or frequency (theta graphs)"
+msgstr "a curva de fase no período ou frequência do cursor (gráficos de teta)"
+
+#: harwood/core/pdm.py:45
+msgid "the smallest theta between here and the next key's position; it is remembered"
+msgstr "o menor teta entre aqui e a posição da próxima tecla; ele fica guardado"
+
+#: harwood/core/pdm.py:45
+msgid "the cursor's period or frequency is the least to search"
+msgstr "o período ou frequência do cursor é o menor a procurar"
+
+#: harwood/core/pdm.py:45
+msgid "the cursor's period or frequency is the greatest to search"
+msgstr "o período ou frequência do cursor é o maior a procurar"
+
+#: harwood/core/pdm.py:45
+msgid "significance of the cursor's period, or of the phase curve's"
+msgstr "significância do período do cursor, ou do da curva de fase"
+
+#: harwood/core/pdm.py:45
+msgid "amplitude, and the epoch: the time of the largest number"
+msgstr "amplitude, e a época: o instante do maior número"
+
+#: harwood/core/pdm.py:45
+msgid "delete the point nearest the cursor (data and phase graphs)"
+msgstr "apaga o ponto mais perto do cursor (gráficos dos dados e da fase)"
+
+#: harwood/core/pdm.py:45
+msgid "undelete the point nearest the cursor"
+msgstr "devolve o ponto apagado mais perto do cursor"
+
+#: harwood/core/pdm.py:45
+msgid "a range of times from here to the next key's position (data graph)"
+msgstr "um intervalo de tempos daqui até a posição da próxima tecla (gráfico dos dados)"
+
+#: harwood/core/pdm.py:45
+msgid "all the times again"
+msgstr "todos os tempos de novo"
+
+#: harwood/core/pdm.py:45
+msgid "fit the data, or the phase curve, with icfit"
+msgstr "ajusta os dados, ou a curva de fase, com o icfit"
+
+#: harwood/core/pdm.py:45
+msgid "take the fit of f away and go on with the residuals"
+msgstr "tira o ajuste do f e segue com os resíduos"
+
+#: harwood/core/pdm.py:45
+msgid "take a straight line away: a slow trend"
+msgstr "tira uma linha reta: uma tendência lenta"
+
+#: harwood/core/pdm.py:45
+msgid "error bars on the phase curve, on and off"
+msgstr "barras de erro na curva de fase, liga e desliga"
+
+#: harwood/core/pdm.py:45
+msgid "turn the magnitudes over"
+msgstr "vira as magnitudes de cabeça para baixo"
+
+#: harwood/core/pdm.py:45
+msgid "draw again"
+msgstr "desenha de novo"
+
+#: harwood/core/pdm.py:45
+msgid "IRAF's list of keys"
+msgstr "a lista de teclas do IRAF"
+
+#: harwood/core/pdm.py:45
+#: harwood/viewer/sensfunc_panel.py:20
+msgid "done"
+msgstr "pronto"
+
+#: harwood/core/pdm.py:45
+msgid "show, vshow, minp, maxp, minf, maxf, ntheta, sample, signif, ampep, phase, unreject, alldata, origdata"
+msgstr "show, vshow, minp, maxp, minf, maxf, ntheta, sample, signif, ampep, phase, unreject, alldata, origdata"
 
 #: harwood/core/pexamine.py:120
 #, python-brace-format
@@ -4654,8 +4770,8 @@ msgid "give one list of objects for each image"
 msgstr "dê uma lista de objetos para cada imagem"
 
 #: harwood/tasks/artdata.py:646
+#: harwood/tasks/astcalc.py:478
 #: harwood/tasks/astutil.py:1144
-#: harwood/tasks/nproto.py:247
 msgid "check the name of the list"
 msgstr "confira o nome da lista"
 
@@ -4894,6 +5010,188 @@ msgstr "{0} espectros"
 msgid "for this example --oseed is how many: 1 or more"
 msgstr "neste exemplo --oseed é a quantidade: 1 ou mais"
 
+#: harwood/tasks/astcalc.py:119
+#, python-brace-format
+msgid "nothing matched {0}"
+msgstr "nada corresponde a {0}"
+
+#: harwood/tasks/astcalc.py:119
+msgid "check the names of the images"
+msgstr "confira os nomes das imagens"
+
+#: harwood/tasks/astcalc.py:124
+msgid "table is a file with columns of values, a line for each image"
+msgstr "table é um arquivo com colunas de valores, uma linha para cada imagem"
+
+#: harwood/tasks/astcalc.py:154
+#, python-brace-format
+msgid "Cannot open image ({0}): {1}"
+msgstr "Não foi possível abrir a imagem ({0}): {1}"
+
+#: harwood/tasks/astcalc.py:154
+#: harwood/tasks/imedit.py:159
+#: harwood/tasks/imedit.py:481
+msgid "check the name, or run `harwood sections` on the template"
+msgstr "confira o nome, ou rode `harwood sections` no modelo"
+
+#: harwood/tasks/astcalc.py:157
+msgid "check the name; the others were done"
+msgstr "confira o nome; as outras foram feitas"
+
+#: harwood/tasks/astcalc.py:175
+#, python-brace-format
+msgid "cannot write the header of {0}: {1}"
+msgstr "não foi possível escrever o cabeçalho de {0}: {1}"
+
+#: harwood/tasks/astcalc.py:175
+msgid "the file may be read only: work on a copy, or give --no-update"
+msgstr "o arquivo pode ser só de leitura: trabalhe numa cópia, ou dê --no-update"
+
+#: harwood/tasks/astcalc.py:21
+msgid "A statement a line: `name = expression`, an expression alone for what it does (print, imput), and if, else, endif. The same statements run for each image and for each line of the table."
+msgstr "Uma instrução por linha: `nome = expressão`, uma expressão sozinha pelo que ela faz (print, imput), e if, else, endif. As mesmas instruções rodam para cada imagem e para cada linha da tabela."
+
+#: harwood/tasks/astcalc.py:21
+msgid "In asthedit a name is a keyword of the image: naming it in an expression reads it, giving it a value writes it, and alone on a line it is deleted. Names with $ are variables, which no header keeps."
+msgstr "No asthedit um nome é uma palavra-chave da imagem: citá-lo numa expressão o lê, dar-lhe um valor o escreve, e sozinho numa linha ele é apagado. Nomes com $ são variáveis, que nenhum cabeçalho guarda."
+
+#: harwood/tasks/astcalc.py:21
+msgid "The header is written once, after the last statement: an image whose statements stop halfway stays as it was. What each keyword said before goes to HISTORY."
+msgstr "O cabeçalho é escrito uma vez, depois da última instrução: uma imagem cujas instruções param no meio fica como estava. O que cada palavra-chave dizia antes vai para o HISTORY."
+
+#: harwood/tasks/astcalc.py:21
+msgid "The image's coordinates are precessed to the centre's epoch, and the angle between the two is the test. The statements are IRAF's own, astradius.dat, and --commands takes others."
+msgstr "As coordenadas da imagem são precessadas para a época do centro, e o ângulo entre as duas é o teste. As instruções são as do próprio IRAF, astradius.dat, e --commands aceita outras."
+
+#: harwood/tasks/astcalc.py:241
+#, python-brace-format
+msgid "{0}{1}{2}"
+msgstr "{0}{1}{2}"
+
+#: harwood/tasks/astcalc.py:241
+msgid "the statement that says it is the first that cannot be worked out; strings go between quotes, and --verbose shows each value"
+msgstr "a instrução que diz isso é a primeira que não pôde ser calculada; textos vão entre aspas, e --verbose mostra cada valor"
+
+#: harwood/tasks/astcalc.py:315
+msgid "Astronomical calculator: epochs, sidereal times, airmasses, headers."
+msgstr "Calculadora astronômica: épocas, tempos siderais, massas de ar, cabeçalhos."
+
+#: harwood/tasks/astcalc.py:358
+msgid "Edit headers by expressions with astronomical functions."
+msgstr "Edita cabeçalhos por expressões com funções astronômicas."
+
+#: harwood/tasks/astcalc.py:374
+msgid "--no-update was given, so no header was written"
+msgstr "--no-update foi dado, então nenhum cabeçalho foi escrito"
+
+#: harwood/tasks/astcalc.py:374
+msgid "run it again without it to write them"
+msgstr "rode de novo sem ele para escrevê-los"
+
+#: harwood/tasks/astcalc.py:410
+msgid "Find the images within a circle on the sky."
+msgstr "Acha as imagens dentro de um círculo no céu."
+
+#: harwood/tasks/astcalc.py:455
+msgid "Convert between equatorial and galactic coordinates."
+msgstr "Converte entre coordenadas equatoriais e galácticas."
+
+#: harwood/tasks/astcalc.py:460
+msgid "The galactic poles are defined at 1950 (12:49, +27:24), so other years are precessed there first. A line with no year is 1950's: J2000 coordinates need the 2000 written after them."
+msgstr "Os polos galácticos são definidos em 1950 (12:49, +27:24), então os outros anos são antes precessados para lá. Uma linha sem ano é de 1950: coordenadas J2000 precisam do 2000 escrito depois delas."
+
+#: harwood/tasks/astcalc.py:484
+#: harwood/tasks/astutil.py:1149
+msgid "Bad entry in coordinate list"
+msgstr "Bad entry in coordinate list"
+
+#: harwood/tasks/astcalc.py:484
+#, python-brace-format
+msgid "a line is two numbers and the year, separated by blanks, not '{0}'"
+msgstr "uma linha são dois números e o ano, separados por espaços, e não '{0}'"
+
+#: harwood/tasks/astcalc.py:499
+#, python-brace-format
+msgid "{0} lines had no year and were taken as 1950"
+msgstr "{0} linhas não tinham ano e foram tomadas como de 1950"
+
+#: harwood/tasks/astcalc.py:499
+msgid "write 2000 after the coordinates if they are J2000"
+msgstr "escreva 2000 depois das coordenadas se elas forem J2000"
+
+#: harwood/tasks/astcalc.py:52
+msgid "commands is a file with a statement a line; --do takes one here"
+msgstr "commands é um arquivo com uma instrução por linha; --do aceita uma aqui mesmo"
+
+#: harwood/tasks/astcalc.py:531
+msgid "Work out the parameters of a grating from the others."
+msgstr "Calcula os parâmetros de uma rede de difração a partir dos outros."
+
+#: harwood/tasks/astcalc.py:537
+msgid "Two equations tie the seven: m w g = sin(theta) + sin(2 blaze - theta), the light at the blaze, and dispersion = cos(2 blaze - theta) / (f m g). So two can be found from the other five. With one or none missing, the wavelength and dispersion are worked out again from the rest, whatever was given for them."
+msgstr "Duas equações ligam os sete: m w g = sen(theta) + sen(2 blaze - theta), a luz no blaze, e dispersão = cos(2 blaze - theta) / (f m g). Assim, dois podem ser achados a partir dos outros cinco. Com um ou nenhum faltando, o comprimento de onda e a dispersão são recalculados a partir do resto, o que quer que tenha sido dado para eles."
+
+#: harwood/tasks/astcalc.py:573
+#, python-brace-format
+msgid "the {0} given, {1}, is not what the others make, {2}"
+msgstr "o valor dado para {0}, {1}, não é o que os outros produzem, {2}"
+
+#: harwood/tasks/astcalc.py:573
+#, python-brace-format
+msgid "give --{0} INDEF to have it worked out, or INDEF to the one that is not known"
+msgstr "dê --{0} INDEF para que ele seja calculado, ou INDEF ao que não é conhecido"
+
+#: harwood/tasks/astcalc.py:628
+msgid "Exposure time, magnitude or signal to noise for a CCD."
+msgstr "Tempo de exposição, magnitude ou sinal-ruído para um CCD."
+
+#: harwood/tasks/astcalc.py:635
+msgid "The noise is the star's own, the sky's in the pixels under it, the dark's and the readout's. A faint star is lost in the sky, and there one half as bright takes four times as long; a bright one takes twice."
+msgstr "O ruído é o da própria estrela, o do céu nos pixels sob ela, o da corrente de escuro e o da leitura. Uma estrela fraca se perde no céu, e ali uma com metade do brilho leva quatro vezes mais tempo; uma brilhante leva o dobro."
+
+#: harwood/tasks/astcalc.py:649
+#, python-brace-format
+msgid "Requested {0} must be greater than {1} and less than {2}"
+msgstr "O valor pedido para {0} precisa ser maior que {1} e menor que {2}"
+
+#: harwood/tasks/astcalc.py:649
+msgid "INDEF is what asks for it to be found"
+msgstr "INDEF é o que pede para que ele seja achado"
+
+#: harwood/tasks/astcalc.py:652
+msgid "At least two of time, magnitude, and snr must be specified"
+msgstr "Pelo menos dois entre time, magnitude e snr precisam ser dados"
+
+#: harwood/tasks/astcalc.py:652
+msgid "leave INDEF only the one to find"
+msgstr "deixe INDEF só no que é para achar"
+
+#: harwood/tasks/astcalc.py:656
+msgid "use kpno, ctio, or the name of a file in their format"
+msgstr "use kpno, ctio, ou o nome de um arquivo no formato deles"
+
+#: harwood/tasks/astcalc.py:674
+msgid "a ? in its place lists what the table has; filters go in their own case, V and not v"
+msgstr "um ? no lugar dele lista o que a tabela tem; os filtros vão com a sua própria caixa, V e não v"
+
+#: harwood/tasks/astcalc.py:677
+#, python-brace-format
+msgid "filter {0} is not in {1}"
+msgstr "o filtro {0} não está em {1}"
+
+#: harwood/tasks/astcalc.py:677
+msgid "--f1 ? lists the filters"
+msgstr "--f1 ? lista os filtros"
+
+#: harwood/tasks/astcalc.py:89
+#, python-brace-format
+msgid "--define {0} says no value"
+msgstr "--define {0} não traz valor"
+
+#: harwood/tasks/astcalc.py:89
+msgid "write it as name=value, as in --define tel.scale=12.5"
+msgstr "escreva como nome=valor, como em --define tel.scale=12.5"
+
 #: harwood/tasks/astutil.py:1066
 #: harwood/tasks/astutil.py:165
 #, python-brace-format
@@ -4915,10 +5213,6 @@ msgstr "Precessar uma lista de coordenadas para outro ano."
 #: harwood/tasks/astutil.py:1123
 msgid "A catalogue's coordinates and the telescope's are of different years, and the sky has turned between them."
 msgstr "As coordenadas de um catálogo e as do telescópio são de anos diferentes, e o céu girou entre eles."
-
-#: harwood/tasks/astutil.py:1149
-msgid "Bad entry in coordinate list"
-msgstr "Bad entry in coordinate list"
 
 #: harwood/tasks/astutil.py:1166
 msgid "The Earth's rotation depends on where the telescope is: latitude, longitude and altitude, from IRAF's observatory table (or the image's OBSERVAT card)."
@@ -7563,12 +7857,6 @@ msgstr "escreva nele linhas 'x y 1 tecla', ou deixe --cursor de fora para usar a
 #: harwood/tasks/imedit.py:141
 msgid "Edit the pixels of an image at the cursor."
 msgstr "Edita os pixels de uma imagem com o cursor."
-
-#: harwood/tasks/imedit.py:159
-#: harwood/tasks/imedit.py:481
-#: harwood/tasks/imfilter.py:193
-msgid "check the name, or run `harwood sections` on the template"
-msgstr "confira o nome, ou rode `harwood sections` no modelo"
 
 #: harwood/tasks/imedit.py:18
 msgid "Each key replaces a region: b by a surface fitted to the ring around it, c, l and f by a line drawn across its narrow side, e by a constant. The numbers are invented: they make a frame easier to look at or to fit, and carry no information about the sky."
@@ -11751,6 +12039,87 @@ msgstr "Interpolar uma tabela de x e y: em certos x, ao longo de um intervalo, n
 msgid "linear is a straight line between the two points around x; curves blends the two parabolas through the points around it by how far apart they are; the others fit a curve of the order through every point and evaluate it. In real, as IRAF's."
 msgstr "linear é uma reta entre os dois pontos em volta de x; curves mistura as duas parábolas pelos pontos em volta dele conforme a distância entre eles; os outros ajustam uma curva da ordem por todos os pontos e a avaliam. Em real, como no IRAF."
 
+#: harwood/tasks/pdm.py:102
+msgid "the times are not in order"
+msgstr "os tempos não estão em ordem"
+
+#: harwood/tasks/pdm.py:102
+msgid "sort the file by its first column (sort -n): the ranges, the gaps and the limits are taken from the order"
+msgstr "ordene o arquivo pela primeira coluna (sort -n): os intervalos, as lacunas e os limites são tirados da ordem"
+
+#: harwood/tasks/pdm.py:114
+msgid "give --minp and --maxp in the unit of the times, the second the larger, and a file with enough points"
+msgstr "dê --minp e --maxp na unidade dos tempos, o segundo maior que o primeiro, e um arquivo com pontos suficientes"
+
+#: harwood/tasks/pdm.py:120
+msgid "write a key a line, as x y wcs key, or use --interactive"
+msgstr "escreva uma tecla por linha, como x y wcs tecla, ou use --interactive"
+
+#: harwood/tasks/pdm.py:157
+#, python-brace-format
+msgid "the smallest theta is at the end of the search, {0}"
+msgstr "o menor teta está na ponta da busca, {0}"
+
+#: harwood/tasks/pdm.py:157
+msgid "widen it with --minp and --maxp: the period may be outside"
+msgstr "alargue-a com --minp e --maxp: o período pode estar fora dela"
+
+#: harwood/tasks/pdm.py:164
+#, python-brace-format
+msgid "from one trial period to the next the last points turn {0} of a cycle, and the best period may fall between two"
+msgstr "de um período de teste para o seguinte os últimos pontos giram {0} de um ciclo, e o melhor período pode cair entre dois"
+
+#: harwood/tasks/pdm.py:164
+#, python-brace-format
+msgid "try --ntheta {0}, or a shorter search"
+msgstr "tente --ntheta {0}, ou uma busca mais curta"
+
+#: harwood/tasks/pdm.py:169
+#, python-brace-format
+msgid "{0} of 100 shuffles of the data do as well at this period"
+msgstr "{0} de 100 embaralhamentos dos dados se saem tão bem quanto eles neste período"
+
+#: harwood/tasks/pdm.py:169
+msgid "it may be chance: more data, or another range of periods"
+msgstr "pode ser acaso: mais dados, ou outro intervalo de períodos"
+
+#: harwood/tasks/pdm.py:54
+msgid "Find the period of a light curve by phase dispersion minimization."
+msgstr "Acha o período de uma curva de luz por minimização da dispersão de fase."
+
+#: harwood/tasks/pdm.py:62
+msgid "One number a line is a magnitude, two a time and a magnitude, three have an error. A line with fewer than the first is left out and said."
+msgstr "Um número por linha é uma magnitude, dois são um tempo e uma magnitude, três têm um erro. Uma linha com menos que a primeira fica de fora, com aviso."
+
+#: harwood/tasks/pdm.py:65
+msgid "Folded at a wrong period the magnitudes are mixed, and each bin of phase spreads as much as all the data: theta is near 1. At the right one each bin holds one part of the curve, and theta falls. Twice the period, and the aliases of the sampling, fall too."
+msgstr "Dobradas num período errado, as magnitudes se misturam, e cada faixa de fase se espalha tanto quanto todos os dados: teta fica perto de 1. No período certo cada faixa tem uma parte da curva, e teta cai. O dobro do período e os falsos períodos da amostragem também caem."
+
+#: harwood/tasks/pdm.py:70
+msgid "The magnitudes are shuffled a hundred times over the same times; the significance is the part of them that do worse at that period. 1 is 'none of a hundred', which is not a proof: the shuffles are made at one period and not over all those searched."
+msgstr "As magnitudes são embaralhadas cem vezes sobre os mesmos tempos; a significância é a parte delas que se sai pior naquele período. 1 é 'nenhuma em cem', o que não é uma prova: os embaralhamentos são feitos num só período, e não em todos os procurados."
+
+#: harwood/tasks/pdm.py:87
+msgid "check the name of the light curve"
+msgstr "confira o nome da curva de luz"
+
+#: harwood/tasks/pdm.py:93
+msgid "check the light curve's file"
+msgstr "confira o arquivo da curva de luz"
+
+#: harwood/tasks/pdm.py:94
+msgid "the line was left out: give it as many columns as the first, or take it away"
+msgstr "a linha ficou de fora: dê a ela tantas colunas quantas tem a primeira, ou tire-a"
+
+#: harwood/tasks/pdm.py:98
+#, python-brace-format
+msgid "{0} points were read from {1}"
+msgstr "{0} pontos foram lidos de {1}"
+
+#: harwood/tasks/pdm.py:98
+msgid "a line is time and magnitude, separated by blanks"
+msgstr "uma linha é tempo e magnitude, separados por espaços"
+
 #: harwood/tasks/pexamine.py:116
 msgid "the cursor file ended without e or q, so no catalogue was written"
 msgstr "o arquivo de cursor acabou sem e nem q, então nenhum catálogo foi gravado"
@@ -14675,6 +15044,14 @@ msgstr "esticar um eixo"
 msgid "position, value, DQ"
 msgstr "posição, valor, DQ"
 
+#: harwood/viewer/pdm_panel.py:121
+msgid "now the same key, or any other, at the other end"
+msgstr "agora a mesma tecla, ou outra qualquer, na outra ponta"
+
+#: harwood/viewer/pdm_panel.py:23
+msgid ":minp 0.5   ·   :ntheta 400   ·   :phase   ·   press a key over the plot, or type a colon command here"
+msgstr ":minp 0.5   ·   :ntheta 400   ·   :phase   ·   aperte uma tecla sobre o gráfico, ou digite aqui um comando com dois-pontos"
+
 #: harwood/viewer/pexamine_panel.py:185
 msgid "the other corner goes on the same picture"
 msgstr "o outro canto vai na mesma figura"
@@ -14714,10 +15091,6 @@ msgstr "ajuste"
 #: harwood/viewer/sensfunc_panel.py:20
 msgid "original"
 msgstr "original"
-
-#: harwood/viewer/sensfunc_panel.py:20
-msgid "done"
-msgstr "pronto"
 
 #: harwood/viewer/session.py:291
 msgid "the folder {0} is not there any more; staying in {1}"

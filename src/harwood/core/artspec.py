@@ -324,6 +324,18 @@ def resolve(grating: Grating, pixsize: float | None, echelle: bool) -> Grating:
         return Grating(f, g, b, t, m, w, d, linear=True, trouble=error.args[0])
 
 
+def gratings(grating: Grating, echelle: bool) -> tuple:
+    """astutil's gratings, ast_grating: the seven, in mm and degrees; what cannot be found
+    raises GratingError with the seven as they were left."""
+    try:
+        return _ecgrating(echelle, *grating.values())
+    except GratingError as error:
+        reason = error.args[0]
+        if reason == _SHORT:
+            reason = "Insufficient information to determine grating parameters"
+        raise GratingError(reason, error.args[1]) from None
+
+
 def _ecgrating(e, f, g, b, t, m, w, d):
     two = f32(2)
     f = None if f is None or f <= 0 else f
@@ -409,6 +421,8 @@ def _ecgrating(e, f, g, b, t, m, w, d):
 
     missing = "".join(n for n, v in zip("fgbtmwd", (f, g, b, t, m, w, d), strict=True)
                       if v is None)
+    if "t" in missing and "b" not in missing and b == 0:
+        raise GratingError(_WRONG, degrees())      # over sin 0: no angle does it
     if len(missing) < 2:
         if missing == "f":
             f = focal()

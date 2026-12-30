@@ -13,13 +13,16 @@ installed -- or available anywhere -- to run.
   mkconfig/    the help mkconfig shows at its prompts (?): catsection.key,
                obsection.key, transection.key, from photcal$mkconfig/
   scr/         the help gtools pages (:/help, and ? after w): gtools.key and
-               gtwindow.key, from lib$scr/
+               gtwindow.key, from lib$scr/; and pdm.key, from noao$lib/scr/
   daophot/     daophot's psets (datapars.par ... daopars.par): the order, types and
                defaults setimpars writes an image's .pars file with
   daotest/     fits3.fits and cmds.dat, daophot$test/: the image daotest makes
                its test frame from, and the cursor file psf reads there
   ptoolstest/  test1.dat and test2.dat, phot's catalogues that pttest works on, and
                the two cursor files pexamine reads there, from ptools$test/
+  ccdtime/     kpno.dat and ctio.dat, the telescopes, detectors and filters ccdtime
+               reads, from noao/lib/ccdtime
+  astutil/     astradius.dat, the statements of astradius, from noao$astutil/
   lib/         units.dat, the abbreviations of IRAF's dispersion units (nm,
                Hz, wn...), from noao$lib/
 

@@ -101,6 +101,42 @@ def parse(text: str) -> list[Site]:
     return sites
 
 
+def entry(name: str, start: Path | None = None) -> dict[str, str] | None:
+    """obsopen and obsgstr: a site's lines as they are written, from the reduction's own
+    table and then IRAF's. "observatory" is the reduction's default site."""
+    if name.strip().lower() == "observatory":
+        site = default(start)
+        if site is None:
+            return None
+        name = site.code
+    wanted = ALIASES.get(name.strip().lower(), name.strip().lower())
+    texts = [OBSDB.read_text(encoding="latin-1")]
+    own = project_file(start)
+    if own.is_file():
+        texts.insert(0, own.read_text(encoding="latin-1"))
+    for text in texts:
+        found: dict[str, str] | None = None
+        for raw in text.splitlines():
+            key, equals, value = (p.strip() for p in raw.split("#", 1)[0].partition("="))
+            if not equals:
+                continue
+            value = value.strip('"').strip("'")
+            if key == "observatory":
+                if found is not None:
+                    return found
+                if value.lower() == wanted:
+                    found = {key: value}
+            elif found is not None:
+                found[key] = value
+        if found is not None:
+            return found
+    site = find(name)
+    return None if site is None else {
+        "observatory": site.code, "name": site.name, "longitude": f"{site.longitude:g}",
+        "latitude": f"{site.latitude:g}", "altitude": f"{site.altitude:g}",
+        "timezone": f"{site.timezone:g}"}
+
+
 def _number(text: str) -> float:
     """112:36.5 or -22:32:04 or 45.58 -> degrees (or hours, for a timezone)."""
     text = text.strip()

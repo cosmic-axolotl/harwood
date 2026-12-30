@@ -206,6 +206,46 @@ def coord(ao: float, bo: float, ap: float, bp: float, a1: float,
     return math.atan2(y, x), math.asin(z)
 
 
+def arcsep(ra1: float, dec1: float, ra2: float, dec2: float) -> float:
+    """ast_arcsep (astarcsep.x): the angle between two places, arc seconds, from hours
+    and degrees."""
+    a1 = math.cos(_rad(15.0 * ra1)) * math.cos(_rad(dec1))
+    b1 = math.sin(_rad(15.0 * ra1)) * math.cos(_rad(dec1))
+    c1 = math.sin(_rad(dec1))
+    a2 = math.cos(_rad(15.0 * ra2)) * math.cos(_rad(dec2))
+    b2 = math.sin(_rad(15.0 * ra2)) * math.cos(_rad(dec2))
+    c2 = math.sin(_rad(dec2))
+    a1 = ((a1 - a2) ** 2 + (b1 - b2) ** 2 + (c1 - c2) ** 2) / 4
+    return _deg(2.0 * math.atan2(math.sqrt(a1), math.sqrt(max(0.0, 1.0 - a1)))) * 3600.0
+
+
+#: A constant over RADIAN is folded by the compiler, in double, and is right.
+_RIGHT = 57.295779513082320877
+
+
+def galactic(ra: float, dec: float, epoch: float) -> tuple[float, float]:
+    """ast_galactic (astgalactic.x): (hours, degrees) of an epoch to galactic longitude
+    and latitude, degrees, by way of B1950."""
+    ra, dec = precess(ra, dec, epoch, 1950.0)
+    turn = _rad(15.0 * ra - 192.25)
+    cosg, sing = math.cos(27.4 / _RIGHT), math.sin(27.4 / _RIGHT)
+    cosd = math.cos(_rad(dec))
+    x, y, z = cosd * math.cos(turn), cosd * math.sin(turn), math.sin(_rad(dec))
+    x, z = z * cosg - x * sing, z * sing + x * cosg
+    r = math.sqrt(x * x + y * y)
+    lii = 0.0 if r < 2.220446049250313e-16 else 123.0 / _RIGHT + math.atan2(-y, x)
+    if lii < 0.0:
+        lii += 2.0 * math.pi
+    return _deg(lii), _deg(math.atan2(z, r))
+
+
+def from_galactic(lii: float, bii: float, epoch: float) -> tuple[float, float]:
+    """ast_galtoeq (astgaltoeq.x): galactic coordinates to (hours, degrees) of an epoch."""
+    ra, dec = coord(97.7422 / _RIGHT, -60.1810 / _RIGHT, 123.0 / _RIGHT, 27.4 / _RIGHT,
+                    _rad(lii), _rad(bii))
+    return precess(math.fmod(24.0 + _deg(ra) / 15.0, 24.0), _deg(dec), 1950.0, epoch)
+
+
 def jd_to_hjd(ra: float, dec: float, jd: float) -> tuple[float, float]:
     """ast_jd_to_hjd (asthjd.x): the heliocentric Julian date of a geocentric
     one, for a star at (ra hours, dec degrees) of the date. Returns (hjd, the
