@@ -946,7 +946,7 @@ class Geotran(Task[GeotranParams]):
                             "output geometry")
             header = header.copy()
             G.update_header(header, geo, s)
-            line = (f"geotran: {src} -> {dst}, "
+            line = (f"{self.name}: {src} -> {dst}, "
                     + (f"{record} in {params.database}" if params.database
                        else "xmag/xrotation/xshift")
                     + f", {params.interpolant}")
@@ -955,12 +955,17 @@ class Geotran(Task[GeotranParams]):
                 header.remove(key, ignore_missing=True)
             path = Path(dst if Path(dst).suffix else f"{dst}.fits")
             path.parent.mkdir(parents=True, exist_ok=True)
-            fits.PrimaryHDU(images.as_type(out, pixtype), header).writeto(
-                path, overwrite=True)
+            fits.PrimaryHDU(images.as_type(out, self.written(pixtype, params)),
+                            header).writeto(path, overwrite=True)
             outputs.append(path)
             history.append(line)
         return TaskResult(outputs=outputs, history=history, steps=self.plan(params),
                           stdout=["\n".join(say)] if say else [])
+
+    @staticmethod
+    def written(pixtype: str, params) -> str:
+        """The output's pixel type, given the input's."""
+        return pixtype
 
 
 # ----------------------------------------------------------------------------- geoxytran

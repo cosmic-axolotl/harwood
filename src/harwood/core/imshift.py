@@ -358,50 +358,39 @@ def _drizzle_coefficients(buf):
     return c
 
 
-def _driz_row(edges, data, pixfrac, badval=0.0):
-    """ii_driz1 (pixfrac 1) and ii_driz: the mean of data over each
-    [a, b], 1-based data positions."""
+def _driz_rows(edges, data, pixfrac, badval=0.0):
+    """ii_driz1 (pixfrac 1) and ii_driz on every line of data at once: the mean of each
+    over the intervals [a, b], in 1-based positions."""
     f32 = np.float32
     a, b = edges[0::2], edges[1::2]
     xa, xb = np.minimum(a, b), np.maximum(a, b)
-    out = np.empty(xa.size, dtype=f32)
+    out = np.empty((data.shape[0], xa.size), dtype=f32)
     half = f32(f32(pixfrac) / f32(2.0))
     for i in range(xa.size):
         lo, hi = xa[i], xb[i]
         na, nb = int(lo + f32(0.5)), int(hi + f32(0.5))
-        accum = waccum = f32(0.0)
+        parts = []                          # (weight, pixel)
         if pixfrac >= 1.0:
             da, db = f32(lo - f32(na)), f32(hi - f32(nb))
             if na == nb:
-                w = f32(db - da)
-                accum, waccum = f32(w * data[na - 1]), w
+                parts.append((f32(db - da), na))
             else:
-                w = f32(f32(0.5) - da)
-                accum, waccum = f32(w * data[na - 1]), w
-                for j in range(na + 1, nb):
-                    accum = f32(accum + data[j - 1])
-                    waccum = f32(waccum + f32(1.0))
-                w = f32(db + f32(0.5))
-                accum = f32(accum + f32(w * data[nb - 1]))
-                waccum = f32(waccum + w)
+                parts.append((f32(f32(0.5) - da), na))
+                parts += [(f32(1.0), j) for j in range(na + 1, nb)]
+                parts.append((f32(db + f32(0.5)), nb))
+        elif na == nb:
+            parts.append((f32(min(hi, f32(f32(nb) + half)) - max(lo, f32(f32(na) - half))),
+                          na))
         else:
-            frac = f32(pixfrac)
-            if na == nb:
-                w = f32(min(hi, f32(f32(nb) + half)) - max(lo, f32(f32(na) - half)))
-                if w > 0:
-                    accum, waccum = f32(w * data[na - 1]), w
-            else:
-                w = f32(f32(f32(na) + half) - max(lo, f32(f32(na) - half)))
-                if w > 0:
-                    accum, waccum = f32(w * data[na - 1]), w
-                for j in range(na + 1, nb):
-                    accum = f32(accum + f32(frac * data[j - 1]))
-                    waccum = f32(waccum + frac)
-                w = f32(min(hi, f32(f32(nb) + half)) - f32(f32(nb) - half))
-                if w > 0:
-                    accum = f32(accum + f32(w * data[nb - 1]))
-                    waccum = f32(waccum + w)
-        out[i] = f32(badval) if waccum == 0 else f32(accum / waccum)
+            parts.append((f32(f32(f32(na) + half) - max(lo, f32(f32(na) - half))), na))
+            parts += [(f32(pixfrac), j) for j in range(na + 1, nb)]
+            parts.append((f32(min(hi, f32(f32(nb) + half)) - f32(f32(nb) - half)), nb))
+        accum, waccum = np.zeros(data.shape[0], dtype=f32), f32(0.0)
+        for w, j in parts:
+            if w > 0 or pixfrac >= 1.0:
+                accum = accum + w * data[:, j - 1]
+                waccum = f32(waccum + w)
+        out[:, i] = f32(badval) if waccum == 0 else accum / waccum
     return out
 
 
@@ -412,8 +401,7 @@ def _drizzle(buf, x, y, xfrac, yfrac):
     c = _drizzle_coefficients(buf.astype(f32))
     lo, hi = min(y[0], y[1]), max(y[-2], y[-1])
     nylmin, nylmax = int(lo + f32(0.5)), int(hi + f32(0.5))
-    work = np.array([_driz_row(x, c[j - 1], xfrac) for j in range(nylmin, nylmax + 1)],
-                    dtype=f32)
+    work = _driz_rows(x, c[nylmin - 1:nylmax], xfrac)
     half = f32(f32(yfrac) / f32(2.0))
     nypts = y.size // 2
     out = np.zeros((nypts, work.shape[1]), dtype=f32)
@@ -559,6 +547,21 @@ def _grid(buf, x, y, interp):
         return np.array(out, dtype=f32)
 
     raise ValueError(interp)
+
+
+def _project_lines(lines, before, after):
+    """asifit's boundary projection: `before` points ahead of each line and `after`
+    behind it, extended linearly."""
+    f32 = np.float32
+    n = lines.shape[1]
+    c = np.zeros((lines.shape[0], n + before + after), dtype=f32)
+    c[:, before:before + n] = lines
+    hi = before + n - 1
+    for k in range(1, before + 1):
+        c[:, before - k] = f32(2) * c[:, before] - c[:, before + k]
+    for k in range(1, after + 1):
+        c[:, hi + k] = f32(2) * c[:, hi] - c[:, hi - k]
+    return c
 
 
 def _project(buf, before, after):

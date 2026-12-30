@@ -3,10 +3,10 @@ Coordinate list: m92.xy  Transform: m92.xy
     Results file: iraf/g_rot.res
 Coordinate mapping status
     X fit ok.  Y fit ok.
-    Xin and Yin fit rms: 0.2230076  0.2721371
+    Xin and Yin fit rms: 0.223017  0.2721369
 Coordinate mapping parameters
-    Mean Xref and Yref: 196.6627  243.2817
+    Mean Xref and Yref: 196.6627  243.2818
     Mean Xin and Yin: 197.2414  245.0526
-    X and Y shift: 0.4871753  1.844925  (xin  yin)
+    X and Y shift: 0.4871614  1.844918  (xin  yin)
     X and Y scale: 1.  1.  (xin / xref  yin / yref)
     X and Y axis rotation: 0.02156  0.02156  (degrees  degrees)

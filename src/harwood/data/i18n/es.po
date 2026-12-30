@@ -6836,7 +6836,7 @@ msgstr "Transforma coordenadas mediante una solución de placa."
 
 #: harwood/tasks/imcoords.py:1342
 #: harwood/tasks/imcoords.py:1622
-#: harwood/tasks/immatch.py:1027
+#: harwood/tasks/immatch.py:1032
 msgid "The input file list is empty"
 msgstr "The input file list is empty"
 
@@ -6857,7 +6857,7 @@ msgstr "dé un archivo de salida o STDOUT"
 
 #: harwood/tasks/imcoords.py:1346
 #: harwood/tasks/imcoords.py:1626
-#: harwood/tasks/immatch.py:1029
+#: harwood/tasks/immatch.py:1034
 msgid "Input and output file lists are not the same length"
 msgstr "Input and output file lists are not the same length"
 
@@ -6868,7 +6868,7 @@ msgstr "dé una salida para todas las entradas, o una por entrada"
 
 #: harwood/tasks/imcoords.py:1351
 #: harwood/tasks/imcoords.py:1631
-#: harwood/tasks/immatch.py:1032
+#: harwood/tasks/immatch.py:1037
 msgid "Input file and record lists are not the same length."
 msgstr "Input file and record lists are not the same length."
 
@@ -6879,7 +6879,7 @@ msgstr "dé una solución para todos los archivos, o una por archivo"
 
 #: harwood/tasks/imcoords.py:1355
 #: harwood/tasks/imcoords.py:1635
-#: harwood/tasks/immatch.py:1057
+#: harwood/tasks/immatch.py:1062
 #, python-brace-format
 msgid "no coordinate file {0}"
 msgstr "no existe el archivo de coordenadas {0}"
@@ -7618,208 +7618,329 @@ msgstr "{0}: imsurfit guarda imágenes enteras"
 msgid "give a name without a section"
 msgstr "dé un nombre sin sección"
 
-#: harwood/tasks/imgeom.py:101
+#: harwood/tasks/imgeom.py:110
+#, python-brace-format
+msgid "{0} has an uncertainty or flags, and the output has neither: interpolation mixes neighbouring pixels, and one variance a pixel no longer says what the noise is."
+msgstr "{0} tiene incertidumbre o marcas de píxel, y la salida no tiene ninguna de las dos: la interpolación mezcla píxeles vecinos, y una varianza por píxel ya no dice cuál es el ruido."
+
+#: harwood/tasks/imgeom.py:110
+msgid "measure errors on the image before it was resampled."
+msgstr "mida los errores en la imagen de antes del remuestreo."
+
+#: harwood/tasks/imgeom.py:157
+msgid "Join images end to end along an axis."
+msgstr "Une imágenes de extremo a extremo a lo largo de un eje."
+
+#: harwood/tasks/imgeom.py:178
 #, python-brace-format
 msgid "{0} has {1} axes: it cannot be joined along axis {2}"
 msgstr "{0} tiene {1} ejes: no se puede unir a lo largo del eje {2}"
 
-#: harwood/tasks/imgeom.py:101
+#: harwood/tasks/imgeom.py:178
 msgid "join along one of its axes; to pile images up in a new one, imstack is IRAF's task"
 msgstr "únala a lo largo de uno de sus ejes; para apilar imágenes en un eje nuevo, la tarea de IRAF es imstack"
 
-#: harwood/tasks/imgeom.py:106
+#: harwood/tasks/imgeom.py:183
 #, python-brace-format
 msgid "The input images have different dimensions: {0} has {1} axes and {2} has {3}"
 msgstr "Las imágenes de entrada tienen dimensiones distintas: {0} tiene {1} ejes y {2} tiene {3}"
 
-#: harwood/tasks/imgeom.py:106
+#: harwood/tasks/imgeom.py:183
 msgid "join images with the same number of axes"
 msgstr "una imágenes con el mismo número de ejes"
 
-#: harwood/tasks/imgeom.py:113
+#: harwood/tasks/imgeom.py:190
 #, python-brace-format
 msgid "The input images have unequal sizes in the non-join dimension: axis {0} is {1} pixels long in {2} and {3} in {4}"
 msgstr "Las imágenes de entrada tienen tamaños distintos fuera del eje de la unión: el eje {0} tiene {1} píxeles en {2} y {3} en {4}"
 
-#: harwood/tasks/imgeom.py:113
+#: harwood/tasks/imgeom.py:190
 msgid "cut them to the same size with a section, as in 'image.fits[1:100,*]'"
 msgstr "recórtelas al mismo tamaño con una sección, como en 'image.fits[1:100,*]'"
 
-#: harwood/tasks/imgeom.py:156
+#: harwood/tasks/imgeom.py:233
 msgid "Put a cube's axes in another order."
 msgstr "Pone los ejes de un cubo en otro orden."
 
-#: harwood/tasks/imgeom.py:169
+#: harwood/tasks/imgeom.py:246
 #, python-brace-format
 msgid "Invalid mapping of new_x, new_y, or new_z: {0}"
 msgstr "Orden no válido en new_x, new_y o new_z: {0}"
 
-#: harwood/tasks/imgeom.py:169
+#: harwood/tasks/imgeom.py:246
 msgid "each of 1, 2 and 3 must be used once, as in --new-x 2 --new-y 3 --new-z 1"
 msgstr "use 1, 2 y 3 una vez cada uno, como en --new-x 2 --new-y 3 --new-z 1"
 
-#: harwood/tasks/imgeom.py:178
+#: harwood/tasks/imgeom.py:255
 #, python-brace-format
 msgid "Number of input and output images not the same: {0} and {1}"
 msgstr "El número de imágenes de entrada y de salida no es el mismo: {0} y {1}"
 
-#: harwood/tasks/imgeom.py:178
+#: harwood/tasks/imgeom.py:255
 msgid "give a name for each cube, separated by commas"
 msgstr "dé un nombre para cada cubo, separados por comas"
 
-#: harwood/tasks/imgeom.py:186
+#: harwood/tasks/imgeom.py:263
 #, python-brace-format
 msgid "{0} is not 3D: it has {1} axes"
 msgstr "{0} no es 3D: tiene {1} ejes"
 
-#: harwood/tasks/imgeom.py:186
+#: harwood/tasks/imgeom.py:263
 msgid "imtranspose is IRAF's task for two; the others were turned"
 msgstr "para dos ejes la tarea de IRAF es imtranspose; los demás se giraron"
 
-#: harwood/tasks/imgeom.py:21
+#: harwood/tasks/imgeom.py:29
 msgid "The images must have the same number of axes and the same size on every axis but the one they are joined on: nothing is padded or resampled. The pixels are stored in the type that holds them all -- short, ushort, int, real, double, in that order -- unless --pixtype names one."
 msgstr "Las imágenes deben tener el mismo número de ejes y el mismo tamaño en todos, salvo en el de la unión: nada se rellena ni se remuestrea. Los píxeles se guardan en el tipo que los admite a todos -- short, ushort, int, real, double, en ese orden -- salvo que --pixtype indique otro."
 
-#: harwood/tasks/imgeom.py:21
+#: harwood/tasks/imgeom.py:29
 msgid "The header, and so the world coordinates, are the first image's. They are right for its own pixels, and beyond them only if the next images carry on where it ends."
 msgstr "La cabecera, y con ella las coordenadas del mundo, es la de la primera imagen. Vale para sus píxeles; para los demás, solo si las imágenes siguientes continúan donde ella termina."
 
-#: harwood/tasks/imgeom.py:21
+#: harwood/tasks/imgeom.py:29
 msgid "Each new axis is an old one: --new-x 3 puts the old z along x. The pixels are moved, not resampled, so nothing is lost and the inverse order undoes it."
 msgstr "Cada eje nuevo es uno de los antiguos: --new-x 3 pone el z antiguo a lo largo de x. Los píxeles cambian de lugar, sin remuestreo; nada se pierde, y el orden inverso lo deshace."
 
-#: harwood/tasks/imgeom.py:21
+#: harwood/tasks/imgeom.py:29
 msgid "Line j of the input is column j of the output. With a section that runs backwards it is a quarter turn: '[*,-*]' turns the image counterclockwise, '[-*,*]' clockwise."
 msgstr "La línea j de la entrada es la columna j de la salida. Con una sección que va hacia atrás es un cuarto de vuelta: '[*,-*]' gira la imagen en sentido antihorario, '[-*,*]' en el horario."
 
-#: harwood/tasks/imgeom.py:21
+#: harwood/tasks/imgeom.py:29
 msgid "The world coordinates go with the axes: reference pixel, CD matrix, the axes' names, units and projections. The physical coordinates still say which pixel of the input each one was."
 msgstr "Las coordenadas del mundo acompañan a los ejes: píxel de referencia, matriz CD, nombres, unidades y proyecciones. Las coordenadas físicas siguen diciendo de qué píxel de la entrada vino cada uno."
 
-#: harwood/tasks/imgeom.py:217
+#: harwood/tasks/imgeom.py:29
+msgid "Each block of pixels becomes one, their mean: the noise falls as the square root of the pixels in the block, and so does the detail. The blocks at the end of a line or a column may be cut short, and are the mean of what they have."
+msgstr "Cada bloque de píxeles se vuelve uno, su media: el ruido baja con la raíz cuadrada del número de píxeles del bloque, y el detalle también disminuye. Los bloques al final de una línea o columna pueden ser más cortos, y son la media de lo que tienen."
+
+#: harwood/tasks/imgeom.py:29
+msgid "Each block of pixels becomes one, their sum: the counts of a star are the same as before, on fewer pixels. The blocks at the end of a line or a column may be cut short, and hold less for it."
+msgstr "Cada bloque de píxeles se vuelve uno, su suma: las cuentas de una estrella son las mismas de antes, en menos píxeles. Los bloques al final de una línea o columna pueden ser más cortos, y por eso suman menos."
+
+#: harwood/tasks/imgeom.py:29
+msgid "Each pixel becomes a block of pixels equal to it. Nothing is interpolated, so averaging the blocks gives the image back; the counts of a star grow with the block."
+msgstr "Cada píxel se vuelve un bloque de píxeles iguales a él. Nada se interpola, así que la media de los bloques devuelve la imagen; las cuentas de una estrella crecen con el bloque."
+
+#: harwood/tasks/imgeom.py:29
+msgid "The world coordinates follow: the centre of a pixel keeps its place in the sky, and the pixel its new size."
+msgstr "Las coordenadas del mundo acompañan: el centro de un píxel conserva su lugar en el cielo, y el píxel pasa a tener el nuevo tamaño."
+
+#: harwood/tasks/imgeom.py:29
+msgid "The image is sampled again on a grid of another step, and the interpolant gives the values between the pixels. With fluxconserve each is multiplied by the area of the new pixel, so a star keeps its counts. Reducing an image this way looks at some pixels and skips others: drizzle, or blkavg, uses them all."
+msgstr "La imagen se muestrea de nuevo en una rejilla de otro paso, y el interpolante da los valores entre los píxeles. Con fluxconserve cada uno se multiplica por el área del píxel nuevo, y la estrella conserva sus cuentas. Reducir una imagen así mira algunos píxeles y salta otros: drizzle, o blkavg, los usa todos."
+
+#: harwood/tasks/imgeom.py:29
+msgid "Every line moves by the same amount, to the right when it is positive. A whole number moves the pixels as they are; a fraction interpolates, which mixes neighbours and makes the noise look smaller than it is."
+msgstr "Todas las líneas se mueven lo mismo, a la derecha cuando es positivo. Un número entero mueve los píxeles como están; una fracción interpola, lo que mezcla vecinos y hace que el ruido parezca menor de lo que es."
+
+#: harwood/tasks/imgeom.py:29
+msgid "The image is turned about its centre, or about xin, yin, counterclockwise when the angle is positive, and sampled again. The output has the input's size unless ncols and nlines say otherwise, so the corners are cut: 0 makes room for all of it."
+msgstr "La imagen gira en torno a su centro, o a xin, yin, en sentido antihorario cuando el ángulo es positivo, y se muestrea de nuevo. La salida tiene el tamaño de la entrada, salvo que ncols y nlines digan otra cosa, así que las esquinas se cortan: 0 deja sitio para toda ella."
+
+#: harwood/tasks/imgeom.py:29
+msgid "One linear change of coordinates: a rotation of each axis, a scale and an origin. The scales are input pixels per output pixel, so a number below 1 enlarges."
+msgstr "Un único cambio lineal de coordenadas: una rotación de cada eje, una escala y un origen. Las escalas son píxeles de entrada por píxel de salida, así que un número menor que 1 amplía."
+
+#: harwood/tasks/imgeom.py:294
 msgid "Transpose images: lines become columns."
 msgstr "Transpone imágenes: las líneas pasan a ser columnas."
 
-#: harwood/tasks/imgeom.py:239
+#: harwood/tasks/imgeom.py:316
 #, python-brace-format
 msgid "{0} has one axis: there is nothing to transpose"
 msgstr "{0} tiene un solo eje: no hay nada que transponer"
 
-#: harwood/tasks/imgeom.py:239
+#: harwood/tasks/imgeom.py:316
 msgid "imtranspose is for images; a spectrum stays as it is"
 msgstr "imtranspose es para imágenes; un espectro queda como está"
 
-#: harwood/tasks/imgeom.py:80
-msgid "Join images end to end along an axis."
-msgstr "Une imágenes de extremo a extremo a lo largo de un eje."
+#: harwood/tasks/imgeom.py:390
+#, python-brace-format
+msgid "{0} has {1} axes: --b{2} was not used."
+msgstr "{0} tiene {1} ejes: --b{2} no se usó."
 
-#: harwood/tasks/immatch.py:1012
+#: harwood/tasks/imgeom.py:390
+msgid "axis 1 is the columns, 2 the lines, 3 the bands of a cube."
+msgstr "el eje 1 son las columnas, el 2 las líneas, el 3 las bandas de un cubo."
+
+#: harwood/tasks/imgeom.py:439
+msgid "Average or sum blocks of pixels: software binning."
+msgstr "Media o suma de bloques de píxeles: binning por software."
+
+#: harwood/tasks/imgeom.py:471
+#, python-brace-format
+msgid "the sums do not fit in the input's type, {0}"
+msgstr "las sumas no caben en el tipo de la entrada, {0}"
+
+#: harwood/tasks/imgeom.py:471
+msgid "leave --pixtype out, or give int or double"
+msgstr "no dé --pixtype, o dé int o double"
+
+#: harwood/tasks/imgeom.py:501
+msgid "Repeat each pixel into a block, enlarging without interpolation."
+msgstr "Repite cada píxel en un bloque, ampliando sin interpolar."
+
+#: harwood/tasks/imgeom.py:574
+msgid "Enlarge or reduce images by interpolation."
+msgstr "Amplía o reduce imágenes por interpolación."
+
+#: harwood/tasks/imgeom.py:582
+msgid "no magnification given"
+msgstr "no se dio ninguna ampliación"
+
+#: harwood/tasks/imgeom.py:582
+msgid "give --xmag, as in --xmag 2, or the step with --dx"
+msgstr "dé --xmag, como en --xmag 2, o el paso con --dx"
+
+#: harwood/tasks/imgeom.py:589
+msgid "a magnification of 0 leaves no image"
+msgstr "una ampliación de 0 no deja imagen"
+
+#: harwood/tasks/imgeom.py:589
+msgid "above 1 enlarges, between 0 and 1 reduces, and -3 is one pixel for each 3"
+msgstr "por encima de 1 amplía, entre 0 y 1 reduce, y -3 es un píxel por cada 3"
+
+#: harwood/tasks/imgeom.py:617
+#, python-brace-format
+msgid "{0} has {1} axes: magnify takes one or two"
+msgstr "{0} tiene {1} ejes: magnify acepta uno o dos"
+
+#: harwood/tasks/imgeom.py:617
+msgid "magnify each plane apart, giving it as a section: 'cube.fits[*,*,3]'"
+msgstr "amplíe cada plano por separado, dándolo como sección: 'cube.fits[*,*,3]'"
+
+#: harwood/tasks/imgeom.py:628
+msgid "look at --x1, --x2, --y1 and --y2, and at the size of the image"
+msgstr "vea --x1, --x2, --y1 y --y2, y el tamaño de la imagen"
+
+#: harwood/tasks/imgeom.py:692
+msgid "Shift every line of an image by the same amount."
+msgstr "Desplaza todas las líneas de una imagen lo mismo."
+
+#: harwood/tasks/imgeom.py:716
+#, python-brace-format
+msgid "{0} has lines of {1} pixels: a shift of {2} leaves nothing of them"
+msgstr "{0} tiene líneas de {1} píxeles: un desplazamiento de {2} no deja nada de ellas"
+
+#: harwood/tasks/imgeom.py:716
+msgid "give a shift no longer than the lines"
+msgstr "dé un desplazamiento que no pase del largo de las líneas"
+
+#: harwood/tasks/imgeom.py:837
+msgid "Rotate images by any angle."
+msgstr "Gira imágenes en cualquier ángulo."
+
+#: harwood/tasks/imgeom.py:854
+msgid "Rotate, scale and shift images in one step."
+msgstr "Gira, cambia la escala y desplaza imágenes en un solo paso."
+
+#: harwood/tasks/immatch.py:1017
 msgid "Transform coordinate lists with geomap's transformation."
 msgstr "Transformar listas de coordenadas con la transformación de geomap."
 
-#: harwood/tasks/immatch.py:1027
+#: harwood/tasks/immatch.py:1032
 msgid "name a coordinate file"
 msgstr "indique un archivo de coordenadas"
 
-#: harwood/tasks/immatch.py:1029
+#: harwood/tasks/immatch.py:1034
 msgid "give one output for all, or one per input"
 msgstr "dé una salida para todas, o una por entrada"
 
-#: harwood/tasks/immatch.py:1032
+#: harwood/tasks/immatch.py:1037
 msgid "give one record for all the files, or one per file"
 msgstr "dé un registro para todos los archivos, o uno por archivo"
 
-#: harwood/tasks/immatch.py:1051
+#: harwood/tasks/immatch.py:1056
 msgid "check the database and the record name"
 msgstr "revise la base de datos y el nombre del registro"
 
-#: harwood/tasks/immatch.py:1080
+#: harwood/tasks/immatch.py:1085
 msgid "check that line of the file"
 msgstr "revise esa línea del archivo"
 
-#: harwood/tasks/immatch.py:1111
+#: harwood/tasks/immatch.py:1116
 msgid "Register images with geomap's transformation, as fitted."
 msgstr "Registrar imágenes con la transformación de geomap, tal como se ajustó."
 
-#: harwood/tasks/immatch.py:1154
+#: harwood/tasks/immatch.py:1159
 msgid "Copy the world coordinate system of a reference image."
 msgstr "Copiar el sistema de coordenadas del mundo de una imagen de referencia."
 
-#: harwood/tasks/immatch.py:1168
-#: harwood/tasks/immatch.py:1334
-#: harwood/tasks/immatch.py:1580
+#: harwood/tasks/immatch.py:1173
+#: harwood/tasks/immatch.py:1339
+#: harwood/tasks/immatch.py:1585
 msgid "The reference image list is empty."
 msgstr "The reference image list is empty."
 
-#: harwood/tasks/immatch.py:1168
-#: harwood/tasks/immatch.py:1334
-#: harwood/tasks/immatch.py:1580
+#: harwood/tasks/immatch.py:1173
+#: harwood/tasks/immatch.py:1339
+#: harwood/tasks/immatch.py:1585
 msgid "name a reference image"
 msgstr "indique una imagen de referencia"
 
-#: harwood/tasks/immatch.py:1170
-#: harwood/tasks/immatch.py:1336
-#: harwood/tasks/immatch.py:1582
+#: harwood/tasks/immatch.py:1175
+#: harwood/tasks/immatch.py:1341
+#: harwood/tasks/immatch.py:1587
 msgid "The number of reference and input images is not the same."
 msgstr "The number of reference and input images is not the same."
 
-#: harwood/tasks/immatch.py:1170
+#: harwood/tasks/immatch.py:1175
 msgid "give one reference for all, or one per image"
 msgstr "dé una referencia para todas, o una por imagen"
 
-#: harwood/tasks/immatch.py:1183
+#: harwood/tasks/immatch.py:1188
 msgid "check its WCS cards"
 msgstr "revise sus tarjetas WCS"
 
-#: harwood/tasks/immatch.py:1312
+#: harwood/tasks/immatch.py:1317
 msgid "Match pixel coordinates through the images' world coordinates."
 msgstr "Emparejar coordenadas de píxel mediante las coordenadas del mundo de las imágenes."
 
-#: harwood/tasks/immatch.py:1336
-#: harwood/tasks/immatch.py:1582
+#: harwood/tasks/immatch.py:1341
+#: harwood/tasks/immatch.py:1587
 msgid "give one reference for all, or one per input"
 msgstr "dé una referencia para todas, o una por entrada"
 
-#: harwood/tasks/immatch.py:1341
-#: harwood/tasks/immatch.py:1586
+#: harwood/tasks/immatch.py:1346
+#: harwood/tasks/immatch.py:1591
 msgid "The number of output coords files and input images is not the same."
 msgstr "The number of output coords files and input images is not the same."
 
-#: harwood/tasks/immatch.py:1341
+#: harwood/tasks/immatch.py:1346
 msgid "give one output file per input, or none for the standard output"
 msgstr "dé un archivo de salida por entrada, o ninguno para la salida estándar"
 
-#: harwood/tasks/immatch.py:1345
-#: harwood/tasks/immatch.py:1589
+#: harwood/tasks/immatch.py:1350
+#: harwood/tasks/immatch.py:1594
 msgid "The number of reference coords files and images are not the same"
 msgstr "The number of reference coords files and images are not the same"
 
-#: harwood/tasks/immatch.py:1345
-#: harwood/tasks/immatch.py:1589
+#: harwood/tasks/immatch.py:1350
+#: harwood/tasks/immatch.py:1594
 msgid "give one coordinate file per reference image"
 msgstr "dé un archivo de coordenadas por imagen de referencia"
 
-#: harwood/tasks/immatch.py:1387
-#: harwood/tasks/immatch.py:1635
-#: harwood/tasks/immatch.py:1364
+#: harwood/tasks/immatch.py:1392
+#: harwood/tasks/immatch.py:1640
+#: harwood/tasks/immatch.py:1369
 msgid "use a 1D or 2D image"
 msgstr "use una imagen 1D o 2D"
 
-#: harwood/tasks/immatch.py:1389
-#: harwood/tasks/immatch.py:1637
+#: harwood/tasks/immatch.py:1394
+#: harwood/tasks/immatch.py:1642
 msgid "The input image must have same dimensionality as reference image"
 msgstr "The input image must have same dimensionality as reference image"
 
-#: harwood/tasks/immatch.py:1389
-#: harwood/tasks/immatch.py:1637
+#: harwood/tasks/immatch.py:1394
+#: harwood/tasks/immatch.py:1642
 msgid "match a 1D image with a 1D reference"
 msgstr "empareje una imagen 1D con una referencia 1D"
 
-#: harwood/tasks/immatch.py:1557
+#: harwood/tasks/immatch.py:1562
 msgid "Match pixel coordinates through the images' celestial coordinates."
 msgstr "Emparejar coordenadas de píxel mediante las coordenadas celestes de las imágenes."
 
-#: harwood/tasks/immatch.py:1586
+#: harwood/tasks/immatch.py:1591
 msgid "give one output file per input, or one for all"
 msgstr "dé un archivo de salida por entrada, o uno para todas"
 
@@ -7827,109 +7948,109 @@ msgstr "dé un archivo de salida por entrada, o uno para todas"
 msgid "Match two coordinate lists, by tolerance or by triangles."
 msgstr "Emparejar dos listas de coordenadas, por tolerancia o por triángulos."
 
-#: harwood/tasks/immatch.py:1846
+#: harwood/tasks/immatch.py:1851
 msgid "Fit geomap's transformation from the images' world coordinates."
 msgstr "Ajustar la transformación de geomap a partir de las coordenadas del mundo de las imágenes."
 
-#: harwood/tasks/immatch.py:1920
+#: harwood/tasks/immatch.py:1925
 msgid "Register images by their world coordinates."
 msgstr "Registrar imágenes por sus coordenadas del mundo."
 
-#: harwood/tasks/immatch.py:1954
+#: harwood/tasks/immatch.py:1959
 msgid "Fit geomap's transformation from the images' celestial coordinates."
 msgstr "Ajustar la transformación de geomap a partir de las coordenadas celestes de las imágenes."
 
-#: harwood/tasks/immatch.py:1979
+#: harwood/tasks/immatch.py:1984
 msgid "Register images by their celestial coordinates."
 msgstr "Registrar imágenes por sus coordenadas celestes."
 
-#: harwood/tasks/immatch.py:2074
+#: harwood/tasks/immatch.py:2079
 msgid "Register images by cross-correlating regions of them."
 msgstr "Registrar imágenes mediante la correlación cruzada de regiones de ellas."
 
-#: harwood/tasks/immatch.py:2099
+#: harwood/tasks/immatch.py:2104
 msgid "give a reference image, or correlation=file"
 msgstr "dé una imagen de referencia, o correlation=file"
 
-#: harwood/tasks/immatch.py:2102
-#: harwood/tasks/immatch.py:2383
-#: harwood/tasks/immatch.py:2633
+#: harwood/tasks/immatch.py:2107
+#: harwood/tasks/immatch.py:2388
+#: harwood/tasks/immatch.py:2638
 msgid "give one reference for all the inputs, or one per input"
 msgstr "dé una referencia para todas las entradas, o una por entrada"
 
-#: harwood/tasks/immatch.py:2105
+#: harwood/tasks/immatch.py:2110
 msgid "The number of reference point files and images is not the same."
 msgstr "The number of reference point files and images is not the same."
 
-#: harwood/tasks/immatch.py:2105
+#: harwood/tasks/immatch.py:2110
 msgid "give one coords file per reference image"
 msgstr "dé un archivo de coordenadas por imagen de referencia"
 
-#: harwood/tasks/immatch.py:2115
+#: harwood/tasks/immatch.py:2120
 msgid "The number of input and output images is not the same."
 msgstr "The number of input and output images is not the same."
 
-#: harwood/tasks/immatch.py:2118
+#: harwood/tasks/immatch.py:2123
 msgid "Input image and record lists are not the same length."
 msgstr "Input image and record lists are not the same length."
 
-#: harwood/tasks/immatch.py:2118
-#: harwood/tasks/immatch.py:2651
+#: harwood/tasks/immatch.py:2123
+#: harwood/tasks/immatch.py:2656
 msgid "give one record name per input image"
 msgstr "dé un nombre de registro por imagen de entrada"
 
-#: harwood/tasks/immatch.py:2125
+#: harwood/tasks/immatch.py:2130
 msgid "correlation=file reads the shifts from an existing file"
 msgstr "correlation=file lee los desplazamientos de un archivo existente"
 
-#: harwood/tasks/immatch.py:2130
-#: harwood/tasks/immatch.py:2664
+#: harwood/tasks/immatch.py:2135
+#: harwood/tasks/immatch.py:2669
 msgid "The shifts database file already exists"
 msgstr "The shifts database file already exists"
 
-#: harwood/tasks/immatch.py:2130
-#: harwood/tasks/immatch.py:2664
+#: harwood/tasks/immatch.py:2135
+#: harwood/tasks/immatch.py:2669
 msgid "remove it, name another, or set append"
 msgstr "bórrelo, indique otro, o active append"
 
-#: harwood/tasks/immatch.py:2158
+#: harwood/tasks/immatch.py:2163
 msgid "Reference images must be 1D or 2D"
 msgstr "Reference images must be 1D or 2D"
 
-#: harwood/tasks/immatch.py:2164
+#: harwood/tasks/immatch.py:2169
 msgid "give sections, 'grid nx ny', or a regions file"
 msgstr "dé secciones, 'grid nx ny' o un archivo de regiones"
 
-#: harwood/tasks/immatch.py:2174
-#: harwood/tasks/immatch.py:2729
+#: harwood/tasks/immatch.py:2179
+#: harwood/tasks/immatch.py:2734
 msgid "Input images must be 1D or 2D"
 msgstr "Input images must be 1D or 2D"
 
-#: harwood/tasks/immatch.py:2176
+#: harwood/tasks/immatch.py:2181
 msgid "Input images must have same dimensionality as reference images"
 msgstr "Input images must have same dimensionality as reference images"
 
-#: harwood/tasks/immatch.py:2207
+#: harwood/tasks/immatch.py:2212
 msgid "background=plane fits a plane, which needs regions of more than one line; use mean or median for spectra"
 msgstr "background=plane ajusta un plano, que necesita regiones de más de una línea; use mean o median en espectros"
 
-#: harwood/tasks/immatch.py:2211
+#: harwood/tasks/immatch.py:2216
 msgid "move the region inside both images, or enlarge it beyond the window"
 msgstr "ponga la región dentro de ambas imágenes, o amplíela más allá de la ventana"
 
-#: harwood/tasks/immatch.py:2228
+#: harwood/tasks/immatch.py:2233
 msgid "check the shift measured"
 msgstr "revise el desplazamiento medido"
 
-#: harwood/tasks/immatch.py:2342
+#: harwood/tasks/immatch.py:2347
 msgid "Match the point spread functions of images by convolution."
 msgstr "Igualar las funciones de dispersión de punto de imágenes por convolución."
 
-#: harwood/tasks/immatch.py:2372
+#: harwood/tasks/immatch.py:2377
 msgid "background: two numbers select IRAF's PM_NUMBER, which has the value of PM_BMEDIAN: a median is fitted, as in IRAF"
 msgstr "background: dos números eligen el PM_NUMBER de IRAF, que tiene el valor de PM_BMEDIAN: se ajusta una mediana, como en IRAF"
 
-#: harwood/tasks/immatch.py:2372
+#: harwood/tasks/immatch.py:2377
 msgid "give mean, median or plane"
 msgstr "dé mean, median o plane"
 
@@ -7942,74 +8063,74 @@ msgstr "ninguna estrella coincidió{0}"
 msgid "check that the two lists are of the same field; with matching triangles try a larger tolerance or nmatch, with tolerance give the transformation (xin, xref...) or refpoints"
 msgstr "compruebe que las dos listas sean del mismo campo; con triángulos pruebe una tolerancia o un nmatch mayores, con tolerancia dé la transformación (xin, xref...) o los refpoints"
 
-#: harwood/tasks/immatch.py:2380
+#: harwood/tasks/immatch.py:2385
 msgid "give a reference image, or convolution=kernel"
 msgstr "dé una imagen de referencia, o convolution=kernel"
 
-#: harwood/tasks/immatch.py:2386
-#: harwood/tasks/immatch.py:2446
+#: harwood/tasks/immatch.py:2391
+#: harwood/tasks/immatch.py:2451
 msgid "The objects list is empty."
 msgstr "The objects list is empty."
 
-#: harwood/tasks/immatch.py:2386
+#: harwood/tasks/immatch.py:2391
 msgid "give a file of x y object positions, or the psf images"
 msgstr "dé un archivo con las posiciones x y de los objetos, o las imágenes de la psf"
 
-#: harwood/tasks/immatch.py:2392
+#: harwood/tasks/immatch.py:2397
 msgid "The number of reference images and objects lists is not the same"
 msgstr "The number of reference images and objects lists is not the same"
 
-#: harwood/tasks/immatch.py:2392
+#: harwood/tasks/immatch.py:2397
 msgid "give one objects file per reference"
 msgstr "dé un archivo de objetos por referencia"
 
-#: harwood/tasks/immatch.py:2397
+#: harwood/tasks/immatch.py:2402
 msgid "The number of input and psf images is not the same"
 msgstr "The number of input and psf images is not the same"
 
-#: harwood/tasks/immatch.py:2397
+#: harwood/tasks/immatch.py:2402
 msgid "give one psf image per input"
 msgstr "dé una imagen de psf por entrada"
 
-#: harwood/tasks/immatch.py:2400
+#: harwood/tasks/immatch.py:2405
 msgid "The number of input and kernel images is not the same."
 msgstr "The number of input and kernel images is not the same."
 
-#: harwood/tasks/immatch.py:2400
+#: harwood/tasks/immatch.py:2405
 msgid "give one kernel image per input"
 msgstr "dé una imagen de kernel por entrada"
 
-#: harwood/tasks/immatch.py:2410
-#: harwood/tasks/immatch.py:2648
+#: harwood/tasks/immatch.py:2415
+#: harwood/tasks/immatch.py:2653
 #: harwood/tasks/longslit.py:341
 msgid "The number of input and output images are not the same."
 msgstr "The number of input and output images are not the same."
 
-#: harwood/tasks/immatch.py:2432
+#: harwood/tasks/immatch.py:2437
 msgid "Reference psf/image must be 1D or 2D"
 msgstr "Reference psf/image must be 1D or 2D"
 
-#: harwood/tasks/immatch.py:2446
+#: harwood/tasks/immatch.py:2451
 msgid "give positions of objects at least dnx/2 and dny/2 inside the reference image"
 msgstr "dé posiciones de objetos al menos dnx/2 y dny/2 hacia dentro de la imagen de referencia"
 
-#: harwood/tasks/immatch.py:2453
+#: harwood/tasks/immatch.py:2458
 msgid "Image and reference psf must have same dimensionality"
 msgstr "Image and reference psf must have same dimensionality"
 
-#: harwood/tasks/immatch.py:2457
+#: harwood/tasks/immatch.py:2462
 msgid "Image and reference psf are not the same size"
 msgstr "Image and reference psf are not the same size"
 
-#: harwood/tasks/immatch.py:2462
+#: harwood/tasks/immatch.py:2467
 msgid "Input image must be 1D or 2D"
 msgstr "Input image must be 1D or 2D"
 
-#: harwood/tasks/immatch.py:2464
+#: harwood/tasks/immatch.py:2469
 msgid "Input and reference images must have same dimensionality"
 msgstr "Input and reference images must have same dimensionality"
 
-#: harwood/tasks/immatch.py:2471
+#: harwood/tasks/immatch.py:2476
 msgid "convolution=kernel reads the kernel images"
 msgstr "convolution=kernel lee las imágenes de kernel"
 
@@ -8022,89 +8143,89 @@ msgstr "{0} necesita dos líneas: los puntos de referencia, después los de la e
 msgid "write 'x1 y1 [x2 y2 [x3 y3]]' for the reference stars on the first line and the same stars of the input list on the second"
 msgstr "escriba 'x1 y1 [x2 y2 [x3 y3]]' de las estrellas de referencia en la primera línea y las mismas estrellas de la lista de entrada en la segunda"
 
-#: harwood/tasks/immatch.py:2580
+#: harwood/tasks/immatch.py:2585
 msgid "Match the intensity scales of images with a linear transformation."
 msgstr "Igualar las escalas de intensidad de imágenes con una transformación lineal."
 
-#: harwood/tasks/immatch.py:2615
+#: harwood/tasks/immatch.py:2620
 msgid "The reference photometry list is empty."
 msgstr "The reference photometry list is empty."
 
-#: harwood/tasks/immatch.py:2615
+#: harwood/tasks/immatch.py:2620
 msgid "give the reference photometry files"
 msgstr "dé los archivos de fotometría de referencia"
 
-#: harwood/tasks/immatch.py:2618
+#: harwood/tasks/immatch.py:2623
 msgid "The number of reference photometry files and input images is not the same."
 msgstr "The number of reference photometry files and input images is not the same."
 
-#: harwood/tasks/immatch.py:2618
+#: harwood/tasks/immatch.py:2623
 msgid "give one file for all, or one per input"
 msgstr "dé un archivo para todas, o uno por entrada"
 
-#: harwood/tasks/immatch.py:2622
+#: harwood/tasks/immatch.py:2627
 msgid "The number of input photometry files and images are not the same."
 msgstr "The number of input photometry files and images are not the same."
 
-#: harwood/tasks/immatch.py:2622
+#: harwood/tasks/immatch.py:2627
 msgid "give one photometry file per input in regions"
 msgstr "dé un archivo de fotometría por entrada en regions"
 
-#: harwood/tasks/immatch.py:2630
+#: harwood/tasks/immatch.py:2635
 msgid "give a reference image, or scaling file or numbers"
 msgstr "dé una imagen de referencia, o scaling file o números"
 
-#: harwood/tasks/immatch.py:2638
+#: harwood/tasks/immatch.py:2643
 msgid "The number of shifts files and images is not the same."
 msgstr "The number of shifts files and images is not the same."
 
-#: harwood/tasks/immatch.py:2638
+#: harwood/tasks/immatch.py:2643
 msgid "give one shifts file per reference image"
 msgstr "dé un archivo de desplazamientos por imagen de referencia"
 
-#: harwood/tasks/immatch.py:2651
+#: harwood/tasks/immatch.py:2656
 msgid "Input image and record lists are not the same length"
 msgstr "Input image and record lists are not the same length"
 
-#: harwood/tasks/immatch.py:2659
+#: harwood/tasks/immatch.py:2664
 msgid "scaling file reads the scale factors from an existing file"
 msgstr "scaling file lee los factores de escala de un archivo existente"
 
-#: harwood/tasks/immatch.py:2677
+#: harwood/tasks/immatch.py:2682
 #, python-brace-format
 msgid "Warning: Image {0}  Keyword {1} not found."
 msgstr "Warning: Image {0}  Keyword {1} not found."
 
-#: harwood/tasks/immatch.py:2677
+#: harwood/tasks/immatch.py:2682
 msgid "give the value itself, or the right keyword"
 msgstr "dé el valor mismo, o la palabra clave correcta"
 
-#: harwood/tasks/immatch.py:2699
+#: harwood/tasks/immatch.py:2704
 msgid "The reference photometry file is empty."
 msgstr "The reference photometry file is empty."
 
-#: harwood/tasks/immatch.py:2703
+#: harwood/tasks/immatch.py:2708
 msgid "Referenc image must be 1D or 2D"
 msgstr "Referenc image must be 1D or 2D"
 
-#: harwood/tasks/immatch.py:2715
-#: harwood/tasks/immatch.py:2164
+#: harwood/tasks/immatch.py:2720
+#: harwood/tasks/immatch.py:2169
 msgid "The regions list is empty."
 msgstr "The regions list is empty."
 
-#: harwood/tasks/immatch.py:2715
+#: harwood/tasks/immatch.py:2720
 msgid "give sections, 'grid nx ny', 'x y,' centres or a regions file"
 msgstr "dé secciones, 'grid nx ny', centros 'x y,' o un archivo de regiones"
 
-#: harwood/tasks/immatch.py:2731
+#: harwood/tasks/immatch.py:2736
 msgid "Input images must have same dimensionality as reference images."
 msgstr "Input images must have same dimensionality as reference images."
 
-#: harwood/tasks/immatch.py:2749
+#: harwood/tasks/immatch.py:2754
 msgid "The input photometry file is empty."
 msgstr "The input photometry file is empty."
 
-#: harwood/tasks/immatch.py:2788
+#: harwood/tasks/immatch.py:2793
 msgid "move the region inside both images, or check datamin and datamax"
 msgstr "ponga la región dentro de ambas imágenes, o revise datamin y datamax"
 
@@ -8279,8 +8400,8 @@ msgid "Input and output lists not the same length."
 msgstr "Input and output lists not the same length."
 
 #: harwood/tasks/immatch.py:892
-#: harwood/tasks/immatch.py:2115
-#: harwood/tasks/immatch.py:2410
+#: harwood/tasks/immatch.py:2120
+#: harwood/tasks/immatch.py:2415
 msgid "give one output image per input"
 msgstr "dé una imagen de salida por entrada"
 
@@ -8293,12 +8414,12 @@ msgid "give one record for all the images, or one per image"
 msgstr "dé un registro para todas las imágenes, o uno por imagen"
 
 #: harwood/tasks/immatch.py:899
-#: harwood/tasks/immatch.py:1035
+#: harwood/tasks/immatch.py:1040
 msgid "no transform named"
 msgstr "no hay transformación con ese nombre"
 
 #: harwood/tasks/immatch.py:899
-#: harwood/tasks/immatch.py:1035
+#: harwood/tasks/immatch.py:1040
 msgid "give the record geomap wrote: its coordinate list's name, unless transforms was set there"
 msgstr "dé el registro que escribió geomap: el nombre de su lista de coordenadas, salvo que transforms se haya dado allí"
 

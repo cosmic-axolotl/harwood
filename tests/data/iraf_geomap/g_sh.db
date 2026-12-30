@@ -1,19 +1,19 @@
-# Fri 09:09:37 04-Dec-2026
+# Wed 09:27:54 30-Dec-2026
 begin	m92.xy
 	xrefmean	196.6626892089844
-	yrefmean	243.281723022461
+	yrefmean	243.2817535400391
 	xmean		197.2413940429688
 	ymean		245.0526123046875
 	geometry	shift
 	function	polynomial
-	xshift		0.5787146
-	yshift		1.770899
+	xshift		0.5787047
+	yshift		1.770889
 	xmag		1.
 	ymag		1.
 	xrotation	0.
 	yrotation	0.
-	xrms		0.2307067
-	yrms		0.2723031
+	xrms		0.230715
+	yrms		0.272306
 	surface1	11
 			3.	3.
 			2.	2.
@@ -23,7 +23,7 @@ begin	m92.xy
 			316.642	316.642
 			6.106	6.106
 			494.354	494.354
-			0.5787146	1.770899
+			0.5787047	1.770889
 			1.	0.
 			0.	1.
 	surface2	0

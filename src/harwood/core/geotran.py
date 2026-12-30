@@ -345,14 +345,15 @@ def from_parameters(geo: Geo, ncols_in: int, nlines_in: int, ndim: int = 2) -> S
     xmax = ymax = None
     if (geo.xmax is not None and geo.xmax <= 0.0) or (geo.ymax is not None
                                                       and geo.ymax <= 0.0):
-        xmax = f32(f32(abs(f32(f32(f32(math.cos(float(geo.xrotation))) * f32(ncols_in))
-                               / geo.xmag)))
-                   + f32(abs(f32(f32(f32(math.sin(float(geo.yrotation))) * f32(nlines_in))
-                                 / geo.ymag))))
-        ymax = f32(f32(abs(f32(f32(f32(math.sin(float(geo.xrotation))) * f32(ncols_in))
-                               / geo.xmag)))
-                   + f32(abs(f32(f32(f32(math.cos(float(geo.yrotation))) * f32(nlines_in))
-                                 / geo.ymag))))
+        # cos and sin are the C library's, in double, and so is what multiplies them; each
+        # term is rounded to single where IRAF takes its absolute value.
+        def term(turn, angle, n, mag):
+            return abs(f32(turn(float(angle)) * n / float(mag)))
+
+        xmax = f32(term(math.cos, geo.xrotation, ncols_in, geo.xmag)
+                   + term(math.sin, geo.yrotation, nlines_in, geo.ymag))
+        ymax = f32(term(math.sin, geo.xrotation, ncols_in, geo.xmag)
+                   + term(math.cos, geo.yrotation, nlines_in, geo.ymag))
     geo.xmin = f32(1.0) if geo.xmin is None else max(f32(1.0), geo.xmin)
     if geo.xmax is None:
         geo.xmax = f32(ncols_in)

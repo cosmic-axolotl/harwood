@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 257, partial: 0, planned: 121, replaced: 74, wontport: 162
+#   available: 263, partial: 0, planned: 115, replaced: 74, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -496,8 +496,10 @@ tasks:
   runmed: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
 
   # --- geometry (later, 33 tasks) -------------------------------
-  blkavg: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
-  blkrep: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
+  blkavg: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: blkavg,
+    note: "pixels and world system IRAF's; the average of integers is written as real and their sum as int, where IRAF cuts the one and lets the other wrap round (--pixtype '' is IRAF's way)"}
+  blkrep: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: blkrep,
+    note: "pixels and world system IRAF's; the variance and the flags are repeated too"}
   geomap: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: geomap,
     note: "every fitgeometry, function and order, rejection, the database and results files, checked byte for byte against IRAF's; no interactive fitting"}
   geotran: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: geotran,
@@ -513,7 +515,8 @@ tasks:
   imcentroid: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: imcentroid,
     note: "IRAF's centring, rejection, shifts, errors and trim section, ported and checked against IRAF's output"}
   imcntr: {pkg: proto, domain: geometry, status: planned, milestone: later}
-  imlintran: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
+  imlintran: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: imlintran,
+    note: "geotran without a database, as in IRAF: pixels and world system IRAF's"}
   imshift: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: imshift,
     note: "every interpolant (nearest, linear, poly3, poly5, spline3, sinc, lsinc, drizzle with its pixfrac) and boundary, ported and checked against IRAF's output; IRAF 2.18's sinc builds its kernel from a double read as a real (wrong values) -- harwood's sinc is the correct one, and reproduces IRAF's exactly when that mistake is put back in the tests"}
   imtranspose: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: imtranspose,
@@ -528,15 +531,18 @@ tasks:
     note: "pixels and database IRAF's, 32 sessions; with a larger nimrows the last line has oval, where IRAF leaves zeros"}
   linmatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: linmatch,
     note: "batch mode: mean, median, mode, fit, photometry, numbers and the database read back; sections, grids, centres and files of regions; shifts; rejection; the database and the scaled images as IRAF's (42 cases); no cursor mode"}
-  magnify: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
+  magnify: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: magnify,
+    note: "every interpolant and boundary, pixels and world system IRAF's; ymag left out is xmag"}
   mosproc: {pkg: imred.irred, domain: geometry, status: available, milestone: later, harwood: mosproc,
     note: "IRAF 2.18's stops when it makes the sky (imcombine lost plfile); identical to its script without that word, 14 sessions"}
   pmmatch: {pkg: images.immatch, domain: geometry, status: replaced, milestone: later,
     note: "only a help topic in IRAF 2.18; pixel masks are matched in physical coordinates by every task that reads them (core.pixmask, as pmmatch=physical)"}
   psfmatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: psfmatch,
     note: "batch mode: kernels from objects, psf images or kernel images, the four filters, backgrounds, the matched images as IRAF's (43 cases); no cursor mode; comment lines of the objects file skipped (IRAF reads stale numbers)"}
-  rotate: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
-  shiftlines: {pkg: images.imgeom, domain: geometry, status: planned, milestone: later}
+  rotate: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: rotate,
+    note: "geotran without a database, as in IRAF: pixels and world system IRAF's"}
+  shiftlines: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: shiftlines,
+    note: "every interpolant and boundary, whole and fractional shifts, pixels and world system IRAF's"}
   skymap: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: skymap,
     note: "IRAF's script: skyxymatch, geomap; checked against IRAF's databases"}
   skyxymatch: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: skyxymatch,
