@@ -336,8 +336,11 @@ def parse_spec(text: str) -> Spec:
         v = iraffmt.ctod(words[i]) if i < len(words) else None
         return 0.0 if v is None else v
 
+    def limit(i):            # a real; INDEF stays IRAF's real INDEF
+        return float(f32(min(ctod(i), 1.6e38)))
+
     spec = Spec(ctoi(0), ctoi(1), ctoi(2), ctod(3), ctod(4), ctoi(5), ctod(6),
-                float(f32(ctod(7))), float(f32(ctod(8))), " ".join(words[9:]))
+                limit(7), limit(8), " ".join(words[9:]))
     spec.text = text
     if spec.dtype == DCFUNC:
         spec.function = msp_coeff(spec.coeff, 0.5, spec.nw + 0.5)
@@ -1137,10 +1140,12 @@ def swattrs(smw: Smw, index: int, ap, beam, dtype, w1, dw, nw, z, aplow, aphigh,
     def g14(v):
         return iraffmt.printf(float(v), "g", 14, double=True)
 
-    lo = 0.0 if aplow[0] is None else float(aplow[0])
-    hi = 0.0 if aphigh[0] is None else float(aphigh[0])
+    def f2(v):
+        v = 0.0 if v is None else float(v)
+        return "INDEF" if v > 1.5e38 else iraffmt.printf(v, "f", 2)
+
     text = (f"{ap} {beam} {dtype} {g14(a)} {g14(b)} {nw} {g14(z)} "
-            f"{iraffmt.printf(lo, 'f', 2)} {iraffmt.printf(hi, 'f', 2)}")
+            f"{f2(aplow[0])} {f2(aphigh[0])}")
     if coeff:
         text += " " + coeff
     # the attribute as it is written, and read back from what is written

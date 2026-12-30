@@ -128,6 +128,8 @@ def read_cards(name: str):
             continue
         if text[8:9] == "=" and text[9:10] != " ":
             continue
+        if re.match(r"[A-Z0-9_-]{9}", text):     # a keyword too long for a card
+            continue
         try:
             out.append(fits.Card.fromstring(text[:80].ljust(80)))
         except (ValueError, fits.VerifyError):
@@ -262,15 +264,24 @@ def _lines(line_of, shape):
 # ------------------------------------------------------------------ the noise
 
 
+def shipped(name: str) -> str:
+    """A file by IRAF's name for it: artdata$stdheader.dat, mkexamples$archdr.dat."""
+    data = Path(__file__).parent.parent / "data"
+    if name == "artdata$stdheader.dat":
+        return str(data / "iraf_stdheader.dat")
+    if name.startswith("mkexamples$"):
+        return str(data / "artdata" / name.removeprefix("mkexamples$"))
+    return name
+
+
 def _cards(name: str):
     """The header of a new artdata image: IRAF's standard one by default."""
-    if name == "artdata$stdheader.dat":
-        name = str(Path(__file__).parent.parent / "data" / "iraf_stdheader.dat")
-    return read_cards(name)
+    return read_cards(shipped(name))
 
 
 def _comment(header, text: str) -> None:
-    header.add_comment(text)
+    """mkh_comment: a tab, which a card cannot hold, is a blank; so is what is not ASCII."""
+    header.add_comment("".join(c if " " <= c <= "~" else " " for c in text))
 
 
 def _comment_value(header, name: str, value: str) -> None:
@@ -420,6 +431,8 @@ class MkNoise(Task[MkNoiseParams]):
                 advice.fail(f"Cannot open image ({name})", "check the name")
             read, header = images.read(spec)
             data = read.astype(real)
+        whole = data            # one spectrum is a line, as IMIO reads it
+        data = np.atleast_2d(data)
         nl, nc = data.shape
         header["GAIN"] = float(real(params.gain))
         header["RDNOISE"] = float(real(real(noise.rdnoise) * noise.gain))
@@ -458,6 +471,7 @@ class MkNoise(Task[MkNoiseParams]):
                 _comment_value(header, "radius", iraffmt.g(float(real(params.radius))))
                 _comment_value(header, "ar", iraffmt.g(float(real(params.ar))))
                 _comment_value(header, "pa", iraffmt.g(float(real(params.pa))))
+        data = data.reshape(whole.shape)
         return _store(
             data, header, name, target, new, spec, "mknoise", provenance, fits, images
         )
@@ -1066,12 +1080,9 @@ def _luminosities(params, state):
         out = []
         for _ in range(nstars):
             inside = real(real(a * artdata.urand(state)) + real(1.0))
-            out.append(
-                real(
-                    minmag
-                    + real(0.43429448190325182765 * math.log(float(inside)) / float(power))
-                )
-            )
+            # the logarithm is double, and the sum with it
+            out.append(real(float(minmag) + 0.43429448190325182765
+                            * math.log(float(inside)) / float(power)))
         return np.array(out, real)
     zero = real(params.mzero)
     if params.luminosity == "salpeter":
@@ -1207,12 +1218,240 @@ class StarList(Task[StarListParams]):
 
 def _star_lines(x, y, mag) -> list[str]:
     """st_dtwrite: in order of y."""
-    import numpy as np
-
-    from ..core import iraffmt
+    from ..core import artdata, iraffmt
 
     first, second = iraffmt.Format("%8.3f"), iraffmt.Format("%7.3f")
-    order = np.argsort(y, kind="stable")
+    order = artdata.st_qsort(y)
     return [
         f"\t{first(float(x[j]))}  {first(float(y[j]))}  {second(float(mag[j]))}" for j in order
     ]
+
+
+# ------------------------------------------------------------------ gallist
+
+
+class GalListParams(TaskParams):
+    gallist: str = Field(
+        ...,
+        description="The file to write; a list is added to its end.",
+        json_schema_extra={"positional": True},
+    )
+    ngals: int = Field(
+        100, ge=1, description="How many galaxies.", json_schema_extra={"positional": True}
+    )
+    spatial: Literal["uniform", "hubble", "file"] = Field(
+        "uniform", description="Where they are: file takes a density against radius from "
+                               "--sfile."
+    )
+    sfile: str = Field("", description="For spatial file: radius and relative density, a "
+                                       "line.")
+    xmin: float = Field(1.0, description="The lowest x.")
+    xmax: float = Field(512.0, description="The highest x.")
+    ymin: float = Field(1.0, description="The lowest y.")
+    ymax: float = Field(512.0, description="The highest y.")
+    xcenter: float | None = Field(None, description="The centre of a hubble distribution.")
+    ycenter: float | None = Field(None, description="The centre of a hubble distribution.")
+    core_radius: float = Field(50.0, description="Its core radius.")
+    base: float = Field(0.0, description="Its relative background density.")
+    sseed: int = Field(2, description="The seed for the positions and the shapes.")
+    luminosity: Literal["uniform", "powlaw", "schecter", "file"] = Field(
+        "powlaw", description="How bright they are: file takes a function from --lfile."
+    )
+    lfile: str = Field("", description="For luminosity file: magnitude and relative "
+                                       "probability, a line.")
+    minmag: float = Field(-7.0, description="The lowest magnitude.")
+    maxmag: float = Field(0.0, description="The highest magnitude.")
+    mzero: float = Field(15.0, description="The magnitude zero point for schecter.")
+    power: float = Field(0.6, description="The exponent for powlaw.")
+    alpha: float = Field(-1.24, description="Alpha for schecter.")
+    mstar: float = Field(-21.41, description="Mstar for schecter.")
+    lseed: int = Field(2, description="The seed for the magnitudes and the sizes.")
+    egalmix: float = Field(0.4, description="The fraction that are elliptical.")
+    ar: float = Field(0.3, ge=0.3, le=1, description="The lowest axial ratio of an "
+                                                     "elliptical.")
+    eradius: float = Field(20.0, description="The radius with half the light of an "
+                                             "elliptical of --minmag, in pixels.")
+    sradius: float = Field(1.0, description="A spiral's radius over an elliptical's of the "
+                                            "same magnitude.")
+    absorption: float = Field(1.2, description="How much an edge-on spiral is dimmed, in "
+                                               "magnitudes.")
+    z: float = Field(0.05, ge=0.0001, description="The redshift of a galaxy of --minmag.")
+    nssample: int = Field(100, description="Points of the spatial function.")
+    sorder: int = Field(10, description="Spline pieces for its inverse.")
+    nlsample: int = Field(100, description="Points of the luminosity function.")
+    lorder: int = Field(10, description="Spline pieces for its inverse.")
+
+
+class _AsStars:
+    """The parameters of a list of galaxies for what starlist and gallist share."""
+
+    def __init__(self, params):
+        self._params = params
+        self.nstars = params.ngals
+
+    def __getattr__(self, name):
+        return getattr(self._params, name)
+
+
+def _schecter(params, state):
+    """st_schecter."""
+    import math
+
+    import numpy as np
+
+    real = np.float32
+    n = params.nlsample
+    magval = real(real(params.minmag) - real(params.mzero))
+    dmag = real(real(real(params.maxmag) - real(params.minmag)) / real(n - 1))
+    mags, prob = np.zeros(n, real), np.zeros(n, real)
+    slope = real(real(params.alpha) + real(1.0))
+    for i in range(n):
+        mags[i] = magval
+        temp = real(real(0.4) * real(real(params.mstar) - magval))
+        prob[i] = real(math.pow(10.0, float(real(slope * temp)))
+                       * math.exp(-math.pow(10.0, float(temp))))
+        magval = real(magval + dmag)
+    return _sampled(mags, prob, params, state)
+
+
+def _galaxies(params):
+    """x, y, magnitude, elliptical or not, radius, axial ratio and position angle: each from
+    the same two generators, in IRAF's order."""
+    import math
+
+    import numpy as np
+
+    from ..core import artdata
+
+    real = np.float32
+    stars = _AsStars(params)
+    sstate, _ = artdata.new_state(params.sseed)
+    lstate, _ = artdata.new_state(params.lseed)
+    n = params.ngals
+    if params.spatial == "uniform":
+        drawn = [artdata.urand(sstate) for _ in range(2 * n)]
+        x = _amap(drawn[0::2], 0.0, 1.0, params.xmin, params.xmax)
+        y = _amap(drawn[1::2], 0.0, 1.0, params.ymin, params.ymax)
+    elif params.spatial == "file":
+        x, y = _spatial_file(stars, sstate)
+    else:
+        x, y = _hubble(stars, sstate)
+    mag = _schecter(stars, lstate) if params.luminosity == "schecter" \
+        else _luminosities(stars, lstate)
+    elliptical = [artdata.urand(sstate) <= real(params.egalmix) for _ in range(n)]
+
+    one, minmag = real(1.0), real(params.minmag)
+    radius = {True: real(params.eradius),
+              False: real(real(params.sradius) * real(params.eradius))}
+    axis = np.zeros(n, real)
+    z = real(params.z)
+    square = real(one + z)
+    z0 = real(z / real(square * square))
+    for i in range(n):
+        size = radius[elliptical[i]]
+        faint = real(minmag - mag[i])
+        if params.luminosity == "powlaw":
+            z1 = real(float(z) * math.pow(10.0, float(real(real(-0.2) * faint))))
+            square = real(one + z1)
+            size = real(real(real(size * z0) * real(square * square)) / z1)
+            size = real(size * real(real(0.5) + artdata.urand(lstate)))
+        else:
+            size = real(float(size) * math.pow(10.0, float(real(faint / real(6.0)))))
+            size = real(size * real(real(0.8) + real(real(0.4) * artdata.urand(lstate))))
+        axis[i] = size
+    ratio = np.zeros(n, real)
+    spread = real(one - real(params.ar))
+    for i in range(n):
+        if elliptical[i]:
+            ratio[i] = real(real(params.ar) + real(spread * artdata.urand(sstate)))
+        else:
+            s = real(math.sin(float(real(real(math.pi / 2) * artdata.urand(sstate)))))
+            ratio[i] = real(math.sqrt(float(real(real(real(s * s) * real(0.99))
+                                                 + real(0.01)))))
+            dim = real(real(one / max(real(0.1), s)) - one)
+            mag[i] = real(mag[i] + real(real(real(params.absorption) * dim) / real(9.0)))
+    angle = _amap([artdata.urand(sstate) for _ in range(n)], 0.0, 1.0, 0.0, 360.0)
+    return x, y, mag, elliptical, axis, ratio, angle
+
+
+@register
+class GalList(Task[GalListParams]):
+    """IRAF's gallist: a list of galaxies for mkobjects, elliptical and spiral, with their
+    positions, magnitudes, sizes and shapes. For a seed the numbers are IRAF's."""
+
+    name = "gallist"
+    package = "artdata"
+    description = "Make a list of artificial galaxies."
+    Params = GalListParams
+
+    def plan(self, params: GalListParams) -> list[Step]:
+        return [
+            Step(
+                "write",
+                f"{params.ngals} galaxies to {params.gallist}",
+                why="A list for mkobjects, whose answer is known.",
+            )
+        ]
+
+    def execute(self, params: GalListParams) -> TaskResult:
+        import numpy as np
+
+        from ..core import artdata, iraffmt
+
+        real = np.float32
+        x, y, mag, elliptical, axis, ratio, angle = _galaxies(params)
+
+        def put(name, value, tabs=2):
+            if not isinstance(value, int | str):
+                value = iraffmt.g(float(real(value)))
+            tab = "\t"
+            lines.append(f"#\t{name}{tab * tabs}{value}")
+
+        lines = [f"# {iraffmt.cnvtime()}", f"# begin\t{params.gallist}"]
+        put("spatial", params.sfile if params.spatial == "file" else params.spatial)
+        if params.spatial != "uniform":
+            half = real(2.0)
+            for axis_name, centre, low, high in (
+                    ("xcenter", params.xcenter, params.xmin, params.xmax),
+                    ("ycenter", params.ycenter, params.ymin, params.ymax)):
+                put(axis_name, real(real(real(high) + real(low)) / half)
+                    if centre is None else centre)
+        if params.spatial == "hubble":
+            put("coreradius", params.core_radius, 1)
+            put("baseline", params.base, 1)
+        for key in ("xmin", "xmax", "ymin", "ymax"):
+            put(key, getattr(params, key))
+        put("luminosity",
+            {"file": params.lfile, "schecter": "shechter"}.get(params.luminosity,
+                                                               params.luminosity), 1)
+        if params.luminosity == "powlaw":
+            put("power", params.power)
+        elif params.luminosity == "schecter":
+            for key in ("mzero", "alpha", "mstar"):
+                put(key, getattr(params, key))
+        for key in ("minmag", "maxmag", "eradius", "sradius", "egalmix", "ar"):
+            put(key, getattr(params, key))
+        put("absorption", params.absorption, 1)
+        put("z", params.z)
+        put("nssample", params.nssample, 1)
+        put("sorder", params.sorder)
+        put("sseed", params.sseed)
+        put("nlsample", params.nlsample, 1)
+        put("lorder", params.lorder)
+        put("lseed", params.lseed)
+        put("ngals", params.ngals)
+        place, bright, size, shape, turn = (
+            iraffmt.Format(f) for f in ("%8.3f", "%7.3f", "%7.2f", "%5.3f", "%5.1f"))
+        for j in artdata.st_qsort(y):
+            kind = "devauc" if elliptical[j] else "expdisk"
+            lines.append(
+                f"\t{place(float(x[j]))}  {place(float(y[j]))}  {bright(float(mag[j]))}"
+                f"  {kind:>7}  {size(float(axis[j]))}  {shape(float(ratio[j]))}"
+                f"  {turn(float(angle[j]))}")
+        target = Path(params.gallist)
+        with target.open("a", encoding="utf-8") as out:
+            out.write("\n".join(lines) + "\n")
+        return TaskResult(
+            outputs=[target], steps=self.plan(params),
+            data={"galaxies": params.ngals, "elliptical": sum(map(bool, elliptical))},
+        )

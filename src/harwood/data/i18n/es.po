@@ -352,20 +352,20 @@ msgstr "salgorithm '{0}' no está disponible"
 msgid "use one of {0}"
 msgstr "use uno de estos: {0}"
 
-#: harwood/core/artdata.py:936
+#: harwood/core/artdata.py:960
 #, python-brace-format
 msgid "PSF template not found ({0})"
 msgstr "plantilla de PSF no encontrada ({0})"
 
-#: harwood/core/artdata.py:936
+#: harwood/core/artdata.py:960
 msgid "gaussian, moffat, or a text file with the profile, a value a line"
 msgstr "gaussian, moffat, o un archivo de texto con el perfil, un valor por línea"
 
-#: harwood/core/artdata.py:945
+#: harwood/core/artdata.py:969
 msgid "PSF template not found"
 msgstr "plantilla de PSF no encontrada"
 
-#: harwood/core/artdata.py:945
+#: harwood/core/artdata.py:969
 #, python-brace-format
 msgid "{0} has no numbers"
 msgstr "{0} no tiene números"
@@ -533,7 +533,7 @@ msgstr "dé su ruido de fondo, y su punto cero como un factor"
 
 #: harwood/core/columns.py:258
 #: harwood/tasks/apextract.py:669
-#: harwood/tasks/astutil.py:192
+#: harwood/tasks/artspec.py:622
 #, python-brace-format
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
@@ -1776,7 +1776,7 @@ msgstr "termina sin guardar"
 
 #: harwood/core/imexpr.py:114
 #: harwood/core/imexpr.py:410
-#: harwood/tasks/artdata.py:191
+#: harwood/tasks/artdata.py:193
 #, python-brace-format
 msgid "Cannot open image ({0})"
 msgstr "Cannot open image ({0})"
@@ -1908,7 +1908,7 @@ msgstr "dé el centro y el radio en píxeles, como en '512 480 60'"
 
 #: harwood/core/imsurfit.py:151
 #: harwood/tasks/artdata.py:121
-#: harwood/tasks/artdata.py:906
+#: harwood/tasks/artdata.py:920
 #, python-brace-format
 msgid "Cannot open file ({0})"
 msgstr "Cannot open file ({0})"
@@ -2959,12 +2959,12 @@ msgstr "liste los rangos en el propio archivo."
 msgid "write ranges as 1,3:5 or *."
 msgstr "escriba los rangos como 1,3:5 o *."
 
-#: harwood/core/shdr.py:423
+#: harwood/core/shdr.py:426
 #, python-brace-format
 msgid "{0}: IRAF's old multispec format (APFORMAT) is not read"
 msgstr "{0}: el formato multispec antiguo de IRAF (APFORMAT) no se lee"
 
-#: harwood/core/shdr.py:423
+#: harwood/core/shdr.py:426
 msgid "convert it with IRAF's imcopy first, or extract the spectra again with harwood"
 msgstr "conviértalo antes con el imcopy de IRAF, o extraiga los espectros otra vez con harwood"
 
@@ -4582,11 +4582,12 @@ msgstr "el ruido esperado es para ganancia 1 y sin ruido de lectura"
 msgid "give --gain and --readnoise, as numbers or as the header's keywords"
 msgstr "dé --gain y --readnoise, en números o por las palabras clave de la cabecera"
 
-#: harwood/tasks/artdata.py:1112
+#: harwood/tasks/artdata.py:1123
 msgid "Make a list of artificial stars."
 msgstr "Hacer una lista de estrellas artificiales."
 
-#: harwood/tasks/artdata.py:1117
+#: harwood/tasks/artdata.py:1128
+#: harwood/tasks/artdata.py:1389
 msgid "A list for mkobjects, whose answer is known."
 msgstr "Una lista para mkobjects, cuya respuesta se conoce."
 
@@ -4594,19 +4595,23 @@ msgstr "Una lista para mkobjects, cuya respuesta se conoce."
 msgid "give an image, or a file of FITS cards"
 msgstr "dé una imagen, o un archivo de tarjetas FITS"
 
-#: harwood/tasks/artdata.py:155
+#: harwood/tasks/artdata.py:1384
+msgid "Make a list of artificial galaxies."
+msgstr "Hace una lista de galaxias artificiales."
+
+#: harwood/tasks/artdata.py:157
 msgid "Make or modify images with simple patterns."
 msgstr "Hacer o modificar imágenes con patrones simples."
 
-#: harwood/tasks/artdata.py:169
-#: harwood/tasks/artdata.py:388
-#: harwood/tasks/artdata.py:602
+#: harwood/tasks/artdata.py:171
+#: harwood/tasks/artdata.py:399
+#: harwood/tasks/artdata.py:616
 msgid "Output image list does not match input image list"
 msgstr "Output image list does not match input image list"
 
-#: harwood/tasks/artdata.py:169
-#: harwood/tasks/artdata.py:388
-#: harwood/tasks/artdata.py:602
+#: harwood/tasks/artdata.py:171
+#: harwood/tasks/artdata.py:399
+#: harwood/tasks/artdata.py:616
 msgid "give one output for each input, or none to change the input"
 msgstr "dé una salida para cada entrada, o ninguna para cambiar la entrada"
 
@@ -4614,59 +4619,280 @@ msgstr "dé una salida para cada entrada, o ninguna para cambiar la entrada"
 msgid "A pattern of known values shows what a task does to the pixels: a section that is off, a flip, the pixel an interpolation was centred on."
 msgstr "Un patrón de valores conocidos muestra qué hace una tarea con los píxeles: una sección corrida, una inversión, el píxel en que se centró una interpolación."
 
-#: harwood/tasks/artdata.py:191
+#: harwood/tasks/artdata.py:193
 msgid "check the name, or give no output"
 msgstr "compruebe el nombre, o no dé salida"
 
-#: harwood/tasks/artdata.py:370
+#: harwood/tasks/artdata.py:381
 msgid "Add noise and cosmic rays to images."
 msgstr "Agregar ruido y rayos cósmicos a imágenes."
 
-#: harwood/tasks/artdata.py:375
+#: harwood/tasks/artdata.py:386
 msgid "Noise of a known size is how to tell what a task can recover from what it cannot."
 msgstr "Ruido de tamaño conocido es cómo distinguir lo que una tarea puede recuperar de lo que no."
 
-#: harwood/tasks/artdata.py:420
-#: harwood/tasks/artdata.py:646
-#: harwood/tasks/daophot.py:304
+#: harwood/tasks/artdata.py:431
+#: harwood/tasks/artdata.py:660
+#: harwood/tasks/artspec.py:69
 msgid "check the name"
 msgstr "compruebe el nombre"
 
-#: harwood/tasks/artdata.py:578
+#: harwood/tasks/artdata.py:592
 msgid "Add stars and galaxies to images, from a list."
 msgstr "Agregar estrellas y galaxias a imágenes, a partir de una lista."
 
-#: harwood/tasks/artdata.py:583
+#: harwood/tasks/artdata.py:597
 msgid "Objects whose magnitudes are known are how to find out what a reduction does to them."
 msgstr "Objetos de magnitudes conocidas son cómo averiguar qué les hace una reducción."
 
-#: harwood/tasks/artdata.py:597
+#: harwood/tasks/artdata.py:611
 msgid "Input and objects lists don't match"
 msgstr "Input and objects lists don't match"
 
-#: harwood/tasks/artdata.py:597
+#: harwood/tasks/artdata.py:611
 msgid "give one list of objects for each image"
 msgstr "dé una lista de objetos para cada imagen"
 
-#: harwood/tasks/artdata.py:632
+#: harwood/tasks/artdata.py:646
 #: harwood/tasks/astutil.py:1144
 #: harwood/tasks/nproto.py:247
 msgid "check the name of the list"
 msgstr "compruebe el nombre de la lista"
 
-#: harwood/tasks/artdata.py:750
+#: harwood/tasks/artdata.py:764
 #, python-brace-format
 msgid "Object template {0} not found"
 msgstr "Object template {0} not found"
 
-#: harwood/tasks/artdata.py:750
+#: harwood/tasks/artdata.py:764
 msgid "use sersic, expdisk, devauc, an image or a text file"
 msgstr "use sersic, expdisk, devauc, una imagen o un archivo de texto"
 
-#: harwood/tasks/artdata.py:906
+#: harwood/tasks/artdata.py:920
 #, python-brace-format
 msgid "give the {0} with its option"
 msgstr "dé el {0} con su opción"
+
+#: harwood/tasks/artspec.py:118
+msgid "Add to or replace the header of images."
+msgstr "Añade tarjetas a la cabecera de imágenes, o la cambia."
+
+#: harwood/tasks/artspec.py:131
+msgid "No header files specified"
+msgstr "No se dio ningún archivo de cabecera"
+
+#: harwood/tasks/artspec.py:131
+msgid "give an image or a file of FITS cards"
+msgstr "dé una imagen o un archivo de tarjetas FITS"
+
+#: harwood/tasks/artspec.py:144
+#, python-brace-format
+msgid "{0}: already there, and kept: {1}"
+msgstr "{0}: ya estaban, y se quedaron: {1}"
+
+#: harwood/tasks/artspec.py:144
+msgid "change them with hedit, or put the new header in the place of the old with --no-append"
+msgstr "cámbielas con hedit, o ponga la cabecera nueva en el lugar de la vieja con --no-append"
+
+#: harwood/tasks/artspec.py:23
+msgid "A spectrum whose lines and continuum are known is how to find out what a reduction does to them."
+msgstr "Un espectro de líneas y continuo conocidos es la manera de averiguar qué les hace una reducción."
+
+#: harwood/tasks/artspec.py:23
+msgid "Some tasks need keywords an image has not got: an artificial one, or one from a telescope that did not write them."
+msgstr "Algunas tareas necesitan palabras clave que la imagen no tiene: una imagen artificial, o de un telescopio que no las grabó."
+
+#: harwood/tasks/artspec.py:233
+msgid "Make artificial one-dimensional spectra."
+msgstr "Hace espectros artificiales de una dimensión."
+
+#: harwood/tasks/artspec.py:278
+#, python-brace-format
+msgid "{0} is a frame, with its dispersion down the columns"
+msgstr "{0} es un cuadro, con la dispersión a lo largo de las columnas"
+
+#: harwood/tasks/artspec.py:278
+msgid "mk2dspec puts spectra into frames"
+msgstr "mk2dspec pone espectros en cuadros"
+
+#: harwood/tasks/artspec.py:283
+#, python-brace-format
+msgid "{0} has {1} spectra: the last was used"
+msgstr "{0} tiene {1} espectros: se usó el último"
+
+#: harwood/tasks/artspec.py:283
+msgid "give a line that is there with --ap"
+msgstr "dé con --ap una línea que exista"
+
+#: harwood/tasks/artspec.py:290
+msgid "A spectrum of one pixel has no dispersion"
+msgstr "Un espectro de un píxel no tiene dispersión"
+
+#: harwood/tasks/artspec.py:290
+msgid "raise --ncols"
+msgstr "aumente --ncols"
+
+#: harwood/tasks/artspec.py:294
+msgid "The first and last wavelengths are the same"
+msgstr "La primera y la última longitud de onda son iguales"
+
+#: harwood/tasks/artspec.py:294
+msgid "change --wstart or --wend"
+msgstr "cambie --wstart o --wend"
+
+#: harwood/tasks/artspec.py:298
+#, python-brace-format
+msgid "{0}: its dispersion is not linear, and the lines are put as if it were"
+msgstr "{0}: su dispersión no es lineal, y las líneas se ponen como si lo fuera"
+
+#: harwood/tasks/artspec.py:298
+msgid "make it linear with dispcor first"
+msgstr "hágala lineal con dispcor antes"
+
+#: harwood/tasks/artspec.py:333
+msgid "check the name, or ask for random lines with --nlines"
+msgstr "revise el nombre, o pida líneas al azar con --nlines"
+
+#: harwood/tasks/artspec.py:430
+msgid "Make artificial frames from one-dimensional spectra."
+msgstr "Hace cuadros artificiales a partir de espectros de una dimensión."
+
+#: harwood/tasks/artspec.py:449
+#, python-brace-format
+msgid "Can't access model file ({0})"
+msgstr "No se puede leer el archivo de modelos ({0})"
+
+#: harwood/tasks/artspec.py:462
+#: harwood/tasks/doslit.py:289
+#, python-brace-format
+msgid "{0} is not a frame"
+msgstr "{0} no es un cuadro"
+
+#: harwood/tasks/artspec.py:462
+msgid "give one of two dimensions"
+msgstr "dé uno de dos dimensiones"
+
+#: harwood/tasks/artspec.py:491
+#, python-brace-format
+msgid "{0}: no profile is called {1}"
+msgstr "{0}: ningún perfil se llama {1}"
+
+#: harwood/tasks/artspec.py:491
+msgid "use gaussian or slit"
+msgstr "use gaussian o slit"
+
+#: harwood/tasks/artspec.py:494
+#, python-brace-format
+msgid "{0}: a spectrum {1} pixels wide"
+msgstr "{0}: un espectro de {1} píxeles de ancho"
+
+#: harwood/tasks/artspec.py:494
+msgid "give a width above 0"
+msgstr "dé un ancho mayor que 0"
+
+#: harwood/tasks/artspec.py:499
+#, python-brace-format
+msgid "{0} has {1} spectra: the first was used"
+msgstr "{0} tiene {1} espectros: se usó el primero"
+
+#: harwood/tasks/artspec.py:499
+msgid "name another with a section: [*,2]"
+msgstr "elija otro con una sección: [*,2]"
+
+#: harwood/tasks/artspec.py:506
+msgid "No model spectra defined"
+msgstr "Ningún espectro modelo definido"
+
+#: harwood/tasks/artspec.py:506
+msgid "a line has seven words: image, scale, profile, width, change of width, position, change of position"
+msgstr "una línea tiene siete palabras: imagen, escala, perfil, ancho, cambio del ancho, posición, cambio de la posición"
+
+#: harwood/tasks/artspec.py:597
+msgid "Make artificial echelle spectra."
+msgstr "Hace espectros echelle artificiales."
+
+#: harwood/tasks/artspec.py:618
+msgid "Order 0 of an echelle is not a spectrum"
+msgstr "El orden 0 de un echelle no es un espectro"
+
+#: harwood/tasks/artspec.py:618
+msgid "give --order"
+msgstr "dé --order"
+
+#: harwood/tasks/artspec.py:622
+msgid "give at least five of its seven parameters, or the order, the wavelength and the dispersion"
+msgstr "dé al menos cinco de sus siete parámetros, o el orden, la longitud de onda y la dispersión"
+
+#: harwood/tasks/artspec.py:626
+#, python-brace-format
+msgid "{0}: {1}; its dispersion was taken as linear"
+msgstr "{0}: {1}; su dispersión se tomó como lineal"
+
+#: harwood/tasks/artspec.py:626
+msgid "give at least five of its seven parameters for a real one"
+msgstr "dé al menos cinco de sus siete parámetros para una de verdad"
+
+#: harwood/tasks/artspec.py:664
+#, python-brace-format
+msgid "Image already exists ({0})"
+msgstr "La imagen ya existe ({0})"
+
+#: harwood/tasks/artspec.py:664
+msgid "add the spectrum to it with --clobber, or give another name"
+msgstr "sume el espectro a ella con --clobber, o dé otro nombre"
+
+#: harwood/tasks/artspec.py:668
+#, python-brace-format
+msgid "{0} is not an image of two dimensions"
+msgstr "{0} no es una imagen de dos dimensiones"
+
+#: harwood/tasks/artspec.py:668
+msgid "give a frame, or extracted orders with --profile extracted"
+msgstr "dé un cuadro, u órdenes extraídos con --profile extracted"
+
+#: harwood/tasks/artspec.py:72
+#, python-brace-format
+msgid "{0} is not an image of spectra"
+msgstr "{0} no es una imagen de espectros"
+
+#: harwood/tasks/artspec.py:72
+msgid "give an image of one or two dimensions, as mk1dspec makes them"
+msgstr "dé una imagen de una o dos dimensiones, como las de mk1dspec"
+
+#: harwood/tasks/artspec.py:722
+msgid "check the name, or ask for random lines with --nrandom"
+msgstr "revise el nombre, o pida líneas al azar con --nrandom"
+
+#: harwood/tasks/artspec.py:743
+#, python-brace-format
+msgid "{0}: a line of sigma {1}"
+msgstr "{0}: una línea de sigma {1}"
+
+#: harwood/tasks/artspec.py:743
+msgid "give a sigma above 0, in Angstroms"
+msgstr "dé un sigma mayor que 0, en Angstroms"
+
+#: harwood/tasks/artspec.py:853
+msgid "Make example images: star and galaxy fields, spectra, frames."
+msgstr "Hace imágenes de ejemplo: campos de estrellas y galaxias, espectros, cuadros."
+
+#: harwood/tasks/artspec.py:866
+#, python-brace-format
+msgid "Image {0} already exists"
+msgstr "La imagen {0} ya existe"
+
+#: harwood/tasks/artspec.py:866
+msgid "give another name"
+msgstr "dé otro nombre"
+
+#: harwood/tasks/artspec.py:935
+#, python-brace-format
+msgid "{0} spectra"
+msgstr "{0} espectros"
+
+#: harwood/tasks/artspec.py:935
+msgid "for this example --oseed is how many: 1 or more"
+msgstr "en este ejemplo --oseed es la cantidad: 1 o más"
 
 #: harwood/tasks/astutil.py:1066
 #: harwood/tasks/astutil.py:165
@@ -6120,11 +6346,6 @@ msgstr "Extrae y calibra los espectros de fibras de Argus, una sí y una no en e
 #: harwood/tasks/dofibers.py:839
 msgid "Extract and calibrate a star's fibre, by the lamp in the fibres beside it."
 msgstr "Extrae y calibra la fibra de una estrella, por la lámpara en las fibras de al lado."
-
-#: harwood/tasks/doslit.py:289
-#, python-brace-format
-msgid "{0} is not a frame"
-msgstr "{0} no es un cuadro"
 
 #: harwood/tasks/doslit.py:289
 #: harwood/tasks/starfinder.py:112

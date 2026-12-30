@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 268, partial: 0, planned: 109, replaced: 75, wontport: 162
+#   available: 274, partial: 0, planned: 103, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -399,7 +399,8 @@ tasks:
     note: "astropy.table plus ECSV replace the t* family"}
   keywpars: {pkg: astutil, domain: headers, status: replaced, note: "absorbed into the task's Pydantic parameter model"}
   mkglbhdr: {pkg: proto, domain: headers, status: planned, milestone: later}
-  mkheader: {pkg: artdata, domain: headers, status: planned, milestone: later}
+  mkheader: {pkg: artdata, domain: headers, status: available, milestone: later, harwood: mkheader,
+    note: "mkheader.x: FITS cards from a file or an image, added or in place of the header; a keyword the image has keeps its value, which is the one IRAF reads of the two it leaves there, and that is said"}
   nhedit: {pkg: images.imutil, domain: headers, status: planned, milestone: later}
   parkey: {pkg: utilities.nttools, domain: headers, status: replaced,
     note: "astropy.table plus ECSV replace the t* family"}
@@ -1049,9 +1050,12 @@ tasks:
   lcalib: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: lcalib,
     note: "t_lcalib.x: bands, mags, fnu, flam, ext and stars, through the getcalib and ext_load standard already uses, in real, held to IRAF's print on both streams; caldir as IRAF names it (onedstds$redcal/) is understood"}
   match: {pkg: system, domain: spec-1d, status: wontport, note: the shell does this; harwood tasks run from bash (S4)}
-  mk1dspec: {pkg: artdata, domain: spec-1d, status: planned, milestone: later}
-  mk2dspec: {pkg: artdata, domain: spec-1d, status: planned, milestone: later}
-  mkechelle: {pkg: artdata, domain: spec-1d, status: planned, milestone: later}
+  mk1dspec: {pkg: artdata, domain: spec-1d, status: available, milestone: later, harwood: mk1dspec,
+    note: "t_mk1dspec.x: IRAF's pixels and coordinates (19 cases), the lists it writes too; the slope of a redshifted black body is the one asked for, where IRAF divides it by the wrong step"}
+  mk2dspec: {pkg: artdata, domain: spec-1d, status: available, milestone: later, harwood: mk2dspec,
+    note: "t_mk2dspec.x: IRAF's pixels, gaussian and slit, tilted and widening"}
+  mkechelle: {pkg: artdata, domain: spec-1d, status: available, milestone: later, harwood: mkechelle,
+    note: "t_mkechelle.x: IRAF's pixels (18 cases) and its list of 33 sets of gratings, the missing parameters worked out; not repeated: the crossdisperser's scattered light with the echelle's focal length, and a prism's dispersion divided again for each image"}
   mkspec: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: mkspec,
     note: "t_mkspec.x: flat, ramp and blackbody, in real with f2c's pow_ri and a double exp, IRAF's pixels to the bit; one line a spectrum, more a frame"}
   msresp1d: {pkg: imred.specred, domain: spec-1d, status: available, milestone: later, harwood: msresp1d,
@@ -1168,8 +1172,10 @@ tasks:
     note: "astroquery, as an optional extra; the IRAF catalogue servers are mostly dead and S1 makes harwood offline by default"}
   daotest: {pkg: digiphot.daophot, domain: synthetic-data, status: available, milestone: later, harwood: daotest,
     note: "the whole chain on IRAF's fits3, its log numbers identical to IRAF's daotest; the plot file is not written"}
-  gallist: {pkg: artdata, domain: synthetic-data, status: planned, milestone: later}
-  mkexamples: {pkg: artdata, domain: synthetic-data, status: planned, milestone: later}
+  gallist: {pkg: artdata, domain: synthetic-data, status: available, milestone: later, harwood: gallist,
+    note: "IRAF's lines for a seed, with every spatial and luminosity function; its interactive plots are not here"}
+  mkexamples: {pkg: artdata, domain: synthetic-data, status: available, milestone: later, harwood: mkexamples,
+    note: "the 18 examples, IRAF's images for the same seeds; its menus are the task's help, and its scripts are not listed"}
   mknoise: {pkg: artdata, domain: synthetic-data, status: available, milestone: mvp, harwood: mknoise,
     note: "IRAF's numbers for a seed, generator included; no ranbuf"}
   mkobjects: {pkg: artdata, domain: synthetic-data, status: available, milestone: mvp, harwood: mkobjects,

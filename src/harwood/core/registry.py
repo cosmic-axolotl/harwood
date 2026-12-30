@@ -28,6 +28,7 @@ _LOADED = False
 _MODULES = (
     "harwood.tasks.imutil",
     "harwood.tasks.artdata",
+    "harwood.tasks.artspec",
     "harwood.tasks.utilities",
     "harwood.tasks.imcombine",
     "harwood.tasks.immatch",

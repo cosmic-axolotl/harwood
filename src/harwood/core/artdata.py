@@ -136,6 +136,30 @@ def mkpnoise(source, data, b, g, state, memory):
         data[i] = real(data[i] + real(real(poidev(v, state) - v) / g))
 
 
+def st_qsort(data) -> list[int]:
+    """stdbio.x's sort of the lists of stars and galaxies: the indices, in order. Equal
+    values land where it puts them, which is not the order they came in."""
+    b = list(range(len(data)))
+    stack = [(0, len(b) - 1)]
+    while stack:
+        low, high = stack.pop()
+        if low >= high:
+            continue
+        i, j, pivot = low - 1, high, data[b[high]]
+        while i < j:
+            i += 1
+            while data[b[i]] < pivot:
+                i += 1
+            j -= 1
+            while j > i and data[b[j]] > pivot:
+                j -= 1
+            if i < j:
+                b[i], b[j] = b[j], b[i]
+        b[high], b[i] = b[i], b[high]
+        stack += [(low, i - 1), (i + 1, high)]
+    return b
+
+
 def qsort(x: list[int], key) -> list[int]:
     """sys/etc/qsort.x, of indices by key: equal keys land where it puts them, and the
     order objects are added in is in the last bits of the sum."""
