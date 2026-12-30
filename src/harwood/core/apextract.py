@@ -103,6 +103,7 @@ class Trace:
     fit: icfit.Fit | None = None
     xmin: float = 1.0
     xmax: float = 1.0
+    span: tuple[float, float] | None = None  # what it was fitted over; None, the frame
 
     def __call__(self, position):
         position = np.clip(np.asarray(position, dtype=float), self.xmin, self.xmax)
@@ -178,7 +179,8 @@ def to_record(ap: Aperture) -> dict:
                              "sample": bg.sample, "naverage": bg.naverage,
                              "niterate": bg.niterate, "low_reject": bg.low_reject,
                              "high_reject": bg.high_reject, "grow": bg.grow},
-              "trace": {"xmin": ap.trace.xmin, "xmax": ap.trace.xmax}}
+              "trace": {"xmin": ap.trace.xmin, "xmax": ap.trace.xmax,
+                        **({"span": list(ap.trace.span)} if ap.trace.span else {})}}
     fit = ap.trace.fit
     if fit is not None and fit.model is not None:
         spec = fit.spec
@@ -200,7 +202,8 @@ def from_record(record: dict, length: int) -> Aperture:
         function="chebyshev", order=1, sample=str(record.get("background", "-10:-6,6:10")),
         naverage=-3, niterate=0, low_reject=3.0, high_reject=3.0, grow=0.0)
     saved = record.get("trace") or {}
-    trace = Trace(None, float(saved.get("xmin", 1.0)), float(saved.get("xmax", 1.0)))
+    span = tuple(float(v) for v in saved["span"]) if saved.get("span") else None
+    trace = Trace(None, float(saved.get("xmin", 1.0)), float(saved.get("xmax", 1.0)), span)
     if "x" in saved:
         spec = icfit.FitSpec(**{k: saved[k] for k in (
             "function", "order", "sample", "naverage", "niterate", "low_reject",
@@ -209,10 +212,61 @@ def from_record(record: dict, length: int) -> Aperture:
         deleted = np.zeros(x.size, dtype=bool)
         deleted[np.asarray(saved.get("deleted", []), dtype=int)] = True
         trace.fit = icfit.fit(x, np.asarray(saved["y"], dtype=float), spec,
-                              deleted=deleted, xrange=(1.0, float(length)))
+                              deleted=deleted, xrange=span or (1.0, float(length)))
     return Aperture(int(record["number"]), float(record["centre"]), float(record["low"]),
                     float(record["high"]), float(record.get("line", 1.0)), trace,
                     background, record.get("beam"), str(record.get("title", "")))
+
+
+def iraf_records(text: str) -> list[dict]:
+    """ap_dbread: the apertures of IRAF's own database/ap<image>, as to_record writes them.
+    A trace is kept there as its curve, not as the points it was fitted to, so points are
+    taken along the curve, enough to give it back."""
+    from .dispcor import Curve
+
+    functions = {1: "chebyshev", 2: "legendre", 3: "spline3", 4: "spline1"}
+    records = []
+    for block in re.split(r"^(?=begin\s+aperture\s)", text, flags=re.M)[1:]:
+        lines = [line.strip() for line in block.splitlines()]
+        field_ = {}
+        for i, line in enumerate(lines[1:], 1):
+            key, _, value = line.partition("\t" if "\t" in line else " ")
+            if key and key not in field_:
+                field_[key] = value.strip()
+            if key == "curve":
+                n = int(field_["curve"])
+                curve = [float(v) for v in " ".join(lines[i + 1:]).split()[:n]]
+                break
+        else:
+            curve = []
+        axis = int(field_.get("axis", 1))
+
+        def along(key, axis=axis, field_=field_):
+            return [float(v) for v in field_[key].split()[:2]][axis - 1]
+
+        record = {"number": int(field_["aperture"]), "centre": along("center"),
+                  "low": along("low"), "high": along("high"),
+                  "line": along("center", 3 - axis)}
+        if int(field_.get("beam", record["number"])) != record["number"]:
+            record["beam"] = int(field_["beam"])
+        if field_.get("title"):
+            record["title"] = field_["title"]
+        if "background" in field_:
+            record["background"] = {
+                "function": field_["function"], "sample": field_["sample"],
+                **{k: int(float(field_[k])) for k in ("order", "naverage", "niterate")},
+                **{k: float(field_[k]) for k in ("low_reject", "high_reject", "grow")}}
+        if len(curve) > 4:
+            kind, order, low, high = int(curve[0]), int(curve[1]), curve[2], curve[3]
+            evaluate = Curve.from_saved(curve)
+            x = np.linspace(low, high, max(20, 12 * (order + 3)))
+            record["trace"] = {
+                "xmin": low, "xmax": high, "span": [low, high], "function": functions[kind],
+                "order": order, "sample": "*", "naverage": 1, "niterate": 0,
+                "low_reject": 3.0, "high_reject": 3.0, "grow": 0.0,
+                "x": [float(v) for v in x], "y": [float(evaluate(v)) for v in x]}
+        records.append(record)
+    return records
 
 
 def recenter(apertures: list[Aperture], profile, line: int, width: float = 5.0,
@@ -615,6 +669,7 @@ class Extracted:
     log: list[str] = field(default_factory=list)
     dq: np.ndarray | None = None  # each line's DQ bits, with the frame's DQ
     strip: np.ndarray | None = None  # [across, dispersion], the lower edge first (strip)
+    model: tuple | None = None  # (profile, each line's first pixel, sky), for apmodel
 
 
 def extract(data: np.ndarray, apertures: list[Aperture], background: str = "none",
@@ -625,15 +680,17 @@ def extract(data: np.ndarray, apertures: list[Aperture], background: str = "none
             niterate: int = 5, variance: np.ndarray | None = None,
             quality: np.ndarray | None = None, nsubaps: int = 1,
             strips: bool = False, polysep: float = 0.9,
-            polyorder: int = 10) -> list[Extracted]:
+            polyorder: int = 10, models: bool = False) -> list[Extracted]:
     """ap_extract on a [dispersion, aperture] frame. With the frame's
     `variance` (same orientation), sigma is what it gives through the same
     weights -- for a plain sum too, where IRAF has none; with its `quality`,
     each line's DQ is the bits of the pixels the aperture took. With
     `nsubaps`, each aperture is cut across into that many equal parts, each
     extracted on its own: the results come aperture by aperture, its parts
-    in order. With `strips`, each also carries IRAF's strip: the aperture's
-    pixels shifted along the trace so that its lower edge is the first row."""
+    in order. With `models`, each carries what core/apmodel.py builds the frame again
+    from: its profile, times the gain, and its sky in electrons. With `strips`, each also
+    carries IRAF's strip: the aperture's pixels shifted along the trace so that its lower
+    edge is the first row."""
     if strips and nsubaps > 1 and (clean or weights == "variance"):
         raise ValueError("strips of subapertures with variance weights: IRAF builds every "
                          "part's strip from the first part's spectrum")
@@ -745,6 +802,10 @@ def extract(data: np.ndarray, apertures: list[Aperture], background: str = "none
             results.append(Extracted(spec[i], None if raw is None else raw[i],
                                      None if specsky is None else specsky[i], sigma_i,
                                      log if i == 0 else [], lines_dq, strip))
+        if models:
+            shape = None if weights == "none" else (
+                profile if gain_used == 1.0 else (profile * f32(gain_used)).astype(f32))
+            results[-1].model = (shape, xs, sbuf)
     return results
 
 

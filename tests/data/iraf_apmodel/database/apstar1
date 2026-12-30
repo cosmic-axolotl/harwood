@@ -1,0 +1,56 @@
+# Wed 11:16:04 30-Dec-2026
+begin	aperture star1 1 150. 34.59373
+	image	star1
+	aperture	1
+	beam	1
+	center	150. 34.59373
+	low	-149. -3.727915
+	high	150. 3.779636
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	2
+	curve	6
+		2.
+		2.
+		10.
+		300.
+		0.8936478
+		1.862809
+
+# Wed 11:16:04 30-Dec-2026
+begin	aperture star1 2 150. 69.26266
+	image	star1
+	aperture	2
+	beam	2
+	center	150. 69.26266
+	low	-149. -5.099289
+	high	150. 3.067406
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	2
+	curve	6
+		2.
+		2.
+		10.
+		300.
+		-1.370392
+		1.101392
+

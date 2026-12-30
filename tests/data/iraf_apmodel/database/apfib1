@@ -1,0 +1,140 @@
+# Wed 11:16:04 30-Dec-2026
+begin	aperture fib1 1 120. 11.29723
+	image	fib1
+	aperture	1
+	beam	1
+	center	120. 11.29723
+	low	-119. -4.629276
+	high	120. 4.582444
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	2
+	curve	6
+		2.
+		2.
+		10.
+		240.
+		0.3257833
+		1.587822
+
+# Wed 11:16:04 30-Dec-2026
+begin	aperture fib1 2 120. 27.71446
+	image	fib1
+	aperture	2
+	beam	2
+	center	120. 27.71446
+	low	-119. -4.595011
+	high	120. 4.574066
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	2
+	curve	6
+		2.
+		2.
+		10.
+		240.
+		0.3092314
+		1.578967
+
+# Wed 11:16:04 30-Dec-2026
+begin	aperture fib1 3 120. 44.06791
+	image	fib1
+	aperture	3
+	beam	3
+	center	120. 44.06791
+	low	-119. -4.581245
+	high	120. 4.628819
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	2
+	curve	6
+		2.
+		2.
+		10.
+		240.
+		0.3499563
+		1.581899
+
+# Wed 11:16:04 30-Dec-2026
+begin	aperture fib1 4 120. 60.45473
+	image	fib1
+	aperture	4
+	beam	4
+	center	120. 60.45473
+	low	-119. -4.060841
+	high	120. 5.40543
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	2
+	curve	6
+		2.
+		2.
+		10.
+		240.
+		0.4406004
+		1.498025
+
+# Wed 11:16:04 30-Dec-2026
+begin	aperture fib1 5 120. 76.89902
+	image	fib1
+	aperture	5
+	beam	5
+	center	120. 76.89902
+	low	-119. -4.620262
+	high	120. 4.617783
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	2
+	curve	6
+		2.
+		2.
+		10.
+		240.
+		0.3211724
+		1.581018
+

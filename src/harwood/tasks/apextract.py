@@ -248,6 +248,9 @@ class ApAll(Task[ApAllParams]):
     package = "apextract"
     description = "Find, trace and extract spectra from a 2-D frame."
     Params = ApAllParams
+    #: Whether --output names the spectra; if it is the task's own product, they go to the
+    #: run's directory.
+    names_spectra: ClassVar[bool] = True
 
     def plan(self, params: ApAllParams) -> list[Step]:
         steps = [
@@ -446,13 +449,15 @@ class ApAll(Task[ApAllParams]):
                           "ERRSRC": "VAR" if variance is not None
                           else ("model" if first_sigma(params) else "none"),
                           **({"SUBAP": part + 1} if params.nsubaps > 1 else {})}))
+            named = params if self.names_spectra else params.model_copy(
+                update={"output": None})
             if params.format == "harwood":
-                destination = params.output or output.named_for(params.input, ".ms.fits")
+                destination = named.output or output.named_for(params.input, ".ms.fits")
                 spectrum.write(destination, written, header=header,
                                source=str(params.input))
                 outputs.append(destination)
             else:
-                outputs.extend(_write_iraf(params, parts, written, extracted, header))
+                outputs.extend(_write_iraf(named, parts, written, extracted, header))
             first = extracted[0]
             measured = {"median flux": f"{float(np.median(first.spec)):.1f}"}
             if first.sigma is not None:
@@ -617,6 +622,7 @@ class ApScatter(ApAll):
     package = "apextract"
     description = "Subtract the light scattered between the apertures of a frame."
     Params = ApScatterParams
+    names_spectra = False
     presets: ClassVar[dict] = {}
     defaults: ClassVar[dict] = {"extract": False}
 

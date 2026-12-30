@@ -45,6 +45,7 @@ _MODULES = (
     "harwood.tasks.onedspec",
     "harwood.tasks.onedtools",
     "harwood.tasks.apextract",
+    "harwood.tasks.apmodel",
     "harwood.tasks.astutil",
     "harwood.tasks.fluxcal",
     "harwood.tasks.crutil",

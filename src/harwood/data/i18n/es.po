@@ -295,12 +295,12 @@ msgstr "show, line, nsum, center, lower, upper, title, y los parámetros de apal
 msgid "finish"
 msgstr "terminar"
 
-#: harwood/core/apextract.py:658
+#: harwood/core/apextract.py:715
 #, python-brace-format
 msgid "aperture {0}, centred at {1} on line {2}, is off the frame on {3} of its {4} lines: its trace goes from {5} to {6}"
 msgstr "la apertura {0}, centrada en {1} en la línea {2}, está fuera del cuadro en {3} de sus {4} líneas: su traza va de {5} a {6}"
 
-#: harwood/core/apextract.py:658
+#: harwood/core/apextract.py:715
 msgid "it is probably noise taken for a spectrum: look at it with apedit, delete it, or ask for fewer spectra (--nfind, dofibers's --fibers)"
 msgstr "probablemente es ruido tomado por un espectro: mírela con apedit, bórrela, o pida menos espectros (--nfind, o --fibers en dofibers)"
 
@@ -532,7 +532,7 @@ msgid "give its background noise, and its zero point as a factor"
 msgstr "dé su ruido de fondo, y su punto cero como un factor"
 
 #: harwood/core/columns.py:258
-#: harwood/tasks/apextract.py:663
+#: harwood/tasks/apextract.py:669
 #: harwood/tasks/astutil.py:192
 #, python-brace-format
 msgid "{0}: {1}"
@@ -747,35 +747,35 @@ msgstr "el perfil radial de la estrella en el cursor"
 msgid "fwhmpsf sigma threshold nsigma ratio theta sharplo sharphi roundlo roundhi epadu readnoise scale show"
 msgstr "fwhmpsf sigma threshold nsigma ratio theta sharplo sharphi roundlo roundhi epadu readnoise scale show"
 
-#: harwood/core/database.py:212
+#: harwood/core/database.py:217
 #, python-brace-format
 msgid "database/{0}{1} has no {2} for aperture {3}; it holds {4}."
 msgstr "database/{0}{1} no tiene {2} para la apertura {3}; tiene {4}."
 
-#: harwood/core/database.py:212
+#: harwood/core/database.py:217
 msgid "run identify on that aperture of the arc (--section 'line N'), or reidentify to carry the solution to every aperture."
 msgstr "ejecute identify en esa apertura del arco (--section 'line N'), o reidentify para llevar la solución a todas las aperturas."
 
-#: harwood/core/database.py:225
+#: harwood/core/database.py:230
 #, python-brace-format
 msgid "no {0} for '{1}'. Looked for {2}."
 msgstr "ningún {0} para '{1}'. Busqué {2}."
 
-#: harwood/core/database.py:256
+#: harwood/core/database.py:275
 #, python-brace-format
 msgid "{0} lists no features."
 msgstr "{0} no lista ningún rasgo."
 
-#: harwood/core/database.py:256
+#: harwood/core/database.py:275
 msgid "the file should end with a `features:` block, one line per identified line. Run identify again to rewrite it."
 msgstr "el archivo debería terminar con un bloque `features:`, una línea por línea identificada. Ejecute identify otra vez para reescribirlo."
 
-#: harwood/core/database.py:307
+#: harwood/core/database.py:326
 #, python-brace-format
 msgid "{0} is an IRAF database file with no features."
 msgstr "{0} es un archivo de database de IRAF sin rasgos."
 
-#: harwood/core/database.py:307
+#: harwood/core/database.py:326
 msgid "it may be a truncated or partly written solution; run identify in harwood to make a new one."
 msgstr "puede ser una solución truncada o escrita a medias; ejecute identify en harwood para hacer una nueva."
 
@@ -4287,198 +4287,300 @@ msgstr "La superficie se quita del cuadro entero, y APSCATTE en la cabecera lo d
 msgid "One FITS file, one binary table per aperture, with the pixel, the flux, the uncertainty and the sky in it. Nothing has to be recomputed to read it, and `wspectext` turns it into text without knowing anything the file does not say."
 msgstr "Un archivo FITS, una tabla binaria por apertura, con el píxel, el flujo, la incertidumbre y el cielo. No hay que recalcular nada para leerlo, y `wspectext` lo convierte en texto sin saber nada que el archivo no diga."
 
-#: harwood/tasks/apextract.py:303
+#: harwood/tasks/apextract.py:306
 #, python-brace-format
 msgid "'{0}' is {1}-dimensional; apall extracts spectra from a 2-D frame."
 msgstr "'{0}' tiene {1} dimensiones; apall extrae espectros de un cuadro 2-D."
 
-#: harwood/tasks/apextract.py:303
+#: harwood/tasks/apextract.py:306
 msgid "give a single frame, or a section of one, as in 'name.fits[*,*,1]'."
 msgstr "dé un solo cuadro, o una sección de uno, como en 'nombre.fits[*,*,1]'."
 
-#: harwood/tasks/apextract.py:310
+#: harwood/tasks/apextract.py:313
 #, python-brace-format
 msgid "DISPAXIS is {0}; it must be 1 or 2."
 msgstr "DISPAXIS es {0}; tiene que ser 1 o 2."
 
-#: harwood/tasks/apextract.py:310
+#: harwood/tasks/apextract.py:313
 msgid "give --dispaxis 1 or 2"
 msgstr "dé --dispaxis 1 o 2"
 
-#: harwood/tasks/apextract.py:359
+#: harwood/tasks/apextract.py:362
 #, python-brace-format
 msgid "no spectrum found in {0}."
 msgstr "no se encontró ningún espectro en {0}."
 
-#: harwood/tasks/apextract.py:359
+#: harwood/tasks/apextract.py:362
 msgid "check --dispaxis: with the axes the wrong way round the profile is the spectrum rather than the slit; or set --edit and mark them; or give --references a frame whose apertures to use."
 msgstr "compruebe --dispaxis: con los ejes al revés el perfil es el espectro en vez de la rendija; o ponga --edit y márquelos; o dé --references con un cuadro cuyas aperturas usar."
 
-#: harwood/tasks/apextract.py:390
+#: harwood/tasks/apextract.py:393
 #, python-brace-format
 msgid "not enough points traced for aperture(s) {0}."
 msgstr "pocos puntos trazados para la(s) apertura(s) {0}."
 
-#: harwood/tasks/apextract.py:390
+#: harwood/tasks/apextract.py:393
 msgid "raise --t-nsum so each step sees more signal, or lower --t-nlost's patience with --t-step."
 msgstr "suba --t-nsum para que cada paso vea más señal, o baje la paciencia de --t-nlost con --t-step."
 
-#: harwood/tasks/apextract.py:404
+#: harwood/tasks/apextract.py:407
 msgid "strips of subapertures with variance weights are not written: IRAF builds every part's strip from the first part's spectrum."
 msgstr "no se escriben franjas de subaperturas con pesos de varianza: IRAF arma la franja de cada parte con el espectro de la primera."
 
-#: harwood/tasks/apextract.py:404
+#: harwood/tasks/apextract.py:407
 msgid "write the strips with --nsubaps 1, or with --weights none"
 msgstr "escriba las franjas con --nsubaps 1, o con --weights none"
 
-#: harwood/tasks/apextract.py:413
+#: harwood/tasks/apextract.py:416
+#: harwood/tasks/apmodel.py:114
 msgid "Every aperture has a negative beam, which says not to extract it"
 msgstr "Todas las aperturas tienen beam negativo, que dice que no se extraigan"
 
-#: harwood/tasks/apextract.py:413
+#: harwood/tasks/apextract.py:416
+#: harwood/tasks/apmodel.py:114
 msgid "correct the beams in --apidtable"
 msgstr "corrija los beams en --apidtable"
 
-#: harwood/tasks/apextract.py:506
+#: harwood/tasks/apextract.py:511
 #: harwood/tasks/echelle.py:168
 #: harwood/tasks/onedspec.py:227
 #, python-brace-format
 msgid "graphics cursor file '{0}' does not exist"
 msgstr "el archivo de cursor gráfico '{0}' no existe"
 
-#: harwood/tasks/apextract.py:506
+#: harwood/tasks/apextract.py:511
 #: harwood/tasks/echelle.py:168
 #: harwood/tasks/onedspec.py:227
 msgid "write 'x y 1 key' lines, q ending them"
 msgstr "escriba líneas 'x y 1 tecla', terminando con q"
 
-#: harwood/tasks/apextract.py:516
+#: harwood/tasks/apextract.py:521
 msgid "every aperture was deleted, so there is nothing to extract."
 msgstr "se borraron todas las aperturas, así que no hay nada que extraer."
 
-#: harwood/tasks/apextract.py:516
+#: harwood/tasks/apextract.py:521
 msgid "run it again and keep at least one aperture, or drop --edit to take the ones apfind proposes."
 msgstr "ejecútelo otra vez y deje al menos una apertura, o quite --edit para tomar las que propone apfind."
 
-#: harwood/tasks/apextract.py:558
+#: harwood/tasks/apextract.py:563
 msgid "Find the spectra across the slit and write their apertures. Preset of apall."
 msgstr "Encontrar los espectros a lo largo de la rendija y escribir sus aperturas. Preajuste de apall."
 
-#: harwood/tasks/apextract.py:561
+#: harwood/tasks/apextract.py:566
 msgid "Recenter stored apertures on this frame's profile. Preset of apall."
 msgstr "Recentrar las aperturas guardadas en el perfil de este cuadro. Preajuste de apall."
 
-#: harwood/tasks/apextract.py:564
+#: harwood/tasks/apextract.py:569
 msgid "Resize apertures to the profile. Preset of apall."
 msgstr "Redimensionar las aperturas según el perfil. Preajuste de apall."
 
-#: harwood/tasks/apextract.py:567
+#: harwood/tasks/apextract.py:572
 msgid "Edit apertures by hand on the spatial profile. Preset of apall."
 msgstr "Editar aperturas a mano en el perfil espacial. Preajuste de apall."
 
-#: harwood/tasks/apextract.py:570
+#: harwood/tasks/apextract.py:575
 msgid "Trace apertures along the dispersion and store the fit. Preset of apall."
 msgstr "Trazar las aperturas a lo largo de la dispersión y guardar el ajuste. Preajuste de apall."
 
-#: harwood/tasks/apextract.py:573
+#: harwood/tasks/apextract.py:578
 msgid "Extract spectra through the stored apertures. Preset of apall."
 msgstr "Extraer espectros por las aperturas guardadas. Preajuste de apall."
 
-#: harwood/tasks/apextract.py:618
+#: harwood/tasks/apextract.py:623
 msgid "Subtract the light scattered between the apertures of a frame."
 msgstr "Resta de un cuadro la luz dispersa entre las aperturas."
 
-#: harwood/tasks/apextract.py:663
+#: harwood/tasks/apextract.py:669
 msgid "narrow the apertures, with --resize and a higher --ylevel or in apedit, or --buffer: scattered light can only be measured where there is no spectrum"
 msgstr "estreche las aperturas, con --resize y un --ylevel mayor o en apedit, o el --buffer: la luz dispersa solo puede medirse donde no hay espectro"
 
-#: harwood/tasks/apextract.py:673
+#: harwood/tasks/apextract.py:679
 #, python-brace-format
 msgid "{0}: the pixels free of the apertures do not surround them: {1} of the {2} spectra lie outside, where the scattered light is a guess, from {3} to {4} counts"
 msgstr "{0}: los píxeles libres de las aperturas no las rodean: {1} de los {2} espectros quedan fuera, donde la luz dispersa es una conjetura, de {3} a {4} cuentas"
 
-#: harwood/tasks/apextract.py:673
+#: harwood/tasks/apextract.py:679
 msgid "narrow the apertures, with --resize and a higher --ylevel or in apedit, or --buffer, until there are free pixels between the spectra"
 msgstr "estreche las aperturas, con --resize y un --ylevel mayor o en apedit, o el --buffer, hasta que haya píxeles libres entre los espectros"
 
-#: harwood/tasks/apextract.py:687
+#: harwood/tasks/apextract.py:693
 #, python-brace-format
 msgid "{0} had its scattered light taken off already (APSCATTE)"
 msgstr "a {0} ya se le restó la luz dispersa (APSCATTE)"
 
-#: harwood/tasks/apextract.py:687
+#: harwood/tasks/apextract.py:693
 msgid "use the frame from before that, unless a second pass is what you want"
 msgstr "use el cuadro de antes de eso, salvo que quiera de verdad una segunda pasada"
 
-#: harwood/tasks/apextract.py:743
+#: harwood/tasks/apextract.py:749
 #, python-brace-format
 msgid "--{0} '{1}' is neither a number nor a keyword in the header."
 msgstr "--{0} '{1}' no es un número ni una palabra clave de la cabecera."
 
-#: harwood/tasks/apextract.py:743
+#: harwood/tasks/apextract.py:749
 #, python-brace-format
 msgid "give the {0} as a number, or the keyword that holds it"
 msgstr "dé el {0} como número, o la palabra clave que lo guarda"
 
-#: harwood/tasks/apextract.py:791
+#: harwood/tasks/apextract.py:797
 #, python-brace-format
 msgid "{0} has no apertures of its own (database/{1}), and --references OLD only takes frames that do."
 msgstr "{0} no tiene aperturas propias (database/{1}), y --references OLD solo acepta cuadros que las tengan."
 
-#: harwood/tasks/apextract.py:791
+#: harwood/tasks/apextract.py:797
 msgid "drop --references to find them, or name the frame to take them from."
 msgstr "quite --references para encontrarlas, o nombre el cuadro del que tomarlas."
 
-#: harwood/tasks/apextract.py:797
+#: harwood/tasks/apextract.py:803
 #, python-brace-format
 msgid "{0} already has apertures (database/{1}), and --references NEW only takes frames that do not."
 msgstr "{0} ya tiene aperturas (database/{1}), y --references NEW solo acepta cuadros que no las tengan."
 
-#: harwood/tasks/apextract.py:797
+#: harwood/tasks/apextract.py:803
 msgid "give the reference without NEW to replace them."
 msgstr "dé la referencia sin NEW para reemplazarlas."
 
-#: harwood/tasks/apextract.py:810
+#: harwood/tasks/apextract.py:816
 #, python-brace-format
 msgid "Reference image ({0}) apertures not found: no database/{1}."
 msgstr "Reference image ({0}) apertures not found: no database/{1}."
 
-#: harwood/tasks/apextract.py:810
+#: harwood/tasks/apextract.py:816
 #, python-brace-format
 msgid "run apall on {0} first, so it has apertures to lend."
 msgstr "ejecute apall sobre {0} antes, para que tenga aperturas que prestar."
 
-#: harwood/tasks/apextract.py:882
+#: harwood/tasks/apextract.py:888
 msgid "Write an extracted spectrum out as text."
 msgstr "Escribir un espectro extraído como texto."
 
-#: harwood/tasks/apextract.py:887
+#: harwood/tasks/apextract.py:893
 msgid "A FITS table is self-describing but not readable without something that opens FITS. A file whose contents can only be seen through the program that wrote it is a smaller black box, not an open one."
 msgstr "Una tabla FITS se describe sola, pero no se lee sin algo que abra FITS. Un archivo cuyo contenido solo se ve a través del programa que lo escribió es una caja negra más chica, no una abierta."
 
-#: harwood/tasks/apextract.py:892
+#: harwood/tasks/apextract.py:898
 msgid "Every column the spectrum has, as numbers, with a comment saying what each one is. Nothing is recomputed and nothing is left out."
 msgstr "Todas las columnas que tiene el espectro, como números, con un comentario que dice qué es cada una. Nada se recalcula y nada queda fuera."
 
-#: harwood/tasks/apextract.py:907
+#: harwood/tasks/apextract.py:913
 #: harwood/tasks/onedspec.py:2189
 #, python-brace-format
 msgid "'{0}' has no aperture {1}; it holds {2}."
 msgstr "'{0}' no tiene la apertura {1}; tiene {2}."
 
-#: harwood/tasks/apextract.py:907
+#: harwood/tasks/apextract.py:913
 msgid "use --aperture with a number in that range."
 msgstr "use --aperture con un número en ese rango."
 
-#: harwood/tasks/apextract.py:918
+#: harwood/tasks/apextract.py:924
 #, python-brace-format
 msgid "no column called {0}."
 msgstr "no hay columna llamada {0}."
 
-#: harwood/tasks/apextract.py:918
+#: harwood/tasks/apextract.py:924
 #, python-brace-format
 msgid "this spectrum has {0}; name one of those, or leave --columns out to write them all."
 msgstr "este espectro tiene {0}; nombre una de ellas, o deje fuera --columns para escribirlas todas."
+
+#: harwood/tasks/apmodel.py:171
+#, python-brace-format
+msgid "aperture {0} of {1}: {2}"
+msgstr "apertura {0} de {1}: {2}"
+
+#: harwood/tasks/apmodel.py:171
+msgid "look at --f-sample and --f-order"
+msgstr "mire --f-sample y --f-order"
+
+#: harwood/tasks/apmodel.py:179
+#, python-brace-format
+msgid "{0}: a constant is left {1}% from the spectrum, so the lamp's colour stays in the flat"
+msgstr "{0}: una constante queda a {1}% del espectro, así que el color de la lámpara sigue en el flat"
+
+#: harwood/tasks/apmodel.py:179
+msgid "raise --f-order until the curve follows the lamp, or choose it by hand with --fitspec"
+msgstr "aumente --f-order hasta que la curva siga la lámpara, o elija el ajuste a mano con --fitspec"
+
+#: harwood/tasks/apmodel.py:24
+msgid "The spectrum times its profile across the slit is the frame as the star alone would leave it. The profile is smoothed along the dispersion, so what one pixel does by itself is not in it."
+msgstr "El espectro por su perfil a través de la rendija es el cuadro como solo la estrella lo dejaría. El perfil se suaviza a lo largo de la dispersión, así que lo que un píxel hace por sí solo no está en él."
+
+#: harwood/tasks/apmodel.py:24
+msgid "The model itself, zero between the apertures: what to subtract to see what the spectra were covering."
+msgstr "El propio modelo, con cero entre las aperturas: es lo que hay que restar para ver lo que los espectros cubrían."
+
+#: harwood/tasks/apmodel.py:24
+msgid "The frame less the model: cosmic rays, sky lines and faint neighbours stand out where the star was."
+msgstr "El cuadro menos el modelo: rayos cósmicos, líneas del cielo y vecinos débiles aparecen donde estaba la estrella."
+
+#: harwood/tasks/apmodel.py:24
+msgid "The frame over the model and its sky: each pixel's own sensitivity, where the spectrum is bright enough to say. Below the floor, and outside the apertures, it is 1."
+msgstr "El cuadro dividido por el modelo con su cielo: la sensibilidad de cada píxel, donde el espectro tiene brillo para decirla. Por debajo del piso, y fuera de las aperturas, es 1."
+
+#: harwood/tasks/apmodel.py:24
+msgid "A smooth curve through each spectrum along the dispersion, the lamp's colour and the spectrograph's response. What is narrower than the curve stays in the flat, so the order decides what counts as the lamp."
+msgstr "Una curva suave por cada espectro a lo largo de la dispersión: el color de la lámpara y la respuesta del espectrógrafo. Lo que es más estrecho que la curva queda en el flat, así que el orden decide qué cuenta como lámpara."
+
+#: harwood/tasks/apmodel.py:24
+msgid "Each aperture over its smooth spectrum: the profile across the slit stays, with the pixels' sensitivities, and the pixels outside are 1. Dividing by it takes out the profile too."
+msgstr "Cada apertura dividida por su espectro suave: el perfil a través de la rendija queda, con las sensibilidades de los píxeles, y los píxeles de fuera son 1. Dividir por él quita también el perfil."
+
+#: harwood/tasks/apmodel.py:24
+msgid "Each aperture over its smooth spectrum times its profile: only the pixels' own sensitivities are left, about 1, and it can divide any frame taken through the same apertures without changing its spectra's shapes."
+msgstr "Cada apertura dividida por su espectro suave por el perfil: solo quedan las sensibilidades de los propios píxeles, cerca de 1, y puede dividir cualquier cuadro tomado por las mismas aperturas sin cambiar la forma de sus espectros."
+
+#: harwood/tasks/apmodel.py:24
+msgid "The pixels inside the apertures are 1 and the others 0, following each trace. The buffer widens the apertures, or narrows them when it is negative."
+msgstr "Los píxeles dentro de las aperturas son 1 y los demás 0, siguiendo cada traza. El buffer ensancha las aperturas, o las estrecha cuando es negativo."
+
+#: harwood/tasks/apmodel.py:24
+msgid "How far the pixels scatter about the model, in bins of brightness. A detector should scatter by the root of (readnoise/gain)^2 + counts/gain: above it at every level the gain or the read noise is wrong, above it only where it is bright the profile does not follow the spectrum, or it needs flat-fielding."
+msgstr "Cuánto se dispersan los píxeles en torno al modelo, por tramos de brillo. Un detector debe dispersar la raíz de (readnoise/gain)^2 + cuentas/gain: por encima en todos los niveles, la ganancia o el ruido de lectura está mal; por encima solo donde hay brillo, el perfil no sigue al espectro, o falta dividir por el flat."
+
+#: harwood/tasks/apmodel.py:240
+msgid "Model the spectra of a frame, and subtract or divide by the model."
+msgstr "Modela los espectros de un cuadro, y resta el modelo o divide por él."
+
+#: harwood/tasks/apmodel.py:294
+msgid "Divide each spectrum of a flat by a smooth fit along the dispersion."
+msgstr "Divide cada espectro de un flat por un ajuste suave a lo largo de la dispersión."
+
+#: harwood/tasks/apmodel.py:338
+msgid "Take the spectra and their profiles off a flat, leaving the pixels'."
+msgstr "Quita de un flat los espectros y sus perfiles, dejando solo los píxeles."
+
+#: harwood/tasks/apmodel.py:388
+msgid "Make a mask of the pixels inside the apertures."
+msgstr "Hace una máscara de los píxeles dentro de las aperturas."
+
+#: harwood/tasks/apmodel.py:436
+msgid "Measure the noise about the spectra's model, bin by bin of brightness."
+msgstr "Mide el ruido en torno al modelo de los espectros, por tramos de brillo."
+
+#: harwood/tasks/apmodel.py:459
+#, python-brace-format
+msgid "the bins begin and end at {0}"
+msgstr "los tramos empiezan y terminan en {0}"
+
+#: harwood/tasks/apmodel.py:459
+msgid "give --dmin and --dmax apart"
+msgstr "dé --dmin y --dmax distintos"
+
+#: harwood/tasks/apmodel.py:473
+#, python-brace-format
+msgid "no bin from {0} to {1} has more than ten pixels"
+msgstr "ningún tramo de {0} a {1} tiene más de diez píxeles"
+
+#: harwood/tasks/apmodel.py:473
+msgid "use fewer --nbins, or look at --dmin and --dmax"
+msgstr "use menos --nbins, o mire --dmin y --dmax"
+
+#: harwood/tasks/apmodel.py:479
+msgid "the expected noise is for a gain of 1 and no read noise"
+msgstr "el ruido esperado es para ganancia 1 y sin ruido de lectura"
+
+#: harwood/tasks/apmodel.py:479
+msgid "give --gain and --readnoise, as numbers or as the header's keywords"
+msgstr "dé --gain y --readnoise, en números o por las palabras clave de la cabecera"
 
 #: harwood/tasks/artdata.py:1112
 msgid "Make a list of artificial stars."

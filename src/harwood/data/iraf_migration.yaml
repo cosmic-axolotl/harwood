@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 263, partial: 0, planned: 115, replaced: 74, wontport: 162
+#   available: 268, partial: 0, planned: 109, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -650,7 +650,8 @@ tasks:
     note: "photographic plate density-to-intensity: out of scope"}
 
   # --- masks (core, 9 tasks) -----------------------------------
-  apmask: {pkg: twodspec.apextract, domain: masks, status: planned, milestone: later}
+  apmask: {pkg: twodspec.apextract, domain: masks, status: available, milestone: later, harwood: apmask,
+    note: "apmask.x: the same pixels as IRAF's in six cases, both dispersion axes, with and without buffer; written as .pl or FITS"}
   bpmedit: {pkg: images.tv, domain: masks, status: available, milestone: later, harwood: bpmedit,
     note: "imedit's keys on the mask the image's BPM names, drawn over the image; the old mask is kept in the run's directory. IRAF 2.18 loses part of the regions next to the one edited in a .pl, and stops with display=no"}
   epix: {pkg: proto, domain: masks, status: planned, milestone: later}
@@ -961,15 +962,20 @@ tasks:
   # --- spec-2d (later, 30 tasks) --------------------------------
   apall: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apall,
     note: "IRAF's find, resize, trace, background (none, average, median, minimum, fit, skybox) and extraction (fractional edge pixels; variance weights with fit1d profiles and cleaning), apertures from another frame (references, OLD, NEW) or from the frame's own database, and recentering (shift, npeaks, aprecenter), ported and checked against IRAF's output; subapertures (nsubaps) as IRAF's, except that every part comes out in counts where IRAF leaves all but the first in photons; the output formats multispec, echelle, onedspec and strip, file for file and card for card IRAF's; Marsh's fit2d profile, IRAF's spectrum to 1e-4 where its normal equations are well conditioned and to a fifth of the uncertainty where IRAF's own single precision decides"}
-  apdefault: {pkg: twodspec.apextract, domain: spec-2d, status: planned, milestone: later}
+  apdefault: {pkg: twodspec.apextract, domain: spec-2d, status: replaced,
+    note: "absorbed into the task's Pydantic parameter model"}
   apedit: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apedit,
     note: "preset of apall with only --edit on and nothing found, as apedit.par has it; the keys are apall's"}
   apfind: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apfind,
     note: "preset of apall with only the finding on and apfind's nsum=1; identical to IRAF's apfind"}
-  apfit: {pkg: twodspec.apextract, domain: spec-2d, status: planned, milestone: later}
-  apflatten: {pkg: twodspec.apextract, domain: spec-2d, status: planned, milestone: later}
-  apnoise: {pkg: twodspec.apextract, domain: spec-2d, status: planned, milestone: later}
-  apnormalize: {pkg: twodspec.apextract, domain: spec-2d, status: planned, milestone: later}
+  apfit: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apfit,
+    note: "apfit.x: the fit, the difference and the ratio held to IRAF's in single precision (15 cases, Marsh's profile too); IRAF's threshold is --floor"}
+  apflatten: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apflatten,
+    note: "apfit.x: six cases held to IRAF's in single precision; the spectra's fit is --f-function, --f-order..., and IRAF's threshold is --floor"}
+  apnoise: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apnoise,
+    note: "apnoise.x: IRAF's numbers read back from its graph (four cases). IRAF adds to the model the sky of other pixels, and its error bars are not the scatter's error: here both are right. A table and a graph instead of the cursor's :gain and :readnoise"}
+  apnormalize: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apnormalize,
+    note: "apfit.x: ten cases held to IRAF's in single precision, cennorm and variance weights too; the spectra's fit is --f-function, --f-order..., and IRAF's threshold is --floor"}
   aprecenter: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: aprecenter,
     note: "preset of apall with only the recentering on and aprecenter's nsum=1; the apertures and the RECENTER line identical to IRAF's"}
   apresize: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apresize,

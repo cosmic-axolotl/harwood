@@ -1,0 +1,140 @@
+# Wed 11:16:04 30-Dec-2026
+begin	aperture fib2 1 11.29723 120.
+	image	fib2
+	aperture	1
+	beam	1
+	center	11.29723 120.
+	low	-4.629276 -119.
+	high	4.582444 120.
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	1
+	curve	6
+		2.
+		2.
+		10.
+		240.
+		0.325783
+		1.587821
+
+# Wed 11:16:04 30-Dec-2026
+begin	aperture fib2 2 27.71446 120.
+	image	fib2
+	aperture	2
+	beam	2
+	center	27.71446 120.
+	low	-4.595011 -119.
+	high	4.574066 120.
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	1
+	curve	6
+		2.
+		2.
+		10.
+		240.
+		0.3092327
+		1.578964
+
+# Wed 11:16:04 30-Dec-2026
+begin	aperture fib2 3 44.06791 120.
+	image	fib2
+	aperture	3
+	beam	3
+	center	44.06791 120.
+	low	-4.581245 -119.
+	high	4.628819 120.
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	1
+	curve	6
+		2.
+		2.
+		10.
+		240.
+		0.3499581
+		1.581898
+
+# Wed 11:16:04 30-Dec-2026
+begin	aperture fib2 4 60.45473 120.
+	image	fib2
+	aperture	4
+	beam	4
+	center	60.45473 120.
+	low	-4.060841 -119.
+	high	5.40543 120.
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	1
+	curve	6
+		2.
+		2.
+		10.
+		240.
+		0.4405907
+		1.498031
+
+# Wed 11:16:04 30-Dec-2026
+begin	aperture fib2 5 76.89902 120.
+	image	fib2
+	aperture	5
+	beam	5
+	center	76.89902 120.
+	low	-4.620262 -119.
+	high	4.617783 120.
+	background
+		xmin -10.
+		xmax 10.
+		function chebyshev
+		order 1
+		sample -10:-6,6:10
+		naverage -3
+		niterate 0
+		low_reject 3.
+		high_reject 3.
+		grow 0.
+	axis	1
+	curve	6
+		2.
+		2.
+		10.
+		240.
+		0.3211714
+		1.58102
+

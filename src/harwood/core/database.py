@@ -106,7 +106,12 @@ def write(solution: Solution, workdir: Path | str = ".",
         # with IRAF's own curves, so writing one aperture never loses the
         # solutions of the others.
         text = destination.read_text(encoding="utf-8", errors="replace")
-        if re.search(r"^begin\s", text, re.M):
+        if re.search(r"^begin\s+aperture\s", text, re.M):
+            # IRAF's apertures, all of this image: kept beside, as IRAF still reads them
+            kept = destination.with_name(f"{destination.name}.iraf")
+            if not kept.exists():
+                kept.write_text(text, encoding="utf-8")
+        elif re.search(r"^begin\s", text, re.M):
             blocks = [_document(r, prefix) for r in read_iraf_all(destination)
                       if r.record != solution.record]
         else:           # harwood's own, as they are: a hundred fibres are a hundred writings
@@ -227,9 +232,23 @@ def read_all(image: str, workdir: Path | str = ".", prefix: str = "id") -> list[
             f"{destination}.",
             MISSING.get(prefix, MISSING["id"]), FileNotFoundError)
     text = destination.read_text(encoding="utf-8", errors="replace")
+    if re.search(r"^begin\s+aperture\s", text, re.M):
+        return [_iraf_apertures(image, text)]
     if re.search(r"^begin\s", text, re.M):
         return read_iraf_all(destination)
     return _read_harwood_all(destination, text)
+
+
+def _iraf_apertures(image: str, text: str) -> Solution:
+    """IRAF's own database/ap<image>, as apall keeps its apertures."""
+    from . import apextract
+
+    records = apextract.iraf_records(text)
+    centres = np.array([r["centre"] for r in records], dtype=float)
+    return Solution(image=image, pixel=centres, fitted=centres,
+                    wavelength=np.array([r["high"] - r["low"] for r in records]),
+                    units="pixels", used=np.ones(centres.size, dtype=bool),
+                    extra={"task": "apall", "apertures": records})
 
 
 def _read_harwood_all(path: Path, text: str) -> list[Solution]:
