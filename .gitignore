@@ -32,3 +32,4 @@ harwood.yaml
 !src/harwood/data/iraf/daotest/*.fits
 # the tests' frames and the headers IRAF wrote: a clean checkout (CI) has to have them
 !tests/data/**/*.fits
+pyraf/
