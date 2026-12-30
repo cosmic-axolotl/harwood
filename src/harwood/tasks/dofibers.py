@@ -1,4 +1,5 @@
 """imred.specred.dofibers: a multifibre night, from the frames to spectra without the sky.
+And its versions for one spectrograph: dohydra, doargus and do3fiber.
 
 IRAF's proc, fibresponse, arcrefs, doarcs and doalign (noao/imred/src/fibers) over harwood's
 own tasks, on copies of the frames, as doslit does; see there for what is not IRAF's."""
@@ -7,6 +8,7 @@ from __future__ import annotations
 
 import shutil
 import tempfile
+from copy import copy
 from pathlib import Path
 from typing import Literal
 
@@ -154,16 +156,53 @@ LATER = SKY | {"arcaps", "arcbeams", "savearcs", "skyalign", "clean", "datamax",
                "usigma", "select", "sort", "group", "time", "timewrap", "arctable"}
 
 
+class _All(DofibersParams):
+    """Every parameter of IRAF's proc; each task has some of them, and sets the others."""
+
+    arcreplace: str = ""
+    recenter: bool = False
+    edit: bool = False
+    radius: float | None = None
+
+
+#: Those dofibers does not have: at these values they are not part of what a spectrum is made
+#: from.
+ALONE = {"arcreplace": "", "recenter": False, "edit": False, "radius": None}
+
+
 class _Fibres(_Run):
     """One dofibers."""
 
-    p: DofibersParams
+    p: _All
 
     def __init__(self, params, folder: Path) -> None:
         super().__init__(params, folder)
+        self.second = self.replacements()
         self.response: Path | None = None       # its copy in the folder
         self.apref = self.first = self.shift = ""
         self.solved: set[str] = set()           # the arcs done in this run
+
+    def settings(self, without=OUTSIDE) -> dict:
+        return {k: v for k, v in super().settings(without).items()
+                if k != "edit" and (k not in ALONE or v != ALONE[k])}
+
+    def replacements(self) -> dict[str, list[tuple[str, str]]]:
+        """arcreplace: for an arc, the other exposures and the fibres taken from each."""
+        table = self.p.arcreplace.strip()
+        if not table:
+            return {}
+        if not Path(table).is_file():
+            advice.fail(f"{table} not found", "check the name", FileNotFoundError)
+        found: dict[str, list[tuple[str, str]]] = {}
+        for line in Path(table).read_text(encoding="utf-8").splitlines():
+            words = line.split(None, 2)
+            if not words or words[0].startswith("#"):
+                continue
+            if len(words) < 3:
+                advice.fail(f"{table}: {line}", "write an arc, the arc that replaces some of "
+                                                "its fibres, and which: arc1 arc2 1,7,9")
+            found.setdefault(_bare(words[0]), []).append((self.frame(words[1]), words[2]))
+        return found
 
     # -- extraction
     def extraction(self) -> dict:
@@ -171,8 +210,9 @@ class _Fibres(_Run):
         return dict(
             line=p.line, nsum=p.nsum, lower=p.lower, upper=p.upper, b_function="legendre",
             b_order=1, b_sample="-10:-6,6:10", b_naverage=-3, b_niterate=0, width=p.width,
-            radius=p.minsep, threshold=10.0, nfind=p.fibers, minsep=p.minsep, maxsep=p.maxsep,
-            apidtable=p.apidtable, order=p.order, ylevel=p.ylevel, peak=True, bkg=True,
+            radius=p.radius or p.minsep, threshold=10.0, nfind=p.fibers,
+            minsep=p.minsep, maxsep=p.maxsep, apidtable=p.apidtable, order=p.order,
+            ylevel=p.ylevel, peak=True, bkg=True,
             t_nsum=p.nsum, t_step=p.t_step, t_nlost=3, t_function=p.t_function,
             t_order=p.t_order, t_niterate=p.t_niterate, t_low_reject=p.t_low,
             t_high_reject=p.t_high, background="none", weights=p.weights, pfit=p.pfit,
@@ -183,12 +223,41 @@ class _Fibres(_Run):
     def fibres(self, name: str, output: Path, divide: bool = True, **changes) -> None:
         """A frame's spectra: each fibre labelled, and divided by the response."""
         output.unlink(missing_ok=True)
-        self.extract(name, output, self.apref, **changes)
+        self.extract(name, output, "" if changes.get("edit") and self.reviewed(name)
+                     else self.apref, keep=changes.get("edit", False), **changes)
         table = self.p.apidtable.strip()
         if table:
             self.label(output, table)
         if divide and self.response is not None:
             self.divide(output)
+
+    def moved_apertures(self, name: str) -> dict:
+        """recenter and edit: how one frame's apertures differ from the reference's."""
+        return {"recenter": True} if self.p.recenter and name != self.apref else {}
+
+    def lamp(self, arc: str, output: Path) -> None:
+        """An arc's spectra, some of its fibres from another exposure."""
+        plain = dict(clean=False, weights="none", nsubaps=self.p.nsubaps)
+        self.fibres(arc, output, **plain)
+        if arc not in self.second:
+            return
+        from astropy.io import fits
+
+        from ..core import ranges, spectrum
+
+        spectra = {a.number: a for a in spectrum.read(output)}
+        for other, numbers in self.second[arc]:
+            self.say(f"Extract arc spectrum {other}")
+            work = self.folder / f"{other}.second.fits"
+            self.fibres(other, work, **plain)
+            wanted = ranges.parse(numbers)
+            taken = {a.number: a for a in spectrum.read(work) if a.number % 1000 in wanted}
+            if not taken:
+                advice.fail(f"{other} has none of the fibres {numbers}",
+                            f"check {self.p.arcreplace}")
+            spectra |= taken
+        spectrum.write(output, [spectra[n] for n in spectra], header=fits.getheader(output),
+                       source=output.name)
 
     def label(self, path: Path, table: str) -> None:
         """sapertures: the beams and titles as the table has them now."""
@@ -250,6 +319,23 @@ class _Fibres(_Run):
         spectrum.write(path, list(whole.values()), header=fits.getheader(path),
                        source=path.name)
 
+    def others(self, arcs: list[str]) -> list:
+        """What arcreplace adds to what a spectrum depends on."""
+        return [[numbers, self.frames[other]]
+                for arc in arcs for other, numbers in self.second.get(arc, [])]
+
+    def own(self, name: str) -> dict:
+        """The changes of an object's extraction: its apertures, moved, reviewed or both."""
+        if not self.p.edit or name == self.apref:
+            return self.moved_apertures(name)
+        return {"edit": True} if self.reviewed(name) else \
+            self.moved_apertures(name) | {"edit": True}
+
+    def reviewed(self, name: str) -> bool:
+        """Has the object apertures of its own, from an earlier review?"""
+        return self.p.edit and name != self.apref and not self.p.redo and \
+            self.record("ap", name).exists()
+
     # -- the steps
     def reference(self) -> None:
         """The apertures of the reference frame."""
@@ -294,7 +380,7 @@ class _Fibres(_Run):
         for frame in used or [self.apref]:
             spectra[frame] = self.folder / f"{frame}.resp.fits"
             self.fibres(frame, spectra[frame], divide=False,
-                        **({} if used else {"clean": False}))
+                        **(self.moved_apertures(frame) if used else {"clean": False}))
         result = self.task(
             "msresp1d", flat=str(spectra[flat]) if flat else "",
             throughput=str(spectra[through]) if image else str(given),
@@ -314,11 +400,11 @@ class _Fibres(_Run):
         arc = self.first
         output, name = self.output(arc), f"{arc}.ms"
         made = _digest(self.frames[arc], self.content("ap", self.apref), response,
-                       self.settings(OUTSIDE | LATER))
+                       self.settings(OUTSIDE | LATER), *self.others([arc]))
         before = self.card(output, "HRWDKEY")
         known = self.record("id", name).exists()
         work = self.folder / f"{name}.fits"
-        self.fibres(arc, work, clean=False, weights="none", nsubaps=self.p.nsubaps)
+        self.lamp(arc, work)
         self.solved.add(arc)
         if before == made and known and not self.p.redo and \
                 self.card(output, "HRWDSOL") == _digest(self.content("id", name)):
@@ -437,7 +523,10 @@ class _Fibres(_Run):
             if arc not in self.solved:
                 self.say(f"Extract and reidentify arc spectrum {arc}")
                 target = self.folder / f"{arc}.ms.fits"
-                self.fibres(arc, target, clean=False, weights="none", nsubaps=p.nsubaps)
+                if self.shift:
+                    self.fibres(arc, target, clean=False, weights="none", nsubaps=p.nsubaps)
+                else:
+                    self.lamp(arc, target)
                 self.record("id", f"{arc}.ms").unlink(missing_ok=True)
                 if self.shift:
                     self.follow(self.folder / f"{self.shift}.ms.fits", target, newaps=False,
@@ -461,16 +550,22 @@ class _Fibres(_Run):
     def inside(self, name: str, work: Path, arc: str, k: int, cards: dict) -> None:
         """The arc fibres of the object's own exposure: how far their lines are from the
         arc's."""
-        own = self.folder / f"{name}arc.ms.fits"
+        beside = self.beside(name, k)
+        own = self.folder / f"{beside}.fits"
         own.unlink(missing_ok=True)
         self.task("scopy", input=str(work), output=str(own), apertures=self.p.arcaps,
                   beams=self.p.arcbeams, apmodulus=1000, clobber=True)
         if not own.exists():
             advice.fail(f"{name}: no arc fibres", "check --arcaps and --arcbeams")
         self.say(f"Reidentify arc fibers in {name} with respect to {arc}")
-        self.record("id", f"{name}arc.ms").unlink(missing_ok=True)
+        self.record("id", beside).unlink(missing_ok=True)
         self.follow(self.folder / f"{arc}.ms.fits", own, refit=False, addfeatures=False)
-        cards[f"REFSHFT{k}"] = f"{name}arc.ms interp"
+        cards[f"REFSHFT{k}"] = f"{beside} interp"
+
+    def beside(self, name: str, k: int) -> str:
+        """The record of the arc fibres against the k-th arc. IRAF has one name for both, and
+        the shift from the second arc is then added to the solution of the first."""
+        return f"{name}arc{k}.ms"
 
     def without_arcs(self, work: Path) -> None:
         from astropy.io import fits
@@ -552,18 +647,19 @@ class _Fibres(_Run):
             self.written.append(sky)
 
 
-@register
-class Dofibers(Task[DofibersParams]):
-    """IRAF's dofibers, from noao/imred/specred/dofibers.cl and noao/imred/src/fibers. Checked
-    against IRAF 2.18."""
+class _Night(Task):
+    """What dofibers and its versions do."""
 
-    name = "dofibers"
-    package = "specred"
-    description = "Extract and calibrate multifibre spectra, from the frames to no sky."
-    Params = DofibersParams
+    #: What this version does not ask, and the value it has.
+    fixed: dict = {}
+    #: The parameter with the arcs.
+    arcs = "arcs1"
 
-    def plan(self, params: DofibersParams) -> list[Step]:
-        p = params
+    def _whole(self, params) -> _All:
+        return _All(**params.model_dump() | self.fixed)
+
+    def plan(self, params) -> list[Step]:
+        p = self._whole(params)
         steps = [Step("apertures", f"{p.fibers} fibres on {p.apref or p.flat or 'the first'}",
                       why=WHY["apertures"])]
         if p.flat or p.throughput:
@@ -583,8 +679,8 @@ class Dofibers(Task[DofibersParams]):
                 ("apertures", p.skyaps), ("beams", p.skybeams)) if v), why=WHY["sky"]))
         return [*steps, Step("write", "<name>.ms.fits, a file for each")]
 
-    def execute(self, params: DofibersParams) -> TaskResult:
-        p = params
+    def execute(self, params) -> TaskResult:
+        p = self._whole(params)
         if p.skysubtract and not p.skyaps.strip() and not p.apidtable.strip():
             advice.fail("Which fibres are on the sky?",
                         "give --skyaps, or --apidtable with beam 0 for them, or "
@@ -593,6 +689,8 @@ class Dofibers(Task[DofibersParams]):
         with tempfile.TemporaryDirectory() as folder:
             run = _Fibres(p, Path(folder))
             objects, arcs, _ = Doslit._sorted(p.model_copy(update={"arcs": p.arcs1}), run)
+            second = {other for pairs in run.second.values() for other, _ in pairs}
+            arcs = [arc for arc in arcs if arc not in second]
             single = {}
             for what, given in (("apref", p.apref), ("flat", p.flat),
                                 ("throughput", p.throughput)):
@@ -602,7 +700,7 @@ class Dofibers(Task[DofibersParams]):
                 advice.fail("No object spectra", "check the names, and their IMAGETYP")
             if p.dispcor and not arcs:
                 advice.fail("No reference arcs",
-                            "give --arcs1, or --no-dispcor to only extract")
+                            f"give --{self.arcs}, or --no-dispcor to only extract")
             run.apref = single["apref"] or single["flat"] or objects[0]
             run.reference()
             response = run.respond(single["flat"], single["throughput"])
@@ -618,7 +716,8 @@ class Dofibers(Task[DofibersParams]):
             def key(name: str) -> str:
                 aligned = run.home / "align.ms.fits"
                 return _digest(run.key(name, [*arcs, *shifts]), run.content("ap", run.apref),
-                               response, Path(p.apidtable) if p.apidtable.strip() else "",
+                               response, *run.others(arcs),
+                               Path(p.apidtable) if p.apidtable.strip() else "",
                                aligned if p.dispcor and p.skyalign and aligned.exists()
                                else "")
 
@@ -629,7 +728,8 @@ class Dofibers(Task[DofibersParams]):
                     run.moved(run.shift)
                 work = run.folder / f"{name}.ms.fits"
                 run.say(f"Extract object spectrum {name}")
-                run.fibres(name, work, saturation=p.datamax, nsubaps=p.nsubaps)
+                run.fibres(name, work, saturation=p.datamax, nsubaps=p.nsubaps,
+                           **run.own(name))
                 if arcs:
                     if not run.wavelengths(name, work, used, arcs[0]):
                         continue
@@ -645,4 +745,104 @@ class Dofibers(Task[DofibersParams]):
             run.say(f"Up to date: {', '.join(run.kept)}")
         return TaskResult(outputs=run.written, steps=steps, warnings=run.warnings,
                           data={"text": run.text},
-                          history=[f"dofibers: {', '.join(run.made) or 'nothing to do'}"])
+                          history=[f"{self.name}: {', '.join(run.made) or 'nothing to do'}"])
+
+
+@register
+class Dofibers(_Night):
+    """IRAF's dofibers, from noao/imred/specred/dofibers.cl and noao/imred/src/fibers. Checked
+    against IRAF 2.18."""
+
+    name = "dofibers"
+    package = "specred"
+    description = "Extract and calibrate multifibre spectra, from the frames to no sky."
+    Params = DofibersParams
+
+
+def _version(name: str, doc: str, without: set[str] = frozenset(), new: dict | None = None,
+             **defaults) -> type[TaskParams]:
+    """dofibers's parameters, less some, with other defaults and with new ones."""
+    from pydantic import create_model
+
+    fields: dict = {}
+    for key, info in DofibersParams.model_fields.items():
+        if key in without:
+            continue
+        info = copy(info)
+        if key in defaults:
+            info.default = defaults[key]
+        fields[key] = (info.annotation, info)
+    for key, (after, kind, info) in (new or {}).items():
+        place = list(fields)
+        k = place.index(after) + 1
+        fields = {n: fields[n] for n in place[:k]} | {key: (kind, info)} | \
+            {n: fields[n] for n in place[k:]}
+    return create_model(name, __base__=TaskParams, __doc__=doc, __module__=__name__, **fields)
+
+
+DohydraParams = _version(
+    "DohydraParams", "IRAF's dohydra and the hydra package's params.",
+    new={"arcreplace": ("arcs2", str, Field("", description=(
+        "A file for lamps that light only some of the fibres at a time: 'arc1 arc2 1,7,9' on "
+        "a line takes those fibres of arc1 from arc2.")))},
+    readnoise="RDNOISE", gain="GAIN", coordlist="linelists$ctiohenear.dat")
+
+DoargusParams = _version(
+    "DoargusParams", "IRAF's doargus and the argus package's params.",
+    without={"arcaps", "arcbeams", "savearcs"},
+    fibers=48, width=6.0, maxsep=10.0, skyaps="2x2", objbeams="", skybeams="", lower=-3.0,
+    upper=3.0, t_order=2, f_order=20, i_function="chebyshev")
+
+Do3fiberParams = _version(
+    "Do3fiberParams", "IRAF's do3fiber and the kpnocoude package's params.",
+    without={"throughput", "arcs1", "arcs2", "minsep", "maxsep", "apidtable", "objaps",
+             "skyaps", "objbeams", "skybeams", "arcbeams", "skyalign", "skysubtract",
+             "skyedit", "saveskys", "order", "combine", "reject", "scale"},
+    new={"arcs": ("flat", str, copy(DofibersParams.model_fields["arcs1"])),
+         "recenter": ("fitflat", bool, Field(True, description=(
+             "Move the apertures to where each object's spectra fall, all by the same?"))),
+         "edit": ("recenter", bool, Field(False, description=(
+             "Look at each object's apertures in the apedit window? They are kept, and used "
+             "again.")))},
+    readnoise="RDNOISE", gain="GAIN", fibers=3, width=6.0, arcaps="1,3", clean=False,
+    savearcs=False, lower=-3.0, upper=3.0, t_order=2, f_order=20,
+    coordlist="linelists$thar.dat", fwidth=3.5, cradius=4.0, i_function="legendre",
+    i_niterate=3)
+
+
+@register
+class Dohydra(_Night):
+    """IRAF's dohydra, from noao/imred/hydra/dohydra.cl. Checked against IRAF 2.18."""
+
+    name = "dohydra"
+    package = "hydra"
+    description = "Extract and calibrate Hydra's fibre spectra, from the frames to no sky."
+    Params = DohydraParams
+
+
+@register
+class Doargus(_Night):
+    """IRAF's doargus, from noao/imred/argus/doargus.cl. Checked against IRAF 2.18."""
+
+    name = "doargus"
+    package = "argus"
+    description = "Extract and calibrate the fibre spectra of Argus, every other one the sky."
+    Params = DoargusParams
+
+
+@register
+class Do3fiber(_Night):
+    """IRAF's do3fiber, from noao/imred/kpnocoude/do3fiber.cl. Checked against IRAF 2.18."""
+
+    name = "do3fiber"
+    package = "kpnocoude"
+    description = "Extract and calibrate a star's fibre, by the lamp in the fibres beside it."
+    Params = Do3fiberParams
+    arcs = "arcs"
+    fixed = {"apidtable": "", "skyaps": "", "skybeams": "", "skysubtract": False,
+             "minsep": 1.0, "maxsep": 100000.0, "order": "increasing"}
+
+    def _whole(self, params) -> _All:
+        given = params.model_dump()
+        given["arcs1"] = given.pop("arcs")
+        return _All(**given | self.fixed, radius=params.width)

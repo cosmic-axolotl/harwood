@@ -407,8 +407,13 @@ class ApAll(Task[ApAllParams]):
         if params.extract:
             gain = _header_value(params.gain, header, "gain")
             readnoise = _header_value(params.readnoise, header, "readnoise")
+            # A negative beam in apidtable: a broken fibre, or one on nothing.
+            wanted = [a for a in apertures if a.beam is None or a.beam >= 0]
+            if not wanted:
+                advice.fail("Every aperture has a negative beam, which says not to extract it",
+                            "correct the beams in --apidtable")
             extracted = apextract.extract(
-                frame, apertures, background=params.background, skybox=params.skybox,
+                frame, wanted, background=params.background, skybox=params.skybox,
                 weights=params.weights, pfit=params.pfit, clean=params.clean,
                 saturation=params.saturation, readnoise=readnoise, gain=gain,
                 lsigma=params.lsigma, usigma=params.usigma, nclean=params.nclean,
@@ -417,7 +422,7 @@ class ApAll(Task[ApAllParams]):
                 polysep=params.polysep, polyorder=params.polyorder)
             pixel = np.arange(1.0, frame.shape[0] + 1.0)
             written = []
-            parts = [(aperture, part) for aperture in apertures
+            parts = [(aperture, part) for aperture in wanted
                      for part in range(params.nsubaps)]
             for (aperture, part), result in zip(parts, extracted, strict=True):
                 step = (aperture.high - aperture.low) / params.nsubaps

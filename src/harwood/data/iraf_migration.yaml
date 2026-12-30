@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 244, partial: 0, planned: 134, replaced: 74, wontport: 162
+#   available: 247, partial: 0, planned: 131, replaced: 74, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -1074,15 +1074,18 @@ tasks:
   bswitch: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
   coefs: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
   coincor: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  do3fiber: {pkg: imred.kpnocoude, domain: spec-pipelines, status: planned, milestone: later}
-  doargus: {pkg: imred.argus, domain: spec-pipelines, status: planned, milestone: later}
+  do3fiber: {pkg: imred.kpnocoude, domain: spec-pipelines, status: available, milestone: later, harwood: do3fiber,
+    note: "IRAF's whole reductions (4 cases): the star between two lamp fibres, apertures recentred or edited by object; with two arcs each keeps its own shift, which IRAF loses; the frames are only read"}
+  doargus: {pkg: imred.argus, domain: spec-pipelines, status: available, milestone: later, harwood: doargus,
+    note: "dofibers with the sky in every other fibre; IRAF's whole reductions (2 cases)"}
   doecslit: {pkg: imred.echelle, domain: spec-pipelines, status: available, milestone: later, harwood: doecslit,
     note: "IRAF's whole reductions (6 cases): orders, scattered light or sky, arcs and flux by order; --solution starts from another night's arc; the frames are only read"}
   dofibers: {pkg: imred.specred, domain: spec-pipelines, status: available, milestone: later, harwood: dofibers,
-    note: "IRAF's whole reductions (20 cases): apertures, response, arcs, arc fibres, shift arcs, sky alignment and sky; scattered not taken: apscatter before it; the frames are only read"}
+    note: "IRAF's whole reductions (20 cases): apertures, response, arcs, arc fibres (each arc keeps its own shift, which IRAF writes over), shift arcs, sky alignment and sky; scattered not taken: apscatter before it; the frames are only read"}
   dofoe: {pkg: imred.echelle, domain: spec-pipelines, status: available, milestone: later, harwood: dofoe,
     note: "IRAF's whole reductions (6 cases): orders, response, arc fibre and arcs; the second arc keeps its own shift, which IRAF's dispcor adds to the first's; --solution starts from another night's arc; the frames are only read"}
-  dohydra: {pkg: imred.hydra, domain: spec-pipelines, status: planned, milestone: later}
+  dohydra: {pkg: imred.hydra, domain: spec-pipelines, status: available, milestone: later, harwood: dohydra,
+    note: "dofibers with the fibres named by the header's SLFIB and arcreplace; IRAF's whole reductions (4 cases) and an exposure of the Coma cluster from WIYN"}
   doslit: {pkg: imred.specred, domain: spec-pipelines, status: available, milestone: later, harwood: doslit,
     note: "IRAF's whole reductions (18 cases): extraction, arcs, dispersion, extinction and flux; the frames are only read, and what changed is made again"}
   extinct: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}

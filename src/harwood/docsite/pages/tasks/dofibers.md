@@ -52,6 +52,9 @@ object gets its neighbour's name.
 5. **The sky** is the average of the sky fibres, taken off the rest by
    [skysub](task:skysub), and kept in `sky<name>.fits`.
 
+Instruments with their own version of this task: [dohydra](task:dohydra),
+[doargus](task:doargus) and, for a star between two lamp fibres, [do3fiber](task:do3fiber).
+
 Run the same command again and only what changed is made again, as with
 [doslit](task:doslit).
 
@@ -76,9 +79,11 @@ the fibre numbers are the same to 5 parts in a million. After the wavelengths, t
 objects agree to 1.5 parts in a thousand of their level at the worst pixel and typically
 to 1 in 100 000. What differs:
 
-- With arc fibres, two arcs and `savearcs=no`, IRAF takes the arc fibres out after the
-  first arc, and the second is used without its shift. Here both have it, and the result
-  is that of `savearcs=yes`.
+- **With arc fibres and two arcs, IRAF gets the wavelengths wrong.** It writes the shift
+  from the second arc over the one from the first, and adds it to both: in our test the
+  sky lines of one object fell half a pixel off. Here each arc has its own shift, and they fall in
+  place. With `savearcs=no` IRAF also takes the arc fibres out after the first arc, and
+  the second is used without its shift.
 - With `nsubaps` above 1, IRAF stops: it sums the parts of each fibre with a scombine
   that refuses the repeated numbers. Here they are summed.
 - Without a table or `--skyaps`, no fibre is known to be sky: harwood asks before it

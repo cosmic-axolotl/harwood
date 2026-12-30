@@ -151,6 +151,21 @@ class Interpolant:
         c0, c1, c2, c3 = _poly(c, nx + 1)
         return float(f32(c0 + dx * (c1 + dx * (c2 + dx * c3))))
 
+    def _newtons(self, near: int, nterms: int):
+        """_newton around one point; from the 9th on, taken from those of all points, worked
+        out together."""
+        known = self.__dict__.setdefault("_table", [])
+        if isinstance(known, list):
+            if len(known) < 8:
+                known.append(near)
+                return _newton(self.coeff, self.offset + near, nterms)
+            index = self.offset + np.arange(self.n + 1)
+            with np.errstate(all="ignore"):
+                known = self._table = np.array(_newton(self.coeff, index, nterms)).T
+        if 0 <= near < len(known):
+            return known[near]
+        return _newton(self.coeff, self.offset + near, nterms)
+
     def derivative(self, x: float) -> float:
         """asider's first derivative at one point (linear and spline3)."""
         x = f32(x)  # type: ignore[assignment]
@@ -197,7 +212,7 @@ class Interpolant:
             nterms = 4 if self.kind == "poly3" else 6
 
             def pc(near):
-                return _newton(c, self.offset + near, nterms)
+                return self._newtons(near, nterms)
 
             # (1./i) * pcoeff[i] is real; deltax ** i is f2c's pow_ri, in double, and
             # so is the rest of the term until it is added into accum.
@@ -307,13 +322,13 @@ def _poly_eval(c, off, x, five):
 def _newton(c, index, nterms):
     """ii_getpcoeff for poly3/poly5: the polynomial through the nterms points
     around COEFF[index], in powers of (x - index), lowest first."""
-    diff = [f32(c[index - nterms // 2 + i]) for i in range(1, nterms + 1)]
+    diff = [c[index - nterms // 2 + i].astype(f32) for i in range(1, nterms + 1)]
     for k in range(1, nterms):
         for i in range(nterms - k):
-            diff[i] = f32((diff[i + 1] - diff[i]) / f32(k))
+            diff[i] = (diff[i + 1] - diff[i]) / f32(k)
     for k in range(nterms, 1, -1):
         for i in range(2, k + 1):
-            diff[i - 1] = f32(diff[i - 1] + diff[i - 2] * f32(k - i - nterms // 2))
+            diff[i - 1] = diff[i - 1] + diff[i - 2] * f32(k - i - nterms // 2)
     return [diff[nterms - i] for i in range(1, nterms + 1)]
 
 

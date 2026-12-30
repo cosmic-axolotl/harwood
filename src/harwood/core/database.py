@@ -100,17 +100,19 @@ def write(solution: Solution, workdir: Path | str = ".",
     """
     destination = path_for(solution.image, workdir, prefix)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    records: list[Solution] = []
+    blocks: list[str] = []
     if destination.exists():
         # The file's other records stay -- an IRAF file's too, carried over
         # with IRAF's own curves, so writing one aperture never loses the
         # solutions of the others.
         text = destination.read_text(encoding="utf-8", errors="replace")
-        existing = (read_iraf_all(destination) if re.search(r"^begin\s", text, re.M)
-                    else _read_harwood_all(destination, text))
-        records = [r for r in existing if r.record != solution.record]
-    records.append(solution)
-    blocks = [_document(record, prefix) for record in records]
+        if re.search(r"^begin\s", text, re.M):
+            blocks = [_document(r, prefix) for r in read_iraf_all(destination)
+                      if r.record != solution.record]
+        else:           # harwood's own, as they are: a hundred fibres are a hundred writings
+            blocks = [block.strip("\n") + "\n" for block in _blocks(text)
+                      if _read_harwood(destination, block).record != solution.record]
+    blocks.append(_document(solution, prefix))
     destination.write_text("\n---\n".join(blocks), encoding="utf-8")
     return destination
 
@@ -231,8 +233,11 @@ def read_all(image: str, workdir: Path | str = ".", prefix: str = "id") -> list[
 
 
 def _read_harwood_all(path: Path, text: str) -> list[Solution]:
-    blocks = [block for block in re.split(r"^---\s*$", text, flags=re.M) if block.strip()]
-    return [_read_harwood(path, block) for block in blocks]
+    return [_read_harwood(path, block) for block in _blocks(text)]
+
+
+def _blocks(text: str) -> list[str]:
+    return [block for block in re.split(r"^---\s*$", text, flags=re.M) if block.strip()]
 
 
 @functools.lru_cache(maxsize=1024)

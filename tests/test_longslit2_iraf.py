@@ -321,7 +321,7 @@ ODD = {"ls_twelve", "ls_twelvefree", "ls_short", "ls_somemask", "ls_lastmask"}
 def _log(lines, masks: bool = True) -> list[str]:
     """The log without its date, the threshold IRAF sets itself, and the names of the
     temporary masks."""
-    out = [re.sub(r"^\w{3} \d\d \d\d:\d\d: ", "", line) for line in lines
+    out = [re.sub(r"^\w{3} [ \d]\d [ \d]\d:\d\d: ", "", line) for line in lines
            if "lthreshold = -9.89" not in line]
     out = [re.sub(r" (mlsc\w+\.pl|bpm\d\.fits)$", " MASK", line) for line in out]
     return [re.sub(r"  statsec = .*", "  statsec", line) for line in out]

@@ -14,6 +14,7 @@ import pytest
 
 from harwood.core import spectrum
 from harwood.core.registry import get_task
+from harwood.tasks import dofibers
 
 HERE = Path(__file__).parent / "data" / "iraf_dofibers"
 
@@ -70,7 +71,9 @@ def theirs(case, name):
 
 
 @pytest.mark.parametrize("case", list(cases.CASES))
-def test_a_night_is_irafs(night, case):
+def test_a_night_is_irafs(night, case, monkeypatch):
+    if case in ("arcfibres", "noarcs"):     # its one record for the shifts from two arcs
+        monkeypatch.setattr(dofibers._Fibres, "beside", lambda self, name, k: f"{name}arc.ms")
     run(**cases.CASES[case])
     source = RIGHT.get(case, case)
     images = gold()[source]["images"]
@@ -96,6 +99,28 @@ def test_a_night_is_irafs(night, case):
             assert np.abs(mine[number].flux - flux).max() < limit * level, (name, number)
         seen += 1
     assert seen >= 2
+
+
+def test_the_lamp_beside_the_objects_puts_the_sky_lines_right(night):
+    """The spectrograph moved 0.6 pixels between the arcs, and the objects 0.2 and 0.4 from
+    the first. IRAF writes the shift from the second arc over the one from the first, and
+    uses it for both: its sky lines are half a pixel off."""
+    run(**cases.CASES["arcfibres"])
+    for name in ("obj1", "obj2"):
+        mine = fibres(f"{name}.ms.fits")
+        wave = mine[2].wavelength
+        iraf = theirs("arcfibres", f"{name}.ms.fits")
+        for number in (2, 6, 9, 12):
+            for line in (5577.3, 6300.3):
+                near = np.abs(wave - line) < 14.0
+
+                def centre(flux, near=near, wave=wave, line=line):
+                    light = flux[near] - np.median(flux[np.abs(wave - line) < 60.0])
+                    return (light * wave[near]).sum() / light.sum()
+
+                assert abs(centre(mine[number].flux) - line) < 0.4, (name, number, line)
+                if name == "obj1":
+                    assert abs(centre(iraf[number][1]) - line) > 1.5
 
 
 def test_iraf_loses_the_second_arc_without_savearcs():

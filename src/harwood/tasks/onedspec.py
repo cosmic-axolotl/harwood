@@ -407,6 +407,7 @@ def _write_solution(params, ident, spec, where, aperture, units, rms) -> Path:
                "xrange": [1.0, float(ident.npts)], "niterate": spec.niterate,
                "low_reject": spec.low_reject, "high_reject": spec.high_reject,
                "sample": spec.sample, "grow": spec.grow, "shift": float(ident.shift),
+               "fwidth": float(ident.fwidth),
                **({"curve": icfit.saved(ident.fit)}
                   if ident.shift and ident.fit is not None else {}),
                **({"own": True} if ident.fit is None and ident.own is not None else {})})

@@ -324,13 +324,17 @@ class _Run:
             find=True, trace=True, extract=False, resize=self.p.resize,
             edit=self.p.interactive, fittrace=self.p.interactive))
 
-    def extract(self, name: str, output: Path, reference: str = "", **changes) -> None:
-        # apall writes the apertures it used, rounded; those in database/ stay as they were.
+    def extract(self, name: str, output: Path, reference: str = "", keep: bool = False,
+                **changes) -> None:
+        # apall writes the apertures it used, rounded; those in database/ stay as they were,
+        # unless they were edited (keep).
         record = self.record("ap", name)
         before = record.read_bytes() if record.exists() else None
         self.task("apall", **self.extraction() | dict(
             input=str(self.copy(self.frames[name])), output=str(output), find=False,
             references=reference, extract=True) | changes)
+        if keep:
+            return
         if before is None:
             record.unlink(missing_ok=True)
         else:

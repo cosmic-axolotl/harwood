@@ -110,6 +110,17 @@ class Trace:
             return np.zeros(np.shape(position)) + 0.0
         return self.fit(position)
 
+    def at(self, line: int) -> float:
+        """The trace at one whole line. A frame's lines are asked one by one, so they are
+        worked out together."""
+        known = self.__dict__.get("_lines")
+        key = (self.fit, self.xmin, self.xmax)
+        if known is None or line >= len(known[1]) or any(
+                a is not b for a, b in zip(known[0], key, strict=True)):
+            known = (key, self(np.arange(max(2 * line, 1024) + 1.0)))
+            self.__dict__["_lines"] = known
+        return known[1][line]
+
 
 @dataclass
 class Aperture:
@@ -981,7 +992,7 @@ def _edges(ap, nc, c1, xs_line, line, part=None):
     """The aperture's edges on one line, relative to the line's start xs; with
     `part` (i, n), those of its i-th of n subapertures, as ap_sum cuts them:
     low + (i - 1) * step to low + i * step, step = (high - low) / n."""
-    s = f32(f32(ap.trace(line)) - f32(c1) + f32(1))
+    s = f32(f32(ap.trace.at(line)) - f32(c1) + f32(1))
     low = f32(f32(ap.centre) + f32(ap.low))       # AP_CEN + AP_LOW, both real
     high = f32(f32(ap.centre) + f32(ap.high))
     a, b = low, high
@@ -1033,29 +1044,79 @@ def edge_weights(asi: Interpolant, x1, x2):
 
 def _sum(ap, dbuf, c1, xs, sbuf, nx, nsubaps=1):
     """ap_sum: [subaperture, line], the interpolant for the edges fitted over
-    the whole aperture."""
+    the whole aperture. Every line at once: the operations of _edges, _line_interp and
+    edge_weights, in their order and in single precision, so the sums are the same bits."""
     nb, nc = dbuf.shape
+    row, one, half = np.arange(nb), f32(1), f32(0.5)
+    start = np.asarray(xs[:nb], dtype=np.int64)
+    ahead = start.astype(f32)
+    s = ap.trace(np.arange(1.0, nb + 1)).astype(f32) - f32(c1) + one
+    low, high = f32(f32(ap.centre) + f32(ap.low)), f32(f32(ap.centre) + f32(ap.high))
+    first = start - c1 + 1                      # xs_d
+    data = np.asarray(dbuf, dtype=f32)
+
+    def rounded(v):
+        v = v.astype(float)
+        return np.where(v >= 0, np.floor(v + 0.5), -np.floor(-v + 0.5)).astype(np.int64)
+
+    def limits(a, b):
+        return (np.maximum(half, a + s) + f32(c1) - ahead,
+                np.minimum(f32(nc + 0.49), b + s) + f32(c1) - ahead)
+
+    whole = limits(low, high)[1] + (start - c1).astype(f32)
+    n = rounded(np.minimum(f32(nc + 0.49), whole)) + 1 - (first - 1) + 1
+
+    def pix(k):
+        return data[row, np.clip(k + first - 2, 0, nc - 1)]
+
+    def coeff(k):
+        return np.where(k == n + 1, f32(2) * pix(n - 1) - pix(n - 2), pix(k - 1))
+
+    def integral(a, b):
+        na, nb_ = a.astype(np.int64), b.astype(np.int64)
+        da, db = a - na.astype(f32), b - nb_.astype(f32)
+        c0, c1_ = coeff(na), coeff(na + 1)
+        same = (db - da) * c0 + half * (c1_ - c0) * (db * db - da * da)
+        up = (one - da) * c0 + half * (c1_ - c0) * (one - da * da)
+        d0, d1 = coeff(nb_), coeff(nb_ + 1)
+        return np.where(na == nb_, same, up + d0 * db + half * (d1 - d0) * db * db)
+
+    def fraction(weight, at, a, b, where):
+        """The end pixel's part from the interpolant, where it is positive."""
+        middle = at.astype(f32)
+        total = integral(middle - half, middle + half)
+        part = integral(a, b)
+        there = f32(0) * coeff(at + 1) + one * coeff(at) > 0
+        good = where & there & (total > 0) & (part > 0) & (part < total)
+        return np.where(good, part / np.where(good, total, one), weight)
+
     spec = np.zeros((nsubaps, nb), dtype=f32)
-    for iy in range(1, nb + 1):
-        _, whole, _, _, _ = _edges(ap, nc, c1, xs[iy - 1], iy)
-        pix, asi = _line_interp(dbuf[iy - 1], nc, c1, xs[iy - 1],
-                                whole + f32(xs[iy - 1] - c1))
+    step = f32(f32(high - low) / f32(nsubaps))
+    with np.errstate(all="ignore"):
         for i in range(1, nsubaps + 1):
-            x1, x2, _, _, _ = _edges(ap, nc, c1, xs[iy - 1], iy, (i, nsubaps))
-            if x2 <= x1:
-                continue
-            ix1, ix2 = nint(x1), nint(x2)
-            wt1, wt2 = edge_weights(asi, x1 + 1, x2 + 1)
-            sval = f32(wt1 * pix[ix1] + wt2 * pix[ix2])
-            for ix in range(ix1 + 1, ix2):
-                sval = f32(sval + pix[ix])
+            x1, x2 = limits(f32(low + f32(f32(i - 1) * step)), f32(low + f32(f32(i) * step)))
+            ix1, ix2 = rounded(x1), rounded(x2)
+            a, b = x1 + one, x2 + one
+            ia, ib = rounded(a), rounded(b)
+            single = ia == ib
+            wt1 = np.where(single, b - a, ia.astype(f32) - a + half)
+            wt2 = np.where(single, f32(0), b - ib.astype(f32) + half)
+            wt1 = fraction(wt1, ia, a, np.where(single, b, ia.astype(f32) + half),
+                           np.ones(nb, bool))
+            wt2 = fraction(wt2, ib, ib.astype(f32) - half, b, ~single)
+
+            def added(value, wt1=wt1, wt2=wt2, ix1=ix1, ix2=ix2):
+                total = wt1 * value(ix1) + wt2 * value(ix2)
+                for k in range(1, int((ix2 - ix1).max(initial=0))):
+                    inside = ix1 + k < ix2
+                    total = np.where(inside, total + value(ix1 + k), total)
+                return total
+
+            sums = added(pix)
             if sbuf is not None:
-                sky = sbuf[iy - 1]
-                skyval = f32(wt1 * sky[ix1 - 1] + wt2 * sky[ix2 - 1])
-                for ix in range(ix1 + 1, ix2):
-                    skyval = f32(skyval + sky[ix - 1])
-                sval = f32(sval - skyval)
-            spec[i - 1, iy - 1] = sval
+                sums = sums - added(
+                    lambda k: sbuf[row, np.clip(k - 1, -1, sbuf.shape[1] - 1)])
+            spec[i - 1] = np.where(x2 > x1, sums, f32(0))
     return spec
 
 
