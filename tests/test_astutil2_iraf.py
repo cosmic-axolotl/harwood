@@ -148,6 +148,9 @@ def test_astcalc(here, name, capsys):
         want = [w.replace("|  |", "5 |  |", 1).replace("5  5", "5 5") for w in want]
     if name == "imput":
         want = [w.replace("quote = it", "quote = it's") for w in want]
+    if sys.platform == "win32":     # a small arcsep magnifies the last bit of its cosine
+        _same("\n".join(got), "\n".join(want), 1e-10)
+        return
     assert [x.rstrip() for x in got] == [x.rstrip() for x in want]
 
 
