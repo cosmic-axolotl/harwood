@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 288, partial: 0, planned: 89, replaced: 75, wontport: 162
+#   available: 295, partial: 0, planned: 82, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -576,7 +576,8 @@ tasks:
   average: {pkg: lists, domain: combine, status: planned, milestone: later}
   combine: {pkg: imred.ccdred, domain: combine, status: available, milestone: mvp, harwood: combine,
     note: "ccdred's combine as a preset of imcombine, with ccdtype, subsets and ccdred's scaling"}
-  crcombine: {pkg: imred.crutil, domain: combine, status: planned, milestone: later}
+  crcombine: {pkg: imred.crutil, domain: combine, status: available, milestone: later, harwood: crcombine,
+    note: "imcombine with its script's defaults (crreject, scale mode, lsigma 10): pixels IRAF's. crreject without gain and rdnoise is refused"}
   darkcombine: {pkg: imred.ccdred, domain: combine, status: available, milestone: mvp, harwood: darkcombine}
   flatcombine: {pkg: imred.ccdred, domain: combine, status: available, milestone: mvp, harwood: flatcombine}
   imcombine: {pkg: images.immatch, domain: combine, status: available, milestone: mvp, harwood: imcombine,
@@ -603,12 +604,18 @@ tasks:
     note: "L.A.Cosmic (van Dokkum 2001) by default; --algorithm iraf is IRAF's, with its
            training and its graph, pixel for pixel against 2.18; --verify scores the
            detector against a set of exposures. No plotfile: the graph is the panel."}
-  craverage: {pkg: imred.crutil, domain: ccd-reduction, status: planned, milestone: later}
-  credit: {pkg: imred.crutil, domain: ccd-reduction, status: planned, milestone: later}
-  crfix: {pkg: imred.crutil, domain: ccd-reduction, status: planned, milestone: later}
-  crgrow: {pkg: imred.crutil, domain: ccd-reduction, status: planned, milestone: later}
-  crmedian: {pkg: imred.crutil, domain: ccd-reduction, status: planned, milestone: later}
-  crnebula: {pkg: imred.crutil, domain: ccd-reduction, status: planned, milestone: later}
+  craverage: {pkg: imred.crutil, domain: ccd-reduction, status: available, milestone: later, harwood: craverage,
+    note: "image, average, sigma and mask IRAF's; an input mask is read pixel by pixel and written whole, where IRAF reads one pixel for a line of the background and writes the first line"}
+  credit: {pkg: imred.crutil, domain: ccd-reduction, status: available, milestone: later, harwood: credit,
+    note: "imedit under this name, as in IRAF"}
+  crfix: {pkg: imred.crutil, domain: ccd-reduction, status: available, milestone: later, harwood: crfix,
+    note: "fixpix on a copy, as the script does; pixels IRAF's"}
+  crgrow: {pkg: imred.crutil, domain: ccd-reduction, status: available, milestone: later, harwood: crgrow,
+    note: "masks IRAF's; one with no more lines than the radius grows too"}
+  crmedian: {pkg: imred.crutil, domain: ccd-reduction, status: available, milestone: later, harwood: crmedian,
+    note: "image, median, sigma, residual and mask IRAF's, a real frame of M92 included; those of an integer image are real, and a .pl mask is whole, where IRAF writes its first line"}
+  crnebula: {pkg: imred.crutil, domain: ccd-reduction, status: available, milestone: later, harwood: crnebula,
+    note: "image, residuals and mask IRAF's for real images; of integer and double ones IRAF's output is zeros but for the cosmic rays, and harwood's is right"}
   darksub: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: darksub,
     note: "IRAF's pixels in real; into whole counts it rounds, where IRAF truncates the dark; DARKTIME or EXPTIME when no keyword is named"}
   dematch: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,

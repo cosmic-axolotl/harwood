@@ -107,6 +107,9 @@ def fix(data: np.ndarray, mask: np.ndarray, linterp: int | None = None,
     nl, nc = data.shape
     source = data.astype(np.float64)
     fixed = source.copy()
+    # IRAF interpolates in single precision, but for a double image.
+    real = np.float64 if data.dtype == np.float64 else np.float32
+    good = source.astype(real)
 
     # Column interpolation reads the original columns: the endpoints are good
     # pixels, which nothing changes.
@@ -120,9 +123,9 @@ def fix(data: np.ndarray, mask: np.ndarray, linterp: int | None = None,
             l1, l2 = start - 1, stop                     # 0-based endpoints
             if l1 < 0 and l2 >= nl:
                 continue
-            c = source[l1, col] if l1 >= 0 else source[l2, col]
-            slope = (source[l2, col] - c) / (l2 - l1) if l2 < nl else 0.0
-            fixed[todo, col] = c + slope * (todo - l1)
+            c = good[l1, col] if l1 >= 0 else good[l2, col]
+            slope = (good[l2, col] - c) / real(l2 - l1) if l2 < nl else real(0)
+            fixed[todo, col] = c + slope * (todo - l1).astype(real)
 
     for row in range(nl):
         bad = how[row] != 0
@@ -134,9 +137,9 @@ def fix(data: np.ndarray, mask: np.ndarray, linterp: int | None = None,
             c1, c2 = start - 1, stop
             if c1 < 0 and c2 >= nc:
                 continue
-            a = source[row, c1] if c1 >= 0 else source[row, c2]
-            slope = (source[row, c2] - a) / (c2 - c1) if c2 < nc else 0.0
-            fixed[row, todo] = a + slope * (todo - c1)
+            a = good[row, c1] if c1 >= 0 else good[row, c2]
+            slope = (good[row, c2] - a) / real(c2 - c1) if c2 < nc else real(0)
+            fixed[row, todo] = a + slope * (todo - c1).astype(real)
 
     if listing is not None:
         listing.extend(_listing(source, fixed, how, data.dtype))

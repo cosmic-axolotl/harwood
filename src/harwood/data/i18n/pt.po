@@ -5931,6 +5931,148 @@ msgstr "Um detector lido em parte: o cabeçalho diz onde o quadro fica no chip (
 msgid "make it first: mkimage NAME make ..."
 msgstr "faça-a antes: mkimage NOME make ..."
 
+#: harwood/tasks/crclean.py:105
+#, python-brace-format
+msgid "{0} has {1} axes, and cosmic rays are looked for in two"
+msgstr "{0} tem {1} eixos, e raios cósmicos são procurados em dois"
+
+#: harwood/tasks/crclean.py:105
+msgid "give a plane of a cube as a section, 'cube.fits[*,*,1]'"
+msgstr "dê um plano de um cubo como seção, 'cube.fits[*,*,1]'"
+
+#: harwood/tasks/crclean.py:157
+#, python-brace-format
+msgid "{0}: {1} per cent of the pixels were taken for cosmic rays, too many to be only that."
+msgstr "{0}: {1} por cento dos pixels foram tomados por raios cósmicos, demais para serem só isso."
+
+#: harwood/tasks/crclean.py:157
+msgid "check --var0 and --var1 against the detector, or raise the sigmas a pixel must be over."
+msgstr "confira --var0 e --var1 com o detector, ou aumente os sigmas que um pixel precisa passar."
+
+#: harwood/tasks/crclean.py:213
+msgid "Find cosmic rays far from the median around them, and replace them by it."
+msgstr "Acha raios cósmicos longe da mediana em volta deles, e os troca por ela."
+
+#: harwood/tasks/crclean.py:233
+#: harwood/tasks/crclean.py:445
+#, python-brace-format
+msgid "{0} is smaller than the median's box"
+msgstr "{0} é menor que a caixa da mediana"
+
+#: harwood/tasks/crclean.py:233
+msgid "give a smaller --ncmed and --nlmed"
+msgstr "dê um --ncmed e um --nlmed menores"
+
+#: harwood/tasks/crclean.py:28
+msgid "The median of the pixels around says what the pixel would be without the cosmic ray, as long as the ray covers less than half of them. The core of a sharp star is far from it too."
+msgstr "A mediana dos pixels em volta diz o que o pixel seria sem o raio cósmico, desde que o raio cubra menos da metade deles. O centro de uma estrela nítida também fica longe dela."
+
+#: harwood/tasks/crclean.py:28
+msgid "The average of the pixels around, without the pixel itself, says what it would be. In a star the pixels around are bright too, and the average rises over the background: that is how a star is told from a cosmic ray."
+msgstr "A média dos pixels em volta, sem o próprio pixel, diz o que ele seria. Numa estrela os pixels em volta também são brilhantes, e a média sobe acima do fundo: é assim que se distingue uma estrela de um raio cósmico."
+
+#: harwood/tasks/crclean.py:28
+msgid "The noise expected at that level: sqrt(var0 + var1*level + var2*level^2), in counts. For a CCD, var0 is (read noise / gain)^2 and var1 is 1 / gain."
+msgstr "O ruído esperado naquele nível: sqrt(var0 + var1*nível + var2*nível^2), em contagens. Num CCD, var0 é (ruído de leitura / ganho)^2 e var1 é 1 / ganho."
+
+#: harwood/tasks/crclean.py:28
+msgid "With no noise model the sigma is measured in squares of the image: half the distance between the values with 15.87 and 84.13 per cent of the pixels below them, which a few cosmic rays do not move."
+msgstr "Sem modelo de ruído, o sigma é medido em quadrados da imagem: metade da distância entre os valores que têm 15.87 e 84.13 por cento dos pixels abaixo deles, que alguns raios cósmicos não mudam."
+
+#: harwood/tasks/crclean.py:28
+msgid "Where the average is over the background the pixel belongs to an object, and is not a candidate."
+msgstr "Onde a média passa do fundo o pixel pertence a um objeto, e não é candidato."
+
+#: harwood/tasks/crclean.py:28
+msgid "A pixel too many sigmas from the prediction, up or down, takes the predicted value and is flagged."
+msgstr "Um pixel a sigmas demais da previsão, para cima ou para baixo, recebe o valor previsto e é marcado."
+
+#: harwood/tasks/crclean.py:28
+msgid "A ring median leaves out the centre. Where it differs from the box's median there is structure as thin as a cosmic ray, a filament or a star, and nothing is touched there."
+msgstr "Uma mediana em anel deixa o centro de fora. Onde ela difere da mediana da caixa há estrutura tão fina quanto um raio cósmico, um filamento ou uma estrela, e ali nada é tocado."
+
+#: harwood/tasks/crclean.py:28
+msgid "The fainter edge of a cosmic ray is under the limits. Each pixel within the radius of one in the mask joins it."
+msgstr "A borda mais fraca de um raio cósmico fica abaixo dos limites. Cada pixel dentro do raio de um da máscara se junta a ele."
+
+#: harwood/tasks/crclean.py:28
+msgid "Each cosmic ray is crossed along its narrowest side, by a straight line between the good pixels on either side."
+msgstr "Cada raio cósmico é atravessado pelo lado mais estreito, por uma reta entre os pixels bons de um lado e do outro."
+
+#: harwood/tasks/crclean.py:301
+msgid "Find cosmic rays far from the average around them, outside objects."
+msgstr "Acha raios cósmicos longe da média em volta deles, fora dos objetos."
+
+#: harwood/tasks/crclean.py:327
+#, python-brace-format
+msgid "--nrej {0} was taken as {1}, the most for a box of {2}, as in IRAF"
+msgstr "--nrej {0} foi tomado como {1}, o máximo para uma caixa de {2}, como no IRAF"
+
+#: harwood/tasks/crclean.py:327
+msgid "give a larger --navg to leave more pixels out of the average"
+msgstr "dê um --navg maior para deixar mais pixels fora da média"
+
+#: harwood/tasks/crclean.py:382
+#: harwood/tasks/proto.py:198
+#, python-brace-format
+msgid "{0} has no {1} keyword"
+msgstr "{0} não tem a palavra-chave {1}"
+
+#: harwood/tasks/crclean.py:382
+msgid "name the masks instead, or add the keyword with hedit"
+msgstr "diga o nome das máscaras, ou acrescente a palavra-chave com o hedit"
+
+#: harwood/tasks/crclean.py:420
+msgid "Find cosmic rays in images with fine nebular structure."
+msgstr "Acha raios cósmicos em imagens com estrutura nebular fina."
+
+#: harwood/tasks/crclean.py:438
+#, python-brace-format
+msgid "no pixels between {0} and {1}"
+msgstr "nenhum pixel entre {0} e {1}"
+
+#: harwood/tasks/crclean.py:438
+msgid "give a --rin smaller than --rout"
+msgstr "dê um --rin menor que --rout"
+
+#: harwood/tasks/crclean.py:445
+msgid "give a smaller --mbox"
+msgstr "dê um --mbox menor"
+
+#: harwood/tasks/crclean.py:496
+msgid "Make the cosmic rays of a mask wider."
+msgstr "Alarga os raios cósmicos de uma máscara."
+
+#: harwood/tasks/crclean.py:518
+#, python-brace-format
+msgid "{0} has {1} axes, and a mask here has one or two"
+msgstr "{0} tem {1} eixos, e uma máscara aqui tem um ou dois"
+
+#: harwood/tasks/crclean.py:518
+msgid "give a plane of it, 'mask.fits[*,*,1]'"
+msgstr "dê um plano dela, 'mask.fits[*,*,1]'"
+
+#: harwood/tasks/crclean.py:553
+msgid "Replace the cosmic rays of a mask by interpolation."
+msgstr "Troca os raios cósmicos de uma máscara por interpolação."
+
+#: harwood/tasks/crclean.py:583
+msgid "Take cosmic rays out at the cursor: imedit."
+msgstr "Tira raios cósmicos com o cursor: imedit."
+
+#: harwood/tasks/crclean.py:592
+msgid "Combine exposures without their cosmic rays. Preset of imcombine."
+msgstr "Combina exposições sem os seus raios cósmicos. Predefinição do imcombine."
+
+#: harwood/tasks/crclean.py:96
+msgid "no output was asked for"
+msgstr "nenhuma saída foi pedida"
+
+#: harwood/tasks/crclean.py:96
+#, python-brace-format
+msgid "name one: {0}"
+msgstr "dê o nome de uma: {0}"
+
 #: harwood/tasks/crutil.py:189
 msgid "Find and remove cosmic rays, and measure how well it worked."
 msgstr "Achar e remover raios cósmicos, e medir quão bem funcionou."
@@ -13356,11 +13498,6 @@ msgstr "{0} máscaras para {1} imagens"
 #: harwood/tasks/proto.py:119
 msgid "give one mask for all of them, or one for each, in order"
 msgstr "dê uma máscara para todas, ou uma para cada, em ordem"
-
-#: harwood/tasks/proto.py:198
-#, python-brace-format
-msgid "{0} has no {1} keyword"
-msgstr "{0} não tem a palavra-chave {1}"
 
 #: harwood/tasks/proto.py:198
 msgid "name the mask instead, or add the keyword with hedit"

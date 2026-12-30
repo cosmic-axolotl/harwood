@@ -54,6 +54,7 @@ _MODULES = (
     "harwood.tasks.pdm",
     "harwood.tasks.fluxcal",
     "harwood.tasks.crutil",
+    "harwood.tasks.crclean",
     "harwood.tasks.tv",
     "harwood.tasks.imedit",
     "harwood.tasks.proto",
