@@ -46,7 +46,7 @@ _STRUCTURAL = {"SIMPLE", "XTENSION", "BITPIX", "NAXIS", "NAXIS1", "NAXIS2", "NAX
 #: Cards that belong to a plane rather than to the exposure: its coordinates
 #: and where it sits on the detector.
 _PLANE = ("CTYPE", "CRPIX", "CRVAL", "CDELT", "CUNIT", "CD1_", "CD2_", "CD3_",
-          "PC1_", "PC2_", "LTV", "LTM", "WAT", "WCSDIM", "WCSNAME", "RADESYS",
+          "PC1_", "PC2_", "LTV", "LTM", "WAT", "WAXMAP", "WCSDIM", "WCSNAME", "RADESYS",
           "EQUINOX", "LONPOLE", "LATPOLE", "DATASEC", "TRIMSEC", "BIASSEC", "CCDSEC",
           "DETSEC", "AMPSEC", "BUNIT", "BPM")
 

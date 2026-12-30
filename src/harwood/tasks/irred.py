@@ -431,7 +431,8 @@ class IrmosaicParams(_GridFields):
 
 
 def _place(frames, names, output: str, params, nx: int, ny: int, corner: str, oval: float,
-           missing=(), overlap=(-1, -1), size=(None, None)):
+           missing=(), overlap=(-1, -1), size=(None, None),
+           options=("--null-input", "--nxoverlap", "--nyoverlap")):
     """The mosaic of (pixels, variance, DQ) frames: its pixels, variance and DQ, the
     database's record and what verbose prints."""
     import numpy as np
@@ -442,7 +443,7 @@ def _place(frames, names, output: str, params, nx: int, ny: int, corner: str, ov
         advice.fail(f"The number of input images is not equal to nxsub * nysub: "
                     f"{len(frames)} images, {len(missing)} places left empty, and a grid of "
                     f"{nx} x {ny}",
-                    "change the grid, or name the places with no frame in --null-input")
+                    f"change the grid, or name the places with no frame in {options[0]}")
 
     def cut(array, text):
         inside = text.strip().strip("[]")
@@ -476,8 +477,8 @@ def _place(frames, names, output: str, params, nx: int, ny: int, corner: str, ov
         advice.fail("there is no frame to place", "give at least one image")
     if overlap[0] >= shape[1] or overlap[1] >= shape[0]:
         advice.fail(f"frames of {shape[1]} x {shape[0]} pixels cannot overlap by "
-                    f"{overlap[0]} x {overlap[1]}", "give a smaller --nxoverlap and "
-                                                    "--nyoverlap")
+                    f"{overlap[0]} x {overlap[1]}",
+                    f"give a smaller {options[1]} and {options[2]}")
     grid = irmosaic.layout(nx, ny, shape[1], shape[0], corner, params.direction == "column",
                            params.raster, *overlap, *size)
     subtract = bool(params.subtract and params.median_section)

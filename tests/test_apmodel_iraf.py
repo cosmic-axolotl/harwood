@@ -134,10 +134,10 @@ def test_noise_with_irafs_sky_and_errors(name, night):
     assert len(bars) == params["nbins"] == (found.pixels > 10).sum()
     for (_, bar), value, sigma, error in zip(sorted(bars.items()), found.value, found.sigma,
                                              found.error, strict=True):
-        assert np.median(bar[:, 0]) == pytest.approx(value, abs=2 * dx)
+        assert np.median(bar[:, 0]) == pytest.approx(value, abs=float(2 * dx))
         # IRAF gives the error as the bar's whole length
-        assert bar[:, 1].min() == pytest.approx(sigma - error / 2, abs=3 * dy)
-        assert bar[:, 1].max() == pytest.approx(sigma + error / 2, abs=3 * dy)
+        assert bar[:, 1].min() == pytest.approx(sigma - error / 2, abs=float(3 * dy))
+        assert bar[:, 1].max() == pytest.approx(sigma + error / 2, abs=float(3 * dy))
 
 
 def test_noise_of_a_known_detector(tmp_path, monkeypatch):

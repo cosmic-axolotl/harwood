@@ -163,12 +163,16 @@ def test_a_task_goes_back_to_its_package(browser):
 
 
 def test_the_missing_tasks_are_there_when_asked_for(browser):
-    browser.go("images.imutil")
+    from harwood.core import migration
+
+    missing, package = next((name, entry["pkg"]) for name, entry in migration.tasks().items()
+                            if entry["status"] == "planned" and "." in entry["pkg"])
+    browser.go(package)
     shown = {card.name for card in _cards(browser)}
     browser.missing_box.setChecked(True)
     everything = {card.name for card in _cards(browser)}
     assert shown < everything
-    assert "listpixels" in everything
+    assert missing in everything - shown
 
 
 def test_searching_finds_a_task_wherever_it_lives(browser):

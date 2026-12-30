@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 281, partial: 0, planned: 96, replaced: 75, wontport: 162
+#   available: 288, partial: 0, planned: 89, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -403,7 +403,8 @@ tasks:
   mkglbhdr: {pkg: proto, domain: headers, status: planned, milestone: later}
   mkheader: {pkg: artdata, domain: headers, status: available, milestone: later, harwood: mkheader,
     note: "mkheader.x: FITS cards from a file or an image, added or in place of the header; a keyword the image has keeps its value, which is the one IRAF reads of the two it leaves there, and that is said"}
-  nhedit: {pkg: images.imutil, domain: headers, status: planned, milestone: later}
+  nhedit: {pkg: images.imutil, domain: headers, status: available, milestone: later, harwood: nhedit,
+    note: "nhedit.x and getcmd.x: values with their comments, --after and --before, rename, history, comment, add_blank and add_textf, and the command file; 79 edits print IRAF's lines and leave its cards. In IRAF a default_pars without an operation turns off the plain edits after it, and renaming can leave two cards with one name"}
   parkey: {pkg: utilities.nttools, domain: headers, status: replaced,
     note: "astropy.table plus ECSV replace the t* family"}
   partab: {pkg: utilities.nttools, domain: headers, status: replaced,
@@ -433,15 +434,18 @@ tasks:
   bitcount: {pkg: obsutil, domain: arithmetic, status: planned, milestone: later}
   bscale: {pkg: proto, domain: arithmetic, status: available, milestone: later, harwood: bscale,
     note: "pixels and lines IRAF's, 17 sessions; sections that run backwards and axes shorter than the step are sampled right"}
-  chpixtype: {pkg: images.imutil, domain: arithmetic, status: planned, milestone: later}
+  chpixtype: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: chpixtype,
+    note: "pixels IRAF's between real, double, short, ushort and int; what does not fit an integer type stops at its limit, with a warning, where IRAF's wraps round. No complex type: FITS images have none"}
   files: {pkg: system, domain: arithmetic, status: wontport,
     note: the shell does this; harwood tasks run from bash (S4)}
   imarith: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: imarith}
   imdelete: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: imdelete}
-  imdivide: {pkg: images.imutil, domain: arithmetic, status: planned, milestone: later}
+  imdivide: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imdivide,
+    note: "means, scale and pixels IRAF's, in real; the variance is propagated"}
   imexpr: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: imexpr,
     note: "IRAF's types, functions and macros, the bits of each pixel checked in 591 expressions; no bwidth, which never acts in IRAF 2.18"}
-  imfunction: {pkg: images.imutil, domain: arithmetic, status: planned, milestone: later}
+  imfunction: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imfunction,
+    note: "the twenty functions, pixels IRAF's on five pixel types, and the value it gives where a function has none; its reciprocal of a double image is all zeros, and harwood's is right"}
   imhistogram: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: imhistogram,
     note: "IRAF's bins, integer autoscale and histogram types, checked against IRAF's listout; plotted (line or box, logy) in the window, or to an SVG without a screen or with --device name.svg"}
   imjoin: {pkg: [images.imutil, proto.vol], domain: arithmetic, status: available, milestone: later, harwood: imjoin,
@@ -451,12 +455,15 @@ tasks:
   imreplace: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imreplace,
     note: "imrep.gx ported: the window and value as each pixel type takes them (integer limits truncated, lower raised when not whole), the radius with its ring buffer and what it leaves unwritten, NaN/Inf/-0/subnormals read as 0 by the IEEE input -- identical to IRAF 2.18 on short, ushort, int, real and double. IRAF stops on 8-bit and scaled images; harwood writes them as short and real. Writes a new file unless --output names the input"}
   imscale: {pkg: proto, domain: arithmetic, status: planned, milestone: later}
-  imslice: {pkg: images.imutil, domain: arithmetic, status: planned, milestone: later}
-  imstack: {pkg: images.imutil, domain: arithmetic, status: planned, milestone: later}
+  imslice: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imslice,
+    note: "pixels, names and world system (WAXMAP) IRAF's, for images of 2, 3 and 4 axes cut along each"}
+  imstack: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imstack,
+    note: "pixels, types and world system IRAF's, planes cut from a cube included"}
   imstatistics: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: imstatistics}
   imsum: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imsum,
     note: "t_imsum.x and imsum.gx ported: the calculation and output types by imsum_set's precedence, integer wrap and truncation, the fifteen-at-a-time sum kept in the output's type, imrej's sorting or pairs and amed3/amed5, hparams read by ctod and written by imputd -- identical to IRAF 2.18. No uncertainty, as IRAF's: imcombine adds the variance"}
-  imtile: {pkg: images.imutil, domain: arithmetic, status: planned, milestone: later}
+  imtile: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imtile,
+    note: "irmosaic's grid without a database: lines and pixels IRAF's for the corners, orders, overlaps, gaps and missing tiles; the last line IRAF leaves unwritten with a larger --nlines is filled"}
   mimstatistics: {pkg: proto, domain: arithmetic, status: available, milestone: mvp, harwood: mimstatistics,
     note: "IRAF's lines through masks, limits and clipping; output masks as .pl"}
   minmax: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: minmax,

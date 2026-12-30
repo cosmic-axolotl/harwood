@@ -177,8 +177,8 @@ class Imjoin(Task[ImjoinParams]):
                 if axis > data.ndim:
                     advice.fail(f"{spec} has {data.ndim} axes: it cannot be joined along "
                                 f"axis {axis}",
-                                "join along one of its axes; to pile images up in a new one, "
-                                "imstack is IRAF's task")
+                                "join along one of its axes; imstack piles images up in "
+                                "a new one")
             elif data.ndim != len(first[1]):
                 advice.fail(f"The input images have different dimensions: {first[0]} has "
                             f"{len(first[1])} axes and {spec} has {data.ndim}",

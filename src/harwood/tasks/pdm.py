@@ -27,7 +27,8 @@ class PdmParams(TaskParams):
     autoranges: bool = Field(False, description="Cut the times into ranges at the long gaps "
                                                 "and fold each one by itself.")
     nsigma: float = Field(3.0, gt=0, description="With --autoranges, a gap is long when "
-                                                 "it is this many standard deviations over the mean.")
+                                                 "it is this many standard deviations over "
+                                                 "the mean.")
     pluspoint: int = Field(50, ge=0, description="Up to this many points are drawn as +, "
                                                  "more as dots.")
     flip: bool = Field(False, description="Magnitudes upside down, the bright ones on top.")

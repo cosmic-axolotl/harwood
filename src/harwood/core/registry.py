@@ -33,6 +33,8 @@ _MODULES = (
     "harwood.tasks.imcombine",
     "harwood.tasks.immatch",
     "harwood.tasks.imgeom",
+    "harwood.tasks.imstacks",
+    "harwood.tasks.nhedit",
     "harwood.tasks.imcoords",
     "harwood.tasks.ccdred",
     "harwood.tasks.mkillum",

@@ -1180,6 +1180,8 @@ class _Edit:
     """The edits on one header, as hedit.x makes them, recording what IRAF
     prints and what harwood keeps in HISTORY."""
 
+    task = "hedit"
+
     def __init__(self, header, label: str, comment: str, show: bool, verify: bool,
                  lines: list, rows: list) -> None:
         self.header, self.label, self.comment = header, label, comment
@@ -1251,7 +1253,7 @@ class _Edit:
                 text = answer
         _put(self.header, key, text, self.comment)
         self.changed = True
-        self.history.append(f"hedit: {key} = {text}, was {old}")
+        self.history.append(f"{self.task}: {key} = {text}, was {old}")
         if self.show_lines:
             self.lines.append(f"{self.label},{key}: {_quoted(old)} -> {_quoted(text)}")
         self.rows.append(_row(self.label, key, old, "set"))
@@ -1269,7 +1271,7 @@ class _Edit:
         text = evexpr.encode(o)
         _put(self.header, key, text, self.comment, kind=o.type)
         self.changed = True
-        self.history.append(f"hedit: {key} = {text}, added")
+        self.history.append(f"{self.task}: {key} = {text}, added")
         if self.show_lines:
             self.lines.append(f"add {self.label},{key} = {_quoted(text)}")
         self.rows.append(_row(self.label, key, None, "added"))
@@ -1285,7 +1287,7 @@ class _Edit:
         old = self._old(key)
         del self.header[key]
         self.changed = True
-        self.history.append(f"hedit: deleted {key} (was {old})")
+        self.history.append(f"{self.task}: deleted {key} (was {old})")
         if self.show_lines:
             self.lines.append(f"{self.label},{key} deleted")
         self.rows.append(_row(self.label, key, old, "deleted"))

@@ -426,6 +426,8 @@ class MkTwoSpec(Task[MkTwoSpecParams]):
     them on a detector, the dispersion down the columns. The pixels are IRAF's."""
 
     name = "mk2dspec"
+    #: A folder the caller will delete, left out of what the header says of the models.
+    scratch = ""
     package = "artdata"
     description = "Make artificial frames from one-dimensional spectra."
     Params = MkTwoSpecParams
@@ -464,10 +466,12 @@ class MkTwoSpec(Task[MkTwoSpecParams]):
             artspec.expand(data, models)
             if params.comments:
                 _start(header, "mk2dspec")
-                _comment_value(header, "models", listing)
+                _comment_value(header, "models",
+                               listing.replace(self.scratch or "\0", ""))
                 for line in Path(listing).read_text(encoding="utf-8",
                                                     errors="replace").splitlines():
-                    _comment(header, line.replace("\t", " ")[:70])
+                    line = line.replace("\t", " ").replace(self.scratch or "\0", "")
+                    _comment(header, line[:70])
             written.append(_save(data, header, name, target, new, spec, "mk2dspec"))
             count += len(models)
         return TaskResult(outputs=written, steps=self.plan(params), warnings=warnings,
@@ -884,6 +888,8 @@ class _Example:
         if task not in ("starlist", "gallist", "mkheader"):
             given.setdefault("comments", self.comments)
         task = get_task(task)
+        if hasattr(task, "scratch"):
+            task.scratch = str(self.folder / "x")[:-1]
         task.execute(task.Params(**given))
 
     def make(self) -> None:

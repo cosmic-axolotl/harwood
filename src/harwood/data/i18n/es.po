@@ -560,7 +560,7 @@ msgstr "dé su ruido de fondo, y su punto cero como un factor"
 
 #: harwood/core/columns.py:258
 #: harwood/tasks/apextract.py:669
-#: harwood/tasks/artspec.py:622
+#: harwood/tasks/artspec.py:626
 #, python-brace-format
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
@@ -4869,100 +4869,100 @@ msgstr "hágala lineal con dispcor antes"
 msgid "check the name, or ask for random lines with --nlines"
 msgstr "revise el nombre, o pida líneas al azar con --nlines"
 
-#: harwood/tasks/artspec.py:430
+#: harwood/tasks/artspec.py:432
 msgid "Make artificial frames from one-dimensional spectra."
 msgstr "Hace cuadros artificiales a partir de espectros de una dimensión."
 
-#: harwood/tasks/artspec.py:449
+#: harwood/tasks/artspec.py:451
 #, python-brace-format
 msgid "Can't access model file ({0})"
 msgstr "No se puede leer el archivo de modelos ({0})"
 
-#: harwood/tasks/artspec.py:462
+#: harwood/tasks/artspec.py:464
 #: harwood/tasks/doslit.py:289
 #, python-brace-format
 msgid "{0} is not a frame"
 msgstr "{0} no es un cuadro"
 
-#: harwood/tasks/artspec.py:462
+#: harwood/tasks/artspec.py:464
 msgid "give one of two dimensions"
 msgstr "dé uno de dos dimensiones"
 
-#: harwood/tasks/artspec.py:491
+#: harwood/tasks/artspec.py:495
 #, python-brace-format
 msgid "{0}: no profile is called {1}"
 msgstr "{0}: ningún perfil se llama {1}"
 
-#: harwood/tasks/artspec.py:491
+#: harwood/tasks/artspec.py:495
 msgid "use gaussian or slit"
 msgstr "use gaussian o slit"
 
-#: harwood/tasks/artspec.py:494
+#: harwood/tasks/artspec.py:498
 #, python-brace-format
 msgid "{0}: a spectrum {1} pixels wide"
 msgstr "{0}: un espectro de {1} píxeles de ancho"
 
-#: harwood/tasks/artspec.py:494
+#: harwood/tasks/artspec.py:498
 msgid "give a width above 0"
 msgstr "dé un ancho mayor que 0"
 
-#: harwood/tasks/artspec.py:499
+#: harwood/tasks/artspec.py:503
 #, python-brace-format
 msgid "{0} has {1} spectra: the first was used"
 msgstr "{0} tiene {1} espectros: se usó el primero"
 
-#: harwood/tasks/artspec.py:499
+#: harwood/tasks/artspec.py:503
 msgid "name another with a section: [*,2]"
 msgstr "elija otro con una sección: [*,2]"
 
-#: harwood/tasks/artspec.py:506
+#: harwood/tasks/artspec.py:510
 msgid "No model spectra defined"
 msgstr "Ningún espectro modelo definido"
 
-#: harwood/tasks/artspec.py:506
+#: harwood/tasks/artspec.py:510
 msgid "a line has seven words: image, scale, profile, width, change of width, position, change of position"
 msgstr "una línea tiene siete palabras: imagen, escala, perfil, ancho, cambio del ancho, posición, cambio de la posición"
 
-#: harwood/tasks/artspec.py:597
+#: harwood/tasks/artspec.py:601
 msgid "Make artificial echelle spectra."
 msgstr "Hace espectros echelle artificiales."
 
-#: harwood/tasks/artspec.py:618
+#: harwood/tasks/artspec.py:622
 msgid "Order 0 of an echelle is not a spectrum"
 msgstr "El orden 0 de un echelle no es un espectro"
 
-#: harwood/tasks/artspec.py:618
+#: harwood/tasks/artspec.py:622
 msgid "give --order"
 msgstr "dé --order"
 
-#: harwood/tasks/artspec.py:622
+#: harwood/tasks/artspec.py:626
 msgid "give at least five of its seven parameters, or the order, the wavelength and the dispersion"
 msgstr "dé al menos cinco de sus siete parámetros, o el orden, la longitud de onda y la dispersión"
 
-#: harwood/tasks/artspec.py:626
+#: harwood/tasks/artspec.py:630
 #, python-brace-format
 msgid "{0}: {1}; its dispersion was taken as linear"
 msgstr "{0}: {1}; su dispersión se tomó como lineal"
 
-#: harwood/tasks/artspec.py:626
+#: harwood/tasks/artspec.py:630
 msgid "give at least five of its seven parameters for a real one"
 msgstr "dé al menos cinco de sus siete parámetros para una de verdad"
 
-#: harwood/tasks/artspec.py:664
+#: harwood/tasks/artspec.py:668
 #, python-brace-format
 msgid "Image already exists ({0})"
 msgstr "La imagen ya existe ({0})"
 
-#: harwood/tasks/artspec.py:664
+#: harwood/tasks/artspec.py:668
 msgid "add the spectrum to it with --clobber, or give another name"
 msgstr "sume el espectro a ella con --clobber, o dé otro nombre"
 
-#: harwood/tasks/artspec.py:668
+#: harwood/tasks/artspec.py:672
 #, python-brace-format
 msgid "{0} is not an image of two dimensions"
 msgstr "{0} no es una imagen de dos dimensiones"
 
-#: harwood/tasks/artspec.py:668
+#: harwood/tasks/artspec.py:672
 msgid "give a frame, or extracted orders with --profile extracted"
 msgstr "dé un cuadro, u órdenes extraídos con --profile extracted"
 
@@ -4975,38 +4975,38 @@ msgstr "{0} no es una imagen de espectros"
 msgid "give an image of one or two dimensions, as mk1dspec makes them"
 msgstr "dé una imagen de una o dos dimensiones, como las de mk1dspec"
 
-#: harwood/tasks/artspec.py:722
+#: harwood/tasks/artspec.py:726
 msgid "check the name, or ask for random lines with --nrandom"
 msgstr "revise el nombre, o pida líneas al azar con --nrandom"
 
-#: harwood/tasks/artspec.py:743
+#: harwood/tasks/artspec.py:747
 #, python-brace-format
 msgid "{0}: a line of sigma {1}"
 msgstr "{0}: una línea de sigma {1}"
 
-#: harwood/tasks/artspec.py:743
+#: harwood/tasks/artspec.py:747
 msgid "give a sigma above 0, in Angstroms"
 msgstr "dé un sigma mayor que 0, en Angstroms"
 
-#: harwood/tasks/artspec.py:853
+#: harwood/tasks/artspec.py:857
 msgid "Make example images: star and galaxy fields, spectra, frames."
 msgstr "Hace imágenes de ejemplo: campos de estrellas y galaxias, espectros, cuadros."
 
-#: harwood/tasks/artspec.py:866
+#: harwood/tasks/artspec.py:870
 #, python-brace-format
 msgid "Image {0} already exists"
 msgstr "La imagen {0} ya existe"
 
-#: harwood/tasks/artspec.py:866
+#: harwood/tasks/artspec.py:870
 msgid "give another name"
 msgstr "dé otro nombre"
 
-#: harwood/tasks/artspec.py:935
+#: harwood/tasks/artspec.py:941
 #, python-brace-format
 msgid "{0} spectra"
 msgstr "{0} espectros"
 
-#: harwood/tasks/artspec.py:935
+#: harwood/tasks/artspec.py:941
 msgid "for this example --oseed is how many: 1 or more"
 msgstr "en este ejemplo --oseed es la cantidad: 1 o más"
 
@@ -5536,7 +5536,7 @@ msgstr "dé el nombre de la imagen, y en --trim la parte que se guarda"
 
 #: harwood/tasks/bias.py:129
 #: harwood/tasks/iralign.py:182
-#: harwood/tasks/irred.py:462
+#: harwood/tasks/irred.py:463
 #, python-brace-format
 msgid "{0} is not a 2-D image"
 msgstr "{0} no es una imagen 2-D"
@@ -7175,7 +7175,7 @@ msgstr "Exposure time for {0} is zero: la imagen quedó fuera"
 
 #: harwood/tasks/generic.py:115
 #: harwood/tasks/irred.py:358
-#: harwood/tasks/irred.py:674
+#: harwood/tasks/irred.py:675
 #, python-brace-format
 msgid "{0} and {1} have different sizes: {2} and {3}"
 msgstr "{0} y {1} tienen tamaños distintos: {2} y {3}"
@@ -8034,6 +8034,7 @@ msgid "Median filter images over a rectangular window."
 msgstr "Filtro de mediana en imágenes, sobre una ventana rectangular."
 
 #: harwood/tasks/imfit.py:177
+#: harwood/tasks/imstacks.py:430
 #, python-brace-format
 msgid "{0} matches no image"
 msgstr "{0} no coincide con ninguna imagen"
@@ -8248,8 +8249,8 @@ msgid "{0} has {1} axes: it cannot be joined along axis {2}"
 msgstr "{0} tiene {1} ejes: no se puede unir a lo largo del eje {2}"
 
 #: harwood/tasks/imgeom.py:178
-msgid "join along one of its axes; to pile images up in a new one, imstack is IRAF's task"
-msgstr "únala a lo largo de uno de sus ejes; para apilar imágenes en un eje nuevo, la tarea de IRAF es imstack"
+msgid "join along one of its axes; imstack piles images up in a new one"
+msgstr "únalas a lo largo de uno de sus ejes; imstack apila imágenes en un eje nuevo"
 
 #: harwood/tasks/imgeom.py:183
 #, python-brace-format
@@ -8266,6 +8267,7 @@ msgid "The input images have unequal sizes in the non-join dimension: axis {0} i
 msgstr "Las imágenes de entrada tienen tamaños distintos fuera del eje de la unión: el eje {0} tiene {1} píxeles en {2} y {3} en {4}"
 
 #: harwood/tasks/imgeom.py:190
+#: harwood/tasks/imstacks.py:277
 msgid "cut them to the same size with a section, as in 'image.fits[1:100,*]'"
 msgstr "recórtelas al mismo tamaño con una sección, como en 'image.fits[1:100,*]'"
 
@@ -9042,11 +9044,195 @@ msgstr "el geotran de harwood remuestrea imágenes, no espectros"
 msgid "check the database, the record and the output geometry"
 msgstr "revise la base de datos, el registro y la geometría de la salida"
 
+#: harwood/tasks/imstacks.py:113
+msgid "Store images in another pixel type."
+msgstr "Guarda imágenes en otro tipo de píxel."
+
+#: harwood/tasks/imstacks.py:145
+#, python-brace-format
+msgid "none of the images is {0}: nothing was written"
+msgstr "ninguna de las imágenes es {0}: no se escribió nada"
+
+#: harwood/tasks/imstacks.py:145
+msgid "leave --oldpixtype out to convert them all"
+msgstr "quite --oldpixtype para convertirlas todas"
+
+#: harwood/tasks/imstacks.py:174
+msgid "Apply a function to every pixel: logarithm, square root, absolute value."
+msgstr "Aplica una función a cada píxel: logaritmo, raíz cuadrada, valor absoluto."
+
+#: harwood/tasks/imstacks.py:207
+#, python-brace-format
+msgid "{0}: {1} has no value for {2} pixels, or one too large: they were set to {3}."
+msgstr "{0}: {1} no tiene valor para {2} píxeles, o tiene uno demasiado grande: quedaron con {3}."
+
+#: harwood/tasks/imstacks.py:207
+msgid "keep them out of what comes next: imreplace gives them another value, and imstatistics leaves them out with --lower and --upper."
+msgstr "déjelos fuera de lo que sigue: imreplace les da otro valor, e imstatistics los deja fuera con --lower y --upper."
+
+#: harwood/tasks/imstacks.py:250
+msgid "Divide one image by another and bring the ratio to a level."
+msgstr "Divide una imagen por otra y lleva el cociente a un nivel."
+
+#: harwood/tasks/imstacks.py:272
+#, python-brace-format
+msgid "The images have different dimensions: {0} has {1} axes and {2} has {3}"
+msgstr "Las imágenes tienen dimensiones distintas: {0} tiene {1} ejes y {2} tiene {3}"
+
+#: harwood/tasks/imstacks.py:272
+msgid "a section takes one plane of a cube, as in 'cube.fits[*,*,1]'"
+msgstr "una sección toma un plano de un cubo, como en 'cube.fits[*,*,1]'"
+
+#: harwood/tasks/imstacks.py:277
+#, python-brace-format
+msgid "The images have different sizes: {0} is {1} and {2} {3}"
+msgstr "Las imágenes tienen tamaños distintos: {0} tiene {1} y {2} tiene {3}"
+
+#: harwood/tasks/imstacks.py:285
+#, python-brace-format
+msgid "{0} is zero in {1} pixels: the ratio has {2} there, and its mean counts them."
+msgstr "{0} es cero en {1} píxeles: el cociente tiene {2} allí, y su media los cuenta."
+
+#: harwood/tasks/imstacks.py:285
+msgid "with many of them, choose with --constant a value near the ratio's own."
+msgstr "si son muchos, elija con --constant un valor cercano a los del propio cociente."
+
+#: harwood/tasks/imstacks.py:29
+msgid "The pixels are the same, stored in another type. A real one holds fractions and negative numbers; an integer one takes no fractions, which are cut and not rounded, and stops at 32767 (short), 65535 (ushort) or about 2e9 (int, long)."
+msgstr "Los píxeles son los mismos, guardados en otro tipo. Uno real guarda fracciones y números negativos; uno entero no guarda fracciones, que se cortan y no se redondean, y se detiene en 32767 (short), 65535 (ushort) o cerca de 2e9 (int, long)."
+
+#: harwood/tasks/imstacks.py:29
+msgid "Images of another type are left as they are, and not copied."
+msgstr "Las imágenes de otro tipo quedan como están, y no se copian."
+
+#: harwood/tasks/imstacks.py:29
+msgid "The function of each pixel. The output is real, or double when the input is; abs and neg keep the input's type."
+msgstr "La función de cada píxel. La salida es real, o double cuando la entrada lo es; abs y neg conservan el tipo de la entrada."
+
+#: harwood/tasks/imstacks.py:29
+msgid "A pixel the function has no value for -- the logarithm of a negative, one over zero -- gets the number IRAF gives it, and is flagged as no data."
+msgstr "Un píxel para el que la función no tiene valor -- el logaritmo de un negativo, uno sobre cero -- recibe el número que le da IRAF, y se marca como sin dato."
+
+#: harwood/tasks/imstacks.py:29
+msgid "Pixel by pixel. Where the denominator is zero the output is --constant, and the pixel is flagged as no data."
+msgstr "Píxel a píxel. Donde el denominador es cero la salida es --constant, y el píxel se marca como sin dato."
+
+#: harwood/tasks/imstacks.py:29
+msgid "The ratio is multiplied by one number, so that its mean is the numerator's: an image divided by a flat keeps its level of counts."
+msgstr "El cociente se multiplica por un solo número, para que su media sea la del numerador: una imagen dividida por un flat conserva su nivel de cuentas."
+
+#: harwood/tasks/imstacks.py:29
+msgid "The ratio is multiplied by one number, so that its mean is --mean."
+msgstr "El cociente se multiplica por un solo número, para que su media sea --mean."
+
+#: harwood/tasks/imstacks.py:29
+msgid "The ratio is left as it comes out."
+msgstr "El cociente queda como sale de la división."
+
+#: harwood/tasks/imstacks.py:29
+msgid "One image for each pixel of the axis that is cut, numbered from 001. The others keep their pixels, their order and their coordinates."
+msgstr "Una imagen para cada píxel del eje cortado, numeradas desde 001. Los demás ejes conservan sus píxeles, su orden y sus coordenadas."
+
+#: harwood/tasks/imstacks.py:29
+msgid "The axis that was cut stays in the header's world coordinates: a plane of a cube still knows its wavelength. WAXMAP says which axes the image has."
+msgstr "El eje cortado sigue en las coordenadas de mundo de la cabecera: un plano de un cubo todavía sabe su longitud de onda. WAXMAP dice qué ejes tiene la imagen."
+
+#: harwood/tasks/imstacks.py:29
+msgid "The images are piled up along a new last axis, in the order they were given: a list of frames becomes a cube. They must have the same size."
+msgstr "Las imágenes se apilan en un último eje nuevo, en el orden en que se dieron: una lista de cuadros se vuelve un cubo. Deben tener el mismo tamaño."
+
+#: harwood/tasks/imstacks.py:29
+msgid "The header is the first image's. The new axis counts the images, from 1; for planes cut from a cube it is the axis they had lost, and right only if they are in a row."
+msgstr "La cabecera es la de la primera imagen. El eje nuevo cuenta las imágenes, desde 1; para planos cortados de un cubo es el eje que habían perdido, y solo es correcto si son seguidos."
+
+#: harwood/tasks/imstacks.py:29
+msgid "The images go side by side in the order they were given. No pixel is resampled, and the output has no world coordinates: neighbours in it are not neighbours in the sky."
+msgstr "Las imágenes van lado a lado en el orden en que se dieron. Ningún píxel se remuestrea, y la salida no tiene coordenadas de mundo: vecinos en ella no son vecinos en el cielo."
+
+#: harwood/tasks/imstacks.py:29
+msgid "The median of each image says its level; taking it off puts images with different skies on one level."
+msgstr "La mediana de cada imagen dice su nivel; quitarla pone imágenes con cielos distintos en un solo nivel."
+
+#: harwood/tasks/imstacks.py:298
+msgid "the mean of the ratio is zero: no scale brings it to another"
+msgstr "la media del cociente es cero: ninguna escala la lleva a otra"
+
+#: harwood/tasks/imstacks.py:298
+msgid "use --rescale norescale"
+msgstr "use --rescale norescale"
+
+#: harwood/tasks/imstacks.py:346
+msgid "Cut an image into images with one axis less: a cube into its planes."
+msgstr "Corta una imagen en imágenes con un eje menos: un cubo en sus planos."
+
+#: harwood/tasks/imstacks.py:368
+#, python-brace-format
+msgid "Image {0} is 1 dimensional."
+msgstr "La imagen {0} tiene una sola dimensión."
+
+#: harwood/tasks/imstacks.py:368
+#, python-brace-format
+msgid "Image {0} has fewer than {1} dimensions."
+msgstr "La imagen {0} tiene menos de {1} dimensiones."
+
+#: harwood/tasks/imstacks.py:368
+msgid "it was left out: there is nothing to cut in it"
+msgstr "quedó fuera: no hay qué cortar en ella"
+
+#: harwood/tasks/imstacks.py:368
+#, python-brace-format
+msgid "it was left out: cut it along one of its {0} axes"
+msgstr "quedó fuera: córtela a lo largo de uno de sus {0} ejes"
+
+#: harwood/tasks/imstacks.py:416
+msgid "Pile images up into one with an axis more: frames into a cube."
+msgstr "Apila imágenes en una con un eje más: cuadros en un cubo."
+
+#: harwood/tasks/imstacks.py:441
+#, python-brace-format
+msgid "Input images not consistent: {0} is {1} and {2} {3}"
+msgstr "Las imágenes de entrada no concuerdan: {0} tiene {1} y {2} tiene {3}"
+
+#: harwood/tasks/imstacks.py:441
+msgid "cut them to the same size with a section, as in 'image.fits[1:100,1:100]'"
+msgstr "córtelas al mismo tamaño con una sección, como en 'image.fits[1:100,1:100]'"
+
+#: harwood/tasks/imstacks.py:450
+#, python-brace-format
+msgid "some images are real and the stack is {0}: their fractions were cut."
+msgstr "algunas imágenes son reales y la pila es {0}: sus fracciones se cortaron."
+
+#: harwood/tasks/imstacks.py:450
+msgid "--pixtype real keeps them."
+msgstr "--pixtype real las conserva."
+
+#: harwood/tasks/imstacks.py:518
+msgid "Put images side by side on a grid, in one image."
+msgstr "Pone imágenes lado a lado en una cuadrícula, en una sola imagen."
+
+#: harwood/tasks/imstacks.py:550
+msgid "--subtract takes off a median, and none is measured"
+msgstr "--subtract quita una mediana, y no se mide ninguna"
+
+#: harwood/tasks/imstacks.py:550
+msgid "say where with --median-section; '[]' is the whole image"
+msgstr "diga dónde con --median-section; '[]' es la imagen entera"
+
+#: harwood/tasks/imstacks.py:81
+#, python-brace-format
+msgid "{0}: {1} pixels do not fit in {2}, which goes from {3} to {4}: they were set to the nearest it holds."
+msgstr "{0}: {1} píxeles no caben en {2}, que va de {3} a {4}: quedaron con el valor más cercano que guarda."
+
+#: harwood/tasks/imstacks.py:81
+msgid "real holds them all."
+msgstr "real los guarda todos."
+
 #: harwood/tasks/imutil.py:1011
 msgid "Edit header keywords, over one image or a whole night."
 msgstr "Editar palabras clave de la cabecera, en una imagen o en una noche entera."
 
 #: harwood/tasks/imutil.py:1064
+#: harwood/tasks/nhedit.py:374
 #, python-brace-format
 msgid "parameter {0},{1} already exists"
 msgstr "el parámetro {0},{1} ya existe"
@@ -9069,170 +9255,171 @@ msgid "--no-update was given, so nothing was written. The table above is what wo
 msgstr "se dio --no-update, así que no se escribió nada. La tabla de arriba es lo que habría pasado."
 
 #: harwood/tasks/imutil.py:1113
+#: harwood/tasks/nhedit.py:512
 msgid "run it again without --no-update to apply it."
 msgstr "ejecútelo otra vez sin --no-update para aplicarlo."
 
-#: harwood/tasks/imutil.py:1220
+#: harwood/tasks/imutil.py:1222
 #, python-brace-format
 msgid "{0},{1}: cannot evaluate {2}: {3}"
 msgstr "{0},{1}: no puedo evaluar {2}: {3}"
 
-#: harwood/tasks/imutil.py:1220
+#: harwood/tasks/imutil.py:1222
 msgid "an expression is in parentheses and uses the header's keywords; a keyword with - in its name is written @\"DATE-OBS\""
 msgstr "una expresión va entre paréntesis y usa las palabras clave de la cabecera; una palabra clave con - en el nombre se escribe @\"DATE-OBS\""
 
-#: harwood/tasks/imutil.py:1455
+#: harwood/tasks/imutil.py:1457
 msgid "Get one header keyword, for a script to read."
 msgstr "Obtener una palabra clave de la cabecera, para que la lea un script."
 
-#: harwood/tasks/imutil.py:1460
+#: harwood/tasks/imutil.py:1462
 msgid "One keyword, one value, nothing else printed -- so a shell loop can use it. hselect is for asking many images a question; this is for asking one image one thing and getting an answer a script can read."
 msgstr "Una palabra clave, un valor, nada más impreso -- para que un bucle del shell pueda usarlo. hselect es para hacer una pregunta a muchas imágenes; esto es para preguntar una cosa a una imagen y tener una respuesta que un script pueda leer."
 
-#: harwood/tasks/imutil.py:1483
+#: harwood/tasks/imutil.py:1485
 #, python-brace-format
 msgid "image header parameter not found ({0}); printing {1} instead, as IRAF does"
 msgstr "image header parameter not found ({0}); se imprime {1} en su lugar, como hace IRAF"
 
-#: harwood/tasks/imutil.py:1483
+#: harwood/tasks/imutil.py:1485
 #, python-brace-format
 msgid "'harwood imheader {0} --long' lists what the header has"
 msgstr "'harwood imheader {0} --long' lista lo que tiene la cabecera"
 
-#: harwood/tasks/imutil.py:1601
+#: harwood/tasks/imutil.py:1603
 msgid "Histogram of an image's pixel values."
 msgstr "Histograma de los valores de los píxeles de una imagen."
 
-#: harwood/tasks/imutil.py:1607
+#: harwood/tasks/imutil.py:1609
 msgid "The histogram is how the sky level, the saturation and a bad bias show at a glance."
 msgstr "El histograma es cómo el nivel del cielo, la saturación y un bias malo se ven de un vistazo."
 
-#: harwood/tasks/imutil.py:1622
+#: harwood/tasks/imutil.py:1624
 #, python-brace-format
 msgid "image '{0}' has no data range"
 msgstr "la imagen '{0}' no tiene rango de datos"
 
-#: harwood/tasks/imutil.py:1622
+#: harwood/tasks/imutil.py:1624
 msgid "give z1 and z2 around the values it does have"
 msgstr "dé z1 y z2 alrededor de los valores que tiene"
 
-#: harwood/tasks/imutil.py:1665
+#: harwood/tasks/imutil.py:1667
 #, python-brace-format
 msgid "no graphics device '{0}'"
 msgstr "no hay dispositivo gráfico '{0}'"
 
-#: harwood/tasks/imutil.py:1665
+#: harwood/tasks/imutil.py:1667
 msgid "use stdgraph (the window, or a file without a screen) or a name ending in .svg"
 msgstr "use stdgraph (la ventana, o un archivo sin pantalla) o un nombre terminado en .svg"
 
-#: harwood/tasks/imutil.py:1718
+#: harwood/tasks/imutil.py:1720
 msgid "Rename images, or move them into a directory."
 msgstr "Renombrar imágenes, o moverlas a una carpeta."
 
-#: harwood/tasks/imutil.py:1726
+#: harwood/tasks/imutil.py:1728
 msgid "check the names, or run 'harwood sections' on the template"
 msgstr "compruebe los nombres, o ejecute 'harwood sections' sobre el patrón"
 
-#: harwood/tasks/imutil.py:1731
+#: harwood/tasks/imutil.py:1733
 #, python-brace-format
 msgid "'{0}' is part of a file; a rename moves whole files"
 msgstr "'{0}' es parte de un archivo; renombrar mueve archivos enteros"
 
-#: harwood/tasks/imutil.py:1731
+#: harwood/tasks/imutil.py:1733
 msgid "name the file itself, without the [...]"
 msgstr "nombre el propio archivo, sin el [...]"
 
-#: harwood/tasks/imutil.py:1737
+#: harwood/tasks/imutil.py:1739
 #, python-brace-format
 msgid "different number of old ({0}) and new ({1}) image names"
 msgstr "cantidad distinta de nombres viejos ({0}) y nuevos ({1})"
 
-#: harwood/tasks/imutil.py:1737
+#: harwood/tasks/imutil.py:1739
 msgid "give one new name per image, or a single directory"
 msgstr "dé un nombre nuevo por imagen, o una sola carpeta"
 
-#: harwood/tasks/imutil.py:1747
+#: harwood/tasks/imutil.py:1749
 #, python-brace-format
 msgid "renaming would overwrite {0}{1}"
 msgstr "renombrar sobrescribiría {0}{1}"
 
-#: harwood/tasks/imutil.py:1747
+#: harwood/tasks/imutil.py:1749
 msgid "choose new names, or delete those images first (imdelete)"
 msgstr "elija nombres nuevos, o borre antes esas imágenes (imdelete)"
 
-#: harwood/tasks/imutil.py:1755
+#: harwood/tasks/imutil.py:1757
 msgid "Names are how a night is found again; IRAF's imrename never overwrites an image, and neither does this."
 msgstr "Los nombres son cómo se vuelve a encontrar una noche; el imrename de IRAF nunca sobrescribe una imagen, y este tampoco."
 
-#: harwood/tasks/imutil.py:1825
+#: harwood/tasks/imutil.py:1827
 msgid "Minimum and maximum pixel of an image, and where they are."
 msgstr "Píxel mínimo y máximo de una imagen, y dónde están."
 
-#: harwood/tasks/imutil.py:1840
+#: harwood/tasks/imutil.py:1842
 msgid "check the name; the others were examined"
 msgstr "compruebe el nombre; las demás se examinaron"
 
-#: harwood/tasks/imutil.py:1859
+#: harwood/tasks/imutil.py:1861
 #, python-brace-format
 msgid "{0}: {1} pixels are NaN or infinite and were left out"
 msgstr "{0}: {1} píxeles son NaN o infinitos y quedaron fuera"
 
-#: harwood/tasks/imutil.py:1859
+#: harwood/tasks/imutil.py:1861
 msgid "IRAF reads them as 0, so its minimum or maximum can be that 0"
 msgstr "IRAF los lee como 0, así que su mínimo o su máximo puede ser ese 0"
-
-#: harwood/tasks/imutil.py:1908
-msgid "Each pixel of an image as a line of text: coordinates and value."
-msgstr "Cada píxel de una imagen como una línea de texto: coordenadas y valor."
 
 #: harwood/tasks/imutil.py:191
 msgid "Select images by a boolean expression over their headers."
 msgstr "Seleccionar imágenes por una expresión booleana sobre sus cabeceras."
 
-#: harwood/tasks/imutil.py:1952
+#: harwood/tasks/imutil.py:1910
+msgid "Each pixel of an image as a line of text: coordinates and value."
+msgstr "Cada píxel de una imagen como una línea de texto: coordenadas y valor."
+
+#: harwood/tasks/imutil.py:1954
 #, python-brace-format
 msgid "{0}: {1} pixels are NaN or infinite, listed as INDEF"
 msgstr "{0}: {1} píxeles son NaN o infinitos, listados como INDEF"
 
-#: harwood/tasks/imutil.py:1952
+#: harwood/tasks/imutil.py:1954
 msgid "IRAF reads them as 0, so its list has a 0 there"
 msgstr "IRAF los lee como 0, así que su lista tiene un 0 allí"
 
-#: harwood/tasks/imutil.py:2026
+#: harwood/tasks/imutil.py:2028
 msgid "An image computed from an expression, IRAF's types and functions."
 msgstr "Una imagen calculada a partir de una expresión, con los tipos y funciones de IRAF."
 
-#: harwood/tasks/imutil.py:2044
+#: harwood/tasks/imutil.py:2046
 #: harwood/tasks/proto.py:780
 #: harwood/tasks/proto.py:892
 #, python-brace-format
 msgid "in the expression: {0}"
 msgstr "en la expresión: {0}"
 
-#: harwood/tasks/imutil.py:2044
+#: harwood/tasks/imutil.py:2046
 #: harwood/tasks/proto.py:780
 #: harwood/tasks/proto.py:892
 #, python-brace-format
 msgid "the expression was: {0}"
 msgstr "la expresión era: {0}"
 
-#: harwood/tasks/imutil.py:2079
+#: harwood/tasks/imutil.py:2081
 msgid "Each image the template matches. imreplace is meant for a whole set at once -- the same bad values out of every frame of a night."
 msgstr "Cada imagen con que coincide el patrón. imreplace está hecho para un conjunto entero a la vez -- los mismos valores malos fuera de cada cuadro de una noche."
 
-#: harwood/tasks/imutil.py:2079
+#: harwood/tasks/imutil.py:2081
 msgid "Pixels from lower to upper, both included; a side left empty has no limit, and neither side means every pixel. In an integer image the limits are made integers as IRAF makes them: upper truncated, lower truncated when whole and raised by one when not -- for a negative limit that is not whole, that is one off where it reads (-100.5 starts at -99). The value is truncated toward zero too."
 msgstr "Píxeles de lower a upper, ambos incluidos; un lado vacío no tiene límite, y ninguno de los dos significa todos los píxeles. En una imagen de enteros los límites se vuelven enteros como los hace IRAF: upper truncado, lower truncado cuando es entero y aumentado en uno cuando no -- para un límite negativo no entero, eso queda uno corrido de lo que se lee (-100.5 empieza en -99). El valor también se trunca hacia cero."
 
-#: harwood/tasks/imutil.py:2079
+#: harwood/tasks/imutil.py:2081
 msgid "Every pixel within the radius of one in the window is replaced as well: the edge of a bad region, which is bad without being far off."
 msgstr "Todo píxel dentro del radio de uno del rango también se reemplaza: el borde de una región mala, que es mala sin estar muy fuera."
 
-#: harwood/tasks/imutil.py:2079
+#: harwood/tasks/imutil.py:2081
 msgid "The pixel type is kept, as IRAF keeps it in place. The input is not modified unless --output names it."
 msgstr "El tipo de píxel se mantiene, como lo mantiene IRAF en el lugar. La entrada no se modifica a menos que --output la nombre."
 
-#: harwood/tasks/imutil.py:2134
+#: harwood/tasks/imutil.py:2136
 msgid "Replace the pixels in a window of values by a constant."
 msgstr "Reemplazar los píxeles de un rango de valores por una constante."
 
@@ -9245,12 +9432,12 @@ msgstr "no puedo evaluar {0}: {1}"
 msgid "write it as IRAF does: imagetyp == 'zero' && exptime > 30; a keyword with - in it is @\"DATE-OBS\""
 msgstr "escríbala como IRAF: imagetyp == 'zero' && exptime > 30; una palabra clave con - es @\"DATE-OBS\""
 
-#: harwood/tasks/imutil.py:2181
+#: harwood/tasks/imutil.py:2183
 #, python-brace-format
 msgid "{0}: IRAF cannot write {1} image back in place and stops; harwood writes it as IRAF reads it, {2}."
 msgstr "{0}: IRAF no puede escribir la imagen {1} de vuelta en el lugar y se detiene; harwood la escribe como la lee IRAF, {2}."
 
-#: harwood/tasks/imutil.py:2181
+#: harwood/tasks/imutil.py:2183
 msgid "nothing to do: the values are the ones IRAF would compare; only the file's pixel type differs."
 msgstr "nada que hacer: los valores son los que compararía IRAF; solo difiere el tipo de píxel del archivo."
 
@@ -9263,76 +9450,76 @@ msgstr "la expresión tiene que ser booleana: {0} es un {1}"
 msgid "compare it: exptime > 0, object ?= 'M92*'"
 msgstr "compárela: exptime > 0, object ?= 'M92*'"
 
-#: harwood/tasks/imutil.py:2236
+#: harwood/tasks/imutil.py:2238
 #, python-brace-format
 msgid "IRAF's imreplace writes nothing on {0}: a line is written only once the one int(radius) further on has been read. harwood does the same, and the image is left as it was."
 msgstr "el imreplace de IRAF no escribe nada en {0}: una línea solo se escribe cuando ya se leyó la que está int(radius) más adelante. harwood hace lo mismo, y la imagen queda como estaba."
 
-#: harwood/tasks/imutil.py:2236
+#: harwood/tasks/imutil.py:2238
 msgid "use a radius smaller than the number of lines, or imexpr for a 1-D image"
 msgstr "use un radio menor que la cantidad de líneas, o imexpr para una imagen 1-D"
 
-#: harwood/tasks/imutil.py:2243
+#: harwood/tasks/imutil.py:2245
 msgid "IRAF's imreplace with a radius on a cube leaves the last lines of the last band as they were (its line counter goes back to 0 at each band's end, so they are never written), and the other bands' last lines written late. harwood does the same."
 msgstr "el imreplace de IRAF con radio en un cubo deja las últimas líneas de la última banda como estaban (su contador de líneas vuelve a 0 al final de cada banda, así que nunca se escriben), y las últimas líneas de las otras bandas escritas con retraso. harwood hace lo mismo."
 
-#: harwood/tasks/imutil.py:2243
+#: harwood/tasks/imutil.py:2245
 msgid "replace band by band, with a section such as [*,*,2]"
 msgstr "reemplace banda por banda, con una sección como [*,*,2]"
 
-#: harwood/tasks/imutil.py:2254
+#: harwood/tasks/imutil.py:2256
 msgid "Every image, which must all have the same shape. The first one's header is the output's, as IRAF's NEW_COPY makes it."
 msgstr "Todas las imágenes, que tienen que tener la misma forma. La cabecera de la primera es la de la salida, como la hace el NEW_COPY de IRAF."
 
-#: harwood/tasks/imutil.py:2254
+#: harwood/tasks/imutil.py:2256
 msgid "What the pixels are added in, and what the output is written as, decide the result: an integer calculation wraps a sum too large for it and truncates an average, and a real result written as an integer image is truncated. By default the calculation is in the highest type of the inputs (a short and an unsigned short together, int), and the output in that."
 msgstr "En qué tipo se suman los píxeles, y como qué se escribe la salida, deciden el resultado: un cálculo entero da la vuelta en una suma demasiado grande para él y trunca una media, y un resultado real escrito como imagen de enteros se trunca. Por omisión el cálculo es en el tipo más alto de las entradas (un short y un short sin signo juntos, int), y la salida en ese."
 
-#: harwood/tasks/imutil.py:2254
+#: harwood/tasks/imutil.py:2256
 msgid "The lowest and highest values of each pixel are left out before adding: a number from 1 on, a fraction of the images below 1. The median keeps the middle one -- of an even number, the upper of the two in the middle."
 msgstr "Los valores más bajos y más altos de cada píxel quedan fuera antes de sumar: un número desde 1, una fracción de las imágenes por debajo de 1. La mediana se queda con el del medio -- de un número par, el de arriba de los dos del medio."
 
-#: harwood/tasks/imutil.py:2254
+#: harwood/tasks/imutil.py:2256
 msgid "IRAF's imsum keeps no uncertainty, and neither does this: imcombine adds the variance planes of a harwood night."
 msgstr "El imsum de IRAF no guarda incertidumbre, y este tampoco: imcombine suma los planos de varianza de una noche de harwood."
 
-#: harwood/tasks/imutil.py:2311
+#: harwood/tasks/imutil.py:2313
 msgid "Sum, average or median of images, with high and low rejection."
 msgstr "Suma, media o mediana de imágenes, con rechazo de altos y bajos."
 
-#: harwood/tasks/imutil.py:2335
+#: harwood/tasks/imutil.py:2337
 msgid "No input images in list"
 msgstr "No input images in list"
 
-#: harwood/tasks/imutil.py:2335
+#: harwood/tasks/imutil.py:2337
 #, python-brace-format
 msgid "'{0}' matches nothing: check the names, or run `harwood sections` on the template"
 msgstr "'{0}' no coincide con nada: compruebe los nombres, o ejecute `harwood sections` sobre el patrón"
 
-#: harwood/tasks/imutil.py:2396
+#: harwood/tasks/imutil.py:2398
 #, python-brace-format
 msgid "{0} of the inputs carry an uncertainty plane, which imsum leaves behind, as IRAF's has nowhere to keep one."
 msgstr "{0} de las entradas tienen un plano de incertidumbre, que imsum deja atrás, ya que el de IRAF no tiene dónde guardarlo."
 
-#: harwood/tasks/imutil.py:2396
+#: harwood/tasks/imutil.py:2398
 msgid "use imcombine to add the frames with their variance"
 msgstr "use imcombine para sumar los cuadros con su varianza"
 
-#: harwood/tasks/imutil.py:2432
+#: harwood/tasks/imutil.py:2434
 #, python-brace-format
 msgid "Image header parameter not found ({0} in {1})"
 msgstr "Image header parameter not found ({0} in {1})"
 
-#: harwood/tasks/imutil.py:2432
+#: harwood/tasks/imutil.py:2434
 msgid "give --hparams keywords every input has"
 msgstr "dé palabras clave en --hparams que tengan todas las entradas"
 
-#: harwood/tasks/imutil.py:2437
+#: harwood/tasks/imutil.py:2439
 #, python-brace-format
 msgid "{0} in {1} is not a number: {2}"
 msgstr "{0} en {1} no es un número: {2}"
 
-#: harwood/tasks/imutil.py:2437
+#: harwood/tasks/imutil.py:2439
 msgid "give --hparams keywords with numeric values"
 msgstr "dé palabras clave en --hparams con valores numéricos"
 
@@ -9688,59 +9875,61 @@ msgstr "pase antes la entrada a real (imcopy --pixtype real)"
 msgid "Divide images by a flat field."
 msgstr "Divide imágenes por un flat field."
 
-#: harwood/tasks/irred.py:442
+#: harwood/tasks/irred.py:443
 #, python-brace-format
 msgid "The number of input images is not equal to nxsub * nysub: {0} images, {1} places left empty, and a grid of {2} x {3}"
 msgstr "El número de imágenes de entrada no es nxsub * nysub: {0} imágenes, {1} lugares dejados vacíos, y una cuadrícula de {2} x {3}"
 
-#: harwood/tasks/irred.py:442
-msgid "change the grid, or name the places with no frame in --null-input"
-msgstr "cambie la cuadrícula, o diga en --null-input los lugares sin toma"
+#: harwood/tasks/irred.py:443
+#, python-brace-format
+msgid "change the grid, or name the places with no frame in {0}"
+msgstr "cambie la cuadrícula, o diga los lugares sin cuadro en {0}"
 
-#: harwood/tasks/irred.py:462
+#: harwood/tasks/irred.py:463
 msgid "take one plane of it, with a section"
 msgstr "tome un plano de ella, con una sección"
 
-#: harwood/tasks/irred.py:468
+#: harwood/tasks/irred.py:469
 #, python-brace-format
 msgid "{0} is {1} x {2} pixels, and the first frame {3} x {4}"
 msgstr "{0} tiene {1} x {2} píxeles, y la primera toma {3} x {4}"
 
-#: harwood/tasks/irred.py:468
+#: harwood/tasks/irred.py:469
 msgid "all the frames of a mosaic have one size: cut them with --trim-section"
 msgstr "todas las tomas de un mosaico tienen el mismo tamaño: recórtelas con --trim-section"
 
-#: harwood/tasks/irred.py:476
+#: harwood/tasks/irred.py:477
 msgid "there is no frame to place"
 msgstr "no hay ninguna toma que colocar"
 
-#: harwood/tasks/irred.py:476
+#: harwood/tasks/irred.py:477
 msgid "give at least one image"
 msgstr "dé al menos una imagen"
 
-#: harwood/tasks/irred.py:478
+#: harwood/tasks/irred.py:479
 #, python-brace-format
 msgid "frames of {0} x {1} pixels cannot overlap by {2} x {3}"
 msgstr "tomas de {0} x {1} píxeles no pueden solaparse en {2} x {3}"
 
-#: harwood/tasks/irred.py:478
-msgid "give a smaller --nxoverlap and --nyoverlap"
-msgstr "dé --nxoverlap y --nyoverlap menores"
+#: harwood/tasks/irred.py:479
+#, python-brace-format
+msgid "give a smaller {0} and {1}"
+msgstr "dé un {0} y un {1} menores"
 
-#: harwood/tasks/irred.py:518
+#: harwood/tasks/irred.py:519
 msgid "Put frames side by side on a grid, in the order they were taken."
 msgstr "Pone tomas lado a lado en una cuadrícula, en el orden en que se hicieron."
 
-#: harwood/tasks/irred.py:595
+#: harwood/tasks/irred.py:596
 msgid "Sky-subtract, flatten and lay out infrared frames for a quick look."
 msgstr "Resta el cielo, corrige por el flat y ordena tomas infrarrojas para un vistazo rápido."
 
-#: harwood/tasks/irred.py:627
+#: harwood/tasks/irred.py:628
 #, python-brace-format
 msgid "--exclude {0} leaves no frame for the sky"
 msgstr "--exclude {0} no deja ninguna toma para el cielo"
 
-#: harwood/tasks/irred.py:627
+#: harwood/tasks/irred.py:628
 msgid "leave some in, or give a sky frame in --sky"
 msgstr "deje algunas, o dé una toma de cielo en --sky"
 
@@ -9754,42 +9943,42 @@ msgstr "{0}: una salida no admite sección de imagen"
 msgid "give the image's name alone in --{0}"
 msgstr "dé solo el nombre de la imagen en --{0}"
 
-#: harwood/tasks/irred.py:637
+#: harwood/tasks/irred.py:638
 #, python-brace-format
 msgid "not every frame has {0} in its header: the sky is their median with no scaling"
 msgstr "no todas las tomas tienen {0} en la cabecera: el cielo es su mediana sin escalar"
 
-#: harwood/tasks/irred.py:637
+#: harwood/tasks/irred.py:638
 msgid "name the exposure time's keyword in --expname, if the times differ"
 msgstr "dé en --expname la palabra clave del tiempo de exposición, si los tiempos difieren"
 
-#: harwood/tasks/irred.py:642
+#: harwood/tasks/irred.py:643
 msgid "the frames have different exposure times, and the sky has the level of the first one that made it: it is right only for frames with that time"
 msgstr "las tomas tienen tiempos de exposición distintos, y el cielo tiene el nivel de la primera que entró en él: solo es correcto para las tomas con ese tiempo"
 
-#: harwood/tasks/irred.py:642
+#: harwood/tasks/irred.py:643
 msgid "run mosproc on the frames of each exposure time apart"
 msgstr "ejecute mosproc por separado con las tomas de cada tiempo de exposición"
 
-#: harwood/tasks/irred.py:660
+#: harwood/tasks/irred.py:661
 #, python-brace-format
 msgid "The number of input images is not equal to nxsub * nysub: {0} images, 0 places left empty, and a grid of {1} x {2}"
 msgstr "El número de imágenes de entrada no es nxsub * nysub: {0} imágenes, 0 lugares dejados vacíos, y una cuadrícula de {1} x {2}"
 
-#: harwood/tasks/irred.py:660
+#: harwood/tasks/irred.py:661
 msgid "give NXSUB and NYSUB, the frames along x and along y"
 msgstr "dé NXSUB y NYSUB, las tomas a lo largo de x y de y"
 
-#: harwood/tasks/irred.py:674
+#: harwood/tasks/irred.py:675
 msgid "trim them to the same section"
 msgstr "recórtelos en la misma sección"
 
-#: harwood/tasks/irred.py:706
+#: harwood/tasks/irred.py:707
 #, python-brace-format
 msgid "the mode of the sky is {0}: it cannot be a flat field"
 msgstr "la moda del cielo es {0}: no puede ser un flat field"
 
-#: harwood/tasks/irred.py:706
+#: harwood/tasks/irred.py:707
 msgid "give a flat field in --flat, or leave it out with --no-flatten"
 msgstr "dé un flat field en --flat, o prescinda de él con --no-flatten"
 
@@ -10722,6 +10911,156 @@ msgstr "{0} estrellas en {1}"
 #: harwood/tasks/modern.py:996
 msgid "it takes more; lower daofind's threshold"
 msgstr "hacen falta más; baje el umbral de daofind"
+
+#: harwood/tasks/nhedit.py:101
+#, python-brace-format
+msgid "{0}: {1} is not one of nhedit's options"
+msgstr "{0}: {1} no es una de las opciones de nhedit"
+
+#: harwood/tasks/nhedit.py:101
+#, python-brace-format
+msgid "they are {0}; put quotes around a value that has = in it"
+msgstr "son {0}; ponga entre comillas un valor que tenga ="
+
+#: harwood/tasks/nhedit.py:108
+#, python-brace-format
+msgid "{0}: {1} is yes or no, not {2}"
+msgstr "{0}: {1} es yes o no, no {2}"
+
+#: harwood/tasks/nhedit.py:108
+#, python-brace-format
+msgid "write {0}=yes, or {1}+"
+msgstr "escriba {0}=yes, o {1}+"
+
+#: harwood/tasks/nhedit.py:114
+#, python-brace-format
+msgid "{0}: {1} takes a value, not {2}"
+msgstr "{0}: {1} lleva un valor, no {2}"
+
+#: harwood/tasks/nhedit.py:114
+#, python-brace-format
+msgid "write {0}=..."
+msgstr "escriba {0}=..."
+
+#: harwood/tasks/nhedit.py:121
+#, python-brace-format
+msgid "{0}: a field, a value and a comment, and then {1}"
+msgstr "{0}: un campo, un valor y un comentario, y después {1}"
+
+#: harwood/tasks/nhedit.py:121
+msgid "put quotes around a value or a comment that has blanks"
+msgstr "ponga entre comillas un valor o un comentario que tenga espacios"
+
+#: harwood/tasks/nhedit.py:151
+#, python-brace-format
+msgid "{0}: no field"
+msgstr "{0}: falta el campo"
+
+#: harwood/tasks/nhedit.py:151
+msgid "a command starts with the field to edit"
+msgstr "un comando empieza por el campo a editar"
+
+#: harwood/tasks/nhedit.py:196
+#, python-brace-format
+msgid "parameter {0},{1} not found"
+msgstr "parámetro {0},{1} no encontrado"
+
+#: harwood/tasks/nhedit.py:196
+msgid "check its name with 'harwood imheader <image> --long'; --add creates it"
+msgstr "revise su nombre con 'harwood imheader <imagen> --long'; --add lo crea"
+
+#: harwood/tasks/nhedit.py:213
+#, python-brace-format
+msgid "{0} has no {1}: the new card went to the end"
+msgstr "{0} no tiene {1}: la tarjeta nueva fue al final"
+
+#: harwood/tasks/nhedit.py:213
+msgid "check the name given to --after or --before"
+msgstr "revise el nombre dado a --after o --before"
+
+#: harwood/tasks/nhedit.py:246
+#, python-brace-format
+msgid "{0},{1}: the comment is too long for the card, and was cut to {2}"
+msgstr "{0},{1}: el comentario es demasiado largo para la tarjeta, y se cortó en {2}"
+
+#: harwood/tasks/nhedit.py:246
+msgid "a shorter one fits whole"
+msgstr "uno más corto cabe entero"
+
+#: harwood/tasks/nhedit.py:28
+msgid "The header alone is edited: the pixels are not touched."
+msgstr "Solo se edita la cabecera: los píxeles no se tocan."
+
+#: harwood/tasks/nhedit.py:28
+msgid "A . leaves a thing as it is: the value, the comment, or both, and then the field is only printed. A value in parentheses is an expression over the header, worked out for each image."
+msgstr "Un . deja la cosa como está: el valor, el comentario, o los dos, y entonces el campo solo se muestra. Un valor entre paréntesis es una expresión sobre la cabecera, calculada para cada imagen."
+
+#: harwood/tasks/nhedit.py:28
+msgid "One edit a line, each with its own switches, done in order on every image. The same file run on another night makes the same edits."
+msgstr "Una edición por línea, cada una con sus opciones, hechas en orden en cada imagen. El mismo archivo en otra noche hace las mismas ediciones."
+
+#: harwood/tasks/nhedit.py:28
+msgid "In place, once for each image, after all the edits. HISTORY says what was there before."
+msgstr "En el propio archivo, una vez por imagen, después de todas las ediciones. HISTORY dice lo que había antes."
+
+#: harwood/tasks/nhedit.py:305
+#, python-brace-format
+msgid "add_textf: there is no file {0}"
+msgstr "add_textf: no existe el archivo {0}"
+
+#: harwood/tasks/nhedit.py:305
+msgid "the value of add_textf is the name of a text file"
+msgstr "el valor de add_textf es el nombre de un archivo de texto"
+
+#: harwood/tasks/nhedit.py:337
+#, python-brace-format
+msgid "{0} cannot be the name of a keyword"
+msgstr "{0} no puede ser el nombre de una palabra clave"
+
+#: harwood/tasks/nhedit.py:337
+msgid "a FITS keyword has up to 8 letters, digits, - and _"
+msgstr "una palabra clave FITS tiene hasta 8 letras, cifras, - y _"
+
+#: harwood/tasks/nhedit.py:340
+#, python-brace-format
+msgid "{0} already has {1}: {2} was not renamed. IRAF would leave two cards with one name."
+msgstr "{0} ya tiene {1}: {2} no se renombró. IRAF dejaría dos tarjetas con el mismo nombre."
+
+#: harwood/tasks/nhedit.py:340
+#, python-brace-format
+msgid "delete {0} first, or choose another name"
+msgstr "borre {0} antes, o elija otro nombre"
+
+#: harwood/tasks/nhedit.py:374
+msgid "--add edits a keyword that is there as well"
+msgstr "--add edita también una palabra clave que ya está"
+
+#: harwood/tasks/nhedit.py:435
+msgid "Edit header keywords with their comments, place cards, run a file of edits."
+msgstr "Edita palabras clave con sus comentarios, pone tarjetas en su lugar, ejecuta un archivo de ediciones."
+
+#: harwood/tasks/nhedit.py:445
+#, python-brace-format
+msgid "there is no command file {0}"
+msgstr "no existe el archivo de comandos {0}"
+
+#: harwood/tasks/nhedit.py:445
+#: harwood/tasks/pexamine.py:92
+#: harwood/tasks/ptools.py:69
+msgid "check its name"
+msgstr "revisa el nombre"
+
+#: harwood/tasks/nhedit.py:449
+msgid "no field to edit"
+msgstr "ningún campo a editar"
+
+#: harwood/tasks/nhedit.py:449
+msgid "name it with --fields, or give a file of edits with --comfile"
+msgstr "diga cuál con --fields, o dé un archivo de ediciones con --comfile"
+
+#: harwood/tasks/nhedit.py:512
+msgid "--no-update was given, so nothing was written."
+msgstr "se dio --no-update, así que no se escribió nada."
 
 #: harwood/tasks/nproto.py:113
 #, python-brace-format
@@ -12039,84 +12378,84 @@ msgstr "Interpolar una tabla de x e y: en ciertos x, a lo largo de un intervalo,
 msgid "linear is a straight line between the two points around x; curves blends the two parabolas through the points around it by how far apart they are; the others fit a curve of the order through every point and evaluate it. In real, as IRAF's."
 msgstr "linear es una recta entre los dos puntos alrededor de x; curves mezcla las dos parábolas por los puntos a su alrededor según cuán separados están; los demás ajustan una curva del orden por todos los puntos y la evalúan. En real, como en IRAF."
 
-#: harwood/tasks/pdm.py:102
+#: harwood/tasks/pdm.py:103
 msgid "the times are not in order"
 msgstr "los tiempos no están en orden"
 
-#: harwood/tasks/pdm.py:102
+#: harwood/tasks/pdm.py:103
 msgid "sort the file by its first column (sort -n): the ranges, the gaps and the limits are taken from the order"
 msgstr "ordene el archivo por su primera columna (sort -n): los intervalos, los huecos y los límites se toman del orden"
 
-#: harwood/tasks/pdm.py:114
+#: harwood/tasks/pdm.py:115
 msgid "give --minp and --maxp in the unit of the times, the second the larger, and a file with enough points"
 msgstr "dé --minp y --maxp en la unidad de los tiempos, el segundo mayor que el primero, y un archivo con puntos suficientes"
 
-#: harwood/tasks/pdm.py:120
+#: harwood/tasks/pdm.py:121
 msgid "write a key a line, as x y wcs key, or use --interactive"
 msgstr "escriba una tecla por línea, como x y wcs tecla, o use --interactive"
 
-#: harwood/tasks/pdm.py:157
+#: harwood/tasks/pdm.py:158
 #, python-brace-format
 msgid "the smallest theta is at the end of the search, {0}"
 msgstr "la menor theta está en el extremo de la búsqueda, {0}"
 
-#: harwood/tasks/pdm.py:157
+#: harwood/tasks/pdm.py:158
 msgid "widen it with --minp and --maxp: the period may be outside"
 msgstr "amplíela con --minp y --maxp: el período puede estar fuera"
 
-#: harwood/tasks/pdm.py:164
+#: harwood/tasks/pdm.py:165
 #, python-brace-format
 msgid "from one trial period to the next the last points turn {0} of a cycle, and the best period may fall between two"
 msgstr "de un período de prueba al siguiente los últimos puntos giran {0} de un ciclo, y el mejor período puede caer entre dos"
 
-#: harwood/tasks/pdm.py:164
+#: harwood/tasks/pdm.py:165
 #, python-brace-format
 msgid "try --ntheta {0}, or a shorter search"
 msgstr "pruebe --ntheta {0}, o una búsqueda más corta"
 
-#: harwood/tasks/pdm.py:169
+#: harwood/tasks/pdm.py:170
 #, python-brace-format
 msgid "{0} of 100 shuffles of the data do as well at this period"
 msgstr "{0} de 100 mezclas de los datos lo hacen igual de bien en este período"
 
-#: harwood/tasks/pdm.py:169
+#: harwood/tasks/pdm.py:170
 msgid "it may be chance: more data, or another range of periods"
 msgstr "puede ser azar: más datos, u otro intervalo de períodos"
 
-#: harwood/tasks/pdm.py:54
+#: harwood/tasks/pdm.py:55
 msgid "Find the period of a light curve by phase dispersion minimization."
 msgstr "Halla el período de una curva de luz por minimización de la dispersión de fase."
 
-#: harwood/tasks/pdm.py:62
+#: harwood/tasks/pdm.py:63
 msgid "One number a line is a magnitude, two a time and a magnitude, three have an error. A line with fewer than the first is left out and said."
 msgstr "Un número por línea es una magnitud, dos son un tiempo y una magnitud, tres tienen un error. Una línea con menos que la primera se deja fuera, con aviso."
 
-#: harwood/tasks/pdm.py:65
+#: harwood/tasks/pdm.py:66
 msgid "Folded at a wrong period the magnitudes are mixed, and each bin of phase spreads as much as all the data: theta is near 1. At the right one each bin holds one part of the curve, and theta falls. Twice the period, and the aliases of the sampling, fall too."
 msgstr "Plegadas en un período equivocado, las magnitudes se mezclan, y cada tramo de fase se dispersa tanto como todos los datos: theta queda cerca de 1. En el correcto cada tramo tiene una parte de la curva, y theta cae. El doble del período y los falsos períodos del muestreo también caen."
 
-#: harwood/tasks/pdm.py:70
+#: harwood/tasks/pdm.py:71
 msgid "The magnitudes are shuffled a hundred times over the same times; the significance is the part of them that do worse at that period. 1 is 'none of a hundred', which is not a proof: the shuffles are made at one period and not over all those searched."
 msgstr "Las magnitudes se barajan cien veces sobre los mismos tiempos; la significancia es la parte de ellas que lo hace peor en ese período. 1 es 'ninguna de cien', lo que no es una prueba: las mezclas se hacen en un solo período, y no en todos los buscados."
 
-#: harwood/tasks/pdm.py:87
+#: harwood/tasks/pdm.py:88
 msgid "check the name of the light curve"
 msgstr "revise el nombre de la curva de luz"
 
-#: harwood/tasks/pdm.py:93
+#: harwood/tasks/pdm.py:94
 msgid "check the light curve's file"
 msgstr "revise el archivo de la curva de luz"
 
-#: harwood/tasks/pdm.py:94
+#: harwood/tasks/pdm.py:95
 msgid "the line was left out: give it as many columns as the first, or take it away"
 msgstr "la línea se dejó fuera: déle tantas columnas como a la primera, o quítela"
 
-#: harwood/tasks/pdm.py:98
+#: harwood/tasks/pdm.py:99
 #, python-brace-format
 msgid "{0} points were read from {1}"
 msgstr "se leyeron {0} puntos de {1}"
 
-#: harwood/tasks/pdm.py:98
+#: harwood/tasks/pdm.py:99
 msgid "a line is time and magnitude, separated by blanks"
 msgstr "una línea es tiempo y magnitud, separados por espacios"
 
@@ -12208,12 +12547,6 @@ msgstr "Examina un catálogo de fotometría en gráficos y borra estrellas de é
 #, python-brace-format
 msgid "catalogue '{0}' does not exist"
 msgstr "el catálogo '{0}' no existe"
-
-#: harwood/tasks/pexamine.py:92
-#: harwood/tasks/ptools.py:69
-#: harwood/tasks/ptools.py:78
-msgid "check its name"
-msgstr "revisa el nombre"
 
 #: harwood/tasks/pexamine.py:99
 #, python-brace-format

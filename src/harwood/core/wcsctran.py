@@ -166,12 +166,16 @@ def translated(mw: imwcs.Mwcs, ltv_1, ltm, ltv_2, ndim: int) -> None:
 
 def setaxmap(mw: imwcs.Mwcs, sect) -> list[int]:
     """iw_setaxmap: the section applied to the Lterm; returns axno, the
-    logical axis of each physical one (0 for an axis the section drops)."""
+    logical axis of each physical one (0 for an axis the section drops, or that
+    was cut from the image before, as WAXMAP says)."""
     wcsdim = mw.ndim
-    axno = list(range(1, wcsdim + 1))
+    axno = [a for a, _ in mw.axmap] if mw.axmap else list(range(1, wcsdim + 1))
     if sect is None:
         return axno
     voff, vstep, vmap, nlog, _ = sect
+    if mw.axmap:                            # the section's axes among the world system's
+        voff = [0] + [voff[a] if 0 < a < len(voff) else 0 for a in axno]
+        vstep = [0] + [vstep[a] if 0 < a < len(vstep) else 1 for a in axno]
     ndim = len(voff) - 1
     ltm = [[0.0] * ndim for _ in range(ndim)]
     ltv_2 = [0.0] * ndim
@@ -180,7 +184,7 @@ def setaxmap(mw: imwcs.Mwcs, sect) -> list[int]:
         ltm[i - 1][i - 1] = v
         ltv_2[i - 1] = -(voff[i] * v)
     translated(mw, [0.0] * ndim, ltm, ltv_2, ndim)
-    sax = [0] * (ndim + 1)
+    sax = [0] * (max(ndim, len(vmap)) + 1)
     for j in range(1, ndim + 1):
         for i in range(1, nlog + 1):
             if vmap[i] == j:
@@ -188,7 +192,7 @@ def setaxmap(mw: imwcs.Mwcs, sect) -> list[int]:
                 break
     out = []
     for i in range(1, wcsdim + 1):
-        out.append(sax[i] if i <= ndim else 0)
+        out.append(sax[axno[i - 1]] if i <= ndim else 0)
     return out
 
 
