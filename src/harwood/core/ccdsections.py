@@ -347,15 +347,16 @@ def shortscan(data, header, nscan: int, minreplace, line_axis: bool):
 
 
 def longscan(data, header, line_axis: bool):
-    """scancor's longscan: one line or one column across the readout, and a CCDMEAN that
-    divides by the other axis, as IRAF's does."""
+    """scancor's longscan: one line or one column across the readout, and its mean. IRAF's
+    CCDMEAN divides the sum by the other axis, and what is flattened with it comes out at
+    lines over columns of its level."""
     nl, nc = data.shape
     c1, c2, l1, l2, _, _ = section(header.get("DATASEC", ""), 1, nc, 1, nl)
     out = readcor(data, header, line_axis)
     if line_axis:
-        mean = REAL(asum(out[0, c1 - 1:c2]) / REAL(l2 - l1 + 1))
+        mean = REAL(asum(out[0, c1 - 1:c2]) / REAL(c2 - c1 + 1))
     else:
-        mean = REAL(asum(out[:l2 - l1 + 1, 0]) / REAL(c2 - c1 + 1))
+        mean = REAL(asum(out[:l2 - l1 + 1, 0]) / REAL(l2 - l1 + 1))
     return out, float(mean)
 
 

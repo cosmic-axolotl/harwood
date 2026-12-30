@@ -102,6 +102,7 @@ class _Make(CcdProc):
         run = ccdred._RUN.get()
         said, warnings, outputs, history = [], [], [], []
         for spec, destination in zip(targets, destinations, strict=True):
+            began = ccdred.iraf_clock(time.time())
             frame = ccdred._Frame.load(spec)
             run.current = str(spec)
             calibration = {key: prepared.get(str(value), value) for key, value in
@@ -132,6 +133,7 @@ class _Make(CcdProc):
             written, notes = mef.save(destination, frame.restacked(data), frame.header,
                                       frame.restacked(frame.var), frame.restacked(frame.dq),
                                       params.uncertainty, params.format, keep_type=keep)
+            ccdred._date_mean(destination, frame.header, began)
             outputs += [destination, *written[1:]]
             warnings += [note for note in notes if note not in warnings]
             said += steps

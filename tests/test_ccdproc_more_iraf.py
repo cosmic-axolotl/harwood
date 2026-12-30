@@ -14,8 +14,9 @@ import numpy as np
 import pytest
 from astropy.io import fits
 
-from harwood.core import images
+from harwood.core import ccdsections, images
 from harwood.core.registry import get_task
+from harwood.tasks import ccdred
 
 HERE = Path(__file__).parent / "data" / "iraf_ccdproc"
 GOLD = json.loads((HERE / "ccdp.json").read_text(encoding="utf-8"))
@@ -23,6 +24,21 @@ sys.path.insert(0, str(HERE))
 from ccdp_cases import CASES  # noqa: E402
 from ccdp_collect import FLAGS, NUMBER, TEXT, digest  # noqa: E402
 from ccdp_inputs import write  # noqa: E402
+
+
+@pytest.fixture
+def irafs_mean(monkeypatch):
+    """IRAF divides the mean of a long scan by the other axis (scancor.x). harwood does not,
+    and with IRAF's in its place everything else is IRAF's, bit by bit."""
+    right = ccdsections.longscan
+
+    def longscan(data, header, line_axis):
+        out, _ = right(data, header, line_axis)
+        real = ccdsections.REAL
+        return out, float(real(ccdsections.asum(out.ravel())
+                               / real(data.shape[0 if line_axis else 1])))
+
+    monkeypatch.setattr(ccdsections, "longscan", longscan)
 
 
 def arguments(params):
@@ -50,7 +66,7 @@ def work(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("case", list(GOLD))
-def test_ccdproc_writes_what_iraf_writes(work, case):
+def test_ccdproc_writes_what_iraf_writes(work, irafs_mean, case):
     image, _ = CASES[case]
     before = (work / image).read_bytes()
     run(case)
@@ -129,7 +145,7 @@ _DATE = __import__("re").compile(r"[A-Z][a-z]{2} [ \d]\d [ \d]\d:\d\d ")
 
 
 @pytest.mark.parametrize("case", list(LOG))
-def test_ccdproc_logs_and_marks_what_iraf_does(work, case, capsys):
+def test_ccdproc_logs_and_marks_what_iraf_does(work, irafs_mean, case, capsys):
     """ccdred's logfile and verbose: each step's line, in IRAF's order -- a calibration
     processed on the way logged where IRAF processes it -- and the same text in the
     header's processing flags; the dates (cnvdate's) apart."""
@@ -151,3 +167,45 @@ def test_ccdproc_logs_and_marks_what_iraf_does(work, case, capsys):
         flags = {key: _DATE.sub("", str(header[key])) for key in gold["flags"]
                  if key in header}
         assert flags == gold["flags"]
+
+
+@pytest.mark.parametrize("case, name", [("scan-long", "flat"), ("scan-long-col", "cflat")])
+def test_the_long_scan_has_its_own_mean(work, case, name):
+    run(case)
+    line, header = images.read(images.parse(f"{name}.1d.fits"))
+    assert header["CCDMEAN"] == pytest.approx(float(line.mean(dtype=float)), rel=1e-6)
+
+
+@pytest.mark.parametrize("case", ["scan-long-col", "scan-short", "scan-long"])
+def test_a_second_that_goes_by_while_it_writes_changes_nothing(work, monkeypatch, case):
+    """CCDMEANT and the file's date are whole seconds: with the clock turning over between
+    the two, the mean was taken again, by other sums."""
+    import os
+    import time
+
+    from harwood.core import mef
+
+    run(case)
+    first = fits.getdata("result.fits", memmap=False).copy()
+    for made in [*Path().glob("*.1d.fits"), *Path().glob("*.3.fits"), Path("result.fits")]:
+        made.unlink()
+    save = mef.save
+
+    def late(path, *args, **kwargs):
+        out = save(path, *args, **kwargs)
+        os.utime(path, (time.time() + 5, time.time() + 5))
+        return out
+
+    monkeypatch.setattr(mef, "save", late)
+    run(case)
+    np.testing.assert_array_equal(fits.getdata("result.fits", memmap=False), first)
+    for made in [*Path().glob("*.1d.fits"), *Path().glob("*.3.fits")]:
+        assert ccdred._ccdmean_valid(fits.getheader(made), made)
+
+
+def test_a_mean_that_came_with_the_input_stays_out_of_date(tmp_path):
+    file = tmp_path / "a.fits"
+    now = ccdred.iraf_clock(file.write_bytes(b"") or file.stat().st_mtime)
+    header = {"CCDMEAN": 3.0, "CCDMEANT": now - 100}
+    ccdred._date_mean(file, header, now - 1)
+    assert not ccdred._ccdmean_valid(header, file)

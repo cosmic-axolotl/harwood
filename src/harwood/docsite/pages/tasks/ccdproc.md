@@ -36,6 +36,11 @@ for the whole frame. `--scancor` makes the calibrations what a scanned detector 
 none, and with `longscan` a single line. They are written beside the one they came from, as
 `Flat.3.fits` or `Flat.1d.fits`, and used from there the next time, as IRAF does.
 
+IRAF 2.18 gives the single line of `longscan` the wrong `CCDMEAN`: the sum divided by the
+other axis. What is flattened with it comes out at lines over columns of its level, or the
+other way round. harwood divides by the right one. A `Flat.1d.fits` left by IRAF still has the
+wrong mean: delete it, and it is made again.
+
 A frame can be part of the chip: `DATASEC` says where its data is, `CCDSEC` where that is on
 the chip, and a calibration is read for the same place of the chip, whatever its own size.
 `CCDSEC` is written after processing, and `BIASSEC` and `DATASEC` follow a trim.

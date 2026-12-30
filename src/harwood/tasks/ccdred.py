@@ -501,6 +501,8 @@ class CcdProc(Task[CcdProcParams]):
             _RUN.reset(token)
 
     def _execute(self, params, specs, survey) -> TaskResult:
+        import time
+
         from ..core import images, mef, provenance, subsets
 
         targets = survey["targets"]
@@ -534,6 +536,7 @@ class CcdProc(Task[CcdProcParams]):
         outputs, all_steps, history, warnings = [], [], [], []
         no_gain = []
         for spec, destination in zip(targets, destinations, strict=True):
+            began = iraf_clock(time.time())
             frame = _Frame.load(spec)
             _RUN.get().current = str(spec)
             header = frame.header
@@ -561,6 +564,7 @@ class CcdProc(Task[CcdProcParams]):
             written, notes = mef.save(destination, frame.restacked(data), header,
                                       frame.restacked(frame.var), frame.restacked(frame.dq),
                                       params.uncertainty, params.format, keep_type=keep)
+            _date_mean(destination, header, began)
             outputs.append(destination)
             outputs.extend(written[1:])
             if notes and not any("--format iraf" in str(w) for w in warnings):
@@ -1260,13 +1264,15 @@ def _calibration_frame(role, image, frame, params, inst, kind):
     head["CCDMEAN"] = (_real_card(mean), "mean of the image after scancor")
     import time
 
-    head["CCDMEANT"] = (iraf_clock(time.time()), "when CCDMEAN was computed, IRAF's clock")
+    began = iraf_clock(time.time())
+    head["CCDMEANT"] = (began, "when CCDMEAN was computed, IRAF's clock")
     iraf = _mark_as(head, "SCANCOR", text)
     run = _RUN.get()
     if run is not None:
         # ccdlog (out): under the new image's name, when the frame comes to use it
         run.scans[str(made)] = (base if isinstance(image, _Frame) else None, [iraf])
     mef.save(made, data, head, None, None, "VAR", "harwood")
+    _date_mean(made, head, began)
     return made
 
 
@@ -1748,6 +1754,23 @@ def time_struct(text: str):
     import time
 
     return time.strptime(text[:19], "%Y-%m-%dT%H:%M:%S")
+
+
+def _date_mean(path, header, began: int) -> None:
+    """The file is as old as its CCDMEANT, if that was written since `began`. Both count
+    whole seconds, and the mean is taken before the file is written: when the clock turned
+    over in between, the mean was out of date from birth, and was taken again. A CCDMEANT
+    that came with the input stays old."""
+    import os
+
+    try:
+        taken = int(header["CCDMEANT"])
+        now = os.stat(path)
+    except (KeyError, OSError, TypeError, ValueError):
+        return
+    late = iraf_clock(now.st_mtime) - taken
+    if taken >= began and late > 0:
+        os.utime(path, ns=(now.st_atime_ns, now.st_mtime_ns - late * 1_000_000_000))
 
 
 def _ccdmean_valid(header, path) -> bool:
