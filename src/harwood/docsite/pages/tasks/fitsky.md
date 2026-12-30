@@ -21,6 +21,10 @@ not flat -- there are gradients, scattered light, and the wings of
 neighbours -- and the annulus starts outside the aperture so a star does not
 measure its own background.
 
+`--format iraf` writes IRAF's own `.sky` file, the same byte for byte but for
+who wrote it and when. With `--scale`, the size of a pixel, the annulus is in its
+units, as in [phot](task:phot).
+
 ## Marking the sky by hand
 
 `--salgorithm histplot` draws the histogram of each annulus and lets you

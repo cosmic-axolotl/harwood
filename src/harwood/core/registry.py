@@ -37,6 +37,7 @@ _MODULES = (
     "harwood.tasks.mkillum",
     "harwood.tasks.ccdtest",
     "harwood.tasks.photometry",
+    "harwood.tasks.polyphot",
     "harwood.tasks.daophot",
     "harwood.tasks.photcal",
     "harwood.tasks.ptools",

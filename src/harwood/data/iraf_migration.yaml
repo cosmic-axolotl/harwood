@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 252, partial: 0, planned: 126, replaced: 74, wontport: 162
+#   available: 257, partial: 0, planned: 121, replaced: 74, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -849,7 +849,8 @@ tasks:
     note: "absorbed into the task's Pydantic parameter model"}
   fitparams: {pkg: digiphot.photcal, domain: photometry, status: available, milestone: later, harwood: fitparams,
     note: "the configuration language, the three weightings with the scatter term, rejection and the log, ported and checked against IRAF's output to the last digit; the interactive graphs, keys and prompts in a tab, w and the gtools :/ commands included, held to IRAF on 46 cursor files and 223 frames of metacode; cursor mode's :. commands are the panel's"}
-  fitpsf: {pkg: digiphot.apphot, domain: photometry, status: planned, milestone: later}
+  fitpsf: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: later, harwood: fitpsf,
+    note: "the three functions identical to IRAF 2.18 on test fields, M92 and Skinakas; the errors are the true formal ones (IRAF takes the root of an error), IRAF's in --format iraf; the cursor, in the window or from a file"}
   fitsky: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: mvp,
     note: "centroid, mode, median, mean, gauss, ofilter, crosscor and constant, with region growing, the percentile clips and histogram smoothing, ported and checked against IRAF's output; histplot and radplot marked in the window or from gcommands (not compared: IRAF needs a graphics terminal), file through phot's skyfile, with IRAF's error codes"}
   fitskypars: {pkg: digiphot.apphot, domain: photometry, status: replaced,
@@ -898,10 +899,12 @@ tasks:
     note: "IRAF's arithmetic, ported and checked against IRAF's output, with center's and fitsky's algorithms as listed there; absorption features, skyfile, and the interactive mode (every key of apphot.x, colon parameters) in the window or from icommands -- the same rows as IRAF's; --format iraf writes IRAF's .mag file byte for byte, datapars' airmass, filter and obstime with each star"}
   photpars: {pkg: digiphot.apphot, domain: photometry, status: replaced,
     note: "absorbed into the task's Pydantic parameter model"}
-  polymark: {pkg: digiphot.apphot, domain: photometry, status: planned, milestone: later}
+  polymark: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: later, harwood: polymark,
+    note: "polygons drawn in the window or from a cursor file, written to IRAF's two files, identical"}
   polypars: {pkg: digiphot.apphot, domain: photometry, status: replaced,
     note: "absorbed into the task's Pydantic parameter model"}
-  polyphot: {pkg: digiphot.apphot, domain: photometry, status: planned, milestone: later}
+  polyphot: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: later, harwood: polyphot,
+    note: "the same as IRAF's but for the rounding IRAF adds each time it moves the polygon, and two errors it gets wrong; the image's variance and flags used"}
   prenumber: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: prenumber,
     note: "txrenumber for a text catalogue and tbrenumber for a table, as in IRAF"}
   pselect: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: pselect,
@@ -946,7 +949,8 @@ tasks:
     note: "the catalogue identical to IRAF's, with IRAF's expressions"}
   txsort: {pkg: digiphot.ptools, domain: photometry, status: available, milestone: later, harwood: txsort,
     note: "the catalogue identical to IRAF's; every star is kept when the field is text"}
-  wphot: {pkg: digiphot.apphot, domain: photometry, status: planned, milestone: later}
+  wphot: {pkg: digiphot.apphot, domain: photometry, status: available, milestone: later, harwood: wphot,
+    note: "constant, cone and gauss, identical to IRAF's files on test fields, M92 and Skinakas"}
 
   # --- spec-2d (later, 30 tasks) --------------------------------
   apall: {pkg: twodspec.apextract, domain: spec-2d, status: available, milestone: later, harwood: apall,
@@ -1138,7 +1142,8 @@ tasks:
   starfocus: {pkg: obsutil, domain: instrument, status: planned, milestone: later}
 
   # --- synthetic-data (core, 14 tasks) --------------------------
-  aptest: {pkg: digiphot.apphot, domain: synthetic-data, status: planned, milestone: later}
+  aptest: {pkg: digiphot.apphot, domain: synthetic-data, status: available, milestone: later, harwood: aptest,
+    note: "runs the package on IRAF's test image and compares the log with the one IRAF 2.18 wrote; no plot file"}
   artobs: {pkg: imred.ccdred.ccdtest, domain: synthetic-data, status: available, milestone: later, harwood: artobs,
     note: "artobs.cl: noise, sky, flat slope, zero and dark, bias, bad pixels and the header through the translation; IRAF's bits, as setinstrument demo sets it. access() of imdata as IRAF asks it: a FITS image named without .fits is not found, and no scene is copied"}
   demo: {pkg: imred.ccdred.ccdtest, domain: synthetic-data, status: wontport,

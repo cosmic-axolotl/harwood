@@ -333,21 +333,21 @@ msgstr "{0} não tem aberturas"
 msgid "write an aperture, a beam and a title on each line"
 msgstr "escreva uma abertura, um feixe e um título em cada linha"
 
-#: harwood/core/apphot.py:208
+#: harwood/core/apphot.py:218
 #, python-brace-format
 msgid "calgorithm '{0}' is not one of IRAF's"
 msgstr "calgorithm '{0}' não é um dos do IRAF"
 
-#: harwood/core/apphot.py:208
+#: harwood/core/apphot.py:218
 msgid "use centroid (IRAF's default), gauss, ofilter or none"
 msgstr "use centroid (o padrão do IRAF), gauss, ofilter ou none"
 
-#: harwood/core/apphot.py:633
+#: harwood/core/apphot.py:652
 #, python-brace-format
 msgid "salgorithm '{0}' is not available"
 msgstr "salgorithm '{0}' não está disponível"
 
-#: harwood/core/apphot.py:633
+#: harwood/core/apphot.py:652
 #, python-brace-format
 msgid "use one of {0}"
 msgstr "use um destes: {0}"
@@ -1187,6 +1187,55 @@ msgstr "Too few data points in fitting region"
 msgid "widen the region: it has to hold three pixels or more."
 msgstr "alargue a região: ela tem de ter três pixels ou mais."
 
+#: harwood/core/fitpsf.py:354
+msgid "fit the star at the cursor, written"
+msgstr "ajustar a estrela no cursor, gravando"
+
+#: harwood/core/fitpsf.py:354
+#: harwood/core/photsession.py:30
+#: harwood/core/polyphot.py:344
+msgid "the same, not written"
+msgstr "o mesmo, sem gravar"
+
+#: harwood/core/fitpsf.py:354
+#: harwood/core/photsession.py:30
+msgid "move to the next star of the list"
+msgstr "ir à próxima estrela da lista"
+
+#: harwood/core/fitpsf.py:354
+msgid "fit the next star"
+msgstr "ajustar a próxima estrela"
+
+#: harwood/core/fitpsf.py:354
+msgid "fit all the rest"
+msgstr "ajustar todas as que faltam"
+
+#: harwood/core/fitpsf.py:354
+#: harwood/core/photsession.py:30
+#: harwood/core/polyphot.py:344
+msgid "rewind the list"
+msgstr "voltar ao começo da lista"
+
+#: harwood/core/fitpsf.py:354
+#: harwood/core/photsession.py:30
+#: harwood/core/polyphot.py:344
+msgid "the last errors"
+msgstr "os últimos erros"
+
+#: harwood/core/fitpsf.py:354
+#: harwood/core/igsfit.py:73
+#: harwood/core/photsession.py:30
+msgid "quit"
+msgstr "sair"
+
+#: harwood/core/fitpsf.py:354
+msgid "move to, fit star N"
+msgstr "ir até a estrela N, ajustá-la"
+
+#: harwood/core/fitpsf.py:354
+msgid "set a parameter: :box 9, :function elgauss"
+msgstr "definir um parâmetro: :box 9, :function elgauss"
+
 #: harwood/core/fixpix.py:102
 #, python-brace-format
 msgid "the mask is {0} and the image {1} (x by y)"
@@ -1566,12 +1615,6 @@ msgstr "próximo ou anterior conjunto, com zoom"
 #: harwood/core/igsfit.py:73
 msgid "all the points again"
 msgstr "todos os pontos de novo"
-
-#: harwood/core/igsfit.py:73
-#: harwood/core/photsession.py:30
-#: harwood/core/rvidlines.py:77
-msgid "quit"
-msgstr "sair"
 
 #: harwood/core/igsfit.py:73
 msgid "show corners function xorder yorder, and /gtools"
@@ -2361,14 +2404,11 @@ msgid "centre, sky and magnitudes at the cursor, written"
 msgstr "centro, céu e magnitudes no cursor, gravados"
 
 #: harwood/core/photsession.py:30
-msgid "the same, not written"
-msgstr "o mesmo, sem gravar"
-
-#: harwood/core/photsession.py:30
 msgid "centre at the cursor"
 msgstr "centrar no cursor"
 
 #: harwood/core/photsession.py:30
+#: harwood/core/polyphot.py:344
 msgid "sky at the cursor"
 msgstr "céu no cursor"
 
@@ -2377,6 +2417,7 @@ msgid "sky at the centre"
 msgstr "céu no centro"
 
 #: harwood/core/photsession.py:30
+#: harwood/core/polyphot.py:344
 msgid "average the sky over several positions: t each, q ends"
 msgstr "média do céu em várias posições: t em cada, q encerra"
 
@@ -2385,29 +2426,18 @@ msgid "magnitudes with the sky as it is"
 msgstr "magnitudes com o céu como está"
 
 #: harwood/core/photsession.py:30
+#: harwood/core/polyphot.py:344
 msgid "the same, written"
 msgstr "o mesmo, gravado"
-
-#: harwood/core/photsession.py:30
-msgid "move to the next star of the list"
-msgstr "ir à próxima estrela da lista"
 
 #: harwood/core/photsession.py:30
 msgid "measure the next star"
 msgstr "medir a próxima estrela"
 
 #: harwood/core/photsession.py:30
+#: harwood/core/polyphot.py:344
 msgid "measure all the rest"
 msgstr "medir todo o resto"
-
-#: harwood/core/photsession.py:30
-#: harwood/core/tvmark.py:40
-msgid "rewind the list"
-msgstr "voltar ao começo da lista"
-
-#: harwood/core/photsession.py:30
-msgid "the last errors"
-msgstr "os últimos erros"
 
 #: harwood/core/photsession.py:30
 msgid "move to, measure star N"
@@ -2483,6 +2513,67 @@ msgstr "nenhum serviço forneceu o catálogo: {0}"
 #: harwood/core/platesolve.py:344
 msgid "try again later, or give a table of ra and dec with --catalog."
 msgstr "tente de novo mais tarde, ou dê uma tabela de ra e dec com --catalog."
+
+#: harwood/core/polyphot.py:344
+#: harwood/core/polyphot.py:483
+msgid "draw a polygon: space at each vertex, q ends"
+msgstr "desenhar um polígono: espaço em cada vértice, q termina"
+
+#: harwood/core/polyphot.py:344
+msgid "the polygon at the cursor: centre, sky and magnitude, written"
+msgstr "o polígono no cursor: centro, céu e magnitude, gravando"
+
+#: harwood/core/polyphot.py:344
+msgid "the same where the polygon is, written"
+msgstr "o mesmo onde o polígono está, gravando"
+
+#: harwood/core/polyphot.py:344
+msgid "centre it at the cursor"
+msgstr "centrar no cursor"
+
+#: harwood/core/polyphot.py:344
+msgid "sky around the polygon"
+msgstr "o céu ao redor do polígono"
+
+#: harwood/core/polyphot.py:344
+msgid "magnitude with the sky as it is"
+msgstr "a magnitude com o céu como está"
+
+#: harwood/core/polyphot.py:344
+msgid "move to the next of the list"
+msgstr "ir para o próximo da lista"
+
+#: harwood/core/polyphot.py:344
+msgid "measure the next"
+msgstr "medir o próximo"
+
+#: harwood/core/polyphot.py:344
+msgid "move to, measure number N"
+msgstr "ir até o número N, medi-lo"
+
+#: harwood/core/polyphot.py:344
+msgid "set a parameter: :annulus 12, :zmag 25"
+msgstr "definir um parâmetro: :annulus 12, :zmag 25"
+
+#: harwood/core/polyphot.py:483
+msgid "write it, and the cursor as a centre for it"
+msgstr "gravá-lo, com o cursor como centro para ele"
+
+#: harwood/core/polyphot.py:483
+msgid "show it at the cursor"
+msgstr "mostrá-lo no cursor"
+
+#: harwood/core/polyphot.py:483
+msgid "show the next of the list"
+msgstr "mostrar o próximo da lista"
+
+#: harwood/core/polyphot.py:483
+msgid "show all the rest"
+msgstr "mostrar todos os que faltam"
+
+#: harwood/core/polyphot.py:483
+msgid "show number N"
+msgstr "mostrar o número N"
 
 #: harwood/core/ptables.py:130
 #, python-brace-format
@@ -5366,6 +5457,7 @@ msgid "Run the daophot package on IRAF's test image."
 msgstr "Roda o pacote daophot na imagem de teste do IRAF."
 
 #: harwood/tasks/daophot.py:1076
+#: harwood/tasks/polyphot.py:467
 #, python-brace-format
 msgid "the image {0} already exists"
 msgstr "a imagem {0} já existe"
@@ -5375,15 +5467,18 @@ msgid "give another --imname, or delete it"
 msgstr "dê outro --imname, ou apague-a"
 
 #: harwood/tasks/daophot.py:1079
+#: harwood/tasks/polyphot.py:469
 #, python-brace-format
 msgid "the log file {0} already exists"
 msgstr "o arquivo de log {0} já existe"
 
 #: harwood/tasks/daophot.py:1079
+#: harwood/tasks/polyphot.py:469
 msgid "give another log name"
 msgstr "dê outro nome de log"
 
 #: harwood/tasks/daophot.py:1166
+#: harwood/tasks/polyphot.py:498
 #, python-brace-format
 msgid "no plot file written ({0})"
 msgstr "nenhum arquivo de gráficos escrito ({0})"
@@ -11726,191 +11821,206 @@ msgstr "aumente a tolerância, dê deslocamentos, ou confira se as imagens do co
 msgid "The observations file, straight from the photometry."
 msgstr "O arquivo de observações, direto da fotometria."
 
-#: harwood/tasks/photometry.py:1131
+#: harwood/tasks/photometry.py:1058
+msgid "Aperture photometry with a local sky annulus."
+msgstr "Fotometria de abertura com um anel de céu local."
+
+#: harwood/tasks/photometry.py:1198
 #, python-brace-format
 msgid "{0} of {1} stars have pixels the DQ flags inside the aperture -- for one, {2}. Their magnitudes are measured on values that are not all measurements."
 msgstr "{0} de {1} estrelas têm pixels marcados pelo DQ dentro da abertura -- numa delas, {2}. As magnitudes delas são medidas sobre valores que não são todos medidas."
 
-#: harwood/tasks/photometry.py:1131
+#: harwood/tasks/photometry.py:1198
 msgid "look at the pdq column; a saturated star needs a shorter exposure, and a cosmic ray can be cleaned (cosmicrays) or left out by combining frames (imcombine)."
 msgstr "olhe a coluna pdq; uma estrela saturada pede uma exposição mais curta, e um raio cósmico pode ser limpo (cosmicrays) ou deixado de fora combinando quadros (imcombine)."
 
-#: harwood/tasks/photometry.py:1225
+#: harwood/tasks/photometry.py:1309
 msgid "Quick aperture photometry: phot with its choices made."
 msgstr "Fotometria de abertura rápida: o phot com as escolhas já feitas."
 
-#: harwood/tasks/photometry.py:1271
+#: harwood/tasks/photometry.py:1345
+msgid "Aperture photometry with weights: optimal for faint stars."
+msgstr "Fotometria de abertura com pesos: ótima para estrelas fracas."
+
+#: harwood/tasks/photometry.py:1361
+msgid "the weights take the counts for photons: epadu is 1."
+msgstr "os pesos tomam as contagens por fótons: epadu é 1."
+
+#: harwood/tasks/photometry.py:1361
+msgid "give the gain with --epadu, or the keyword that has it with --gain."
+msgstr "dê o ganho com --epadu, ou a palavra-chave que o guarda com --gain."
+
+#: harwood/tasks/photometry.py:1396
 msgid "Every pixel within the radius, less the sky, is a point of intensity against distance from the centre, so that a star is measured by all its pixels and not along a cut. A spline through them is the profile; pixels far from it, a neighbour or a cosmic ray, are taken out and it is fitted again. Too many pieces follow the noise, too few miss the core."
 msgstr "Cada pixel dentro do raio, menos o céu, é um ponto de intensidade contra a distância ao centro, de modo que uma estrela é medida por todos os pixels dela e não ao longo de um corte. Uma spline por eles é o perfil; pixels longe dela, uma vizinha ou um raio cósmico, são tirados e ela é ajustada de novo. Peças demais seguem o ruído, de menos perdem o núcleo."
 
-#: harwood/tasks/photometry.py:1271
+#: harwood/tasks/photometry.py:1396
 msgid "The FWHM is twice the radius at which the fitted profile falls to half of its value at the centre, in a straight line between the two steps on either side: the step limits it, so keep it well under the FWHM."
 msgstr "A FWHM é o dobro do raio em que o perfil ajustado cai à metade do valor dele no centro, em linha reta entre os dois passos de cada lado: o passo a limita, então mantenha-o bem abaixo da FWHM."
 
-#: harwood/tasks/photometry.py:1290
-msgid "The radial profile and FWHM of each star."
-msgstr "O perfil radial e a FWHM de cada estrela."
-
-#: harwood/tasks/photometry.py:1314
-msgid "give the list daofind wrote, with --coords."
-msgstr "dê a lista que o daofind gravou, com --coords."
-
-#: harwood/tasks/photometry.py:139
+#: harwood/tasks/photometry.py:140
 msgid "Detect point sources with the DAOFIND algorithm."
 msgstr "Detectar fontes pontuais com o algoritmo DAOFIND."
 
-#: harwood/tasks/photometry.py:1424
+#: harwood/tasks/photometry.py:1415
+msgid "The radial profile and FWHM of each star."
+msgstr "O perfil radial e a FWHM de cada estrela."
+
+#: harwood/tasks/photometry.py:1439
+msgid "give the list daofind wrote, with --coords."
+msgstr "dê a lista que o daofind gravou, com --coords."
+
+#: harwood/tasks/photometry.py:1539
 #, python-brace-format
 msgid "an aperture ({0}) is larger than the radius ({1}): its sum stops at the profile's box, as in IRAF, and is short of light."
 msgstr "uma abertura ({0}) é maior que o raio ({1}): a soma dela para na caixa do perfil, como no IRAF, e fica com luz de menos."
 
-#: harwood/tasks/photometry.py:1424
+#: harwood/tasks/photometry.py:1539
 msgid "raise radius, or keep the apertures within it."
 msgstr "aumente o raio, ou mantenha as aberturas dentro dele."
 
-#: harwood/tasks/photometry.py:150
-#: harwood/tasks/photometry.py:529
-#: harwood/tasks/photometry.py:1334
-msgid "write 'x y 1 key' lines, or use --interactive for the window"
-msgstr "escreva linhas 'x y 1 tecla', ou use --interactive para a janela"
-
-#: harwood/tasks/photometry.py:179
+#: harwood/tasks/photometry.py:180
 #, python-brace-format
 msgid "the background sigma was measured from the image: {0}."
 msgstr "o sigma do fundo foi medido na imagem: {0}."
 
-#: harwood/tasks/photometry.py:179
+#: harwood/tasks/photometry.py:180
 msgid "set another with :sigma, or give it with --sigma."
 msgstr "defina outro com :sigma, ou dê-o com --sigma."
 
-#: harwood/tasks/photometry.py:183
+#: harwood/tasks/photometry.py:184
 msgid "nothing was written: f only finds, and the space bar writes."
 msgstr "nada foi gravado: o f só acha, e a barra de espaço grava."
 
-#: harwood/tasks/photometry.py:183
+#: harwood/tasks/photometry.py:184
 msgid "press the space bar before q when the list looks right."
 msgstr "aperte a barra de espaço antes do q quando a lista estiver certa."
 
-#: harwood/tasks/photometry.py:188
+#: harwood/tasks/photometry.py:189
 #, python-brace-format
 msgid "the sharpness in {0} is what IRAF gives when it finds again on the same kernel, which counts one pixel too few, so some stars may have passed or failed sharplo by it."
 msgstr "a nitidez em {0} é a que o IRAF dá quando acha de novo com o mesmo núcleo, que conta um pixel a menos, então algumas estrelas podem ter passado ou falhado em sharplo por isso."
 
-#: harwood/tasks/photometry.py:188
+#: harwood/tasks/photometry.py:189
 msgid "to have the sharpness a plain run gives, change a kernel parameter or run it without the keys."
 msgstr "para ter a nitidez que uma execução simples dá, mude um parâmetro do núcleo ou rode sem as teclas."
 
-#: harwood/tasks/photometry.py:26
+#: harwood/tasks/photometry.py:27
 msgid "Pixels come in as floating point whatever the detector wrote. A measurement is never made on the integers a CCD happens to produce: a sum of sixteen-bit frames overflows silently, and a difference of unsigned ones wraps."
 msgstr "Os pixels entram em ponto flutuante seja o que for que o detector gravou. Uma medida nunca é feita sobre os inteiros que um CCD por acaso produz: uma soma de quadros de dezesseis bits transborda em silêncio, e uma diferença de quadros sem sinal dá a volta."
 
-#: harwood/tasks/photometry.py:26
+#: harwood/tasks/photometry.py:27
 msgid "The detection threshold is set in units of the noise, not in counts, so it means the same thing on a bright night and a dark one. The scatter is measured with clipping, so the stars themselves do not inflate the estimate of the noise they are to be detected against. The sky level itself is not needed: the detection kernel sums to zero."
 msgstr "O limiar de detecção é dado em unidades do ruído, não em contagens, então significa o mesmo numa noite clara e numa escura. A dispersão é medida com corte, para que as próprias estrelas não inflem a estimativa do ruído contra o qual vão ser detectadas. O nível do céu em si não é necessário: o núcleo de detecção soma zero."
 
-#: harwood/tasks/photometry.py:26
+#: harwood/tasks/photometry.py:27
 msgid "DAOFIND convolves the image with a Gaussian of the given width and looks for maxima in the result. The width is the whole parameter: a filter matched to the stars suppresses everything that is not star-shaped, so a cosmic ray, which is sharper, and a galaxy, which is broader, both respond less than a star of the same brightness."
 msgstr "O DAOFIND convolve a imagem com uma gaussiana da largura dada e procura máximos no resultado. A largura é o parâmetro todo: um filtro casado com as estrelas suprime tudo o que não tem forma de estrela, então um raio cósmico, mais nítido, e uma galáxia, mais larga, respondem os dois menos que uma estrela do mesmo brilho."
 
-#: harwood/tasks/photometry.py:26
+#: harwood/tasks/photometry.py:27
 msgid "Sharpness and roundness are shape statistics, and they separate things a brightness cut cannot. A cosmic ray is too sharp to be a point source through this atmosphere; a galaxy is too broad; a bad column is too elongated."
 msgstr "Nitidez e circularidade são estatísticas de forma, e separam coisas que um corte em brilho não separa. Um raio cósmico é nítido demais para ser uma fonte pontual através desta atmosfera; uma galáxia é larga demais; uma coluna ruim é alongada demais."
 
-#: harwood/tasks/photometry.py:26
+#: harwood/tasks/photometry.py:27
 msgid "IRAF extends the image by its nearest pixel, so the filter is defined to the edge and a star half off the frame is still found. Its centre is less certain there, and phot loses its outer apertures, which is the reason to drop them."
 msgstr "O IRAF estende a imagem pelo pixel mais próximo, então o filtro fica definido até a borda e uma estrela metade fora do quadro ainda é achada. O centro dela fica menos certo ali, e o phot perde as aberturas externas, que é o motivo para descartá-las."
 
-#: harwood/tasks/photometry.py:26
+#: harwood/tasks/photometry.py:27
 msgid "The sky is measured in an annulus around each star rather than once for the frame, because it is not flat: there are gradients, scattered light, and the wings of neighbours. The annulus starts outside the aperture so the star does not measure its own background."
 msgstr "O céu é medido num anel em volta de cada estrela em vez de uma vez para o quadro, porque ele não é plano: há gradientes, luz espalhada e as asas das vizinhas. O anel começa fora da abertura para a estrela não medir o próprio fundo."
 
-#: harwood/tasks/photometry.py:26
+#: harwood/tasks/photometry.py:27
 msgid "The aperture sum minus the sky over the same area. The radius trades light against noise: too small and a seeing change moves the answer, too large and the sky noise over the extra area swamps the star. Four or five times the FWHM catches essentially all the light."
 msgstr "A soma na abertura menos o céu na mesma área. O raio troca luz por ruído: pequeno demais e uma mudança de seeing move a resposta, grande demais e o ruído do céu na área extra afoga a estrela. Quatro ou cinco vezes a FWHM pega praticamente toda a luz."
 
-#: harwood/tasks/photometry.py:26
+#: harwood/tasks/photometry.py:27
 msgid "Instrumental magnitude is -2.5 log10(counts per second) plus a zero point, which is arbitrary until standards tie it to a real system. The uncertainty has three parts: photon noise from the star, sky noise over the aperture, and the uncertainty in the mean sky itself -- and in a crowded field the third one, which a naive implementation drops, is what dominates."
 msgstr "A magnitude instrumental é -2,5 log10(contagens por segundo) mais um ponto zero, arbitrário até que as padrões o amarrem a um sistema real. A incerteza tem três partes: o ruído de fótons da estrela, o ruído do céu na abertura, e a incerteza do próprio céu médio -- e num campo cheio a terceira, que uma implementação ingênua esquece, é a que domina."
 
-#: harwood/tasks/photometry.py:26
+#: harwood/tasks/photometry.py:27
 msgid "The threshold is a judgement about this frame: too low and the noise is stars, too high and the faint ones are gone. Trying it on the image is quicker than reading a list, and f only looks, so that what is written is what was decided on."
 msgstr "O limiar é um julgamento sobre este quadro: baixo demais e o ruído vira estrelas, alto demais e as fracas somem. Testá-lo na imagem é mais rápido que ler uma lista, e o f só olha, para que o que é gravado seja o que foi decidido."
 
-#: harwood/tasks/photometry.py:26
+#: harwood/tasks/photometry.py:27
 msgid "Coordinates leave here 1-based and (x, y), as IRAF and DS9 write them, with the convention recorded in the file so nothing downstream has to assume it."
 msgstr "As coordenadas saem daqui a partir de 1 e como (x, y), como o IRAF e o DS9 as gravam, com a convenção registrada no arquivo para nada adiante precisar supô-la."
 
-#: harwood/tasks/photometry.py:437
-#: harwood/tasks/photometry.py:444
+#: harwood/tasks/photometry.py:439
+#: harwood/tasks/photometry.py:446
 #, python-brace-format
 msgid "the header has no '{0}'"
 msgstr "o cabeçalho não tem '{0}'"
 
-#: harwood/tasks/photometry.py:437
+#: harwood/tasks/photometry.py:439
 msgid "name the keyword that holds the exposure time, or leave exposure empty and give itime"
 msgstr "dê o nome da palavra-chave que guarda o tempo de exposição, ou deixe exposure vazio e dê itime"
 
-#: harwood/tasks/photometry.py:444
+#: harwood/tasks/photometry.py:446
 #, python-brace-format
 msgid "name the keyword that holds the {0}, or leave it empty and give the value"
 msgstr "dê o nome da palavra-chave que guarda o {0}, ou deixe-a vazia e dê o valor"
 
-#: harwood/tasks/photometry.py:497
-#: harwood/tasks/photometry.py:1314
+#: harwood/tasks/photometry.py:500
+#: harwood/tasks/photometry.py:1439
 msgid "no coordinates to measure"
 msgstr "nenhuma coordenada para medir"
 
-#: harwood/tasks/photometry.py:497
+#: harwood/tasks/photometry.py:500
 msgid "give the list daofind wrote, or measure with the cursor: --interactive, or --icommands with a cursor file"
 msgstr "dê a lista que o daofind gravou, ou meça com o cursor: --interactive, ou --icommands com um arquivo de cursor"
 
-#: harwood/tasks/photometry.py:583
-#: harwood/tasks/photometry.py:777
+#: harwood/tasks/photometry.py:590
+#: harwood/tasks/photometry.py:151
+msgid "write 'x y 1 key' lines, or use --interactive for the window"
+msgstr "escreva linhas 'x y 1 tecla', ou use --interactive para a janela"
+
+#: harwood/tasks/photometry.py:607
+#: harwood/tasks/photometry.py:820
 #: harwood/tasks/tv.py:535
 msgid "--interactive needs the window"
 msgstr "--interactive precisa da janela"
 
-#: harwood/tasks/photometry.py:583
-#: harwood/tasks/photometry.py:777
+#: harwood/tasks/photometry.py:607
+#: harwood/tasks/photometry.py:820
 msgid "run it where there is a screen, or give the keys in a file with --icommands"
 msgstr "rode onde houver uma tela, ou dê as teclas num arquivo com --icommands"
 
-#: harwood/tasks/photometry.py:665
+#: harwood/tasks/photometry.py:703
 msgid "write 'x y 1 key' lines, q ending each star"
 msgstr "escreva linhas 'x y 1 tecla', com q terminando cada estrela"
 
-#: harwood/tasks/photometry.py:708
+#: harwood/tasks/photometry.py:746
 #, python-brace-format
 msgid "{0} star{1}: {2} ({3} {4})"
 msgstr "{0} estrela{1}: {2} ({3} {4})"
 
-#: harwood/tasks/photometry.py:713
+#: harwood/tasks/photometry.py:751
 msgid "Each star is recentred on the marginal distributions of a small box around it, using only what stands above the box's floor, and again while the centre keeps moving a pixel or more. A centre that ends up further than maxshift is flagged and kept: IRAF leaves the decision to you, and so does harwood."
 msgstr "Cada estrela é recentrada pelas distribuições marginais de uma caixinha em volta dela, usando só o que fica acima do piso da caixa, e de novo enquanto o centro continua se movendo um pixel ou mais. Um centro que acaba mais longe que maxshift é marcado e mantido: o IRAF deixa a decisão com você, e o harwood também."
 
-#: harwood/tasks/photometry.py:713
+#: harwood/tasks/photometry.py:751
 msgid "The sky comes from the annulus around the *new* centre, after rejecting pixels beyond sloreject/shireject sigma -- stars, cosmic rays, a neighbour's wings. centroid takes the centroid of the histogram of what remains, which a few bright pixels cannot drag the way they drag a mean."
 msgstr "O céu vem do anel em volta do centro *novo*, depois de rejeitados os pixels além de sloreject/shireject sigma -- estrelas, raios cósmicos, as asas de uma vizinha. centroid toma o centroide do histograma do que sobra, que alguns pixels brilhantes não conseguem arrastar como arrastam uma média."
 
-#: harwood/tasks/photometry.py:713
+#: harwood/tasks/photometry.py:751
 msgid "Each aperture sums the pixels within it, the last one counting for the fraction the circle covers (IRAF's linear approximation, so the sums are IRAF's), minus the sky over the same area."
 msgstr "Cada abertura soma os pixels dentro dela, o último contando pela fração que o círculo cobre (a aproximação linear do IRAF, então as somas são as do IRAF), menos o céu na mesma área."
 
-#: harwood/tasks/photometry.py:713
+#: harwood/tasks/photometry.py:751
+msgid "Each pixel counts by the share of the star's light it should have over its variance, the photons in it and the read noise, and the sum is brought back to counts by the whole profile. Pixels that are nearly all sky stop adding their noise. The shape is assumed, not measured: a wrong fwhmpsf shifts every magnitude, and by the same amount only while the seeing holds."
+msgstr "Cada pixel conta pela parte da luz da estrela que deveria ter, dividida pela sua variância (os fótons que há nele e o ruído de leitura), e a soma volta a contagens pelo perfil inteiro. Pixels que são quase só céu deixam de somar o seu ruído. A forma é suposta, não medida: um fwhmpsf errado desloca todas as magnitudes, e pelo mesmo valor só enquanto o seeing não muda."
+
+#: harwood/tasks/photometry.py:751
 msgid "mag = zmag - 2.5 log10(flux) + 2.5 log10(itime). The error has three terms: the star's own photon noise, the sky's scatter over the aperture, and the uncertainty of the sky level itself, which grows as the annulus shrinks."
 msgstr "mag = zmag - 2.5 log10(fluxo) + 2.5 log10(itime). O erro tem três termos: o ruído de fótons da própria estrela, a dispersão do céu na abertura, e a incerteza do próprio nível do céu, que cresce quando o anel encolhe."
 
-#: harwood/tasks/photometry.py:842
+#: harwood/tasks/photometry.py:888
 msgid "Recentre stars on the marginal distributions, as IRAF's center."
 msgstr "Recentrar estrelas pelas distribuições marginais, como o center do IRAF."
 
-#: harwood/tasks/photometry.py:902
+#: harwood/tasks/photometry.py:957
 msgid "Fit the sky in an annulus around each position, as IRAF's fitsky."
 msgstr "Ajustar o céu num anel em volta de cada posição, como o fitsky do IRAF."
-
-#: harwood/tasks/photometry.py:995
-msgid "Aperture photometry with a local sky annulus."
-msgstr "Fotometria de abertura com um anel de céu local."
 
 #: harwood/tasks/plot.py:120
 msgid "Graph lists (y, or x y) and image sections, overplotted."
@@ -11986,6 +12096,111 @@ msgstr "O horizonte flutuante do SRFACE: as linhas desenhadas a partir do lado m
 #: harwood/tasks/plot.py:321
 msgid "Perspective view of an image as a surface."
 msgstr "Vista em perspectiva de uma imagem como superfície."
+
+#: harwood/tasks/polyphot.py:101
+msgid "Fit a gaussian, round or elliptical, or moments to each star."
+msgstr "Ajusta uma gaussiana, redonda ou elíptica, ou os momentos a cada estrela."
+
+#: harwood/tasks/polyphot.py:222
+msgid "Photometry inside polygons."
+msgstr "Fotometria dentro de polígonos."
+
+#: harwood/tasks/polyphot.py:248
+msgid "no polygons to measure"
+msgstr "não há polígonos para medir"
+
+#: harwood/tasks/polyphot.py:248
+msgid "draw them with polymark, or here with --interactive"
+msgstr "desenhe-os com polymark, ou aqui com --interactive"
+
+#: harwood/tasks/polyphot.py:252
+#, python-brace-format
+msgid "{0} has no polygon"
+msgstr "{0} não tem nenhum polígono"
+
+#: harwood/tasks/polyphot.py:252
+msgid "it needs a vertex a line, three or more, and a line with a semicolon after each polygon"
+msgstr "são precisos um vértice por linha, três ou mais, e uma linha com ponto e vírgula depois de cada polígono"
+
+#: harwood/tasks/polyphot.py:311
+#, python-brace-format
+msgid "the sky annulus starts at {0}, inside a polygon that reaches {1} from its centre: its own light is in its sky."
+msgstr "o anel do céu começa em {0}, dentro de um polígono que chega a {1} do seu centro: a luz do próprio objeto está no céu dele."
+
+#: harwood/tasks/polyphot.py:311
+#, python-brace-format
+msgid "give --annulus {0} or more."
+msgstr "use --annulus {0} ou mais."
+
+#: harwood/tasks/polyphot.py:316
+#, python-brace-format
+msgid "{0} has {1} groups of centres and {2} only {3} polygons: the last groups were not measured."
+msgstr "{0} tem {1} grupos de centros e {2} só {3} polígonos: os últimos grupos não foram medidos."
+
+#: harwood/tasks/polyphot.py:316
+msgid "a semicolon in the coordinates goes on to the next polygon; take out the ones that are not needed, or add the polygons."
+msgstr "um ponto e vírgula nas coordenadas passa ao próximo polígono; tire os que sobram, ou acrescente os polígonos."
+
+#: harwood/tasks/polyphot.py:387
+msgid "Draw polygons on an image, for polyphot."
+msgstr "Desenha polígonos numa imagem, para o polyphot."
+
+#: harwood/tasks/polyphot.py:40
+msgid "A gaussian on a constant sky says in a few numbers what the star looks like: where it is, how wide, how bright. Every pixel of the box counts by its own noise, so a neighbour in the box pulls the fit, and nreject drops what the model cannot follow. Real stars have wings a gaussian has not, so its sigma leans on the size of the box: compare only fits made with the same one."
+msgstr "Uma gaussiana sobre um céu constante diz em poucos números como a estrela é: onde está, que largura tem, quanto brilha. Cada pixel da caixa conta pelo seu próprio ruído, então uma vizinha na caixa puxa o ajuste, e nreject descarta o que o modelo não acompanha. Estrelas reais têm asas que uma gaussiana não tem, e por isso o sigma depende do tamanho da caixa: compare só ajustes feitos com a mesma."
+
+#: harwood/tasks/polyphot.py:40
+msgid "The moments ask for no model: the light above the lowest pixel of the box, its mean position, its spread, its flattening and its direction. The spread takes in whatever noise and neighbours the box has, so it is wider than the star's and grows with the box."
+msgstr "Os momentos não pedem modelo: a luz acima do pixel mais baixo da caixa, sua posição média, seu espalhamento, seu achatamento e sua direção. O espalhamento inclui todo o ruído e as vizinhas que a caixa tiver, então é maior que o da estrela e cresce com a caixa."
+
+#: harwood/tasks/polyphot.py:40
+msgid "A circle suits a star. A galaxy, a jet or a star against a neighbour has an outline of its own, and a polygon follows it."
+msgstr "Um círculo serve a uma estrela. Uma galáxia, um jato ou uma estrela encostada numa vizinha têm contorno próprio, e um polígono o acompanha."
+
+#: harwood/tasks/polyphot.py:40
+msgid "The light inside the outline, line by line of the image, with the fraction of each pixel at the ends, minus the sky over the same area."
+msgstr "A luz dentro do contorno, linha a linha da imagem, com a fração de cada pixel nas pontas, menos o céu sobre a mesma área."
+
+#: harwood/tasks/polyphot.py:40
+msgid "Drawing the outlines once and keeping them in a file is what lets the same region be measured in every filter and every night."
+msgstr "Desenhar os contornos uma vez e guardá-los num arquivo é o que permite medir a mesma região em todos os filtros e em todas as noites."
+
+#: harwood/tasks/polyphot.py:40
+msgid "The tasks of the package run one after another on IRAF's own test image, and what each one writes is compared with what IRAF 2.18 wrote, line by line: a way to know that this installation measures what it should."
+msgstr "As tarefas do pacote rodam uma após a outra na imagem de teste do próprio IRAF, e o que cada uma grava é comparado com o que o IRAF 2.18 gravou, linha a linha: um jeito de saber que esta instalação mede o que deveria."
+
+#: harwood/tasks/polyphot.py:40
+msgid "Each task's own file, one after the other, as IRAF's aptest writes them: what to read when a line is not the same."
+msgstr "O arquivo de cada tarefa, um após o outro, como o aptest do IRAF os grava: é onde olhar quando uma linha não é a mesma."
+
+#: harwood/tasks/polyphot.py:417
+msgid "nothing was written: a polygon goes to the file at the space bar pressed after it is closed."
+msgstr "nada foi gravado: um polígono vai para o arquivo na barra de espaço apertada depois de fechado."
+
+#: harwood/tasks/polyphot.py:417
+msgid "press g, a space at each vertex, q, and then a space where it is to be measured."
+msgstr "aperte g, espaço em cada vértice, q, e então espaço onde ele deve ser medido."
+
+#: harwood/tasks/polyphot.py:452
+msgid "Run the apphot package on IRAF's test image and compare with IRAF."
+msgstr "Roda o pacote apphot na imagem de teste do IRAF e compara com o IRAF."
+
+#: harwood/tasks/polyphot.py:467
+msgid "give another name, or delete it"
+msgstr "dê outro nome, ou apague-a"
+
+#: harwood/tasks/polyphot.py:493
+#, python-brace-format
+msgid "{0}: lines of the log unlike IRAF 2.18's: {1}."
+msgstr "{0}: linhas do log diferentes das do IRAF 2.18: {1}."
+
+#: harwood/tasks/polyphot.py:493
+msgid "a last digit can turn on another processor or another numpy; anything more is a fault, and worth reporting."
+msgstr "um último algarismo pode mudar em outro processador ou outro numpy; mais que isso é defeito, e vale avisar."
+
+#: harwood/tasks/polyphot.py:498
+msgid "radprof --interactive draws each profile in the window"
+msgstr "radprof --interactive desenha cada perfil na janela"
 
 #: harwood/tasks/proto.py:119
 #, python-brace-format

@@ -79,6 +79,16 @@ MESSAGES = {
     APERT_OUTOFBOUNDS: "the largest apertures are partly off the image",
     APERT_NOSKYMODE: "no sky value, so no magnitude",
     APERT_BADDATA: "bad pixels (outside datamin/datamax) in the aperture",
+    401: "the fitting box is off the image",
+    402: "the fitting box is partly off the image",
+    403: "too few pixels to fit the model",
+    404: "the fit of the model is singular",
+    405: "the fit of the model did not converge",
+    801: "there is no polygon of three vertices or more",
+    802: "the polygon is partly off the image",
+    803: "the polygon has no pixels: it is off the image, or reaches the middle of no line",
+    804: "no sky value, so no magnitude",
+    805: "bad pixels (outside datamin/datamax) in the polygon",
 }
 
 
@@ -89,7 +99,7 @@ MESSAGES = {
 class DataPars:
     """datapars: what the data are."""
 
-    scale: float = 1.0
+    scale: float = 1.0                #: pixels per scale unit: 1 over datapars' scale
     fwhmpsf: float = 2.5
     sigma: float | None = None        #: INDEF
     datamin: float | None = None
@@ -209,16 +219,19 @@ def center(data: np.ndarray, x: float, y: float, pars: CenterPars | None = None,
                     "use centroid (IRAF's default), gauss, ofilter or none")
 
     ny, nx = data.shape
-    cthreshold = (0.0 if dpars.sigma is None or pars.cthreshold <= 0
-                  else pars.cthreshold * dpars.sigma)
-    capert = pars.cbox / 2.0
-    icpix = 2 * _trunc(max(1.0, capert * dpars.scale)) + 1
+    # All in single precision and in IRAF's order: the last digit of a magnitude
+    # follows the last digit of its centre.
+    one = f32(1.0)
+    cthreshold = (f32(0.0) if dpars.sigma is None or pars.cthreshold <= 0
+                  else f32(f32(pars.cthreshold) * f32(dpars.sigma)))
+    capert = f32(f32(pars.cbox) / f32(2.0))
+    icpix = 2 * _trunc(max(one, f32(capert * f32(dpars.scale)))) + 1
     half = (icpix - 1) // 2
     # The PSF's sigma for gauss and ofilter, in IRAF's single precision.
     psf_sigma = f32(f32(CONVERT) * f32(dpars.fwhmpsf)) * f32(dpars.scale)
 
-    owx, owy = x, y
-    xc_new, yc_new = x, y
+    wx, wy = f32(x), f32(y)
+    owx, owy = xc_new, yc_new = wx, wy
     xerr = yerr = float("nan")
     ier = fier = CTR_OK
     lowsnr = False
@@ -227,13 +240,13 @@ def center(data: np.ndarray, x: float, y: float, pars: CenterPars | None = None,
         # ap_ctrpix: the box around the current centre.
         if (owx - half > nx or owx + half < 1 or owy - half > ny or owy + half < 1):
             return Center(x, y, ier=CTR_NOAREA)
-        c1 = _trunc(max(1.0, min(float(nx), owx - half)) + 0.5)
-        c2 = _trunc(min(float(nx), max(1.0, owx + half)) + 0.5)
-        l1 = _trunc(max(1.0, min(float(ny), owy - half)) + 0.5)
-        l2 = _trunc(min(float(ny), max(1.0, owy + half)) + 0.5)
-        box = data[l1 - 1:l2, c1 - 1:c2].astype(float)
+        c1 = _trunc(max(one, min(f32(nx), f32(owx - half))) + f32(0.5))
+        c2 = _trunc(min(f32(nx), max(one, f32(owx + half))) + f32(0.5))
+        l1 = _trunc(max(one, min(f32(ny), f32(owy - half))) + f32(0.5))
+        l2 = _trunc(min(f32(ny), max(one, f32(owy + half))) + f32(0.5))
+        box = data[l1 - 1:l2, c1 - 1:c2].astype(f32)
         bnx, bny = c2 - c1 + 1, l2 - l1 + 1
-        cxc, cyc = owx - c1 + 1, owy - l1 + 1
+        cxc, cyc = f32(f32(owx - f32(c1)) + one), f32(f32(owy - f32(l1)) + one)
 
         if not np.isfinite(box).all():
             # Blank pixels: IRAF has none; treat them as bad data and keep the
@@ -248,17 +261,17 @@ def center(data: np.ndarray, x: float, y: float, pars: CenterPars | None = None,
             ier = CTR_OUTOFBOUNDS
 
         if pars.clean:
-            box = _clean(box.astype(f32), cxc, cyc, pars, dpars).astype(float)
+            box = _clean(box, cxc, cyc, pars, dpars).astype(f32)
 
         # The threshold: the box minimum, or the lowest row median when a
         # cthreshold is set; everything at or below it counts for nothing.
         if dpars.emission:
-            floor = box.min() if cthreshold <= 0 else float(np.min(np.median(box, axis=1)))
-            box = np.maximum(box - (floor + cthreshold), 0.0)
+            floor = box.min() if cthreshold <= 0 else _row_medians(box).min()
+            box = np.maximum(box - f32(floor + cthreshold), f32(0.0))
         else:
             # Absorption: turned over about the top, which becomes zero.
-            top = box.max() if cthreshold <= 0 else float(np.max(np.median(box, axis=1)))
-            box = np.maximum(-box + (top - cthreshold), 0.0)
+            top = box.max() if cthreshold <= 0 else _row_medians(box).max()
+            box = np.maximum(-box + f32(top - cthreshold), f32(0.0))
 
         lowsnr = _snratio(box, dpars) < pars.minsnratio
 
@@ -266,25 +279,25 @@ def center(data: np.ndarray, x: float, y: float, pars: CenterPars | None = None,
             # ap_mctr1d unless a cthreshold is asked for -- even when there is
             # no sigma to turn it into counts, as in IRAF.
             marginal = _cmmarg if pars.cthreshold <= 0 else _cmarg
-            xc, xerr = marginal(box.mean(axis=0), dpars.epadu)
-            yc, yerr = marginal(box.mean(axis=1), dpars.epadu)
+            xc, xerr = marginal(_run(box, 0) / f32(bny), f32(dpars.epadu))
+            yc, yerr = marginal(_run(box, 1) / f32(bnx), f32(dpars.epadu))
             if np.isnan(xerr):
                 xc = cxc
             if np.isnan(yerr):
                 yc = cyc
             fier = CTR_OK
         elif pars.calgorithm == "gauss":
-            fier, xc, yc, xerr, yerr = _gctr1d(box.astype(f32), psf_sigma, pars.cmaxiter)
+            fier, xc, yc, xerr, yerr = _gctr1d(box, psf_sigma, pars.cmaxiter)
         else:
-            fier, xc, yc, xerr, yerr = _lgctr1d(box.astype(f32), cxc, cyc, psf_sigma,
+            fier, xc, yc, xerr, yerr = _lgctr1d(box, cxc, cyc, psf_sigma,
                                                 pars.cmaxiter, dpars.epadu, dpars.sigma)
         if xc is None:              # the fit did not run: IRAF keeps the last centre
             xc, yc = cxc, cyc
 
-        xc = max(0.5, min(bnx + 0.5, xc))
-        yc = max(0.5, min(bny + 0.5, yc))
-        xshift, yshift = xc - cxc, yc - cyc
-        xc_new, yc_new = xshift + owx, yshift + owy
+        xc = max(f32(0.5), min(f32(bnx + 0.5), f32(xc)))
+        yc = max(f32(0.5), min(f32(bny + 0.5), f32(yc)))
+        xshift, yshift = f32(xc - cxc), f32(yc - cyc)
+        xc_new, yc_new = f32(xshift + owx), f32(yshift + owy)
         owx, owy = xc_new, yc_new
         niter += 1
         if ((fier not in (CTR_OK, CTR_NOCONVERGE)) or niter >= pars.cmaxiter
@@ -293,7 +306,8 @@ def center(data: np.ndarray, x: float, y: float, pars: CenterPars | None = None,
 
     if fier != CTR_OK:
         return Center(x, y, ier=fier)
-    result = Center(xc_new, yc_new, xc_new - x, yc_new - y, xerr, yerr)
+    result = Center(float(xc_new), float(yc_new), float(f32(xc_new - wx)),
+                    float(f32(yc_new - wy)), xerr, yerr)
     if ier == CTR_BADDATA:
         result.ier = CTR_BADDATA
     elif lowsnr:
@@ -573,7 +587,7 @@ def aptopt(data: np.ndarray, centre, sigma, tol: float, maxiter: int,
 def _snratio(box: np.ndarray, dpars: DataPars) -> float:
     """ap_csnratio, with the sky taken as zero: ap_pratio for the poisson
     noise model, ap_cratio (the sky's sigma alone) for constant."""
-    signal = float(box.sum())
+    signal = float(_run(box.ravel()))
     noise2 = 0.0 if dpars.noise == "constant" else abs(signal / dpars.epadu)
     if dpars.sigma is not None:
         noise2 += box.size * dpars.sigma ** 2
@@ -584,37 +598,42 @@ def _snratio(box: np.ndarray, dpars: DataPars) -> float:
     return signal / np.sqrt(noise2)
 
 
-def _cmmarg(a: np.ndarray, norm: float) -> tuple[float, float]:
+def _run(a: np.ndarray, axis: int = 0):
+    """A sum in single precision, one value after the other, as asumr's loop."""
+    return np.add.accumulate(a, axis=axis, dtype=f32).take(-1, axis=axis)
+
+
+def _row_medians(box: np.ndarray) -> np.ndarray:
+    """amedr of each line: of an even number, the lower of the two in the middle."""
+    return np.sort(box, axis=1)[:, (box.shape[1] + 1) // 2 - 1]
+
+
+def _cmmarg(a: np.ndarray, norm) -> tuple[float, float]:
     """ap_cmmarg: centroid of a marginal, using only what is above its mean."""
-    n = a.size
-    mean = a.sum() / n
-    i = np.arange(1, n + 1, dtype=float)
+    mean = f32(_run(a) / f32(a.size))
     val = a - mean
-    pos = val > 0
-    if not pos.any():
-        return (1.0 + n) / 2.0, float("nan")
-    sumi = val[pos].sum()
-    xc = float((val[pos] * i[pos]).sum() / sumi)
-    err = float((val[pos] * i[pos] ** 2).sum() / sumi - xc * xc)
-    if err <= 0:
-        return xc, 0.0
-    err = float(np.sqrt(err / ((sumi + mean * n) * norm)))
-    return xc, (err if err <= n else float("nan"))
+    return _centroid(np.where(val > 0, val, f32(0.0)), norm, f32(mean * f32(a.size)))
 
 
-def _cmarg(a: np.ndarray, norm: float) -> tuple[float, float]:
+def _cmarg(a: np.ndarray, norm) -> tuple[float, float]:
     """ap_cmarg: centroid of a marginal, every point weighted by its value."""
-    n = a.size
-    i = np.arange(1, n + 1, dtype=float)
-    if not (a > 0).any():
+    return _centroid(a, norm, f32(0.0))
+
+
+def _centroid(val: np.ndarray, norm, rest) -> tuple[float, float]:
+    """The first moment of a marginal and its error; `rest` is the light that is
+    in the noise and not in the moments."""
+    n = val.size
+    if not (val > 0).any():
         return (1.0 + n) / 2.0, float("nan")
-    sumi = a.sum()
-    xc = float((a * i).sum() / sumi)
-    err = float((a * i ** 2).sum() / sumi - xc * xc)
+    i = np.arange(1, n + 1)
+    sumi = _run(val)
+    xc = f32(_run(val * i.astype(f32)) / sumi)
+    err = f32(f32(_run(val * (i * i).astype(f32)) / sumi) - f32(xc * xc))
     if err <= 0:
-        return xc, 0.0
-    err = float(np.sqrt(err / (sumi * norm)))
-    return xc, (err if err <= n else float("nan"))
+        return float(xc), 0.0
+    err = f32(np.sqrt(f32(err / f32(f32(sumi + rest) * f32(norm)))))
+    return float(xc), (float(err) if err <= n else float("nan"))
 
 
 # ---------------------------------------------------------------- the sky
@@ -641,7 +660,7 @@ def fitsky(data: np.ndarray, x: float, y: float, pars: SkyPars | None = None,
 def apertures(data: np.ndarray, x: float, y: float, radii: list[float], sky: Sky,
               zmag: float = 25.0, dpars: DataPars | None = None,
               variance: np.ndarray | None = None,
-              quality: np.ndarray | None = None) -> Apertures:
+              quality: np.ndarray | None = None, weighting: str = "constant") -> Apertures:
     """apmag: the sums, areas, magnitudes and errors of a set of apertures.
 
     A pixel at distance r from the centre counts with weight
@@ -652,6 +671,9 @@ def apertures(data: np.ndarray, x: float, y: float, radii: list[float], sky: Sky
     With the image's `variance`, each sum's variance is the same weights,
     squared, over it; with its `quality`, each aperture's DQ is the bits of
     the pixels it touches. IRAF's own error, merr, is untouched.
+
+    With `weighting` cone or gauss (wphot), each pixel counts also by the
+    star's profile there over the pixel's variance (_optimal).
     """
     dpars = dpars or DataPars()
     radii = sorted(float(r) for r in radii)
@@ -699,12 +721,19 @@ def apertures(data: np.ndarray, x: float, y: float, radii: list[float], sky: Sky
     vbox = (None if variance is None
             else np.asarray(variance, dtype=np.float64)[l1 - 1:l2, c1 - 1:c2])
     qbox = None if quality is None else np.asarray(quality)[l1 - 1:l2, c1 - 1:c2]
+    profile = None if weighting == "constant" else _optimal(box, r2, weighting, dpars)
     for k in range(nmax):
         weight = (np.clip((f32(scaled[k]) - r).astype(f32), 0.0, 1.0)
                   * ((r <= f32(scaled[k])) & inside_max)).astype(np.float64)
+        covered = weight > 0
+        if profile is not None:
+            # The sums are brought back to counts by the whole profile's light.
+            reach = (r <= f32(scaled[k])) & inside_max
+            over = float((profile[0] * profile[1])[reach].sum())
+            norm = float(profile[0][reach].sum()) / over if over > 0 else 0.0
+            weight = weight * profile[1] * norm
         sums[k] = float((weight * box).sum())
         areas[k] = float(weight.sum())
-        covered = weight > 0
         if vbox is not None:
             sumvar[k] = float((weight ** 2 * vbox).sum())
         if qbox is not None:
@@ -725,15 +754,56 @@ def apertures(data: np.ndarray, x: float, y: float, radii: list[float], sky: Sky
     return Apertures(radii, sums, areas, flux, mag, merr, ier, sumvar, bits, nmax, nmin)
 
 
+WEIGHTS = ("constant", "cone", "gauss")
+
+
+def _optimal(box, r2, weighting: str, dpars: DataPars) -> tuple[np.ndarray, np.ndarray]:
+    """ap_gmeasure and ap_tmeasure: the star's profile at each pixel -- a
+    gaussian of the FWHM, or a cone that ends a FWHM away -- and that over the
+    pixel's variance, its own photons and the read noise.
+
+    With datamin or datamax IRAF runs another copy of the gaussian
+    (ap_bgmeasure) where a pixel below zero takes away from the read noise
+    instead of counting for none; here it counts for none in both."""
+    f32 = np.float32
+    width = f32(f32(dpars.fwhmpsf) * f32(dpars.scale))
+    if weighting == "gauss":
+        sigsq = f32(nlfit.square(width) / f32(2.772588))
+        profile = np.exp(-(r2 / sigsq).astype(np.float64)).astype(f32)
+    else:
+        r = np.sqrt(r2.astype(np.float64)).astype(f32)
+        profile = np.maximum(f32(1.0) - r / width, f32(0.0))
+    noise = nlfit.square(f32(f32(dpars.readnoise) / f32(dpars.epadu)))
+    variance = np.maximum(box, 0.0).astype(f32) / f32(dpars.epadu) + noise
+    good = variance > 0
+    profile = np.where(good, profile, f32(0.0))
+    weight = np.where(good, profile / np.where(good, variance, f32(1.0)), f32(0.0))
+    return profile.astype(np.float64), weight.astype(np.float64)
+
+
 def _fill_magnitudes(flux, mag, merr, sums, areas, usable, sky, zmag, dpars) -> None:
-    """apcopmags: the first `usable` apertures' flux, magnitude and error."""
+    """apcopmags: the first `usable` apertures' flux, magnitude and error. With
+    noise constant the star's photons are left out of the error, as in IRAF.
+
+    With emission off (apconmags) the magnitude is of the light missing, and
+    its noise is that of the photons there are and of the reading. IRAF divides
+    that noise by the counts in the aperture instead of by what is missing, so
+    its error is too small by their ratio; here it is by what is missing."""
     sigma = sky.sigma if np.isfinite(sky.sigma) else None
+    poisson = dpars.noise != "constant"
     for k in range(usable):
         f = sums[k] - areas[k] * sky.value
         flux[k] = f
-        if f <= 0:
+        if not dpars.emission:
+            f = -f
+        if not f > 0:
             continue
-        err = (areas[k] * sigma ** 2 if sigma is not None else 0.0) + f / dpars.epadu
+        if dpars.emission:
+            err = areas[k] * sigma ** 2 if sigma is not None else 0.0
+            err += f / dpars.epadu if poisson else 0.0
+        else:
+            err = areas[k] * (dpars.readnoise / dpars.epadu) ** 2
+            err += abs(sums[k]) / dpars.epadu if poisson else 0.0
         if sky.nsky > 0 and sigma is not None:
             err += sigma ** 2 * areas[k] ** 2 / sky.nsky
         merr[k] = 1.0857 * np.sqrt(err) / f if err > 0 else 0.0

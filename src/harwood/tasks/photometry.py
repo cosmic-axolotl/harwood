@@ -15,6 +15,7 @@ twenty years reading IRAF `.mag` files without a systematic pixel offset.
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Literal
 
 from pydantic import Field, model_validator
@@ -312,8 +313,9 @@ class DaoFind(Task[DaoFindParams]):
 
 
 class _DataPars(TaskParams):
-    scale: float = Field(1.0, gt=0, description="Pixels per scale unit. cbox, "
-                         "annulus, dannulus and apertures are in scale units.")
+    scale: float = Field(1.0, gt=0, description="Image scale, in units per pixel "
+                         "(arcseconds, say). cbox, annulus, dannulus and apertures are in "
+                         "those units: with 0.5, an aperture of 3 is 6 pixels.")
     fwhmpsf: float = Field(2.5, gt=0, description="FWHM of the stars, in scale units.")
     sigma: float | None = Field(
         None, gt=0, description="Standard deviation of the sky, in counts. Empty is "
@@ -448,7 +450,8 @@ def _datapars(params, header):
         epadu = float(header[params.gain])
     if params.ccdread:
         readnoise = float(header[params.ccdread])
-    return apphot.DataPars(scale=params.scale, fwhmpsf=params.fwhmpsf,
+    # IRAF gives scale in units per pixel and works with pixels per unit.
+    return apphot.DataPars(scale=1.0 / params.scale, fwhmpsf=params.fwhmpsf,
                            sigma=params.sigma, datamin=params.datamin,
                            datamax=params.datamax, epadu=epadu,
                            readnoise=readnoise, itime=itime, noise=params.noise,
@@ -507,7 +510,7 @@ def _by_cursor(task, params, kind: str) -> TaskResult:
     import numpy as np
     from astropy.table import Table
 
-    from ..core import apphot, catalog, images, output, photsession, provenance
+    from ..core import apphot, apphot_text, catalog, images, output, photsession, provenance
 
     data, header = images.read(params.image)
     stars = []
@@ -523,18 +526,9 @@ def _by_cursor(task, params, kind: str) -> TaskResult:
     else:
         spars, cursor, skyfile, radii, zmag = apphot.SkyPars(), None, None, [], 25.0
     session = photsession.Session(data, dpars, cpars, spars, radii, zmag, stars, kind,
-                                  cursor, skyfile)
-    if params.icommands:
-        if not Path(params.icommands).exists():
-            advice.fail(f"cursor file '{params.icommands}' does not exist",
-                        "write 'x y 1 key' lines, or use --interactive for the window",
-                        FileNotFoundError)
-        for x, y, key in photsession.read_commands(params.icommands):
-            session.colon(key) if key.startswith(":") else session.key(key, x, y)
-            if session.done:
-                break
-    else:
-        _in_window(session, data, header, params)
+                                  cursor, skyfile,
+                                  weighting=getattr(params, "weighting", None))
+    _drive(session, data, header, params)
 
     rows = session.rows
     out = Table({"id": [r.id for r in rows], "lid": [r.lid for r in rows],
@@ -561,15 +555,45 @@ def _by_cursor(task, params, kind: str) -> TaskResult:
                     else np.nan for r in rows]
             out[f"pier{suffix}"] = [r.mags.ier if radius in r.radii else -1 for r in rows]
     destination = params.output or output.named_for(params.image,
-                                                    ".mag" if kind == "phot" else ".ctr")
-    catalog.write(out, destination, harwood_image=str(params.image),
-                  harwood_call=provenance.current_stamp() or "")
+                                                    task.suffix if kind == "phot" else ".ctr")
+    if getattr(params, "format", "harwood") == "iraf":
+        name, coords = Path(params.image).name, Path(params.coords or "").name
+        if kind == "phot":
+            observed = _observed(params, header)[0]
+            stars = [_star(r.id, r.lid, r.xinit, r.yinit, r.center, r.sky, r.mags,
+                           dpars.itime, observed, r.pars) for r in rows]
+            apphot_text.write(destination, task.written,
+                              {**_said(params, dpars), "apertures": _listed(params.apertures)},
+                              name, coords, stars)
+        else:
+            stars = [_star(r.id, r.lid, r.xinit, r.yinit, r.center, pars=r.pars) for r in rows]
+            apphot_text.write_centers(destination, _said(params, dpars), name, coords, stars)
+    else:
+        catalog.write(out, destination, harwood_image=str(params.image),
+                      harwood_call=provenance.current_stamp() or "")
     steps = task.plan(params)
     data_out: dict = {"stars": len(out)}
     if session.messages:
         data_out["text"] = session.messages
     return TaskResult(outputs=[destination], steps=steps, data=data_out,
                       warnings=_flags(out["cier"], "cier", _CENTER_FIX) if len(out) else [])
+
+
+def _drive(session, data, header, params) -> None:
+    """The keys, from --icommands or the window, until q or the end of the file."""
+    from ..core import photsession
+
+    if not params.icommands:
+        _in_window(session, data, header, params)
+        return
+    if not Path(params.icommands).exists():
+        advice.fail(f"cursor file '{params.icommands}' does not exist",
+                    "write 'x y 1 key' lines, or use --interactive for the window",
+                    FileNotFoundError)
+    for x, y, key in photsession.read_commands(params.icommands):
+        session.colon(key) if key.startswith(":") else session.key(key, x, y)
+        if session.done:
+            break
 
 
 def _in_window(session, data, header, params) -> None:
@@ -591,6 +615,15 @@ def _in_window(session, data, header, params) -> None:
         if frame is None:
             return
         rows = session.rows[shown[0]:]
+        if hasattr(session, "drawn"):
+            marks, said = session.drawn(rows)
+            frame.markers += marks
+            shown[0] = len(session.rows)
+            for line in [*session.messages[getattr(redraw, "said", 0):], *said]:
+                window.log("  " + line)
+            redraw.said = len(session.messages)
+            window._redraw()
+            return
         radius = max(session.radii) if session.radii else 3.0
         frame.markers += [display.Marker(r.center.x, r.center.y, "circle", radius,
                                          label=str(r.id), colour="accent", tag="phot")
@@ -625,10 +658,15 @@ def _in_window(session, data, header, params) -> None:
     window.key_hook, window.colon_hook = key, colon
     from ..core import photsession
 
-    window.set_task_keys(session.task, photsession.HELP)
-    window.log(f"{session.task}: space measures and writes, n the next star, l the "
-               "rest, :annulus 12 sets a parameter, q ends -- the Keys panel has "
-               "them all.")
+    window.set_task_keys(session.task, getattr(session, "HELP", photsession.HELP))
+    if session.task in ("polymark", "polyphot"):
+        window.log(f"{session.task}: g draws a polygon, a space at each vertex and q to end "
+                   "it; space writes it where the cursor is, q ends -- the Keys panel has "
+                   "them all.")
+    else:
+        window.log(f"{session.task}: space measures and writes, n the next star, l the "
+                   "rest, :annulus 12 sets a parameter, q ends -- the Keys panel has "
+                   "them all.")
     try:
         window.wait_for_examine()
     finally:
@@ -724,6 +762,11 @@ APWHY = {
     "measure": "Each aperture sums the pixels within it, the last one counting "
                "for the fraction the circle covers (IRAF's linear approximation, "
                "so the sums are IRAF's), minus the sky over the same area.",
+    "weigh": "Each pixel counts by the share of the star's light it should have over its "
+             "variance, the photons in it and the read noise, and the sum is brought back "
+             "to counts by the whole profile. Pixels that are nearly all sky stop adding "
+             "their noise. The shape is assumed, not measured: a wrong fwhmpsf shifts every "
+             "magnitude, and by the same amount only while the seeing holds.",
     "calibrate": "mag = zmag - 2.5 log10(flux) + 2.5 log10(itime). The error "
                  "has three terms: the star's own photon noise, the sky's scatter "
                  "over the aperture, and the uncertainty of the sky level itself, "
@@ -827,6 +870,9 @@ class CenterParams(_DataPars, _CenterPars, _Interactive):
     output: Path | None = Field(
         None, description="Table of centres. Left out: obj.ctr in this run's "
                           "directory, as in IRAF.", json_schema_extra={"positional": True})
+    format: Literal["harwood", "iraf"] = Field(
+        "harwood", description="harwood writes an ECSV table at full precision; iraf "
+                               "writes IRAF's own .ctr text file, rounded as IRAF rounds it.")
 
 
 @register
@@ -855,7 +901,7 @@ class CenterTask(Task[CenterParams]):
         import numpy as np
         from astropy.table import Table
 
-        from ..core import apphot, catalog, images, output, provenance
+        from ..core import apphot, apphot_text, catalog, images, output, provenance
 
         if params.interactive or params.icommands:
             return _by_cursor(self, params, "center")
@@ -870,8 +916,14 @@ class CenterTask(Task[CenterParams]):
                      "xerr": [c.xerr for c in found], "yerr": [c.yerr for c in found],
                      "cier": [c.ier for c in found]})
         destination = params.output or output.named_for(params.image, ".ctr")
-        catalog.write(out, destination, harwood_image=str(params.image),
-                      harwood_call=provenance.current_stamp() or "")
+        if params.format == "iraf":
+            stars = [_star(k, k, a, b, c) for k, (a, b, c) in
+                     enumerate(zip(x0, y0, found, strict=True), start=1)]
+            apphot_text.write_centers(destination, _said(params, dpars),
+                                      Path(params.image).name, Path(params.coords).name, stars)
+        else:
+            catalog.write(out, destination, harwood_image=str(params.image),
+                          harwood_call=provenance.current_stamp() or "")
         steps = self.plan(params)
         shifts = np.hypot(out["xshift"], out["yshift"])
         steps[1].measured = {"stars": len(out), "median shift": f"{np.median(shifts):.2f} px",
@@ -888,6 +940,9 @@ class FitskyParams(_DataPars, _SkyPars):
     output: Path | None = Field(
         None, description="Table of sky values. Left out: obj.sky in this run's "
                           "directory, as in IRAF.", json_schema_extra={"positional": True})
+    format: Literal["harwood", "iraf"] = Field(
+        "harwood", description="harwood writes an ECSV table at full precision; iraf "
+                               "writes IRAF's own .sky text file, rounded as IRAF rounds it.")
 
 
 @register
@@ -914,7 +969,7 @@ class FitskyTask(Task[FitskyParams]):
         import numpy as np
         from astropy.table import Table
 
-        from ..core import apphot, catalog, images, output, provenance
+        from ..core import apphot, apphot_text, catalog, images, output, provenance
 
         data, header = images.read(params.image)
         table = catalog.read(params.coords)
@@ -928,8 +983,16 @@ class FitskyTask(Task[FitskyParams]):
                      "sskew": [s.skew for s in skies], "nsky": [s.nsky for s in skies],
                      "nsrej": [s.nreject for s in skies], "sier": [s.ier for s in skies]})
         destination = params.output or output.named_for(params.image, ".sky")
-        catalog.write(out, destination, harwood_image=str(params.image),
-                      harwood_call=provenance.current_stamp() or "")
+        if params.format == "iraf":
+            stars = [SimpleNamespace(id=k, lid=k, xinit=a, yinit=b, msky=s.value,
+                                     stdev=s.sigma, sskew=s.skew, nsky=s.nsky,
+                                     nsrej=s.nreject, sier=s.ier)
+                     for k, (a, b, s) in enumerate(zip(x, y, skies, strict=True), start=1)]
+            apphot_text.write_skies(destination, _said(params, dpars),
+                                    Path(params.image).name, Path(params.coords).name, stars)
+        else:
+            catalog.write(out, destination, harwood_image=str(params.image),
+                          harwood_call=provenance.current_stamp() or "")
         steps = self.plan(params)
         good = np.isfinite(np.asarray(out["msky"], dtype=float))
         median = float(np.median(out["msky"][good])) if good.any() else float("nan")
@@ -994,6 +1057,9 @@ class Phot(Task[PhotParams]):
     package = "apphot"
     description = "Aperture photometry with a local sky annulus."
     Params = PhotParams
+    suffix = ".mag"
+    #: The TASK in IRAF's file: qphot's says phot.
+    written = "phot"
 
     def plan(self, params: PhotParams) -> list[Step]:
         radii = ", ".join(f"{r:g}" for r in params.apertures)
@@ -1013,7 +1079,7 @@ class Phot(Task[PhotParams]):
                               + (f"from {params.exposure}" if params.exposure
                                  else f"{params.itime:g}"),
                  why=APWHY["calibrate"]),
-            Step("write", str(params.output or "obj.mag in this run's directory"),
+            Step("write", str(params.output or f"obj{self.suffix} in this run's directory"),
                  why=WHY["write"]),
         ]
 
@@ -1035,13 +1101,14 @@ class Phot(Task[PhotParams]):
 
         centres, skies, measured = [], [], []
         cursor, skyfile = _sky_sources(params)
+        weighting = getattr(params, "weighting", "constant")
         for a, b in zip(x0, y0, strict=True):
             c = apphot.center(data, a, b, cpars, dpars)
             s = apphot.fitsky(data, c.x, c.y, spars, dpars, cursor, skyfile)
             centres.append(c)
             skies.append(s)
             measured.append(apphot.apertures(data, c.x, c.y, radii, s, params.zmag, dpars,
-                                             variance, quality))
+                                             variance, quality, weighting))
 
         out = Table({"id": _ids(catalogue, len(x0)), "xinit": x0, "yinit": y0,
                      "x": [c.x for c in centres], "y": [c.y for c in centres],
@@ -1075,10 +1142,10 @@ class Phot(Task[PhotParams]):
             if quality is not None and np.any(quality):
                 out[f"pdq{suffix}"] = [int(m.dq[k]) for m in measured]
 
-        destination = params.output or output.named_for(params.image, ".mag")
+        destination = params.output or output.named_for(params.image, self.suffix)
         if params.format == "iraf":
             _write_iraf(destination, params, dpars, observed, centres, skies, measured,
-                        x0, y0)
+                        x0, y0, self.written)
         else:
             catalog.write(out, destination,
                           harwood_image=str(params.image),
@@ -1143,7 +1210,7 @@ class Phot(Task[PhotParams]):
             outputs=[destination], steps=steps, warnings=warnings,
             data={"stars": len(out), "measured": int(good.sum()),
                   "sky_median": float(np.nanmedian(out["msky"]))},
-            history=[f"phot: apertures={radii} annulus={params.annulus} "
+            history=[f"{self.name}: apertures={radii} annulus={params.annulus} "
                      f"dannulus={params.dannulus} salgorithm={params.salgorithm} "
                      f"calgorithm={params.calgorithm} zmag={params.zmag} "
                      f"epadu={params.epadu} itime={dpars.itime:g}"],
@@ -1159,27 +1226,44 @@ _APERT_FIX = ("look at the flagged rows (pier); a star near the edge loses its "
               "largest apertures, and bad pixels follow --datamin/--datamax")
 
 
-def _write_iraf(destination, params, dpars, observed, centres, skies, measured, x0, y0):
+def _listed(radii) -> str:
+    return ",".join(f"{r:g}" for r in radii)
+
+
+def _star(number, lid, xinit, yinit, c, sky=None, m=None, itime=1.0, observed=None,
+          pars=None):
+    """A star as core.apphot_text writes it; center's has no sky and no magnitudes."""
+    said = dict(id=number, lid=lid, xinit=float(xinit), yinit=float(yinit), x=c.x, y=c.y,
+                xshift=c.xshift, yshift=c.yshift, xerr=c.xerr, yerr=c.yerr, cier=c.ier,
+                pars=pars or {})
+    if sky is not None:
+        said.update(msky=sky.value, stdev=sky.sigma, sskew=sky.skew, nsky=sky.nsky,
+                    nsrej=sky.nreject, sier=sky.ier, itime=itime, **observed)
+    if m is not None:
+        said.update(radii=list(m.radii), sums=list(m.sums), areas=list(m.areas),
+                    flux=list(m.flux), mag=list(m.mag), merr=list(m.merr), pier=m.ier,
+                    nmin=m.nmin, nmax=m.nmax)
+    return SimpleNamespace(**said)
+
+
+def _said(params, dpars) -> dict:
+    """The parameters as IRAF's file lists them: the gain and the read noise
+    are the ones used, the header's when it names them."""
+    return {**params.model_dump(), "epadu": dpars.epadu, "readnoise": dpars.readnoise}
+
+
+def _write_iraf(destination, params, dpars, observed, centres, skies, measured, x0, y0,
+                task: str = "phot"):
     """IRAF's .mag text file: what IRAF's phot writes for the same stars. Its
     errors are IRAF's model (epadu and the sky), whatever the image carries,
     and everything is rounded where IRAF's formats round it."""
     from ..core import apphot_text
 
-    p = params.model_dump()
-    p.update(epadu=dpars.epadu, readnoise=dpars.readnoise,
-             apertures=",".join(f"{r:g}" for r in params.apertures))
-    stars = []
-    for k, (c, sky, m) in enumerate(zip(centres, skies, measured, strict=True), start=1):
-        stars.append(apphot_text.Star(
-            xinit=float(x0[k - 1]), yinit=float(y0[k - 1]), id=k, lid=k,
-            x=c.x, y=c.y, xshift=c.xshift, yshift=c.yshift, xerr=c.xerr, yerr=c.yerr,
-            cier=c.ier, msky=sky.value, stdev=sky.sigma, sskew=sky.skew, nsky=sky.nsky,
-            nsrej=sky.nreject, sier=sky.ier, itime=dpars.itime,
-            xairmass=observed["xairmass"], ifilter=observed["ifilter"],
-            otime=observed["otime"], radii=list(m.radii), sums=list(m.sums),
-            areas=list(m.areas), flux=list(m.flux), mag=list(m.mag), merr=list(m.merr),
-            pier=m.ier, nmin=m.nmin, nmax=m.nmax))
-    apphot_text.write(destination, "phot", p, Path(params.image).name,
+    p = {**_said(params, dpars), "apertures": _listed(params.apertures)}
+    stars = [_star(k, k, x0[k - 1], y0[k - 1], c, sky, m, dpars.itime, observed)
+             for k, (c, sky, m) in enumerate(zip(centres, skies, measured, strict=True),
+                                             start=1)]
+    apphot_text.write(destination, task, p, Path(params.image).name,
                       Path(params.coords).name if params.coords else "", stars)
 
 
@@ -1237,6 +1321,47 @@ class Qphot(Phot):
 
     def execute(self, params: QphotParams) -> TaskResult:
         return super().execute(self._phot(params))
+
+
+class WphotParams(PhotParams):
+    weighting: Literal["constant", "cone", "gauss"] = Field(
+        "constant", description="The weight of each pixel: constant, phot's; gauss, a "
+                                "gaussian of fwhmpsf over the pixel's variance; cone, a cone "
+                                "that ends fwhmpsf from the centre, over the same.")
+    output: Path | None = Field(
+        None, description="Photometry table to write. Left out, it goes to this run's own "
+                          "directory under output/, as obj.omag, as in IRAF.",
+        json_schema_extra={"positional": True})
+
+
+@register
+class Wphot(Phot):
+    """IRAF's wphot: phot with each pixel weighted by how much of the star it
+    holds against its own noise, so that the rim of an aperture, all sky, says
+    less than the core. It is worth most for faint stars, and only as good as
+    fwhmpsf: the magnitude is the light a star of that shape would have."""
+
+    name = "wphot"
+    description = "Aperture photometry with weights: optimal for faint stars."
+    Params = WphotParams
+    suffix = ".omag"
+    written = "wphot"
+
+    def plan(self, params: WphotParams) -> list[Step]:
+        steps = super().plan(params)
+        for step in steps:
+            if step.action == "measure" and params.weighting != "constant":
+                step.detail += f", weighted by a {params.weighting} of FWHM {params.fwhmpsf:g}"
+                step.why = APWHY["weigh"]
+        return steps
+
+    def execute(self, params: WphotParams) -> TaskResult:
+        result = super().execute(params)
+        if params.weighting != "constant" and params.epadu == 1 and not params.gain:
+            result.warnings.append(advice.warn(
+                "the weights take the counts for photons: epadu is 1.",
+                "give the gain with --epadu, or the keyword that has it with --gain."))
+        return result
 
 
 class RadprofParams(_DataPars, _CenterPars, _SkyPars):
@@ -1329,17 +1454,7 @@ class Radprof(Task[RadprofParams]):
         if params.interactive or params.icommands:
             session = photsession.Session(data, dpars, cpars, spars, radii, params.zmag, stars,
                                           "radprof", cursor, skyfile, fitter=fitter)
-            if params.icommands:
-                if not Path(params.icommands).exists():
-                    advice.fail(f"cursor file '{params.icommands}' does not exist",
-                                "write 'x y 1 key' lines, or use --interactive for the window",
-                                FileNotFoundError)
-                for x, y, key in photsession.read_commands(params.icommands):
-                    session.colon(key) if key.startswith(":") else session.key(key, x, y)
-                    if session.done:
-                        break
-            else:
-                _in_window(session, data, header, params)
+            _drive(session, data, header, params)
             messages = session.messages
             rows = [(r.center, r.sky, r.profile) for r in session.rows]
             settings = [(r.settings, r.cards) for r in session.rows]

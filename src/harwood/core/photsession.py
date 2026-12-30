@@ -56,6 +56,8 @@ class Row:
     #: radprof: what the fit was asked for, and the #K cards a change since the last row wrote.
     settings: dict | None = None
     cards: list = field(default_factory=list)
+    #: The parameters it was measured with, by their names in IRAF's file.
+    pars: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -74,6 +76,7 @@ class Session:
     messages: list[str] = field(default_factory=list)
     done: bool = False
     fitter: object = None              #: radprof's
+    weighting: str | None = None       #: wphot's
 
     def __post_init__(self) -> None:
         self.new_center = self.new_sky = self.new_mag = True
@@ -89,6 +92,15 @@ class Session:
         self.pending_average: list[apphot.Sky] | None = None
         self.profile = None
         self.pending_cards: list = []
+
+    def parameters(self) -> dict:
+        """datapars, centerpars, fitskypars and photpars as they stand: the colon
+        commands may have changed any of them since the last row."""
+        said = {**vars(self.dpars), **vars(self.cpars), **vars(self.spars)}
+        said.update(scale=1.0 / self.dpars.scale, weighting=self.weighting or "constant",
+                    apertures=",".join(f"{radius:g}" for radius in sorted(self.radii)),
+                    zmag=self.zmag)
+        return said
 
     # ------------------------------------------------------------ fitting
 
@@ -110,7 +122,8 @@ class Session:
             self.mag_at = (self.center.x, self.center.y)
             return
         self.mags = apphot.apertures(self.data, self.center.x, self.center.y,
-                                     sorted(self.radii), self.sky, self.zmag, self.dpars)
+                                     sorted(self.radii), self.sky, self.zmag, self.dpars,
+                                     weighting=self.weighting or "constant")
         self.mag_at = (self.center.x, self.center.y)
 
     def _write(self, lid: int) -> None:
@@ -120,7 +133,7 @@ class Session:
                         for name in ("radius", "step", "order", "kreject", "nreject")}
         self.rows.append(Row(self.stid, lid, self._init[0], self._init[1], self.center,
                              self.sky, self.mags, sorted(self.radii), self.profile, settings,
-                             self.pending_cards))
+                             self.pending_cards, self.parameters()))
         self.pending_cards = []
         self.stid += 1
 
@@ -204,17 +217,23 @@ class Session:
         else:
             self.messages.append("Unknown or ambiguous keystroke command")
 
-    def _next(self, number: int, measure: bool) -> None:
-        """apgscur and what m, n, :m and :n do with it."""
+    def _fetch(self, number: int) -> bool:
+        """apgscur: the list's star of that number becomes the current one."""
         if not self.stars:
             self.messages.append("No coordinate list")
-            return
+            return False
         if number > len(self.stars) or number < 1:
             self.messages.append("End of coordinate list, use r key to rewind")
-            return
+            return False
         self.ltid = number
         self.xlist, self.ylist = self.stars[number - 1]
         self.newlist = True
+        return True
+
+    def _next(self, number: int, measure: bool) -> None:
+        """What m, n, :m and :n do with the star fetched."""
+        if not self._fetch(number):
+            return
         if not measure:
             self.new_center = self.new_sky = self.new_mag = True
             return
@@ -271,7 +290,15 @@ class Session:
         if name == "show":
             self.messages.append(self._show())
             return
-        if name == "apertures":
+        if name == "weighting" and self.weighting is not None:
+            if rest and rest not in apphot.WEIGHTS:
+                self.messages.append(f"weighting is one of {', '.join(apphot.WEIGHTS)}")
+                return
+            if rest:
+                self.weighting, self.new_mag = rest, True
+            self.messages.append(f"weighting = {self.weighting}")
+            return
+        if name == "apertures" and self.task != "polyphot":
             if rest:
                 self.radii = [float(v) for v in rest.replace(",", " ").split()]
                 self.new_mag = True
@@ -287,19 +314,34 @@ class Session:
                                                 "kreject", "nreject"):
             self.messages.append(self._profile_parameter(name, rest))
             return
-        for pars, refit in ((self.dpars, "all"), (self.cpars, "center"),
-                            (self.spars, "sky")):
+        if self._data_parameter(name, rest):
+            self.new_center = self.new_sky = self.new_mag = True
+            return
+        for pars, refit in ((self.cpars, "center"), (self.spars, "sky")):
             names = {f.name for f in fields(pars)}
             if name in names:
                 if rest:
                     current = getattr(pars, name)
                     setattr(pars, name, _typed(rest, current))
-                    if refit in ("all", "center"):
+                    if refit == "center":
                         self.new_center = True
                     self.new_sky = self.new_mag = True
                 self.messages.append(f"{name} = {getattr(pars, name)}")
                 return
         self.messages.append(f"Unknown or ambiguous colon command ':{name}'")
+
+    def _data_parameter(self, name: str, rest: str) -> bool:
+        """One of datapars'. Scale is given in units per pixel and used the
+        other way up, as in IRAF."""
+        if name not in {f.name for f in fields(self.dpars)}:
+            return False
+        turned = name == "scale"
+        if rest:
+            value = _typed(rest, getattr(self.dpars, name))
+            setattr(self.dpars, name, 1.0 / value if turned else value)
+        value = getattr(self.dpars, name)
+        self.messages.append(f"{name} = {1.0 / value if turned else value}")
+        return True
 
     def _profile_parameter(self, name: str, rest: str) -> str:
         """radprof's colon commands: a new radius or step is a new profile's length."""
@@ -320,6 +362,7 @@ class Session:
         values = {**{f.name: getattr(self.dpars, f.name) for f in fields(self.dpars)},
                   **{f.name: getattr(self.cpars, f.name) for f in fields(self.cpars)},
                   **{f.name: getattr(self.spars, f.name) for f in fields(self.spars)}}
+        values["scale"] = 1.0 / self.dpars.scale
         values["apertures"] = ",".join(f"{r:g}" for r in self.radii)
         values["zmag"] = self.zmag
         return "  ".join(f"{k}={v}" for k, v in values.items())

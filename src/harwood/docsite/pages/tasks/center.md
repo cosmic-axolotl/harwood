@@ -28,6 +28,10 @@ over about its top before the centre is found, as apfitcen does; checked
 against IRAF for every algorithm.
 
 
+`--format iraf` writes IRAF's own `.ctr` file, the same byte for byte but for
+who wrote it and when. With `--scale`, the size of a pixel, `--cbox` and
+`--maxshift` are in its units, as in [phot](task:phot).
+
 ## With the cursor
 
 `--interactive` hands the window's keys to the task, as IRAF's

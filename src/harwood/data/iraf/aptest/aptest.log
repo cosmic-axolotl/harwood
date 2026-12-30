@@ -1,0 +1,1337 @@
+INITIALIZE THE APPHOT PACKAGE
+
+TESTING THE DAOFIND TASK
+
+#K PACKAGE    = apphot                  name       %-23s     
+#K TASK       = daofind                 name       %-23s     
+#
+#K SCALE      = 1.                      units      %-23.7g   
+#K FWHMPSF    = 2.35482                 scaleunit  %-23.7g   
+#K EMISSION   = yes                     switch     %-23b     
+#K DATAMIN    = INDEF                   counts     %-23.7g   
+#K DATAMAX    = INDEF                   counts     %-23.7g   
+#K EXPOSURE   = ""                      keyword    %-23s     
+#K AIRMASS    = ""                      keyword    %-23s     
+#K FILTER     = ""                      keyword    %-23s     
+#K OBSTIME    = ""                      keyword    %-23s     
+#
+#K NOISE      = poisson                 model      %-23s     
+#K SIGMA      = 10.                     counts     %-23.7g   
+#K GAIN       = ""                      keyword    %-23s     
+#K EPADU      = 1.                      e-/adu     %-23.7g   
+#K CCDREAD    = ""                      keyword    %-23s     
+#K READNOISE  = 0.                      e-         %-23.7g   
+#
+#K IMAGE      = aptest                  imagename  %-23s     
+#K FWHMPSF    = 2.35482                 scaleunit  %-23.7g   
+#K THRESHOLD  = 3.                      sigma      %-23.7g   
+#K NSIGMA     = 1.5                     sigma      %-23.7g   
+#K RATIO      = 1.                      number     %-23.7g   
+#K THETA      = 0.                      degrees    %-23.7g   
+#
+#K SHARPLO    = 0.2                     number     %-23.7g   
+#K SHARPHI    = 1.                      number     %-23.7g   
+#K ROUNDLO    = -1.                     number     %-23.7g   
+#K ROUNDHI    = 1.                      number     %-23.7g   
+#
+#N XCENTER   YCENTER   MAG      SHARPNESS   SROUND      GROUND      ID         \
+#U pixels    pixels    #        #           #           #           #          \
+#F %-13.3f   %-10.3f   %-9.3f   %-12.3f     %-12.3f     %-12.3f     %-6d       \
+#
+   40.970    4.015     -1.973   0.629       0.100       0.018       1     
+   23.061    7.032     -1.528   0.651       0.311       -0.016      2     
+   18.019    7.959     -1.629   0.639       0.097       0.011       3     
+   25.994    22.010    -2.482   0.673       -0.009      0.001       4     
+   35.985    22.001    -2.810   0.588       -0.127      -0.041      5     
+   8.022     22.970    -2.549   0.566       0.138       0.069       6     
+   30.973    25.010    -2.251   0.727       0.247       -0.047      7     
+   21.381    25.926    -0.156   0.843       0.186       -0.557      8     
+   28.957    33.916    -1.393   0.431       0.371       0.134       9     
+   35.979    42.032    -2.647   0.655       0.109       0.108       10    
+
+TESTING THE CENTER TASK
+
+#K PACKAGE    = apphot                  name       %-23s     
+#K TASK       = center                  name       %-23s     
+#
+#K SCALE      = 1.                      units      %-23.7g   
+#K FWHMPSF    = 2.35482                 scaleunit  %-23.7g   
+#K EMISSION   = yes                     switch     %-23b     
+#K DATAMIN    = INDEF                   counts     %-23.7g   
+#K DATAMAX    = INDEF                   counts     %-23.7g   
+#K EXPOSURE   = ""                      keyword    %-23s     
+#K AIRMASS    = ""                      keyword    %-23s     
+#K FILTER     = ""                      keyword    %-23s     
+#K OBSTIME    = ""                      keyword    %-23s     
+#
+#K NOISE      = poisson                 model      %-23s     
+#K SIGMA      = 10.                     counts     %-23.7g   
+#K GAIN       = ""                      keyword    %-23s     
+#K EPADU      = 1.                      e-/adu     %-23.7g   
+#K CCDREAD    = ""                      keyword    %-23s     
+#K READNOISE  = 0.                      e-         %-23.7g   
+#
+#K CALGORITHM = centroid                algorithm  %-23s     
+#K CBOXWIDTH  = 5.                      scaleunit  %-23.7g   
+#K CTHRESHOLD = 0.                      sigma      %-23.7g   
+#K MINSNRATIO = 1.                      number     %-23.7g   
+#K CMAXITER   = 10                      number     %-23d     
+#K MAXSHIFT   = 1.                      scaleunit  %-23.7g   
+#K CLEAN      = no                      switch     %-23b     
+#K RCLEAN     = 1.                      scaleunit  %-23.7g   
+#K RCLIP      = 2.                      scaleunit  %-23.7g   
+#K KCLEAN     = 3.                      sigma      %-23.7g   
+#
+#N IMAGE               XINIT     YINIT     ID    COORDS                 LID    \
+#U imagename           pixels    pixels    ##    filename               ##     \
+#F %-23s               %-10.3f   %-10.3f   %-6d  %-23s                  %-6d    
+#
+#N XCENTER    YCENTER    XSHIFT  YSHIFT  XERR    YERR            CIER CERROR   \
+#U pixels     pixels     pixels  pixels  pixels  pixels          ##   cerrors  \
+#F %-14.3f    %-11.3f    %-8.3f  %-8.3f  %-8.3f  %-15.3f         %-5d %-9s      
+#
+aptest                 40.970    4.015     1     aptest.coo.1           1      \
+   40.918     4.035      -0.052  0.020   0.030   0.034          0    NoError    
+aptest                 23.061    7.032     2     aptest.coo.1           2      \
+   23.173     6.968      0.112   -0.064  0.029   0.037          0    NoError    
+aptest                 18.019    7.959     3     aptest.coo.1           3      \
+   18.036     7.917      0.017   -0.042  0.037   0.038          0    NoError    
+aptest                 25.994    22.010    4     aptest.coo.1           4      \
+   25.963     21.974     -0.031  -0.036  0.025   0.024          0    NoError    
+aptest                 35.985    22.001    5     aptest.coo.1           5      \
+   35.942     21.982     -0.043  -0.019  0.023   0.020          0    NoError    
+aptest                 8.022     22.970    6     aptest.coo.1           6      \
+   8.045      22.998     0.023   0.028   0.024   0.024          0    NoError    
+aptest                 30.973    25.010    7     aptest.coo.1           7      \
+   30.944     25.017     -0.029  0.007   0.028   0.024          0    NoError    
+aptest                 21.381    25.926    8     aptest.coo.1           8      \
+   21.449     25.829     0.068   -0.097  0.046   0.034          0    NoError    
+aptest                 28.957    33.916    9     aptest.coo.1           9      \
+   28.914     33.855     -0.043  -0.061  0.037   0.032          0    NoError    
+aptest                 35.979    42.032    10    aptest.coo.1           10     \
+   35.964     42.080     -0.015  0.048   0.022   0.021          0    NoError    
+
+TESTING THE FITSKY TASK
+
+#K PACKAGE    = apphot                  name       %-23s     
+#K TASK       = fitsky                  name       %-23s     
+#
+#K SCALE      = 1.                      units      %-23.7g   
+#K FWHMPSF    = 2.35482                 scaleunit  %-23.7g   
+#K EMISSION   = yes                     switch     %-23b     
+#K DATAMIN    = INDEF                   counts     %-23.7g   
+#K DATAMAX    = INDEF                   counts     %-23.7g   
+#K EXPOSURE   = ""                      keyword    %-23s     
+#K AIRMASS    = ""                      keyword    %-23s     
+#K FILTER     = ""                      keyword    %-23s     
+#K OBSTIME    = ""                      keyword    %-23s     
+#
+#K NOISE      = poisson                 model      %-23s     
+#K SIGMA      = 10.                     counts     %-23.7g   
+#K GAIN       = ""                      keyword    %-23s     
+#K EPADU      = 1.                      e-/adu     %-23.7g   
+#K CCDREAD    = ""                      keyword    %-23s     
+#K READNOISE  = 0.                      e-         %-23.7g   
+#
+#K SALGORITHM = centroid                algorithm  %-23s     
+#K ANNULUS    = 6.                      scaleunit  %-23.7g   
+#K DANNULUS   = 7.                      scaleunit  %-23.7g   
+#K SKYVALUE   = 0.                      counts     %-23.7g   
+#K KHIST      = 3.                      sigma      %-23.7g   
+#K BINSIZE    = 0.1                     sigma      %-23.7g   
+#K SMOOTH     = no                      switch     %-23b     
+#K SMAXITER   = 10                      number     %-23d     
+#K SLOCLIP    = 0.                      percent    %-23.7g   
+#K SHICLIP    = 0.                      percent    %-23.7g   
+#K SNREJECT   = 50                      number     %-23d     
+#K SLOREJECT  = 3.                      sigma      %-23.7g   
+#K SHIREJECT  = 3.                      sigma      %-23.7g   
+#K RGROW      = 0.                      scaleunit  %-23.7g   
+#
+#N IMAGE               XINIT     YINIT     ID    COORDS                 LID    \
+#U imagename           pixels    pixels    ##    filename               ##     \
+#F %-23s               %-10.3f   %-10.3f   %-6d  %-23s                  %-6d    
+#
+#N MSKY           STDEV          SSKEW          NSKY   NSREJ     SIER SERROR   \
+#U counts         counts         counts         npix   npix      ##   serrors  \
+#F %-18.7g        %-15.7g        %-15.7g        %-7d   %-9d      %-5d %-9s      
+#
+aptest                 40.970    4.015     1     aptest.coo.1           1      \
+   99.21387       9.708325       2.21528        236    2        0    NoError    
+aptest                 23.061    7.032     2     aptest.coo.1           2      \
+   99.87355       10.1775        -2.898031      311    5        0    NoError    
+aptest                 18.019    7.959     3     aptest.coo.1           3      \
+   100.4501       9.781635       1.427561       327    3        0    NoError    
+aptest                 25.994    22.010    4     aptest.coo.1           4      \
+   100.9555       10.96621       6.03608        382    30       0    NoError    
+aptest                 35.985    22.001    5     aptest.coo.1           5      \
+   101.1851       10.79809       5.609305       388    24       0    NoError    
+aptest                 8.022     22.970    6     aptest.coo.1           6      \
+   99.26507       9.109837       2.391672       331    2        0    NoError    
+aptest                 30.973    25.010    7     aptest.coo.1           7      \
+   101.1451       10.46908       5.545242       381    31       0    NoError    
+aptest                 21.381    25.926    8     aptest.coo.1           8      \
+   99.01978       11.1991        7.506116       382    35       0    NoError    
+aptest                 28.957    33.916    9     aptest.coo.1           9      \
+   101.6809       10.63066       7.245667       375    42       0    NoError    
+aptest                 35.979    42.032    10    aptest.coo.1           10     \
+   102.4304       10.36387       -4.013076      360    10       0    NoError    
+
+TESTING THE QPHOT TASK
+
+#K PACKAGE    = apphot                  name       %-23s     
+#K TASK       = phot                    name       %-23s     
+#
+#K SCALE      = 1.                      units      %-23.7g   
+#K FWHMPSF    = 2.5                     scaleunit  %-23.7g   
+#K EMISSION   = yes                     switch     %-23b     
+#K DATAMIN    = INDEF                   counts     %-23.7g   
+#K DATAMAX    = INDEF                   counts     %-23.7g   
+#K EXPOSURE   = ""                      keyword    %-23s     
+#K AIRMASS    = ""                      keyword    %-23s     
+#K FILTER     = ""                      keyword    %-23s     
+#K OBSTIME    = ""                      keyword    %-23s     
+#
+#K NOISE      = poisson                 model      %-23s     
+#K SIGMA      = INDEF                   counts     %-23.7g   
+#K GAIN       = ""                      keyword    %-23s     
+#K EPADU      = 1.                      e-/adu     %-23.7g   
+#K CCDREAD    = ""                      keyword    %-23s     
+#K READNOISE  = 0.                      e-         %-23.7g   
+#
+#K CALGORITHM = centroid                algorithm  %-23s     
+#K CBOXWIDTH  = 5.                      scaleunit  %-23.7g   
+#K CTHRESHOLD = 0.                      sigma      %-23.7g   
+#K MINSNRATIO = 1.                      number     %-23.7g   
+#K CMAXITER   = 10                      number     %-23d     
+#K MAXSHIFT   = 1.                      scaleunit  %-23.7g   
+#K CLEAN      = no                      switch     %-23b     
+#K RCLEAN     = 1.                      scaleunit  %-23.7g   
+#K RCLIP      = 2.                      scaleunit  %-23.7g   
+#K KCLEAN     = 3.                      sigma      %-23.7g   
+#
+#K SALGORITHM = centroid                algorithm  %-23s     
+#K ANNULUS    = 6.                      scaleunit  %-23.7g   
+#K DANNULUS   = 7.                      scaleunit  %-23.7g   
+#K SKYVALUE   = 0.                      counts     %-23.7g   
+#K KHIST      = 3.                      sigma      %-23.7g   
+#K BINSIZE    = 0.1                     sigma      %-23.7g   
+#K SMOOTH     = yes                     switch     %-23b     
+#K SMAXITER   = 10                      number     %-23d     
+#K SLOCLIP    = 0.                      percent    %-23.7g   
+#K SHICLIP    = 0.                      percent    %-23.7g   
+#K SNREJECT   = 50                      number     %-23d     
+#K SLOREJECT  = 3.                      sigma      %-23.7g   
+#K SHIREJECT  = 3.                      sigma      %-23.7g   
+#K RGROW      = 0.                      scaleunit  %-23.7g   
+#
+#K WEIGHTING  = constant                model      %-23s     
+#K APERTURES  = 3.0,5.0                 scaleunit  %-23s     
+#K ZMAG       = 25.                     zeropoint  %-23.7g   
+#
+#N IMAGE               XINIT     YINIT     ID    COORDS                 LID    \
+#U imagename           pixels    pixels    ##    filename               ##     \
+#F %-23s               %-10.3f   %-10.3f   %-6d  %-23s                  %-6d    
+#
+#N XCENTER    YCENTER    XSHIFT  YSHIFT  XERR    YERR            CIER CERROR   \
+#U pixels     pixels     pixels  pixels  pixels  pixels          ##   cerrors  \
+#F %-14.3f    %-11.3f    %-8.3f  %-8.3f  %-8.3f  %-15.3f         %-5d %-9s      
+#
+#N MSKY           STDEV          SSKEW          NSKY   NSREJ     SIER SERROR   \
+#U counts         counts         counts         npix   npix      ##   serrors  \
+#F %-18.7g        %-15.7g        %-15.7g        %-7d   %-9d      %-5d %-9s      
+#
+#N ITIME          XAIRMASS       IFILTER                OTIME                  \
+#U timeunit       number         name                   timeunit               \
+#F %-18.7g        %-15.7g        %-23s                  %-23s                   
+#
+#N RAPERT   SUM           AREA       FLUX          MAG    MERR   PIER PERROR   \
+#U scale    counts        pixels     counts        mag    mag    ##   perrors  \
+#F %-12.2f  %-14.7g       %-11.7g    %-14.7g       %-7.3f %-6.3f %-5d %-9s      
+#
+aptest                 40.970    4.015     1     aptest.coo.1           1      \
+   40.918     4.035      -0.052  0.020   0.030   0.034          0    NoError   \
+   100.4399       9.643208       2.506018       240    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4171.005      28.37753   1320.768      17.198 0.054 0    NoError  *\
+   5.00     0.            0.         0.            INDEF  INDEF 302  EdgeImage* 
+aptest                 23.061    7.032     2     aptest.coo.1           2      \
+   23.173     6.968      0.112   -0.064  0.029   0.037          0    NoError   \
+   100.0641       10.04791       -4.22792       309    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3730.579      28.43605   885.152       17.632 0.078 0    NoError  *\
+   5.00     9201.515      78.81705   1314.762      17.203 0.088 0    NoError  * 
+aptest                 18.019    7.959     3     aptest.coo.1           3      \
+   18.036     7.917      0.017   -0.042  0.037   0.038          0    NoError   \
+   100.4458       9.776653       -1.224913      328    3        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3849.879      28.37738   999.4921      17.501 0.068 0    NoError  *\
+   5.00     9250.404      78.98147   1317.05       17.201 0.085 0    NoError  * 
+aptest                 25.994    22.010    4     aptest.coo.1           4      \
+   25.963     21.974     -0.031  -0.036  0.025   0.024          0    NoError   \
+   100.9553       10.87716       5.926847       385    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4807.196      28.38537   1941.541      16.780 0.042 0    NoError  *\
+   5.00     10227.36      79.09506   2242.29       16.623 0.056 0    NoError  * 
+aptest                 35.985    22.001    5     aptest.coo.1           5      \
+   35.942     21.982     -0.043  -0.019  0.023   0.020          0    NoError   \
+   100.8315       10.81003       5.453472       393    24       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     5733.021      28.38327   2871.093      16.355 0.030 0    NoError  *\
+   5.00     11059.55      79.05988   3087.821      16.276 0.042 0    NoError  * 
+aptest                 8.022     22.970    6     aptest.coo.1           6      \
+   8.045      22.998     0.023   0.028   0.024   0.024          0    NoError   \
+   99.23247       9.220101       3.693815       334    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     5122.001      28.38539   2305.248      16.593 0.033 0    NoError  *\
+   5.00     10344.95      79.0989    2495.772      16.507 0.045 0    NoError  * 
+aptest                 30.973    25.010    7     aptest.coo.1           7      \
+   30.944     25.017     -0.029  0.007   0.028   0.024          0    NoError   \
+   100.9658       10.52381       5.835391       386    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4406.213      28.38358   1540.443      17.031 0.049 0    NoError  *\
+   5.00     10435.21      79.06511   2452.34       16.526 0.050 0    NoError  * 
+aptest                 21.381    25.926    8     aptest.coo.1           8      \
+   21.449     25.829     0.068   -0.097  0.046   0.034          0    NoError   \
+   100.1426       11.19635       7.406093       384    32       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3029.393      28.54555   170.768       19.419 0.403 0    NoError  *\
+   5.00     8391.419      78.75763   504.4261      18.243 0.240 0    NoError  * 
+aptest                 28.957    33.916    9     aptest.coo.1           9      \
+   28.914     33.855     -0.043  -0.061  0.037   0.032          0    NoError   \
+   101.9624       10.62977       7.2338         374    43       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3641.697      28.45966   739.8808      17.827 0.095 0    NoError  *\
+   5.00     8671.925      78.84491   632.7061      17.997 0.183 0    NoError  * 
+aptest                 35.979    42.032    10    aptest.coo.1           10     \
+   35.964     42.080     -0.015  0.048   0.022   0.021          0    NoError   \
+   101.8064       10.34885       -3.98567       361    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     5202.936      28.37798   2313.876      16.589 0.035 0    NoError  *\
+   5.00     10365.88      78.98836   2324.357      16.584 0.053 0    NoError  * 
+
+TESTING THE PHOT TASK
+
+#K PACKAGE    = apphot                  name       %-23s     
+#K TASK       = phot                    name       %-23s     
+#
+#K SCALE      = 1.                      units      %-23.7g   
+#K FWHMPSF    = 2.35482                 scaleunit  %-23.7g   
+#K EMISSION   = yes                     switch     %-23b     
+#K DATAMIN    = INDEF                   counts     %-23.7g   
+#K DATAMAX    = INDEF                   counts     %-23.7g   
+#K EXPOSURE   = ""                      keyword    %-23s     
+#K AIRMASS    = ""                      keyword    %-23s     
+#K FILTER     = ""                      keyword    %-23s     
+#K OBSTIME    = ""                      keyword    %-23s     
+#
+#K NOISE      = poisson                 model      %-23s     
+#K SIGMA      = 10.                     counts     %-23.7g   
+#K GAIN       = ""                      keyword    %-23s     
+#K EPADU      = 1.                      e-/adu     %-23.7g   
+#K CCDREAD    = ""                      keyword    %-23s     
+#K READNOISE  = 0.                      e-         %-23.7g   
+#
+#K CALGORITHM = centroid                algorithm  %-23s     
+#K CBOXWIDTH  = 5.                      scaleunit  %-23.7g   
+#K CTHRESHOLD = 0.                      sigma      %-23.7g   
+#K MINSNRATIO = 1.                      number     %-23.7g   
+#K CMAXITER   = 10                      number     %-23d     
+#K MAXSHIFT   = 1.                      scaleunit  %-23.7g   
+#K CLEAN      = no                      switch     %-23b     
+#K RCLEAN     = 1.                      scaleunit  %-23.7g   
+#K RCLIP      = 2.                      scaleunit  %-23.7g   
+#K KCLEAN     = 3.                      sigma      %-23.7g   
+#
+#K SALGORITHM = centroid                algorithm  %-23s     
+#K ANNULUS    = 6.                      scaleunit  %-23.7g   
+#K DANNULUS   = 7.                      scaleunit  %-23.7g   
+#K SKYVALUE   = 0.                      counts     %-23.7g   
+#K KHIST      = 3.                      sigma      %-23.7g   
+#K BINSIZE    = 0.1                     sigma      %-23.7g   
+#K SMOOTH     = no                      switch     %-23b     
+#K SMAXITER   = 10                      number     %-23d     
+#K SLOCLIP    = 0.                      percent    %-23.7g   
+#K SHICLIP    = 0.                      percent    %-23.7g   
+#K SNREJECT   = 50                      number     %-23d     
+#K SLOREJECT  = 3.                      sigma      %-23.7g   
+#K SHIREJECT  = 3.                      sigma      %-23.7g   
+#K RGROW      = 0.                      scaleunit  %-23.7g   
+#
+#K WEIGHTING  = constant                model      %-23s     
+#K APERTURES  = 3.0,5.0                 scaleunit  %-23s     
+#K ZMAG       = 25.                     zeropoint  %-23.7g   
+#
+#N IMAGE               XINIT     YINIT     ID    COORDS                 LID    \
+#U imagename           pixels    pixels    ##    filename               ##     \
+#F %-23s               %-10.3f   %-10.3f   %-6d  %-23s                  %-6d    
+#
+#N XCENTER    YCENTER    XSHIFT  YSHIFT  XERR    YERR            CIER CERROR   \
+#U pixels     pixels     pixels  pixels  pixels  pixels          ##   cerrors  \
+#F %-14.3f    %-11.3f    %-8.3f  %-8.3f  %-8.3f  %-15.3f         %-5d %-9s      
+#
+#N MSKY           STDEV          SSKEW          NSKY   NSREJ     SIER SERROR   \
+#U counts         counts         counts         npix   npix      ##   serrors  \
+#F %-18.7g        %-15.7g        %-15.7g        %-7d   %-9d      %-5d %-9s      
+#
+#N ITIME          XAIRMASS       IFILTER                OTIME                  \
+#U timeunit       number         name                   timeunit               \
+#F %-18.7g        %-15.7g        %-23s                  %-23s                   
+#
+#N RAPERT   SUM           AREA       FLUX          MAG    MERR   PIER PERROR   \
+#U scale    counts        pixels     counts        mag    mag    ##   perrors  \
+#F %-12.2f  %-14.7g       %-11.7g    %-14.7g       %-7.3f %-6.3f %-5d %-9s      
+#
+aptest                 40.970    4.015     1     aptest.coo.1           1      \
+   40.918     4.035      -0.052  0.020   0.030   0.034          0    NoError   \
+   99.23989       9.643208       2.506018       240    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4171.005      28.37753   1354.822      17.170 0.053 0    NoError  *\
+   5.00     0.            0.         0.            INDEF  INDEF 302  EdgeImage* 
+aptest                 23.061    7.032     2     aptest.coo.1           2      \
+   23.173     6.968      0.112   -0.064  0.029   0.037          0    NoError   \
+   99.9876        10.04791       -4.22792       309    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3730.579      28.43605   887.326       17.630 0.078 0    NoError  *\
+   5.00     9201.515      78.81705   1320.787      17.198 0.087 0    NoError  * 
+aptest                 18.019    7.959     3     aptest.coo.1           3      \
+   18.036     7.917      0.017   -0.042  0.037   0.038          0    NoError   \
+   100.6985       9.655585       3.695509       327    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3849.879      28.37738   992.3189      17.508 0.068 0    NoError  *\
+   5.00     9250.404      78.98147   1297.085      17.218 0.086 0    NoError  * 
+aptest                 25.994    22.010    4     aptest.coo.1           4      \
+   25.963     21.974     -0.031  -0.036  0.025   0.024          0    NoError   \
+   100.9652       10.87716       5.926847       385    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4807.196      28.38537   1941.261      16.780 0.042 0    NoError  *\
+   5.00     10227.36      79.09506   2241.508      16.624 0.056 0    NoError  * 
+aptest                 35.985    22.001    5     aptest.coo.1           5      \
+   35.942     21.982     -0.043  -0.019  0.023   0.020          0    NoError   \
+   101.1005       10.81003       5.453472       393    24       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     5733.021      28.38327   2863.459      16.358 0.030 0    NoError  *\
+   5.00     11059.55      79.05988   3066.557      16.283 0.042 0    NoError  * 
+aptest                 8.022     22.970    6     aptest.coo.1           6      \
+   8.045      22.998     0.023   0.028   0.024   0.024          0    NoError   \
+   99.146         9.220101       3.693815       334    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     5122.001      28.38539   2307.703      16.592 0.033 0    NoError  *\
+   5.00     10344.95      79.0989    2502.611      16.504 0.045 0    NoError  * 
+aptest                 30.973    25.010    7     aptest.coo.1           7      \
+   30.944     25.017     -0.029  0.007   0.028   0.024          0    NoError   \
+   101.0137       10.52381       5.835391       386    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4406.213      28.38358   1539.082      17.032 0.049 0    NoError  *\
+   5.00     10435.21      79.06511   2448.55       16.528 0.051 0    NoError  * 
+aptest                 21.381    25.926    8     aptest.coo.1           8      \
+   21.449     25.829     0.068   -0.097  0.046   0.034          0    NoError   \
+   99.23331       11.19635       7.406093       384    32       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3029.393      28.54555   196.7238      19.265 0.351 0    NoError  *\
+   5.00     8391.419      78.75763   576.0388      18.099 0.211 0    NoError  * 
+aptest                 28.957    33.916    9     aptest.coo.1           9      \
+   28.914     33.855     -0.043  -0.061  0.037   0.032          0    NoError   \
+   101.5343       10.62977       7.2338         374    43       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3641.697      28.45966   752.0651      17.809 0.094 0    NoError  *\
+   5.00     8671.925      78.84491   666.4614      17.941 0.174 0    NoError  * 
+aptest                 35.979    42.032    10    aptest.coo.1           10     \
+   35.964     42.080     -0.015  0.048   0.022   0.021          0    NoError   \
+   102.3012       10.34885       -3.98567       361    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     5202.936      28.37798   2299.834      16.596 0.035 0    NoError  *\
+   5.00     10365.88      78.98836   2285.274      16.603 0.053 0    NoError  * 
+
+TESTING THE WPHOT TASK
+
+#K PACKAGE    = apphot                  name       %-23s     
+#K TASK       = wphot                   name       %-23s     
+#
+#K SCALE      = 1.                      units      %-23.7g   
+#K FWHMPSF    = 2.35482                 scaleunit  %-23.7g   
+#K EMISSION   = yes                     switch     %-23b     
+#K DATAMIN    = INDEF                   counts     %-23.7g   
+#K DATAMAX    = INDEF                   counts     %-23.7g   
+#K EXPOSURE   = ""                      keyword    %-23s     
+#K AIRMASS    = ""                      keyword    %-23s     
+#K FILTER     = ""                      keyword    %-23s     
+#K OBSTIME    = ""                      keyword    %-23s     
+#
+#K NOISE      = poisson                 model      %-23s     
+#K SIGMA      = 10.                     counts     %-23.7g   
+#K GAIN       = ""                      keyword    %-23s     
+#K EPADU      = 1.                      e-/adu     %-23.7g   
+#K CCDREAD    = ""                      keyword    %-23s     
+#K READNOISE  = 0.                      e-         %-23.7g   
+#
+#K CALGORITHM = centroid                algorithm  %-23s     
+#K CBOXWIDTH  = 5.                      scaleunit  %-23.7g   
+#K CTHRESHOLD = 0.                      sigma      %-23.7g   
+#K MINSNRATIO = 1.                      number     %-23.7g   
+#K CMAXITER   = 10                      number     %-23d     
+#K MAXSHIFT   = 1.                      scaleunit  %-23.7g   
+#K CLEAN      = no                      switch     %-23b     
+#K RCLEAN     = 1.                      scaleunit  %-23.7g   
+#K RCLIP      = 2.                      scaleunit  %-23.7g   
+#K KCLEAN     = 3.                      sigma      %-23.7g   
+#
+#K SALGORITHM = centroid                algorithm  %-23s     
+#K ANNULUS    = 6.                      scaleunit  %-23.7g   
+#K DANNULUS   = 7.                      scaleunit  %-23.7g   
+#K SKYVALUE   = 0.                      counts     %-23.7g   
+#K KHIST      = 3.                      sigma      %-23.7g   
+#K BINSIZE    = 0.1                     sigma      %-23.7g   
+#K SMOOTH     = no                      switch     %-23b     
+#K SMAXITER   = 10                      number     %-23d     
+#K SLOCLIP    = 0.                      percent    %-23.7g   
+#K SHICLIP    = 0.                      percent    %-23.7g   
+#K SNREJECT   = 50                      number     %-23d     
+#K SLOREJECT  = 3.                      sigma      %-23.7g   
+#K SHIREJECT  = 3.                      sigma      %-23.7g   
+#K RGROW      = 0.                      scaleunit  %-23.7g   
+#
+#K WEIGHTING  = gauss                   model      %-23s     
+#K APERTURES  = 3.0,5.0                 scaleunit  %-23s     
+#K ZMAG       = 25.                     zeropoint  %-23.7g   
+#
+#N IMAGE               XINIT     YINIT     ID    COORDS                 LID    \
+#U imagename           pixels    pixels    ##    filename               ##     \
+#F %-23s               %-10.3f   %-10.3f   %-6d  %-23s                  %-6d    
+#
+#N XCENTER    YCENTER    XSHIFT  YSHIFT  XERR    YERR            CIER CERROR   \
+#U pixels     pixels     pixels  pixels  pixels  pixels          ##   cerrors  \
+#F %-14.3f    %-11.3f    %-8.3f  %-8.3f  %-8.3f  %-15.3f         %-5d %-9s      
+#
+#N MSKY           STDEV          SSKEW          NSKY   NSREJ     SIER SERROR   \
+#U counts         counts         counts         npix   npix      ##   serrors  \
+#F %-18.7g        %-15.7g        %-15.7g        %-7d   %-9d      %-5d %-9s      
+#
+#N ITIME          XAIRMASS       IFILTER                OTIME                  \
+#U timeunit       number         name                   timeunit               \
+#F %-18.7g        %-15.7g        %-23s                  %-23s                   
+#
+#N RAPERT   SUM           AREA       FLUX          MAG    MERR   PIER PERROR   \
+#U scale    counts        pixels     counts        mag    mag    ##   perrors  \
+#F %-12.2f  %-14.7g       %-11.7g    %-14.7g       %-7.3f %-6.3f %-5d %-9s      
+#
+aptest                 40.970    4.015     1     aptest.coo.1           1      \
+   40.918     4.035      -0.052  0.020   0.030   0.034          0    NoError   \
+   99.23989       9.643208       2.506018       240    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2836.748      14.96177   1351.944      17.173 0.043 0    NoError  *\
+   5.00     0.            0.         0.            INDEF  INDEF 302  EdgeImage* 
+aptest                 23.061    7.032     2     aptest.coo.1           2      \
+   23.173     6.968      0.112   -0.064  0.029   0.037          0    NoError   \
+   99.9876        10.04791       -4.22792       309    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2237.996      14.14269   823.9028      17.710 0.063 0    NoError  *\
+   5.00     2276.413      14.49718   826.8743      17.706 0.064 0    NoError  * 
+aptest                 18.019    7.959     3     aptest.coo.1           3      \
+   18.036     7.917      0.017   -0.042  0.037   0.038          0    NoError   \
+   100.6985       9.655585       3.695509       327    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2413.599      14.29748   973.8638      17.529 0.054 0    NoError  *\
+   5.00     2457.982      14.70525   977.1854      17.525 0.055 0    NoError  * 
+aptest                 25.994    22.010    4     aptest.coo.1           4      \
+   25.963     21.974     -0.031  -0.036  0.025   0.024          0    NoError   \
+   100.9652       10.87716       5.926847       385    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3554.497      15.77462   1961.808      16.768 0.035 0    NoError  *\
+   5.00     3619.846      16.35623   1968.436      16.765 0.035 0    NoError  * 
+aptest                 35.985    22.001    5     aptest.coo.1           5      \
+   35.942     21.982     -0.043  -0.019  0.023   0.020          0    NoError   \
+   101.1005       10.81003       5.453472       393    24       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4540.683      16.45654   2876.919      16.353 0.026 0    NoError  *\
+   5.00     4624.136      17.18909   2886.311      16.349 0.027 0    NoError  * 
+aptest                 8.022     22.970    6     aptest.coo.1           6      \
+   8.045      22.998     0.023   0.028   0.024   0.024          0    NoError   \
+   99.146         9.220101       3.693815       334    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3874.586      16.04179   2284.106      16.603 0.029 0    NoError  *\
+   5.00     3945.813      16.6481    2295.221      16.598 0.029 0    NoError  * 
+aptest                 30.973    25.010    7     aptest.coo.1           7      \
+   30.944     25.017     -0.029  0.007   0.028   0.024          0    NoError   \
+   101.0137       10.52381       5.835391       386    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3115.508      15.35847   1564.092      17.014 0.040 0    NoError  *\
+   5.00     3172.792      15.87618   1569.081      17.011 0.040 0    NoError  * 
+aptest                 21.381    25.926    8     aptest.coo.1           8      \
+   21.449     25.829     0.068   -0.097  0.046   0.034          0    NoError   \
+   99.23331       11.19635       7.406093       384    32       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     1517.993      13.19316   208.792       19.201 0.228 0    NoError  *\
+   5.00     1544.931      13.45695   209.5536      19.197 0.229 0    NoError  * 
+aptest                 28.957    33.916    9     aptest.coo.1           9      \
+   28.914     33.855     -0.043  -0.061  0.037   0.032          0    NoError   \
+   101.5343       10.62977       7.2338         374    43       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     2221.41       14.12938   786.7925      17.760 0.068 0    NoError  *\
+   5.00     2260.239      14.50392   787.5936      17.759 0.069 0    NoError  * 
+aptest                 35.979    42.032    10    aptest.coo.1           10     \
+   35.964     42.080     -0.015  0.048   0.022   0.021          0    NoError   \
+   102.3012       10.34885       -3.98567       361    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3982.934      16.20755   2324.882      16.584 0.030 0    NoError  *\
+   5.00     4056.14       16.84981   2332.383      16.580 0.030 0    NoError  * 
+
+TESTING THE POLYPHOT TASK
+
+COPY OF THE POLYGONS FILE
+
+36 22 1 \40 
+26 22 1 \40
+36 42 1 \40  
+31 25 1 \40  
+29 34 1 \40 
+;
+
+#K PACKAGE    = apphot                  name       %-23s     
+#K TASK       = polyphot                name       %-23s     
+#
+#K SCALE      = 1.                      units      %-23.7g   
+#K FWHMPSF    = 2.35482                 scaleunit  %-23.7g   
+#K EMISSION   = yes                     switch     %-23b     
+#K DATAMIN    = INDEF                   counts     %-23.7g   
+#K DATAMAX    = INDEF                   counts     %-23.7g   
+#K EXPOSURE   = ""                      keyword    %-23s     
+#K AIRMASS    = ""                      keyword    %-23s     
+#K FILTER     = ""                      keyword    %-23s     
+#K OBSTIME    = ""                      keyword    %-23s     
+#
+#K NOISE      = poisson                 model      %-23s     
+#K SIGMA      = 10.                     counts     %-23.7g   
+#K GAIN       = ""                      keyword    %-23s     
+#K EPADU      = 1.                      e-/adu     %-23.7g   
+#K CCDREAD    = ""                      keyword    %-23s     
+#K READNOISE  = 0.                      e-         %-23.7g   
+#
+#K CALGORITHM = centroid                algorithm  %-23s     
+#K CBOXWIDTH  = 5.                      scaleunit  %-23.7g   
+#K CTHRESHOLD = 0.                      sigma      %-23.7g   
+#K MINSNRATIO = 1.                      number     %-23.7g   
+#K CMAXITER   = 10                      number     %-23d     
+#K MAXSHIFT   = 1.                      scaleunit  %-23.7g   
+#K CLEAN      = no                      switch     %-23b     
+#K RCLEAN     = 1.                      scaleunit  %-23.7g   
+#K RCLIP      = 2.                      scaleunit  %-23.7g   
+#K KCLEAN     = 3.                      sigma      %-23.7g   
+#
+#K SALGORITHM = centroid                algorithm  %-23s     
+#K ANNULUS    = 6.                      scaleunit  %-23.7g   
+#K DANNULUS   = 7.                      scaleunit  %-23.7g   
+#K SKYVALUE   = 0.                      counts     %-23.7g   
+#K KHIST      = 3.                      sigma      %-23.7g   
+#K BINSIZE    = 0.1                     sigma      %-23.7g   
+#K SMOOTH     = no                      switch     %-23b     
+#K SMAXITER   = 10                      number     %-23d     
+#K SLOCLIP    = 0.                      percent    %-23.7g   
+#K SHICLIP    = 0.                      percent    %-23.7g   
+#K SNREJECT   = 50                      number     %-23d     
+#K SLOREJECT  = 3.                      sigma      %-23.7g   
+#K SHIREJECT  = 3.                      sigma      %-23.7g   
+#K RGROW      = 0.                      scaleunit  %-23.7g   
+#
+#K WEIGHTING  = constant                model      %-23s     
+#K ZMAG       = 25.                     zeropoint  %-23.7g   
+#
+#N IMAGE               XINIT     YINIT     ID    COORDS                 LID    \
+#U imagename           pixels    pixels    ##    filename               ##     \
+#F %-23s               %-10.3f   %-10.3f   %-6d  %-23s                  %-6d    
+#
+#N XCENTER    YCENTER    XSHIFT  YSHIFT  XERR    YERR            CIER CERROR   \
+#U pixels     pixels     pixels  pixels  pixels  pixels          ##   cerrors  \
+#F %-14.3f    %-11.3f    %-8.3f  %-8.3f  %-8.3f  %-15.3f         %-5d %-9s      
+#
+#N MSKY           STDEV          SSKEW          NSKY   NSREJ     SIER SERROR   \
+#U counts         counts         counts         npix   npix      ##   serrors  \
+#F %-18.7g        %-15.7g        %-15.7g        %-7d   %-9d      %-5d %-9s      
+#
+#N ITIME          XAIRMASS       IFILTER                OTIME                  \
+#U timeunit       number         name                   timeunit               \
+#F %-18.7g        %-15.7g        %-23s                  %-23s                   
+#
+#N SUM            AREA           FLUX           MAG      MERR    PIER PERROR   \
+#U counts         pixels         counts         mag      mag     ##   perrors  \
+#F %-18.7g        %-15.7g        %-15.7g        %-9.3f   %-7.3f  %-5d %-9s      
+#
+#N POLYGONS            PID  OLDXMEAN OLDYMEAN XMEAN    YMEAN    MINRAD   NVER  \
+#U filename            ##   pixels   pixels   pixels   pixels   pixels   ##    \
+#F %-23s               %-5d %-9.2f   %-9.2f   %-9.2f   %-9.2f   %-9.2f   %-5d   
+#
+#N XVERTEX  YVERTEX                                                            \
+#U pixels   pixels                                                             \
+#F %-12.2f  %-9.2f                                                              
+#
+aptest                 40.970    4.015     1     aptest.coo.1           1      \
+   40.918     4.035      -0.052  0.020   0.030   0.034          0    NoError   \
+   99.23989       9.643208       2.506018       240    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3163.322       28.19201       365.5502       18.593   0.170  802  EdgeImage \
+   polygons.dat        1    31.60    29.00    40.92    4.04     14.82    5     \
+   45.32    -2.96                                                             *\
+   35.32    -2.96                                                             *\
+   45.32    17.04                                                             *\
+   40.32    0.04                                                              *\
+   38.32    9.04                                                              * 
+aptest                 23.061    7.032     2     aptest.coo.1           2      \
+   23.173     6.968      0.112   -0.064  0.029   0.037          0    NoError   \
+   99.9876        10.04791       -4.22792       309    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   5375.328       51.3654        239.4251       19.052   0.360  802  EdgeImage \
+   polygons.dat        1    31.60    29.00    23.17    6.97     14.82    5     \
+   27.57    -0.03                                                             *\
+   17.57    -0.03                                                             *\
+   27.57    19.97                                                             *\
+   22.57    2.97                                                              *\
+   20.57    11.97                                                             * 
+aptest                 18.019    7.959     3     aptest.coo.1           3      \
+   18.036     7.917      0.017   -0.042  0.037   0.038          0    NoError   \
+   100.6985       9.655585       3.695509       327    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   5982.934       56.71875       271.4393       18.916   0.322  0    NoError   \
+   polygons.dat        1    31.60    29.00    18.04    7.92     14.82    5     \
+   22.44    0.92                                                              *\
+   12.44    0.92                                                              *\
+   22.44    20.92                                                             *\
+   17.44    3.92                                                              *\
+   15.44    12.92                                                             * 
+aptest                 25.994    22.010    4     aptest.coo.1           4      \
+   25.963     21.974     -0.031  -0.036  0.025   0.024          0    NoError   \
+   100.9652       10.87716       5.926847       385    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   6435.695       56.65819       715.1895       17.864   0.139  0    NoError   \
+   polygons.dat        1    31.60    29.00    25.96    21.97    14.82    5     \
+   30.36    14.97                                                             *\
+   20.36    14.97                                                             *\
+   30.36    34.97                                                             *\
+   25.36    17.97                                                             *\
+   23.36    26.97                                                             * 
+aptest                 35.985    22.001    5     aptest.coo.1           5      \
+   35.942     21.982     -0.043  -0.019  0.023   0.020          0    NoError   \
+   101.1005       10.81003       5.453472       393    24       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   6604.454       56.64951       877.1616       17.642   0.114  0    NoError   \
+   polygons.dat        1    31.60    29.00    35.94    21.98    14.82    5     \
+   40.34    14.98                                                             *\
+   30.34    14.98                                                             *\
+   40.34    34.98                                                             *\
+   35.34    17.98                                                             *\
+   33.34    26.98                                                             * 
+aptest                 8.022     22.970    6     aptest.coo.1           6      \
+   8.045      22.998     0.023   0.028   0.024   0.024          0    NoError   \
+   99.146         9.220101       3.693815       334    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   6420.321       56.63124       805.5593       17.735   0.108  0    NoError   \
+   polygons.dat        1    31.60    29.00    8.05     23.00    14.82    5     \
+   12.45    16.00                                                             *\
+   2.45     16.00                                                             *\
+   12.45    36.00                                                             *\
+   7.45     19.00                                                             *\
+   5.45     28.00                                                             * 
+aptest                 30.973    25.010    7     aptest.coo.1           7      \
+   30.944     25.017     -0.029  0.007   0.028   0.024          0    NoError   \
+   101.0137       10.52381       5.835391       386    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   6328.973       55.97669       674.5606       17.927   0.142  0    NoError   \
+   polygons.dat        1    31.60    29.00    30.94    25.02    14.82    5     \
+   35.34    18.02                                                             *\
+   25.34    18.02                                                             *\
+   35.34    38.02                                                             *\
+   30.34    21.02                                                             *\
+   28.34    30.02                                                             * 
+aptest                 21.381    25.926    8     aptest.coo.1           8      \
+   21.449     25.829     0.068   -0.097  0.046   0.034          0    NoError   \
+   99.23331       11.19635       7.406093       384    32       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   5866.828       56.80142       230.2354       19.095   0.432  0    NoError   \
+   polygons.dat        1    31.60    29.00    21.45    25.83    14.82    5     \
+   25.85    18.83                                                             *\
+   15.85    18.83                                                             *\
+   25.85    38.83                                                             *\
+   20.85    21.83                                                             *\
+   18.85    30.83                                                             * 
+aptest                 28.957    33.916    9     aptest.coo.1           9      \
+   28.914     33.855     -0.043  -0.061  0.037   0.032          0    NoError   \
+   101.5343       10.62977       7.2338         374    43       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   6018.418       56.77885       253.4166       18.990   0.375  0    NoError   \
+   polygons.dat        1    31.60    29.00    28.91    33.85    14.82    5     \
+   33.31    26.85                                                             *\
+   23.31    26.85                                                             *\
+   33.31    46.85                                                             *\
+   28.31    29.85                                                             *\
+   26.31    38.85                                                             * 
+aptest                 35.979    42.032    10    aptest.coo.1           10     \
+   35.964     42.080     -0.015  0.048   0.022   0.021          0    NoError   \
+   102.3012       10.34885       -3.98567       361    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   6261.663       54.65002       670.899        17.933   0.139  802  EdgeImage \
+   polygons.dat        1    31.60    29.00    35.96    42.08    14.82    5     \
+   40.36    35.08                                                             *\
+   30.36    35.08                                                             *\
+   40.36    55.08                                                             *\
+   35.36    38.08                                                             *\
+   33.36    47.08                                                             * 
+
+TESTING THE RADPROF TASK
+
+#K PACKAGE    = apphot                  name       %-23s     
+#K TASK       = radprof                 name       %-23s     
+#
+#K SCALE      = 1.                      units      %-23.7g   
+#K FWHMPSF    = 2.35482                 scaleunit  %-23.7g   
+#K EMISSION   = yes                     switch     %-23b     
+#K DATAMIN    = INDEF                   counts     %-23.7g   
+#K DATAMAX    = INDEF                   counts     %-23.7g   
+#K EXPOSURE   = ""                      keyword    %-23s     
+#K AIRMASS    = ""                      keyword    %-23s     
+#K FILTER     = ""                      keyword    %-23s     
+#K OBSTIME    = ""                      keyword    %-23s     
+#
+#K NOISE      = poisson                 model      %-23s     
+#K SIGMA      = 10.                     counts     %-23.7g   
+#K GAIN       = ""                      keyword    %-23s     
+#K EPADU      = 1.                      e-/adu     %-23.7g   
+#K CCDREAD    = ""                      keyword    %-23s     
+#K READNOISE  = 0.                      e-         %-23.7g   
+#
+#K CALGORITHM = centroid                algorithm  %-23s     
+#K CBOXWIDTH  = 5.                      scaleunit  %-23.7g   
+#K CTHRESHOLD = 0.                      sigma      %-23.7g   
+#K MINSNRATIO = 1.                      number     %-23.7g   
+#K CMAXITER   = 10                      number     %-23d     
+#K MAXSHIFT   = 1.                      scaleunit  %-23.7g   
+#K CLEAN      = no                      switch     %-23b     
+#K RCLEAN     = 1.                      scaleunit  %-23.7g   
+#K RCLIP      = 2.                      scaleunit  %-23.7g   
+#K KCLEAN     = 3.                      sigma      %-23.7g   
+#
+#K SALGORITHM = centroid                algorithm  %-23s     
+#K ANNULUS    = 6.                      scaleunit  %-23.7g   
+#K DANNULUS   = 7.                      scaleunit  %-23.7g   
+#K SKYVALUE   = 0.                      counts     %-23.7g   
+#K KHIST      = 3.                      sigma      %-23.7g   
+#K BINSIZE    = 0.1                     sigma      %-23.7g   
+#K SMOOTH     = no                      switch     %-23b     
+#K SMAXITER   = 10                      number     %-23d     
+#K SLOCLIP    = 0.                      percent    %-23.7g   
+#K SHICLIP    = 0.                      percent    %-23.7g   
+#K SNREJECT   = 50                      number     %-23d     
+#K SLOREJECT  = 3.                      sigma      %-23.7g   
+#K SHIREJECT  = 3.                      sigma      %-23.7g   
+#K RGROW      = 0.                      scaleunit  %-23.7g   
+#
+#K WEIGHTING  = constant                model      %-23s     
+#K APERTURES  = 3.0,5.0                 scaleunit  %-23s     
+#K ZMAG       = 25.                     zeropoint  %-23.7g   
+#
+#K RADIUS     = 8.                      scaleunit  %-23.7g   
+#K STEPSIZE   = 0.25                    scaleunit  %-23.7g   
+#K ORDER      = 4                       number     %-23d     
+#K KREJECT    = 3.                      sigma      %-23.7g   
+#K NREJECT    = 3                       number     %-23d     
+#
+#N IMAGE               XINIT     YINIT     ID    COORDS                 LID    \
+#U imagename           pixels    pixels    ##    filename               ##     \
+#F %-23s               %-10.3f   %-10.3f   %-6d  %-23s                  %-6d    
+#
+#N XCENTER    YCENTER    XSHIFT  YSHIFT  XERR    YERR            CIER CERROR   \
+#U pixels     pixels     pixels  pixels  pixels  pixels          ##   cerrors  \
+#F %-14.3f    %-11.3f    %-8.3f  %-8.3f  %-8.3f  %-15.3f         %-5d %-9s      
+#
+#N MSKY           STDEV          SSKEW          NSKY   NSREJ     SIER SERROR   \
+#U counts         counts         counts         npix   npix      ##   serrors  \
+#F %-18.7g        %-15.7g        %-15.7g        %-7d   %-9d      %-5d %-9s      
+#
+#N ITIME          XAIRMASS       IFILTER                OTIME                  \
+#U timeunit       number         name                   timeunit               \
+#F %-18.7g        %-15.7g        %-23s                  %-23s                   
+#
+#N RAPERT   SUM           AREA       FLUX          MAG    MERR   PIER PERROR   \
+#U scale    counts        pixels     counts        mag    mag    ##   perrors  \
+#F %-12.2f  %-14.7g       %-11.7g    %-14.7g       %-7.3f %-6.3f %-5d %-9s      
+#
+#N PFWHM     INORM          TINORM                               RIER RERROR   \
+#U Scale     counts         counts                               ##   rerrors  \
+#F %-13.3f   %-15.7f        %-36.7f                              %-5d %-9s      
+#
+#N PRADIUS   INTENSITY      TINTENSITY                                         \
+#U scale     counts         counts                                             \
+#F %-13.3f   %-15.7f        %-15.7f                                             
+#
+aptest                 40.970    4.015     1     aptest.coo.1           1      \
+   40.918     4.035      -0.052  0.020   0.030   0.034          0    NoError   \
+   99.23989       9.643208       2.506018       240    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4171.005      28.37753   1354.822      17.170 0.053 0    NoError  *\
+   5.00     0.            0.         0.            INDEF  INDEF 302  EdgeImage*\
+   2.391     216.2561       1544.768                            0    NoError   \
+   0.000     1.             0.                                                *\
+   0.250     0.9227667      0.02590183                                        *\
+   0.500     0.8252692      0.09770365                                        *\
+   0.750     0.7137477      0.2030586                                         *\
+   1.000     0.5944421      0.3284447                                         *\
+   1.250     0.4735927      0.4599643                                         *\
+   1.500     0.3574398      0.5848695                                         *\
+   1.750     0.2522234      0.6928949                                         *\
+   2.000     0.1641836      0.777634                                          *\
+   2.250     0.09796437     0.837737                                          *\
+   2.500     0.05182431     0.8758394                                         *\
+   2.750     0.02242579     0.8964111                                         *\
+   3.000     0.006431194    0.9048427                                         *\
+   3.250     5.028978E-4    0.9067184                                         *\
+   3.500     0.001303277    0.9070807                                         *\
+   3.750     0.005494698    0.909696                                          *\
+   4.000     0.00973954     0.9163232                                         *\
+   4.250     0.01138027     0.9261282                                         *\
+   4.500     0.01047973     0.9368135                                         *\
+   4.750     0.007780871    0.9462075                                         *\
+   5.000     0.004026636    0.95258                                           *\
+   5.250     -4.003127E-5   0.954802                                          *\
+   5.500     -0.003676188   0.9525098                                         *\
+   5.750     -0.006138886   0.9462688                                         *\
+   6.000     -0.006685186   0.9377354                                         *\
+   6.250     -0.004849934   0.9297298                                         *\
+   6.500     -0.00127915    0.9253014                                         *\
+   6.750     0.003103354    0.9266086                                         *\
+   7.000     0.007373765    0.9346191                                         *\
+   7.250     0.01060827     0.9489222                                         *\
+   7.500     0.01188306     0.9674734                                         *\
+   7.750     0.01027432     0.9865847                                         *\
+   8.000     0.004858243    1.                                                * 
+aptest                 23.061    7.032     2     aptest.coo.1           2      \
+   23.173     6.968      0.112   -0.064  0.029   0.037          0    NoError   \
+   99.9876        10.04791       -4.22792       309    5        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3730.579      28.43605   887.326       17.630 0.078 0    NoError  *\
+   5.00     9201.515      78.81705   1320.787      17.198 0.087 0    NoError  *\
+   1.987     151.1721       1151.439                            0    NoError   \
+   0.000     1.             0.                                                *\
+   0.250     0.865822       0.02303628                                        *\
+   0.500     0.736102       0.08450191                                        *\
+   0.750     0.6125864      0.1707824                                         *\
+   1.000     0.4970207      0.2702755                                         *\
+   1.250     0.3911514      0.3726451                                         *\
+   1.500     0.2967245      0.4694771                                         *\
+   1.750     0.215486       0.5545617                                         *\
+   2.000     0.1491821      0.6242707                                         *\
+   2.250     0.09888837     0.6778458                                         *\
+   2.500     0.06299828     0.7167963                                         *\
+   2.750     0.03923489     0.7438715                                         *\
+   3.000     0.02532123     0.7625201                                         *\
+   3.250     0.01898034     0.7764236                                         *\
+   3.500     0.01793523     0.7890258                                         *\
+   3.750     0.01990894     0.8030636                                         *\
+   4.000     0.02262449     0.8200983                                         *\
+   4.250     0.02421781     0.8401304                                         *\
+   4.500     0.02447639     0.8621917                                         *\
+   4.750     0.02360061     0.8851982                                         *\
+   5.000     0.02179087     0.9080779                                         *\
+   5.250     0.01924754     0.9298099                                         *\
+   5.500     0.01617101     0.9494671                                         *\
+   5.750     0.01276168     0.9662564                                         *\
+   6.000     0.009219914    0.9795609                                         *\
+   6.250     0.005760226    0.9889848                                         *\
+   6.500     0.002653584    0.9944479                                         *\
+   6.750     1.850715E-4    0.9962875                                         *\
+   7.000     -0.001360224   0.9953224                                         *\
+   7.250     -0.00169722    0.9929064                                         *\
+   7.500     -5.408283E-4   0.9910118                                         *\
+   7.750     0.002394035    0.9921929                                         *\
+   8.000     0.007392456    1.                                                * 
+aptest                 18.019    7.959     3     aptest.coo.1           3      \
+   18.036     7.917      0.017   -0.042  0.037   0.038          0    NoError   \
+   100.6985       9.655585       3.695509       327    4        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3849.879      28.37738   992.3189      17.508 0.068 0    NoError  *\
+   5.00     9250.404      78.98147   1297.085      17.218 0.086 0    NoError  *\
+   2.293     158.2156       1210.404                            0    NoError   \
+   0.000     1.             0.                                                *\
+   0.250     0.9042593      0.02377478                                        *\
+   0.500     0.7972324      0.08895286                                        *\
+   0.750     0.6833562      0.1834935                                         *\
+   1.000     0.5670673      0.2953272                                         *\
+   1.250     0.4528027      0.4125431                                         *\
+   1.500     0.3449992      0.5244941                                         *\
+   1.750     0.2480934      0.6226566                                         *\
+   2.000     0.1665222      0.701551                                          *\
+   2.250     0.103554       0.759531                                          *\
+   2.500     0.05778385     0.7980267                                         *\
+   2.750     0.02663848     0.8200462                                         *\
+   3.000     0.007544565    0.8295251                                         *\
+   3.250     -0.002071176   0.8308028                                         *\
+   3.500     -0.004782042   0.8280932                                         *\
+   3.750     -0.003161336   0.8249558                                         *\
+   4.000     2.176499E-4    0.8237696                                         *\
+   4.250     0.003227757    0.8252947                                         *\
+   4.500     0.005526389    0.8292859                                         *\
+   4.750     0.007217092    0.8353878                                         *\
+   5.000     0.008403406    0.8432482                                         *\
+   5.250     0.009188878    0.8525382                                         *\
+   5.500     0.009677052    0.8629732                                         *\
+   5.750     0.009971472    0.8743346                                         *\
+   6.000     0.01017568     0.8864907                                         *\
+   6.250     0.01036686     0.8994102                                         *\
+   6.500     0.01051672     0.913086                                          *\
+   6.750     0.01057063     0.9274426                                         *\
+   7.000     0.01047394     0.9423162                                         *\
+   7.250     0.010172       0.9574456                                         *\
+   7.500     0.009610177    0.9724553                                         *\
+   7.750     0.008733812    0.9868627                                         *\
+   8.000     0.007488266    1.                                                * 
+aptest                 25.994    22.010    4     aptest.coo.1           4      \
+   25.963     21.974     -0.031  -0.036  0.025   0.024          0    NoError   \
+   100.9652       10.87716       5.926847       385    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4807.196      28.38537   1941.261      16.780 0.042 0    NoError  *\
+   5.00     10227.36      79.09506   2241.508      16.624 0.056 0    NoError  *\
+   2.122     343.064        2254.533                            0    NoError   \
+   0.000     1.             0.                                                *\
+   0.250     0.8876775      0.02726374                                        *\
+   0.500     0.7690386      0.1010589                                         *\
+   0.750     0.6478873      0.2062698                                         *\
+   1.000     0.528028       0.3285914                                         *\
+   1.250     0.4132646      0.4544163                                         *\
+   1.500     0.3074014      0.5720176                                         *\
+   1.750     0.2142424      0.6723859                                         *\
+   2.000     0.1375918      0.7501533                                         *\
+   2.250     0.08014292     0.8043674                                         *\
+   2.500     0.04014588     0.8375536                                         *\
+   2.750     0.01474        0.8539588                                         *\
+   3.000     0.001064576    0.8587325                                         *\
+   3.250     -0.00374107    0.8572471                                         *\
+   3.500     -0.002537637   0.854414                                          *\
+   3.750     0.001814191    0.8539991                                         *\
+   4.000     0.006453723    0.8579415                                         *\
+   4.250     0.00908578     0.8658036                                         *\
+   4.500     0.009677224    0.8757717                                         *\
+   4.750     0.008760427    0.8860725                                         *\
+   5.000     0.006867759    0.895237                                          *\
+   5.250     0.004531594    0.9022254                                         *\
+   5.500     0.002284304    0.9065542                                         *\
+   5.750     6.582590E-4    0.9084247                                         *\
+   6.000     1.858331E-4    0.9088483                                         *\
+   6.250     0.001211267    0.9097074                                         *\
+   6.500     0.003326285    0.9130746                                         *\
+   6.750     0.005934482    0.9203947                                         *\
+   7.000     0.008439449    0.9322717                                         *\
+   7.250     0.01024478     0.9483363                                         *\
+   7.500     0.01075408     0.9670672                                         *\
+   7.750     0.00937093     0.985786                                          *\
+   8.000     0.005498925    1.                                                * 
+aptest                 35.985    22.001    5     aptest.coo.1           5      \
+   35.942     21.982     -0.043  -0.019  0.023   0.020          0    NoError   \
+   101.1005       10.81003       5.453472       393    24       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     5733.021      28.38327   2863.459      16.358 0.030 0    NoError  *\
+   5.00     11059.55      79.05988   3066.557      16.283 0.042 0    NoError  *\
+   2.375     445.7102       3038.369                            0    NoError   \
+   0.000     1.             0.                                                *\
+   0.250     0.9201241      0.02707613                                        *\
+   0.500     0.8212217      0.1020146                                         *\
+   0.750     0.7092435      0.2117844                                         *\
+   1.000     0.59014        0.3422775                                         *\
+   1.250     0.4698621      0.4790495                                         *\
+   1.500     0.3543604      0.6088599                                         *\
+   1.750     0.2495854      0.7209991                                         *\
+   2.000     0.161488       0.8086655                                         *\
+   2.250     0.09451256     0.8701636                                         *\
+   2.500     0.04707929     0.9078595                                         *\
+   2.750     0.01610218     0.9260688                                         *\
+   3.000     -0.001504758   0.9301678                                         *\
+   3.250     -0.008827498   0.9258893                                         *\
+   3.500     -0.008952036   0.91861                                           *\
+   3.750     -0.004964348   0.912639                                          *\
+   4.000     4.957810E-5    0.9105096                                         *\
+   4.250     0.003579234    0.9123987                                         *\
+   4.500     0.005416035    0.9170685                                         *\
+   4.750     0.005926876    0.9232164                                         *\
+   5.000     0.005478649    0.9296928                                         *\
+   5.250     0.00443825     0.9355835                                         *\
+   5.500     0.003172573    0.9402948                                         *\
+   5.750     0.002048509    0.9436378                                         *\
+   6.000     0.001432956    0.945913                                          *\
+   6.250     0.001586757    0.9479578                                         *\
+   6.500     0.002346563    0.9507928                                         *\
+   6.750     0.003442974    0.9551917                                         *\
+   7.000     0.004606592    0.9615819                                         *\
+   7.250     0.005568022    0.9699865                                         *\
+   7.500     0.00605786     0.9799476                                         *\
+   7.750     0.00580671     0.9905188                                         *\
+   8.000     0.004545175    1.                                                * 
+aptest                 8.022     22.970    6     aptest.coo.1           6      \
+   8.045      22.998     0.023   0.028   0.024   0.024          0    NoError   \
+   99.146         9.220101       3.693815       334    2        0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     5122.001      28.38539   2307.703      16.592 0.033 0    NoError  *\
+   5.00     10344.95      79.0989    2502.611      16.504 0.045 0    NoError  *\
+   2.506     345.8007       2546.185                            0    NoError   \
+   0.000     1.             0.                                                *\
+   0.250     0.9413652      0.02555182                                        *\
+   0.500     0.8545099      0.09719767                                        *\
+   0.750     0.747127       0.2036679                                         *\
+   1.000     0.6269093      0.3315158                                         *\
+   1.250     0.5015498      0.4663952                                         *\
+   1.500     0.3787416      0.5947986                                         *\
+   1.750     0.2661772      0.7056744                                         *\
+   2.000     0.1715499      0.7920667                                         *\
+   2.250     0.1006591      0.8525574                                         *\
+   2.500     0.05173062     0.8900957                                         *\
+   2.750     0.02109688     0.9095846                                         *\
+   3.000     0.005090379    0.9168915                                         *\
+   3.250     4.354784E-5    0.9180748                                         *\
+   3.500     0.00228883     0.9185984                                         *\
+   3.750     0.008158673    0.9225498                                         *\
+   4.000     0.01398553     0.9318603                                         *\
+   4.250     0.01683648     0.9456781                                         *\
+   4.500     0.01671712     0.9615381                                         *\
+   4.750     0.01436771     0.9770153                                         *\
+   5.000     0.01052848     0.9900409                                         *\
+   5.250     0.005939678    0.9990574                                         *\
+   5.500     0.001341544    1.003177                                          *\
+   5.750     -0.002525681   1.002339                                          *\
+   6.000     -0.004921753   0.9974682                                         *\
+   6.250     -0.005332022   0.9905605                                         *\
+   6.500     -0.004144202   0.9839757                                         *\
+   6.750     -0.001971594   0.9795842                                         *\
+   7.000     5.724947E-4    0.9785609                                         *\
+   7.250     0.00287476     0.9812637                                         *\
+   7.500     0.004321897    0.9870732                                         *\
+   7.750     0.004300605    0.9943672                                         *\
+   8.000     0.002197575    1.                                                * 
+aptest                 30.973    25.010    7     aptest.coo.1           7      \
+   30.944     25.017     -0.029  0.007   0.028   0.024          0    NoError   \
+   101.0137       10.52381       5.835391       386    30       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     4406.213      28.38358   1539.082      17.032 0.049 0    NoError  *\
+   5.00     10435.21      79.06511   2448.55       16.528 0.051 0    NoError  *\
+   1.992     290.0708       2571.185                            0    NoError   \
+   0.000     1.             0.                                                *\
+   0.250     0.8734556      0.01994819                                        *\
+   0.500     0.7455636      0.07336008                                        *\
+   0.750     0.619397       0.1484283                                         *\
+   1.000     0.4980288      0.2345377                                         *\
+   1.250     0.3845316      0.3219344                                         *\
+   1.500     0.2819781      0.4025044                                         *\
+   1.750     0.1934412      0.4702563                                         *\
+   2.000     0.1219937      0.5218794                                         *\
+   2.250     0.06970803     0.5571967                                         *\
+   2.500     0.03465501     0.5784768                                         *\
+   2.750     0.01390507     0.5891981                                         *\
+   3.000     0.004528669    0.5934395                                         *\
+   3.250     0.003596252    0.5953646                                         *\
+   3.500     0.008178266    0.5987017                                         *\
+   3.750     0.01534516     0.6062245                                         *\
+   4.000     0.02216738     0.6192347                                         *\
+   4.250     0.0263053      0.6371465                                         *\
+   4.500     0.02777902     0.6582701                                         *\
+   4.750     0.02719858     0.680917                                          *\
+   5.000     0.02517401     0.7036138                                         *\
+   5.250     0.02231534     0.7252082                                         *\
+   5.500     0.0192326      0.7449775                                         *\
+   5.750     0.01653583     0.7627373                                         *\
+   6.000     0.01483505     0.7789481                                         *\
+   6.250     0.01459024     0.7947847                                         *\
+   6.500     0.01566112     0.8117662                                         *\
+   6.750     0.01775735     0.8313051                                         *\
+   7.000     0.02058859     0.8546145                                         *\
+   7.250     0.02386449     0.8826594                                         *\
+   7.500     0.02729472     0.9161003                                         *\
+   7.750     0.03058894     0.9552577                                         *\
+   8.000     0.03345681     1.                                                * 
+aptest                 21.381    25.926    8     aptest.coo.1           8      \
+   21.449     25.829     0.068   -0.097  0.046   0.034          0    NoError   \
+   99.23331       11.19635       7.406093       384    32       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3029.393      28.54555   196.7238      19.265 0.351 0    NoError  *\
+   5.00     8391.419      78.75763   576.0388      18.099 0.211 0    NoError  *\
+   1.083     74.27343       644.1711                            0    NoError   \
+   0.000     1.             0.                                                *\
+   0.250     0.7363066      0.01774652                                        *\
+   0.500     0.5268655      0.05978198                                        *\
+   0.750     0.3650606      0.1091788                                         *\
+   1.000     0.2442753      0.1565249                                         *\
+   1.250     0.1578934      0.1966404                                         *\
+   1.500     0.0992985      0.2279391                                         *\
+   1.750     0.0618743      0.2510787                                         *\
+   2.000     0.03900446     0.2678061                                         *\
+   2.250     0.02495991     0.2798274                                         *\
+   2.500     0.01756085     0.2887302                                         *\
+   2.750     0.01551475     0.2963988                                         *\
+   3.000     0.01752907     0.3048617                                         *\
+   3.250     0.0223113      0.3160545                                         *\
+   3.500     0.02856893     0.3315868                                         *\
+   3.750     0.03500941     0.3525076                                         *\
+   4.000     0.04034025     0.3790721                                         *\
+   4.250     0.04355615     0.4105591                                         *\
+   4.500     0.04480086     0.4456856                                         *\
+   4.750     0.04450537     0.4831806                                         *\
+   5.000     0.04310066     0.5219159                                         *\
+   5.250     0.04101771     0.5609835                                         *\
+   5.500     0.03868752     0.5997731                                         *\
+   5.750     0.03654108     0.6380512                                         *\
+   6.000     0.03500936     0.676038                                          *\
+   6.250     0.03437612     0.7144456                                         *\
+   6.500     0.03433612     0.7540778                                         *\
+   6.750     0.03443689     0.7953467                                         *\
+   7.000     0.03422596     0.8381492                                         *\
+   7.250     0.03325086     0.8817921                                         *\
+   7.500     0.03105912     0.9248849                                         *\
+   7.750     0.02719826     0.965351                                          *\
+   8.000     0.02121582     1.                                                * 
+aptest                 28.957    33.916    9     aptest.coo.1           9      \
+   28.914     33.855     -0.043  -0.061  0.037   0.032          0    NoError   \
+   101.5343       10.62977       7.2338         374    43       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     3641.697      28.45966   752.0651      17.809 0.094 0    NoError  *\
+   5.00     8671.925      78.84491   666.4614      17.941 0.174 0    NoError  *\
+   2.836     106.5747       880.723                             0    NoError   \
+   0.000     1.             0.                                                *\
+   0.250     1.013624       0.02423622                                        *\
+   0.500     0.9672641      0.09492765                                        *\
+   0.750     0.8743206      0.2043492                                         *\
+   1.000     0.7481931      0.3391375                                         *\
+   1.250     0.6022814      0.4831813                                         *\
+   1.500     0.4499851      0.620076                                          *\
+   1.750     0.3047041      0.7356982                                         *\
+   2.000     0.1798379      0.8207347                                         *\
+   2.250     0.0857805      0.872952                                          *\
+   2.500     0.02090267     0.8957653                                         *\
+   2.750     -0.01943075    0.8950504                                         *\
+   3.000     -0.03985488    0.8779708                                         *\
+   3.250     -0.04500479    0.8521073                                         *\
+   3.500     -0.03951563    0.8245752                                         *\
+   3.750     -0.02802249    0.801142                                          *\
+   4.000     -0.0151605     0.7853506                                         *\
+   4.250     -0.004722403   0.7777955                                         *\
+   4.500     0.002868396    0.7772376                                         *\
+   4.750     0.008030853    0.7822112                                         *\
+   5.000     0.01118392     0.7912651                                         *\
+   5.250     0.01274654     0.8030393                                         *\
+   5.500     0.01313768     0.8163453                                         *\
+   5.750     0.01277628     0.8302456                                         *\
+   6.000     0.0120813      0.8441337                                         *\
+   6.250     0.01143499     0.8578024                                         *\
+   6.500     0.01107288     0.8713992                                         *\
+   6.750     0.01119376     0.8853583                                         *\
+   7.000     0.01199648     0.9004293                                         *\
+   7.250     0.01367984     0.9177102                                         *\
+   7.500     0.01644267     0.9387037                                         *\
+   7.750     0.02048379     0.9652873                                         *\
+   8.000     0.02600202     1.                                                * 
+aptest                 35.979    42.032    10    aptest.coo.1           10     \
+   35.964     42.080     -0.015  0.048   0.022   0.021          0    NoError   \
+   102.3012       10.34885       -3.98567       361    10       0    NoError   \
+   1.             INDEF          INDEF                  INDEF                  \
+   3.00     5202.936      28.37798   2299.834      16.596 0.035 0    NoError  *\
+   5.00     10365.88      78.98836   2285.274      16.603 0.053 0    NoError  *\
+   2.133     407.8795       2224.455                            0    NoError   \
+   0.000     1.             0.                                                *\
+   0.250     0.8885142      0.03287732                                        *\
+   0.500     0.7705941      0.1219348                                         *\
+   0.750     0.6499999      0.2490512                                         *\
+   1.000     0.5304921      0.3970332                                         *\
+   1.250     0.415831       0.5494763                                         *\
+   1.500     0.309777       0.6921746                                         *\
+   1.750     0.2160905      0.8141185                                         *\
+   2.000     0.1385318      0.9085944                                         *\
+   2.250     0.07978414     0.9741102                                         *\
+   2.500     0.03822199     1.01332                                           *\
+   2.750     0.01114259     1.030993                                          *\
+   3.000     -0.004156809   1.033076                                          *\
+   3.250     -0.01037893    1.025919                                          *\
+   3.500     -0.01022651    1.015499                                          *\
+   3.750     -0.006402288   1.00664                                           *\
+   4.000     -0.001609001   1.002236                                          *\
+   4.250     0.001945716    1.002615                                          *\
+   4.500     0.004034612    1.006535                                          *\
+   4.750     0.00492554     1.012626                                          *\
+   5.000     0.004886349    1.019608                                          *\
+   5.250     0.004184891    1.026363                                          *\
+   5.500     0.003089017    1.032021                                          *\
+   5.750     0.001866576    1.036027                                          *\
+   6.000     7.854190E-4    1.038225                                          *\
+   6.250     4.021089E-5    1.038901                                          *\
+   6.500     -4.671276E-4   1.038483                                          *\
+   6.750     -9.078618E-4   1.037172                                          *\
+   7.000     -0.001453257   1.034862                                          *\
+   7.250     -0.002274578   1.031096                                          *\
+   7.500     -0.003543091   1.024998                                          *\
+   7.750     -0.00543006    1.015284                                          *\
+   8.000     -0.008106751   1.                                                * 
+
+TESTING THE FITPSF TASK
+
+#K PACKAGE    = apphot                  name       %-23s     
+#K TASK       = fitpsf                  name       %-23s     
+#
+#K SCALE      = 1.                      units      %-23.7g   
+#K FWHMPSF    = 2.35482                 scaleunit  %-23.7g   
+#K EMISSION   = yes                     switch     %-23b     
+#K DATAMIN    = INDEF                   counts     %-23.7g   
+#K DATAMAX    = INDEF                   counts     %-23.7g   
+#K EXPOSURE   = ""                      keyword    %-23s     
+#K AIRMASS    = ""                      keyword    %-23s     
+#K FILTER     = ""                      keyword    %-23s     
+#K OBSTIME    = ""                      keyword    %-23s     
+#
+#K NOISE      = poisson                 model      %-23s     
+#K SIGMA      = 10.                     counts     %-23.7g   
+#K GAIN       = ""                      keyword    %-23s     
+#K EPADU      = 1.                      e-/adu     %-23.7g   
+#K CCDREAD    = ""                      keyword    %-23s     
+#K READNOISE  = 0.                      e-         %-23.7g   
+#
+#K FUNCTION   = radgauss                model      %-23s     
+#K BOX        = 7.                      scaleunit  %-23.7g   
+#K MAXITER    = 50                      scaleunit  %-23d     
+#K KREJECT    = 3.                      sigma      %-23.7g   
+#K NREJECT    = 0                       number     %-23d     
+#
+#N IMAGE               XINIT     YINIT     ID    COORDS                 LID    \
+#U imagename           pixels    pixels    ##    filename               ##     \
+#F %-23s               %-10.3f   %-10.3f   %-6d  %-23s                  %-6d    
+#
+#N XCENTER   YCENTER   RSIGMA   AMPLITUDE      SKY                             \
+#U pixels    pixels    pixels   counts         counts                          \
+#F %-13.3f   %-10.3f   %-9.2f   %-15.7g        %-15.7g                          
+#
+#N EXCENTER  EYCENTER  ERSIGMA  EAMPLITUDE     ESKY           IER  ERROR       \
+#U pixels    pixels    pixels   counts         counts         ##   errors      \
+#F %-13.3f   %-10.3f   %-9.3f   %-15.7g        %-15.7g        %-5d %-13s        
+#
+aptest                 40.970    4.015     1     aptest.coo.1           1      \
+   41.033    4.021     1.02     212.5623       98.522                          \
+   0.007     0.007     0.042    1.729672       0.3092161      0    NoError      
+aptest                 23.061    7.032     2     aptest.coo.1           2      \
+   23.044    7.043     0.98     129.364        102.8717                        \
+   0.011     0.011     0.051    1.626345       0.2961586      0    NoError      
+aptest                 18.019    7.959     3     aptest.coo.1           3      \
+   18.024    7.958     1.03     149.2539       101.1752                        \
+   0.010     0.010     0.049    1.588798       0.311159       0    NoError      
+aptest                 25.994    22.010    4     aptest.coo.1           4      \
+   25.994    22.001    0.97     322.9102       103.0557                        \
+   0.005     0.005     0.034    2.126098       0.2986559      0    NoError      
+aptest                 35.985    22.001    5     aptest.coo.1           5      \
+   35.975    22.002    1.02     452.1832       99.07788                        \
+   0.004     0.004     0.031    2.220453       0.3151862      0    NoError      
+aptest                 8.022     22.970    6     aptest.coo.1           6      \
+   8.013     22.960    0.98     362.3443       103.8627                        \
+   0.005     0.005     0.033    2.126255       0.3074307      0    NoError      
+aptest                 30.973    25.010    7     aptest.coo.1           7      \
+   30.962    25.019    0.93     262.8364       105.1625                        \
+   0.006     0.006     0.036    2.082348       0.2908308      0    NoError      
+aptest                 21.381    25.926    8     aptest.coo.1           8      \
+   21.316    25.917    0.75     46.43018       100.1987                        \
+   0.027     0.027     0.065    1.741858       0.2413604      0    NoError      
+aptest                 28.957    33.916    9     aptest.coo.1           9      \
+   28.951    33.946    1.04     129.2622       97.59361                        \
+   0.011     0.011     0.051    1.500993       0.3040484      0    NoError      
+aptest                 35.979    42.032    10    aptest.coo.1           10     \
+   35.979    42.004    1.00     382.0725       99.2345                         \
+   0.005     0.005     0.032    2.163273       0.3038799      0    NoError      
+
+APPHOT PACKAGE TESTS COMPLETED
+

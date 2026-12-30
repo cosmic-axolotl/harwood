@@ -33,6 +33,12 @@ swamps the star. An aperture that reaches into the sky annulus is refused,
 since the sky would then be measured over the star; one that ends where the
 annulus starts is fine.
 
+## The image scale
+
+`--scale` is IRAF's: the size of a pixel, in arcseconds say. The radii and
+widths are then in arcseconds too, so that `--scale 0.5 --apertures 3` is an
+aperture 6 pixels in radius. Left at 1, everything is in pixels.
+
 ## The table
 
 IRAF's columns: the starting and final positions, the shift and its error,
