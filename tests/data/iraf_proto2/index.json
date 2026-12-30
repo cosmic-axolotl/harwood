@@ -1,0 +1,2556 @@
+{
+"imcntr-r": {
+"said": [
+"[r] x:   20.408   y:   18.532"
+]
+},
+"epix-r": {
+"said": [
+"             20       21       22 ",
+"      18   917.97  853.131  545.619 ",
+"      19  956.786  884.738     562. ",
+"      20   679.38   629.64  413.169 ",
+"median 679.3796, mean 715.826, sigma 193.4227, sample 9 pixels"
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"imscale-r": {
+"said": [
+"Task imscale:",
+"    Lower = -9.900000E36",
+"    Upper = 9.900000E36",
+"    r:  Mean = 120.8483",
+"    Scale = 0.08274838",
+"    out003:  Mean = 10."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"imscale-r-cut": {
+"said": [
+"Task imscale:",
+"    Lower = 90.",
+"    Upper = 300.",
+"    r:  Mean = 113.1537",
+"    Scale = 0.008837538",
+"    out004:  Mean = 1."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"ringavg-r": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     1.00        5      827.9      128.7      57.54",
+"    1.00     2.00        8      569.3      164.5      58.16",
+"    2.00     3.00       16      326.5      119.2      29.79",
+"    3.00     4.00       20      175.9      49.31      11.03",
+"    4.00     5.00       32      119.6      13.54      2.394",
+"    5.00     6.00       32      107.3      4.481     0.7921",
+"    6.00     7.00       36      106.9      2.805     0.4675",
+"    7.00     8.00       48      106.1       3.31     0.4778",
+"    8.00     9.00       56        106      3.266     0.4364",
+"    9.00    10.00       64      105.9      3.312      0.414"
+]
+},
+"imcntr-s": {
+"said": [
+"[s] x:   20.409   y:   18.532"
+]
+},
+"epix-s": {
+"said": [
+"             20       21       22 ",
+"      18     918.     853.     546. ",
+"      19     957.     885.     562. ",
+"      20     679.     630.     413. ",
+"median 679., mean 715.8889, sigma 193.457, sample 9 pixels"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"imscale-s": {
+"said": [
+"Task imscale:",
+"    Lower = -9.900000E36",
+"    Upper = 9.900000E36",
+"    s:  Mean = 120.8473",
+"    Scale = 0.08274904",
+"    out008:  Mean = 10."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"imscale-s-cut": {
+"said": [
+"Task imscale:",
+"    Lower = 90.",
+"    Upper = 300.",
+"    s:  Mean = 113.1514",
+"    Scale = 0.008837713",
+"    out009:  Mean = 1."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"ringavg-s": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     1.00        5        828      128.8      57.58",
+"    1.00     2.00        8      569.4      164.6      58.19",
+"    2.00     3.00       16      326.4      119.3      29.81",
+"    3.00     4.00       20      175.9      49.32      11.03",
+"    4.00     5.00       32      119.7      13.56      2.397",
+"    5.00     6.00       32      107.3      4.411     0.7798",
+"    6.00     7.00       36      106.8      2.741     0.4569",
+"    7.00     8.00       48      106.1      3.358     0.4847",
+"    8.00     9.00       56        106      3.347     0.4472",
+"    9.00    10.00       64      105.9      3.328      0.416"
+]
+},
+"imcntr-i": {
+"said": [
+"[i] x:   20.408   y:   18.532"
+]
+},
+"epix-i": {
+"said": [
+"             20       21       22 ",
+"      18  275391.  255939.  163686. ",
+"      19  287036.  265421.  168600. ",
+"      20  203814.  188892.  123951. ",
+"median 203814., mean 214747.8, sigma 58026.64, sample 9 pixels"
+],
+"image": [
+32,
+[
+48,
+64
+]
+]
+},
+"imscale-i": {
+"said": [
+"Task imscale:",
+"    Lower = -9.900000E36",
+"    Upper = 9.900000E36",
+"    i:  Mean = 36254.51",
+"    Scale = 2.758277E-4",
+"    out013:  Mean = 10."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"imscale-i-cut": {
+"said": [
+"Task imscale:",
+"    Lower = 90.",
+"    Upper = 300.",
+"    i:  Mean = 0.",
+"    Scale = 0.",
+"    out014:  Mean = 1."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"ringavg-i": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     1.00        5  2.484e+05   3.86e+04  1.726e+04",
+"    1.00     2.00        8  1.708e+05  4.935e+04  1.745e+04",
+"    2.00     3.00       16  9.794e+04  3.575e+04       8937",
+"    3.00     4.00       20  5.277e+04  1.479e+04       3308",
+"    4.00     5.00       32  3.589e+04       4062      718.1",
+"    5.00     6.00       32   3.22e+04       1344      237.6",
+"    6.00     7.00       36  3.206e+04      841.5      140.3",
+"    7.00     8.00       48  3.184e+04        993      143.3",
+"    8.00     9.00       56   3.18e+04      979.8      130.9",
+"    9.00    10.00       64  3.177e+04      993.6      124.2"
+]
+},
+"imcntr-d": {
+"said": [
+"[d] x:   20.408   y:   18.532"
+]
+},
+"epix-d": {
+"said": [
+"             20       21       22 ",
+"      18   917.97  853.131  545.619 ",
+"      19  956.786  884.738     562. ",
+"      20   679.38   629.64  413.169 ",
+"median 679.3796, mean 715.826, sigma 193.4227, sample 9 pixels"
+],
+"image": [
+-64,
+[
+48,
+64
+]
+]
+},
+"imscale-d": {
+"said": [
+"Task imscale:",
+"    Lower = -9.900000E36",
+"    Upper = 9.900000E36",
+"    d:  Mean = 120.8483",
+"    Scale = 0.08274838",
+"    out018:  Mean = 10."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"imscale-d-cut": {
+"said": [
+"Task imscale:",
+"    Lower = 90.",
+"    Upper = 300.",
+"    d:  Mean = 113.1537",
+"    Scale = 0.008837538",
+"    out019:  Mean = 1."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"ringavg-d": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     1.00        5      827.9      128.7      57.54",
+"    1.00     2.00        8      569.3      164.5      58.16",
+"    2.00     3.00       16      326.5      119.2      29.79",
+"    3.00     4.00       20      175.9      49.31      11.03",
+"    4.00     5.00       32      119.6      13.54      2.394",
+"    5.00     6.00       32      107.3      4.481     0.7921",
+"    6.00     7.00       36      106.9      2.805     0.4675",
+"    7.00     8.00       48      106.1       3.31     0.4778",
+"    8.00     9.00       56        106      3.266     0.4364",
+"    9.00    10.00       64      105.9      3.312      0.414"
+]
+},
+"imcntr-u": {
+"said": [
+"[u] x:   20.408   y:   18.532"
+]
+},
+"epix-u": {
+"said": [
+"             20       21       22 ",
+"      18   36719.   34125.   21825. ",
+"      19   38271.   35390.   22480. ",
+"      20   27175.   25186.   16527. ",
+"median 27175., mean 28633.11, sigma 7736.8, sample 9 pixels"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"imscale-u": {
+"said": [
+"Task imscale:",
+"    Lower = -9.900000E36",
+"    Upper = 9.900000E36",
+"    u:  Mean = 4833.931",
+"    Scale = 0.00206871",
+"    out023:  Mean = 10."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"imscale-u-cut": {
+"said": [
+"Task imscale:",
+"    Lower = 90.",
+"    Upper = 300.",
+"    u:  Mean = 0.",
+"    Scale = 0.",
+"    out024:  Mean = 1."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"ringavg-u": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     1.00        5  3.312e+04       5147       2302",
+"    1.00     2.00        8  2.277e+04       6580       2326",
+"    2.00     3.00       16  1.306e+04       4766       1192",
+"    3.00     4.00       20       7036       1972        441",
+"    4.00     5.00       32       4785      541.7      95.77",
+"    5.00     6.00       32       4294      179.2      31.68",
+"    6.00     7.00       36       4274      112.2      18.69",
+"    7.00     8.00       48       4246      132.5      19.12",
+"    8.00     9.00       56       4240      130.6      17.45",
+"    9.00    10.00       64       4236      132.5      16.56"
+]
+},
+"imcntr-n": {
+"said": [
+"[n] x:   20.408   y:   18.532"
+]
+},
+"epix-n": {
+"said": [
+"             20       21       22 ",
+"      18   767.97  703.131  395.619 ",
+"      19  806.786  734.738     412. ",
+"      20   529.38   479.64  263.169 ",
+"median 529.3796, mean 565.826, sigma 193.4227, sample 9 pixels"
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"imscale-n": {
+"said": [
+"Task imscale:",
+"    Lower = -9.900000E36",
+"    Upper = 9.900000E36",
+"    n:  Mean = -29.15174",
+"    Scale = -0.3430327",
+"    out028:  Mean = 10."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"imscale-n-cut": {
+"said": [
+"Task imscale:",
+"    Lower = 90.",
+"    Upper = 300.",
+"    n:  Mean = 170.752",
+"    Scale = 0.005856447",
+"    out029:  Mean = 1."
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"ringavg-n": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     1.00        5      677.9      128.7      57.54",
+"    1.00     2.00        8      419.3      164.5      58.16",
+"    2.00     3.00       16      176.5      119.2      29.79",
+"    3.00     4.00       20      25.91      49.31      11.03",
+"    4.00     5.00       32     -30.37      13.54      2.394",
+"    5.00     6.00       32     -42.65      4.481     0.7921",
+"    6.00     7.00       36     -43.14      2.805     0.4675",
+"    7.00     8.00       48     -43.85       3.31     0.4778",
+"    8.00     9.00       56     -43.99      3.266     0.4364",
+"    9.00    10.00       64     -44.11      3.312      0.414"
+]
+},
+"imcntr-box0": {
+"said": [
+"[r] x:   45.004   y:   29.983"
+]
+},
+"imcntr-box1": {
+"said": [
+"[r] x:   45.003   y:   29.994"
+]
+},
+"imcntr-box2": {
+"said": [
+"[r] x:   44.999   y:   29.997"
+]
+},
+"imcntr-box3": {
+"said": [
+"[r] x:   44.999   y:   29.997"
+]
+},
+"imcntr-box4": {
+"said": [
+"[r] x:   20.348   y:   18.579"
+]
+},
+"imcntr-box5": {
+"said": [
+"[r] x:   20.259   y:   18.603"
+]
+},
+"imcntr-box6": {
+"said": [
+"[r] x:   31.000   y:   39.419"
+]
+},
+"imcntr-box7": {
+"said": [
+"[r] x:   41.551   y:   42.355"
+]
+},
+"imcntr-two": {
+"said": [
+"[r] x:   45.003   y:   29.994",
+"[n] x:   45.003   y:   29.994"
+]
+},
+"imcntr-edge": {
+"said": [
+"[r] x:   62.387   y:    5.200"
+]
+},
+"imcntr-corner": {
+"said": [
+"[r] x:    3.006   y:   43.728"
+]
+},
+"imcntr-flat": {
+"said": [
+"[c] x:    6.000   y:    5.000"
+]
+},
+"epix-quiet": {
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"epix-look": {
+"said": [
+"              4        5        6 ",
+"       5  100.324  102.265  102.514 ",
+"       6  101.681   104.95  101.649 ",
+"       7  95.0952  102.455  101.547 ",
+"median 101.6814, mean 101.3867, sigma 2.66392, sample 9 pixels"
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"epix-box5": {
+"said": [
+"             18       19       20       21       22 ",
+"      16  169.613  242.795  299.284  287.682  213.121 ",
+"      17  264.085  453.489  609.683  560.631  367.211 ",
+"      18  369.325  676.855   917.97  853.131  545.619 ",
+"      19  369.031  700.604  956.786  884.738     562. ",
+"      20  289.224  502.926   679.38   629.64  413.169 ",
+"median 502.9264, mean 512.7197, sigma 232.6298, sample 25 pixels"
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"epix-box4": {
+"said": [
+"             18       19       20       21       22 ",
+"      16  169.613  242.795  299.284  287.682  213.121 ",
+"      17  264.085  453.489  609.683  560.631  367.211 ",
+"      18  369.325  676.855   917.97  853.131  545.619 ",
+"      19  369.031  700.604  956.786  884.738     562. ",
+"      20  289.224  502.926   679.38   629.64  413.169 ",
+"median 502.9264, mean 512.7197, sigma 232.6298, sample 25 pixels"
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"epix-box1": {
+"said": [
+"             19       20       21 ",
+"      17  453.489  609.683  560.631 ",
+"      18  676.855   917.97  853.131 ",
+"      19  700.604  956.786  884.738 ",
+"median 700.6036, mean 734.8765, sigma 176.4104, sample 9 pixels"
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"epix-corner": {
+"said": [
+"              1        2 ",
+"      47  131.329  156.136 ",
+"      48  106.039  112.119 ",
+"median 112.1185, mean 126.4057, sigma 22.56127, sample 4 pixels"
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"epix-right": {
+"said": [
+"             63       64 ",
+"      19  123.193  119.958 ",
+"      20  118.606  119.589 ",
+"      21  120.915  118.352 ",
+"median 119.5892, mean 120.1021, sigma 1.777737, sample 6 pixels"
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"epix-chauvenet": {
+"said": [
+"             17       18       19       20       21       22       23 ",
+"      15  105.746   124.82  143.063  154.091  153.746  132.604  117.724 ",
+"      16  122.934  169.613  242.795  299.284  287.682  213.121  145.809 ",
+"      17  151.234  264.085  453.489  609.683  560.631  367.211   205.24 ",
+"      18  179.845  369.325  676.855   917.97  853.131  545.619  274.229 ",
+"      19   181.31  369.031  700.604  956.786  884.738     562.  275.681 ",
+"      20  158.741  289.224  502.926   679.38   629.64  413.169  216.223 ",
+"      21  129.956  185.569  274.426  351.449   330.66  239.139  164.386 ",
+"median 274.4264, mean 353.8086, sigma 237.0163, sample 49 pixels"
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"epix-k1": {
+"said": [
+"             17       18       19       20       21       22       23 ",
+"      15  105.746   124.82  143.063  154.091  153.746  132.604  117.724 ",
+"      16  122.934  169.613  242.795  299.284  287.682  213.121  145.809 ",
+"      17  151.234  264.085  453.489  609.683  560.631  367.211   205.24 ",
+"      18  179.845  369.325  676.855   917.97  853.131  545.619  274.229 ",
+"      19   181.31  369.031  700.604  956.786  884.738     562.  275.681 ",
+"      20  158.741  289.224  502.926   679.38   629.64  413.169  216.223 ",
+"      21  129.956  185.569  274.426  351.449   330.66  239.139  164.386 ",
+"median 274.4264, mean 240.9667, sigma 2.58537, sample 2 pixels"
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"epix-short-big": {
+"said": [
+"              4        5        6 ",
+"       4     101.     104.     105. ",
+"       5     100.     102.     103. ",
+"       6     102.     105.     102. ",
+"median 102., mean 102.6667, sigma 1.732051, sample 9 pixels"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"epix-out": {
+"error": [
+"ERROR: Error running IRAF task epix",
+"IRAF task terminated abnormally",
+"ERROR (808, \"Pixel subscript out of bounds (cp053)\u0007\")",
+""
+],
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"imscale-quiet": {
+"image": [
+-32,
+[
+48,
+64
+]
+]
+},
+"imscale-none": {
+"said": [
+"Task imscale:",
+"    Lower = 100.",
+"    Upper = 9.900000E36",
+"    c:  Mean = 0.",
+"    Scale = 0.",
+"    out055:  Mean = 1."
+],
+"image": [
+-32,
+[
+9,
+12
+]
+]
+},
+"imscale-line": {
+"said": [
+"Task imscale:",
+"    Lower = -9.900000E36",
+"    Upper = 9.900000E36",
+"    l:  Mean = 109.4066",
+"    Scale = 0.009140218",
+"    out056:  Mean = 1."
+],
+"image": [
+-32,
+[
+64
+]
+]
+},
+"ringavg-0": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     2.00       13      668.8      196.1      54.38",
+"    2.00     4.00       36      242.8      114.7      19.12",
+"    4.00     6.00       64      113.5      11.77      1.471",
+"    6.00     8.00       84      106.5      3.106     0.3389",
+"    8.00    10.00      120      105.9      3.277     0.2992",
+"   10.00    12.00      124      105.6      3.871     0.3477",
+"   12.00    14.00      172      105.8      4.266     0.3253",
+"   14.00    16.00      184      106.2      4.152     0.3061",
+"   16.00    18.00      212      106.1      4.891     0.3359",
+"   18.00    20.00      233      105.9      5.355     0.3508"
+]
+},
+"ringavg-1": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    3.00     4.00       24      185.4      54.87       11.2",
+"    4.00     5.00       32      119.6      13.54      2.394",
+"    5.00     6.00       32      107.3      4.481     0.7921",
+"    6.00     7.00       36      106.9      2.805     0.4675",
+"    7.00     8.00       48      106.1       3.31     0.4778",
+"    8.00     9.00       56        106      3.266     0.4364",
+"    9.00    10.00       64      105.9      3.312      0.414"
+]
+},
+"ringavg-2": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    2.50     3.00        8      248.3      67.29      23.79",
+"    3.00     3.50        8      210.5      52.66      18.62",
+"    3.50     4.00       12      152.8      31.33      9.045",
+"    4.00     4.50       20      124.9      14.27       3.19",
+"    5.00     5.50       28      109.2      5.271      0.996",
+"    5.50     6.00       16      106.7      4.097      1.024",
+"    6.00     6.50       24        107      2.847     0.5812",
+"    6.50     7.00       12      106.5      2.811     0.8116",
+"    7.00     7.50       28      106.4      3.817     0.7214",
+"    7.50     8.00       20      105.8      2.473      0.553",
+"    8.00     8.50       28        106      3.668     0.6932",
+"    8.50     9.00       28        106      2.876     0.5435",
+"    9.00     9.50       40        106      3.293     0.5206",
+"    9.50    10.00       24      105.7      3.403     0.6947"
+]
+},
+"ringavg-3": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     3.00       29      479.9      232.6      43.19",
+"    3.00     6.00       84      128.4      37.11      4.049",
+"    6.00     9.00      140      106.3      3.167     0.2676",
+"    9.00    12.00       64      105.9      3.312      0.414"
+]
+},
+"ringavg-4": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     1.00        5      827.9     -128.7     -57.54",
+"    1.00     2.00        8      569.3     -164.5     -58.16",
+"    2.00     3.00       16      326.5     -119.2     -29.79",
+"    3.00     4.00       20      175.9     -49.31     -11.03",
+"    4.00     5.00       32      119.6     -13.54     -2.394",
+"    5.00     6.00       32      107.3     -4.481    -0.7921",
+"    6.00     7.00       36      106.9     -2.805    -0.4675",
+"    7.00     8.00       48      106.1      -3.31    -0.4778",
+"    8.00     9.00       56        106     -3.266    -0.4364",
+"    9.00    10.00       64      105.9     -3.312     -0.414"
+]
+},
+"ringavg-5": {
+"said": [
+"    0.00     1.00        5      827.9      128.7      57.54",
+"    1.00     2.00        8      569.3      164.5      58.16",
+"    2.00     3.00       16      326.5      119.2      29.79",
+"    3.00     4.00       20      175.9      49.31      11.03",
+"    4.00     5.00       32      119.6      13.54      2.394",
+"    5.00     6.00       32      107.3      4.481     0.7921",
+"    6.00     7.00       36      106.9      2.805     0.4675",
+"    7.00     8.00       48      106.1       3.31     0.4778",
+"    8.00     9.00       56        106      3.266     0.4364",
+"    9.00    10.00       64      105.9      3.312      0.414"
+]
+},
+"ringavg-6": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     1.00        5      827.9      128.7      57.54",
+"    1.00     2.00        8      569.3      164.5      58.16",
+"    2.00     3.00       16      326.5      119.2      29.79",
+"    3.00     4.00       20      175.9      49.31      11.03",
+"    4.00     5.00       20      124.9      14.27       3.19"
+]
+},
+"ringavg-7": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     7.00      149      191.6        177       14.5",
+"    7.00    14.00      464      105.8      3.822     0.1774",
+"   14.00    21.00      715      106.1        4.9     0.1832",
+"   21.00    28.00      619      115.2      37.73      1.517",
+"   28.00    35.00      498      128.1      59.86      2.683",
+"   35.00    42.00      366      117.3      7.751     0.4051",
+"   42.00    49.00      239      155.3      113.5      7.341",
+"   49.00    56.00       22      117.8      3.303     0.7041"
+]
+},
+"ringavg-8": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     0.30        1      956.8          0          0",
+"    0.90     1.20        4      795.7      123.1      61.54",
+"    1.20     1.50        4      665.6        145      72.49",
+"    1.80     2.10        4        473      131.9      65.95",
+"    2.10     2.40        8      404.6      109.3      38.65",
+"    2.70     3.00        4        264      76.21       38.1",
+"    3.00     3.30        4      232.7      64.06      32.03"
+]
+},
+"ringavg-frac": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     1.00        4      903.2      44.49      22.24",
+"    1.00     2.00        9      607.5      69.08      23.03",
+"    2.00     3.00       16      318.8      62.62      15.66",
+"    3.00     4.00       21        166      23.89      5.212",
+"    4.00     5.00       31      117.2      7.656      1.375",
+"    5.00     6.00       35      106.7      3.447     0.5827",
+"    6.00     7.00       38        107      2.847     0.4619",
+"    7.00     8.00       48      106.2      3.404     0.4913",
+"    8.00     9.00       55      106.1      3.301     0.4451",
+"    9.00    10.00       60        106      3.383     0.4368"
+]
+},
+"ringavg-edge": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    0.00     1.00        5      685.3       94.3      42.17",
+"    1.00     2.00        8      481.1      122.2       43.2",
+"    2.00     3.00       15        291      91.84      23.71",
+"    3.00     4.00       15        162       28.6      7.384",
+"    4.00     5.00       20      124.7      8.334      1.863",
+"    5.00     6.00       15      116.8       2.75     0.7101",
+"    6.00     7.00       16        117      3.172     0.7929",
+"    7.00     8.00       19        117      2.272     0.5213",
+"    8.00     9.00       22      116.6      3.081     0.6568",
+"    9.00    10.00       23      117.4      3.703     0.7722",
+"   10.00    11.00       22      117.4      3.074     0.6554",
+"   11.00    12.00       23      117.6      3.288     0.6856"
+]
+},
+"ringavg-out": {
+"said": [
+"#  R min    R max     Npix    Average    Std Dev    Std Err",
+"    6.00     7.00        8      382.9        197      69.66",
+"    7.00     8.00       10      363.6      247.9      78.38",
+"    8.00     9.00       13      300.2      212.4      58.92",
+"    9.00    10.00       15      214.1      131.5      33.96",
+"   10.00    11.00       14      160.7      55.88      14.94",
+"   11.00    12.00       15      128.1      14.97      3.864"
+]
+},
+"fields-0": {
+"said": [
+"a1   ",
+"",
+"a2   ",
+"a3   ",
+"a4,b4   ",
+"",
+"a5   "
+]
+},
+"fields-1": {
+"said": [
+"c1   a1   ",
+"",
+"c 2   a2   ",
+"",
+"d4   a4,b4   ",
+"",
+"c5   a5   "
+]
+},
+"fields-2": {
+"said": [
+"a1   b1   c1   ",
+"",
+"a2   b2   c 2   ",
+"a3   b3   ",
+"a4,b4   c4   d4   ",
+"",
+"a5   b5   c5   "
+]
+},
+"fields-3": {
+"said": [
+"d1   c1   b1   ",
+"",
+"d2   c 2   b2   ",
+"",
+"e \" 4   d4   c4   ",
+"",
+"d5   c5   b5   "
+]
+},
+"fields-4": {
+"said": [
+"",
+"b2   ",
+"b3   ",
+"c4   ",
+""
+]
+},
+"fields-5": {
+"said": [
+"a1   ",
+"a2   ",
+"a3   ",
+"a4,b4   ",
+"",
+"a5   "
+]
+},
+"fields-6": {
+"said": [
+"b1   b1   ",
+"",
+"b2   b2   ",
+"b3   b3   ",
+"c4   c4   ",
+"",
+"b5   b5   "
+]
+},
+"fields-7": {
+"said": [
+"a1   c1   ",
+"",
+"a2   c 2   ",
+"a3   ",
+"a4,b4   d4   ",
+"",
+"a5   c5   e5   "
+]
+},
+"fields-8": {
+"said": [
+"t1.txt   c1   ",
+"t1.txt   ",
+"t1.txt   c 2   ",
+"t1.txt   ",
+"t1.txt   d4   ",
+"t1.txt   ",
+"t1.txt   c5   "
+]
+},
+"fields-9": {
+"said": [
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+},
+"fields-10": {
+"said": [
+"c1   "
+],
+"error": [
+"Missing field in input. FILE: t1.txt",
+"ERROR: Error running IRAF task fields",
+"IRAF task terminated abnormally",
+"ERROR (1, \"Missing field\u0007\")",
+""
+]
+},
+"fields-11": {
+"error": [
+"ERROR: Error running IRAF task fields",
+"IRAF task terminated abnormally",
+"ERROR (1, \"Error in field specification\u0007\")",
+""
+]
+},
+"fields-12": {
+"error": [
+"ERROR: Error running IRAF task fields",
+"IRAF task terminated abnormally",
+"ERROR (1, \"Error in line specification\u0007\")",
+""
+]
+},
+"fields-two": {
+"said": [
+"t1.txt   b1   ",
+"t1.txt   ",
+"t1.txt   b2   ",
+"t1.txt   b3   ",
+"t1.txt   c4   ",
+"t1.txt   ",
+"t1.txt   b5   ",
+"t2.txt   10   ",
+"t2.txt   20   ",
+"t2.txt   30   ",
+"t2.txt   40   ",
+"t2.txt   50   ",
+"t2.txt   60   ",
+"t2.txt   70   ",
+"t2.txt   80   ",
+"t2.txt   90   ",
+"t2.txt   100   "
+]
+},
+"fields-nonl": {
+"said": [
+"10   1   ",
+"20   2   ",
+"30   3   ",
+"40   4   ",
+"50   5   ",
+"60   6   ",
+"70   7   ",
+"80   8   ",
+"90   9   ",
+"100   10   "
+]
+},
+"fields-nofile": {
+"error": [
+"ERROR: Error running IRAF task fields",
+"IRAF task terminated abnormally",
+"ERROR (741, \"Cannot open file (nofile)\u0007\")",
+""
+]
+},
+"joinlines-1": {
+"said": [
+"a1 b1 c1 d1 1 10",
+"# a comment line 2 20",
+" 3 30",
+"  a2\tb2  'c 2' d2 4 40",
+"a3 b3 5 50",
+"a4,b4 c4 d4 \"e \\\" 4\" 6 60",
+"    7 70",
+"a5 b5 c5 d5 e5 f5 8 80"
+],
+"error": [
+"WARNING: 1/2 files completed"
+]
+},
+"joinlines-all": {
+"said": [
+"x 1 10",
+"y 2 20",
+"z 3 30",
+"Missing 4 40",
+"Missing 5 50",
+"Missing 6 60",
+"Missing 7 70",
+"Missing 8 80",
+"Missing 9 90",
+"Missing 10 100Missing"
+]
+},
+"joinlines-three": {
+"said": [
+"x 1 10 a1 b1 c1 d1",
+"y 2 20 # a comment line",
+"z 3 30 ",
+"Missing 4 40   a2\tb2  'c 2' d2",
+"Missing 5 50 a3 b3",
+"Missing 6 60 a4,b4 c4 d4 \"e \\\" 4\"",
+"Missing 7 70    ",
+"Missing 8 80 a5 b5 c5 d5 e5 f5",
+"Missing 9 90 Missing",
+"Missing 10 100Missing Missing"
+]
+},
+"joinlines-one": {
+"said": [
+"x",
+"y",
+"z"
+]
+},
+"joinlines-delim": {
+"said": [
+"x | 1 10",
+"y | 2 20",
+"z | 3 30",
+"- | 4 40",
+"- | 5 50",
+"- | 6 60",
+"- | 7 70",
+"- | 8 80",
+"- | 9 90",
+"- | 10 100-"
+]
+},
+"joinlines-long": {
+"said": [
+"wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww 1 10",
+"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+"short 3 30"
+],
+"error": [
+"WARNING: 1 lines truncated at 161 characters",
+"WARNING: 1/2 files completed"
+]
+},
+"joinlines-cut": {
+"said": [
+"wwwwwwwwwwwwwwwwwww",
+"vvvvvvvvvvvvvvvvvvv",
+"short 3 30"
+],
+"error": [
+"WARNING: 2 lines truncated at 20 characters",
+"WARNING: 1/2 files completed"
+]
+},
+"joinlines-quiet": {
+"said": [
+"wwwwwwwwwwwwwwwwwww",
+"vvvvvvvvvvvvvvvvvvv",
+"short 3 30"
+]
+},
+"joinlines-nofile": {
+"error": [
+"ERROR: Error running IRAF task joinlines",
+"IRAF task terminated abnormally",
+"ERROR (741, \"Cannot open file (nofile)\u0007\")",
+""
+]
+},
+"interp-tab-spline": {
+"said": [
+"          1.            1.",
+"         0.5      0.076923",
+"         2.5          6.75",
+"          3.           9.5",
+"        5.25        27.929",
+"          8.        66.762",
+"        10.5           60.",
+"         12.        14.264",
+"         2.2           5.1",
+"         -3.       -2.8919",
+"         10.        69.666"
+]
+},
+"interp-tab-linear": {
+"said": [
+"          1.            1.",
+"         0.5          -0.5",
+"         2.5          6.75",
+"          3.           9.5",
+"        5.25         28.75",
+"          8.        65.667",
+"        10.5           60.",
+"         12.           40.",
+"         2.2           5.1",
+"         -3.          -11.",
+"         10.        66.667"
+]
+},
+"interp-down-spline": {
+"said": [
+"          1.            0.",
+"         0.5       -1.6613",
+"         2.5        4.1667",
+"          3.        5.1026",
+"        5.25        7.0578",
+"          8.            5.",
+"        10.5      -0.14815",
+"         12.       -3.7111",
+"         2.2        3.4962",
+"         -3.        -14.02",
+"         10.            1."
+]
+},
+"interp-down-linear": {
+"said": [
+"          1.            0.",
+"         0.5          -1.5",
+"         2.5        3.6667",
+"          3.        4.3333",
+"        5.25        6.8333",
+"          8.            5.",
+"        10.5            0.",
+"         12.           -3.",
+"         2.2        3.2667",
+"         -3.          -12.",
+"         10.            1."
+]
+},
+"interp-two-spline": {
+"said": [
+"          1.            1.",
+"         0.5            0.",
+"         2.5            4.",
+"          3.            5.",
+"        5.25           9.5",
+"          8.           15.",
+"        10.5           20.",
+"         12.           23.",
+"         2.2           3.4",
+"         -3.           -7.",
+"         10.           19."
+]
+},
+"interp-two-linear": {
+"said": [
+"          1.            1.",
+"         0.5            0.",
+"         2.5            4.",
+"          3.            5.",
+"        5.25           9.5",
+"          8.           15.",
+"        10.5           20.",
+"         12.           23.",
+"         2.2           3.4",
+"         -3.           -7.",
+"         10.           19."
+]
+},
+"interp-one-spline": {
+"said": [
+"          1.            9.",
+"         0.5            9.",
+"         2.5            9.",
+"          3.            9.",
+"        5.25            9.",
+"          8.            9.",
+"        10.5            9.",
+"         12.            9.",
+"         2.2            9.",
+"         -3.            9.",
+"         10.            9."
+]
+},
+"interp-one-linear": {
+"said": [
+"          1.            9.",
+"         0.5            9.",
+"         2.5            9.",
+"          3.            9.",
+"        5.25            9.",
+"          8.            9.",
+"        10.5            9.",
+"         12.            9.",
+"         2.2            9.",
+"         -3.            9.",
+"         10.            9."
+]
+},
+"interp-bad-spline": {
+"said": [
+"          1.            1.",
+"         0.5      -0.14286",
+"         2.5        3.7609",
+"          3.        4.3636",
+"        5.25         4.625",
+"          8.          -0.6",
+"        10.5         -10.6",
+"         12.          -19.",
+"         2.2         3.322",
+"         -3.       -8.9048",
+"         10.          -8.2"
+],
+"error": [
+"Error reading x,y pairs",
+"Error reading x,y pairs",
+"Error reading x,y pairs"
+]
+},
+"interp-bad-linear": {
+"said": [
+"          1.            1.",
+"         0.5            0.",
+"         2.5           3.5",
+"          3.            4.",
+"        5.25          3.75",
+"          8.            1.",
+"        10.5          -1.5",
+"         12.           -3.",
+"         2.2           3.2",
+"         -3.           -7.",
+"         10.           -1."
+],
+"error": [
+"Error reading x,y pairs",
+"Error reading x,y pairs",
+"Error reading x,y pairs"
+]
+},
+"interp-two-files": {
+"said": [
+"          1.            1.",
+"         0.5      0.076923",
+"         2.5          6.75",
+"          3.           9.5",
+"        5.25        27.929",
+"          8.        66.762",
+"        10.5           60.",
+"         12.        14.264",
+"         2.2           5.1",
+"         -3.       -2.8919",
+"         10.        69.666",
+"          4.           15.",
+"          4.           15.",
+"          4.           15.",
+"         6.5        43.514"
+]
+},
+"interp-none": {
+"error": [
+"ERROR: Error running IRAF task interp",
+"IRAF task terminated abnormally",
+"ERROR (1, \"Table has no entries.\u0007\")",
+""
+]
+},
+"interp-curve": {
+"said": [
+"          0.      -0.63636",
+"         0.7       0.41622",
+"         1.4          1.96",
+"         2.1          4.55",
+"         2.8           8.4",
+"         3.5         12.25",
+"         4.2        16.638",
+"         4.9        23.885",
+"         5.6        32.111",
+"         6.3        40.826",
+"          7.        50.701",
+"         7.7        61.764",
+"         8.4        73.409",
+"         9.1        79.525",
+"         9.8        72.709",
+"        10.5           60."
+]
+},
+"interp-curve-linear": {
+"said": [
+"          1.            1.",
+"         1.5        2.2414",
+"          2.            4.",
+"         2.5          6.75",
+"          3.           9.5",
+"         3.5         12.25",
+"          4.           15."
+]
+},
+"interp-curve-down": {},
+"interp-curve-last": {
+"said": [
+"          1.            1.",
+"         1.1        1.2182",
+"         1.2          1.45",
+"         1.3        1.6968",
+"         1.4          1.96",
+"         1.5        2.2414",
+"         1.6        2.5429",
+"         1.7        2.8667",
+"         1.8        3.2154",
+"         1.9         3.592"
+]
+},
+"interp-curve-loop": {
+"error": [
+"ERROR: Error running IRAF task interp",
+"IRAF task terminated abnormally",
+"ERROR (1, \"Interval paramater dx implies infinite loop.\u0007\")",
+""
+]
+},
+"hfix-0": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    2 / Number of axes",
+"NAXIS1  =                   12 / Axis length",
+"NAXIS2  =                    9 / Axis length",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:33' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"EXPTIME =                 30.0",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'CTIO    '",
+"",
+"",
+"GAIN    =                  2.5",
+"AIRMASS =                 1.21",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"COMMENT only in h1",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+"image": [
+16,
+[
+9,
+12
+]
+]
+},
+"hfix-1": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    2 / Number of axes",
+"NAXIS1  =                   12 / Axis length",
+"NAXIS2  =                    9 / Axis length",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:33' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"EXPTIME =                 30.0",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"",
+"GAIN    =                  2.5",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"COMMENT only in h1",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+"image": [
+16,
+[
+9,
+12
+]
+]
+},
+"hfix-2": {
+"cards": [
+"SIMPLE  =                    T / conforms to FITS standard",
+"BITPIX  =                   16 / array data type",
+"NAXIS   =                    2 / number of array dimensions",
+"NAXIS1  =                   12",
+"NAXIS2  =                    9",
+"EXTEND  =                    T",
+"OBJECT  = 'M 92    '",
+"EXPTIME =                 30.0",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"",
+"GAIN    =                  2.5",
+"AIRMASS =                 1.21",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"COMMENT only in h1"
+],
+"image": [
+16,
+[
+9,
+12
+]
+]
+},
+"hfix-3": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    2 / Number of axes",
+"NAXIS1  =                   12 / Axis length",
+"NAXIS2  =                    9 / Axis length",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:33' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"EXPTIME =                 30.0",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"",
+"GAIN    =                  2.5",
+"AIRMASS =                 1.21",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"COMMENT only in h1",
+"NEWKEY  =                   17 / added",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+"image": [
+16,
+[
+9,
+12
+]
+]
+},
+"hfix-4": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    2 / Number of axes",
+"NAXIS1  =                   12 / Axis length",
+"NAXIS2  =                    9 / Axis length",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:33' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"EXPTIME =                 30.0",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"",
+"GAIN    =                  2.5",
+"AIRMASS =                 1.21",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"COMMENT only in h1",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+"image": [
+16,
+[
+9,
+12
+]
+]
+},
+"hfix-5": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    2 / Number of axes",
+"NAXIS1  =                   12 / Axis length",
+"NAXIS2  =                    9 / Axis length",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:33' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"EXPTIME =                 30.0",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"",
+"GAIN    =                  2.5",
+"AIRMASS =                 1.21",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"COMMENT only in h1",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+"image": [
+16,
+[
+9,
+12
+]
+]
+},
+"hfix-6": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    2 / Number of axes",
+"NAXIS1  =                   12 / Axis length",
+"NAXIS2  =                    9 / Axis length",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:33' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"EXPTIME =                 30.0",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"",
+"GAIN    =                  2.5",
+"AIRMASS =                 1.21",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"COMMENT only in h1",
+"SHIFTED =                    5",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+"image": [
+16,
+[
+9,
+12
+]
+]
+},
+"hfix-7": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    2 / Number of axes",
+"NAXIS1  =                   12 / Axis length",
+"NAXIS2  =                    9 / Axis length",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:33' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"EXPTIME =                 30.0",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"",
+"GAIN    =                  2.5",
+"AIRMASS =                 1.21",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"COMMENT only in h1",
+"COMMENT a longer note",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+"image": [
+16,
+[
+9,
+12
+]
+]
+},
+"hfix-8": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    2 / Number of axes",
+"NAXIS1  =                   12 / Axis length",
+"NAXIS2  =                    9 / Axis length",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:33' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"EXPTIME =                 30.0",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"",
+"GAIN    =                  2.5",
+"AIRMASS =                 1.21",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"COMMENT only in h1",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+],
+"image": [
+16,
+[
+9,
+12
+]
+]
+},
+"mkglbhdr-three": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    0 / Number of axes",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:29' / Time of last modification",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"",
+"GAIN    =                  2.5",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+},
+"mkglbhdr-two": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    0 / Number of axes",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:29' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"GAIN    =                  2.5",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+},
+"mkglbhdr-ref": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    0 / Number of axes",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:29' / Time of last modification",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"",
+"",
+"GAIN    =                  2.5",
+"COMMENT the same in all",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+},
+"mkglbhdr-exclude": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    0 / Number of axes",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:29' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"CCDSEC  = '[1:12,1:9]'",
+"COMMENT the same in all",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+},
+"mkglbhdr-one": {
+"cards": [
+"SIMPLE  =                    T / Fits standard",
+"BITPIX  =                   16 / Bits per pixel",
+"NAXIS   =                    0 / Number of axes",
+"EXTEND  =                    T / File may contain extensions",
+"ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator",
+"DATE    = '2026-12-30T23:21:29' / Date FITS file was generated",
+"IRAF-TLM= '2026-12-30T23:21:29' / Time of last modification",
+"OBJECT  = 'M 92    '",
+"EXPTIME =                 60.0",
+"",
+"FILTER  = 'V       '",
+"OBSERVAT= 'KPNO    '",
+"",
+"GAIN    =                  2.5",
+"AIRMASS =                 1.28",
+"CCDSEC  = '[1:12,1:9]'",
+"NIGHT   =                    3",
+"COMMENT the same in all",
+"COMMENT only in h2",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+"",
+""
+]
+},
+"mskregions-simple": {
+"said": [
+"Creating mask out125.pl",
+"    Using regions file simple.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-simple-number": {
+"said": [
+"Creating mask out126.pl using reference image r",
+"    Using regions file simple.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-circles": {
+"said": [
+"Creating mask out127.pl",
+"    Using regions file circles.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-circles-number": {
+"said": [
+"Creating mask out128.pl using reference image r",
+"    Using regions file circles.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-ellipses": {
+"said": [
+"Creating mask out129.pl",
+"    Using regions file ellipses.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-ellipses-number": {
+"said": [
+"Creating mask out130.pl using reference image r",
+"    Using regions file ellipses.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-boxes": {
+"said": [
+"Creating mask out131.pl",
+"    Using regions file boxes.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-boxes-number": {
+"said": [
+"Creating mask out132.pl using reference image r",
+"    Using regions file boxes.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-polygons": {
+"said": [
+"Creating mask out133.pl",
+"    Using regions file polygons.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-polygons-number": {
+"said": [
+"Creating mask out134.pl using reference image r",
+"    Using regions file polygons.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-vectors": {
+"said": [
+"Creating mask out135.pl",
+"    Using regions file vectors.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-vectors-number": {
+"said": [
+"Creating mask out136.pl using reference image r",
+"    Using regions file vectors.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-ranges": {
+"said": [
+"Creating mask out137.pl",
+"    Using regions file ranges.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-ranges-number": {
+"said": [
+"Creating mask out138.pl using reference image r",
+"    Using regions file ranges.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-pies": {
+"said": [
+"Creating mask out139.pl",
+"    Using regions file pies.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-pies-number": {
+"said": [
+"Creating mask out140.pl using reference image r",
+"    Using regions file pies.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-annuli": {
+"said": [
+"Creating mask out141.pl",
+"    Using regions file annuli.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-annuli-number": {
+"said": [
+"Creating mask out142.pl using reference image r",
+"    Using regions file annuli.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-eannuli": {
+"said": [
+"Creating mask out143.pl",
+"    Using regions file eannuli.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-eannuli-number": {
+"said": [
+"Creating mask out144.pl using reference image r",
+"    Using regions file eannuli.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-rannuli": {
+"said": [
+"Creating mask out145.pl",
+"    Using regions file rannuli.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-rannuli-number": {
+"said": [
+"Creating mask out146.pl using reference image r",
+"    Using regions file rannuli.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-pannuli": {
+"said": [
+"Creating mask out147.pl",
+"    Using regions file pannuli.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-pannuli-number": {
+"said": [
+"Creating mask out148.pl using reference image r",
+"    Using regions file pannuli.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-wrong": {
+"said": [
+"Creating mask out149.pl",
+"    Using regions file wrong.reg",
+"    Region 1 cannot be decoded",
+"    Region 2 cannot be decoded",
+"    Region 3 cannot be decoded",
+"    Region 4 cannot be decoded",
+"    Region 5 cannot be decoded",
+"    Region 7 cannot be decoded",
+"    Region 8 cannot be decoded",
+"    Region 9 cannot be decoded",
+"    Region 10 cannot be decoded",
+"    Region 11 cannot be decoded",
+"    Region 12 cannot be decoded",
+"    Region 13 cannot be decoded",
+"    Region 14 cannot be decoded"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-wrong-number": {
+"said": [
+"Creating mask out150.pl using reference image r",
+"    Using regions file wrong.reg",
+"    Region 1 cannot be decoded",
+"    Region 2 cannot be decoded",
+"    Region 3 cannot be decoded",
+"    Region 4 cannot be decoded",
+"    Region 5 cannot be decoded",
+"    Region 7 cannot be decoded",
+"    Region 8 cannot be decoded",
+"    Region 9 cannot be decoded",
+"    Region 10 cannot be decoded",
+"    Region 11 cannot be decoded",
+"    Region 12 cannot be decoded",
+"    Region 13 cannot be decoded",
+"    Region 14 cannot be decoded"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-exprs": {
+"said": [
+"Creating mask out151.pl",
+"    Using regions file exprs.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-exprs-number": {
+"said": [
+"Creating mask out152.pl using reference image r",
+"    Using regions file exprs.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-mixed": {
+"said": [
+"Creating mask out153.pl",
+"    Using regions file mixed.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-mixed-number": {
+"said": [
+"Creating mask out154.pl using reference image r",
+"    Using regions file mixed.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-step": {
+"said": [
+"Creating mask out155.pl",
+"    Using regions file step.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-step-number": {
+"said": [
+"Creating mask out156.pl using reference image r",
+"    Using regions file step.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-steps": {
+"said": [
+"Creating mask out157.pl",
+"    Using regions file steps.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-steps-number": {
+"said": [
+"Creating mask out158.pl using reference image r",
+"    Using regions file steps.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-nine": {
+"said": [
+"Creating mask out159.pl",
+"    Using regions file nine.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-nine-number": {
+"said": [
+"Creating mask out160.pl using reference image r",
+"    Using regions file nine.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-blob": {
+"error": [
+"ERROR: Error running IRAF task mrfix",
+"IRAF task terminated abnormally",
+"ERROR (1, \"unrecognized macro or function `blob'\u0007\")",
+""
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-blob-number": {
+"error": [
+"ERROR: Error running IRAF task mrfix",
+"IRAF task terminated abnormally",
+"ERROR (1, \"unrecognized macro or function `blob'\u0007\")",
+""
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-depth": {
+"said": [
+"Creating mask out163.pl using reference image r",
+"    Using regions file simple.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-depth2": {
+"said": [
+"Creating mask out164.pl using reference image r",
+"    Using regions file simple.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-macro": {
+"said": [
+"Creating mask out165.pl using reference image r",
+"    Using regions file macro.reg"
+],
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-quiet": {
+"image": [
+16,
+[
+48,
+64
+]
+]
+},
+"mskregions-noref": {
+"said": [
+"Cannot open reference image nofile for mask out167.pl"
+]
+}
+}

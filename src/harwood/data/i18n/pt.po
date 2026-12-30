@@ -3093,6 +3093,7 @@ msgid "raise --tbl-size."
 msgstr "aumente --tbl-size."
 
 #: harwood/core/sinterp.py:39
+#: harwood/tasks/protools.py:527
 msgid "Table has no entries."
 msgstr "Table has no entries."
 
@@ -3111,6 +3112,7 @@ msgid "one of {0}."
 msgstr "um de {0}."
 
 #: harwood/core/sinterp.py:80
+#: harwood/tasks/protools.py:551
 msgid "Interval paramater dx implies infinite loop."
 msgstr "Interval paramater dx implies infinite loop."
 
@@ -5016,6 +5018,7 @@ msgid "nothing matched {0}"
 msgstr "nada corresponde a {0}"
 
 #: harwood/tasks/astcalc.py:119
+#: harwood/tasks/rskysub.py:184
 msgid "check the names of the images"
 msgstr "confira os nomes das imagens"
 
@@ -5937,6 +5940,7 @@ msgid "{0} has {1} axes, and cosmic rays are looked for in two"
 msgstr "{0} tem {1} eixos, e raios cósmicos são procurados em dois"
 
 #: harwood/tasks/crclean.py:105
+#: harwood/tasks/protools.py:80
 msgid "give a plane of a cube as a section, 'cube.fits[*,*,1]'"
 msgstr "dê um plano de um cubo como seção, 'cube.fits[*,*,1]'"
 
@@ -11200,6 +11204,84 @@ msgstr "{0} estrelas em {1}"
 msgid "it takes more; lower daofind's threshold"
 msgstr "é preciso mais; baixe o limiar do daofind"
 
+#: harwood/tasks/mskregions.py:127
+msgid "A pixel mask from a list of circles, boxes, polygons and other regions."
+msgstr "Uma máscara de pixels feita de uma lista de círculos, caixas, polígonos e outras regiões."
+
+#: harwood/tasks/mskregions.py:138
+msgid "The regions and mask list have different sizes"
+msgstr "As listas de regiões e de máscaras têm tamanhos diferentes"
+
+#: harwood/tasks/mskregions.py:138
+msgid "give one file for all the masks, or one for each"
+msgstr "dê um arquivo para todas as máscaras, ou um para cada"
+
+#: harwood/tasks/mskregions.py:14
+msgid "One region a line, painted in order over what is there: where two overlap, the later one's value stays."
+msgstr "Uma região por linha, pintadas em ordem sobre o que já está lá: onde duas se cruzam, fica o valor da última."
+
+#: harwood/tasks/mskregions.py:14
+msgid "Each region with its own value tells them apart afterwards: mimstatistics or an expression can take one of them."
+msgstr "Cada região com o seu valor permite separá-las depois: o mimstatistics ou uma expressão pode pegar só uma."
+
+#: harwood/tasks/mskregions.py:14
+msgid "A line with a parenthesis is an expression, true at the pixels to mark. p is the mask as the lines before left it."
+msgstr "Uma linha com parêntese é uma expressão, verdadeira nos pixels a marcar. p é a máscara como as linhas anteriores a deixaram."
+
+#: harwood/tasks/mskregions.py:14
+msgid "A mask has the size of the image it is for, and takes its header."
+msgstr "A máscara tem o tamanho da imagem a que serve, e leva o cabeçalho dela."
+
+#: harwood/tasks/mskregions.py:141
+msgid "The reference image and mask lists are not the same size"
+msgstr "As listas de imagens de referência e de máscaras não têm o mesmo tamanho"
+
+#: harwood/tasks/mskregions.py:141
+msgid "give one image for each mask, or none"
+msgstr "dê uma imagem para cada máscara, ou nenhuma"
+
+#: harwood/tasks/mskregions.py:145
+msgid "check the name of the regions file"
+msgstr "confira o nome do arquivo de regiões"
+
+#: harwood/tasks/mskregions.py:173
+#, python-brace-format
+msgid "no axes in --dims '{0}'"
+msgstr "não há eixos em --dims '{0}'"
+
+#: harwood/tasks/mskregions.py:173
+msgid "write them as 2048,1024"
+msgstr "escreva como 2048,1024"
+
+#: harwood/tasks/mskregions.py:177
+#, python-brace-format
+msgid "Cannot open reference image {0} for mask {1}"
+msgstr "Não dá para abrir a imagem de referência {0} da máscara {1}"
+
+#: harwood/tasks/mskregions.py:177
+#: harwood/tasks/protools.py:70
+#: harwood/tasks/rskysub.py:180
+msgid "check the name of the image"
+msgstr "confira o nome da imagem"
+
+#: harwood/tasks/mskregions.py:194
+#, python-brace-format
+msgid "{0} exists, and was left as it is"
+msgstr "{0} já existe, e ficou como está"
+
+#: harwood/tasks/mskregions.py:194
+msgid "add the regions to it with --append, or delete it"
+msgstr "junte as regiões a ela com --append, ou apague-a"
+
+#: harwood/tasks/mskregions.py:223
+#, python-brace-format
+msgid "{0}, line {1} is not a region: {2}"
+msgstr "{0}, linha {1}, não é uma região: {2}"
+
+#: harwood/tasks/mskregions.py:223
+msgid "write it as circle x y r, box x1 y1 x2 y2 ..., see harwood help"
+msgstr "escreva como circle x y r, box x1 y1 x2 y2 ..., veja harwood help"
+
 #: harwood/tasks/nhedit.py:101
 #, python-brace-format
 msgid "{0}: {1} is not one of nhedit's options"
@@ -13682,10 +13764,12 @@ msgid "Statistics of an image through a pixel mask."
 msgstr "Estatística de uma imagem através de uma máscara de pixels."
 
 #: harwood/tasks/proto.py:474
+#: harwood/tasks/rskysub.py:124
 msgid "The input mask and image lists don't match"
 msgstr "The input mask and image lists don't match"
 
 #: harwood/tasks/proto.py:474
+#: harwood/tasks/rskysub.py:124
 msgid "give no mask, one for all, or one for each image"
 msgstr "não dê máscara, ou uma para todas, ou uma para cada imagem"
 
@@ -13779,6 +13863,324 @@ msgstr "uma máscara guarda inteiros, não textos"
 #: harwood/tasks/proto.py:92
 msgid "Replace bad pixels by interpolating across them, as IRAF's fixpix."
 msgstr "Substituir pixels ruins interpolando através deles, como o fixpix do IRAF."
+
+#: harwood/tasks/protools.py:104
+msgid "The centre of a star near a given place, in one image or many."
+msgstr "O centro de uma estrela perto de um lugar dado, em uma imagem ou em várias."
+
+#: harwood/tasks/protools.py:119
+#, python-brace-format
+msgid "{0}, {1} is outside {2}"
+msgstr "{0}, {1} está fora de {2}"
+
+#: harwood/tasks/protools.py:119
+msgid "give a place inside the image"
+msgstr "dê um lugar dentro da imagem"
+
+#: harwood/tasks/protools.py:156
+#, python-brace-format
+msgid "{0} does not fit in this image's pixels, integers of {1} bits"
+msgstr "{0} não cabe nos pixels desta imagem, inteiros de {1} bits"
+
+#: harwood/tasks/protools.py:156
+msgid "give a smaller value, or make the image real first with harwood chpixtype"
+msgstr "dê um valor menor, ou passe antes a imagem para real com harwood chpixtype"
+
+#: harwood/tasks/protools.py:169
+msgid "Show the pixels about one, and give it a new value."
+msgstr "Mostra os pixels em volta de um, e dá a ele um novo valor."
+
+#: harwood/tasks/protools.py:190
+#, python-brace-format
+msgid "[{0},{1}] is outside {2}, {3} x {4}"
+msgstr "[{0},{1}] está fora de {2}, que tem {3} x {4}"
+
+#: harwood/tasks/protools.py:190
+msgid "columns and lines are counted from 1"
+msgstr "colunas e linhas são contadas a partir de 1"
+
+#: harwood/tasks/protools.py:209
+msgid "the pixel is edited in the image, not in a section of it"
+msgstr "o pixel é editado na imagem, e não numa seção dela"
+
+#: harwood/tasks/protools.py:209
+msgid "give the image's name alone, and its own column and line"
+msgstr "dê só o nome da imagem, e a coluna e a linha dela"
+
+#: harwood/tasks/protools.py:21
+msgid "The columns of the box are added up, and the lines: the centre is where the sums over their mean balance. If it is more than a pixel off, the box moves there and it is done once more."
+msgstr "As colunas da caixa são somadas, e as linhas também: o centro é onde se equilibra o que passa da média das somas. Se ele cai a mais de um pixel, a caixa vai para lá e a conta é feita mais uma vez."
+
+#: harwood/tasks/protools.py:21
+msgid "The median and the mean of the pixels about it, the far ones left out, say what the pixel should be."
+msgstr "A mediana e a média dos pixels em volta, sem os que estão longe demais, dizem quanto o pixel deveria valer."
+
+#: harwood/tasks/protools.py:21
+msgid "In place, in the image's own pixel type: an image of integers drops the fraction."
+msgstr "No próprio arquivo, no tipo de pixel da imagem: uma imagem de inteiros perde a fração."
+
+#: harwood/tasks/protools.py:21
+msgid "Every pixel between --lower and --upper counts. With stars or bad pixels in the image, the limits keep the mean on the sky."
+msgstr "Conta todo pixel entre --lower e --upper. Com estrelas ou pixels ruins na imagem, os limites mantêm a média no céu."
+
+#: harwood/tasks/protools.py:21
+msgid "One number multiplies the whole image, so ratios between pixels stay as they were. The variance goes with its square."
+msgstr "Um só número multiplica a imagem toda, então as razões entre pixels não mudam. A variância vai com o quadrado dele."
+
+#: harwood/tasks/protools.py:21
+msgid "A pixel belongs to the ring its centre is in. The error of the mean is the scatter over the square root of how many there are."
+msgstr "Um pixel é do anel em que está o seu centro. O erro da média é o espalhamento sobre a raiz de quantos são."
+
+#: harwood/tasks/protools.py:21
+msgid "Words are apart by blanks, and one in quotes is whole. Lines that begin with # are not data."
+msgstr "Palavras são separadas por espaços, e entre aspas valem por uma. Linhas que começam com # não são dados."
+
+#: harwood/tasks/protools.py:21
+msgid "Line 1 of each file, then line 2 of each: the files have to be in the same order."
+msgstr "A linha 1 de cada arquivo, depois a linha 2 de cada: os arquivos têm de estar na mesma ordem."
+
+#: harwood/tasks/protools.py:21
+msgid "spline goes through the points with two parabolas, one by the points on each side, blended; linear, straight from one to the next. Past the ends both only guess."
+msgstr "spline passa pelos pontos com duas parábolas, uma pelos pontos de cada lado, misturadas; linear vai reto de um ao outro. Além das pontas, as duas só chutam."
+
+#: harwood/tasks/protools.py:21
+msgid "The header goes to a text file, the command changes it, and it comes back. The cards that say how the pixels are stored stay out: with them wrong, the image could not be read."
+msgstr "O cabeçalho vai para um arquivo de texto, o comando o muda, e ele volta. As linhas que dizem como os pixels estão guardados ficam de fora: com elas erradas, a imagem não poderia ser lida."
+
+#: harwood/tasks/protools.py:21
+msgid "A card stays when every image has it exactly the same, its value and its comment. What is left describes the night, or the instrument, and not one exposure."
+msgstr "Uma linha fica quando todas as imagens a têm igual, no valor e no comentário. O que sobra descreve a noite, ou o instrumento, e não uma exposição."
+
+#: harwood/tasks/protools.py:267
+msgid "Scale images to a given mean."
+msgstr "Escala imagens para uma média dada."
+
+#: harwood/tasks/protools.py:288
+#, python-brace-format
+msgid "{0} has no pixels between the limits"
+msgstr "{0} não tem pixels entre os limites"
+
+#: harwood/tasks/protools.py:288
+msgid "see its range with harwood imstatistics, and change --lower or --upper"
+msgstr "veja os valores dela com harwood imstatistics, e mude --lower ou --upper"
+
+#: harwood/tasks/protools.py:292
+#, python-brace-format
+msgid "the mean of {0} is 0, and no scale changes it"
+msgstr "a média de {0} é 0, e nenhuma escala muda isso"
+
+#: harwood/tasks/protools.py:292
+msgid "leave pixels out with --lower or --upper"
+msgstr "deixe pixels de fora com --lower ou --upper"
+
+#: harwood/tasks/protools.py:335
+msgid "The mean of the pixels in rings about a centre."
+msgstr "A média dos pixels em anéis em volta de um centro."
+
+#: harwood/tasks/protools.py:349
+#, python-brace-format
+msgid "no pixels of {0} are within {1} of {2}, {3}"
+msgstr "nenhum pixel de {0} está a menos de {1} de {2}, {3}"
+
+#: harwood/tasks/protools.py:349
+msgid "give a centre in the image, or a larger --r2"
+msgstr "dê um centro na imagem, ou um --r2 maior"
+
+#: harwood/tasks/protools.py:383
+#, python-brace-format
+msgid "Error in field specification: '{0}'"
+msgstr "Erro na especificação dos campos: '{0}'"
+
+#: harwood/tasks/protools.py:383
+msgid "write it as 1,3 or 2-5"
+msgstr "escreva como 1,3 ou 2-5"
+
+#: harwood/tasks/protools.py:397
+msgid "Columns of a text file."
+msgstr "Colunas de um arquivo de texto."
+
+#: harwood/tasks/protools.py:411
+#, python-brace-format
+msgid "Error in line specification: '{0}'"
+msgstr "Erro na especificação das linhas: '{0}'"
+
+#: harwood/tasks/protools.py:411
+msgid "write it as 1-10,15"
+msgstr "escreva como 1-10,15"
+
+#: harwood/tasks/protools.py:423
+#, python-brace-format
+msgid "Missing field in input. FILE: {0}, line {1}"
+msgstr "Falta um campo na entrada. ARQUIVO: {0}, linha {1}"
+
+#: harwood/tasks/protools.py:423
+msgid "leave --quit-if-missing out to print what there is"
+msgstr "tire --quit-if-missing para imprimir o que houver"
+
+#: harwood/tasks/protools.py:431
+#, python-brace-format
+msgid "{0} lines had fewer columns than asked for"
+msgstr "{0} linhas tinham menos colunas do que se pediu"
+
+#: harwood/tasks/protools.py:431
+msgid "the output has what they had"
+msgstr "a saída tem o que elas tinham"
+
+#: harwood/tasks/protools.py:458
+msgid "Text files side by side, line by line."
+msgstr "Arquivos de texto lado a lado, linha a linha."
+
+#: harwood/tasks/protools.py:481
+#, python-brace-format
+msgid "{0} lines truncated at {1} characters"
+msgstr "{0} linhas cortadas em {1} caracteres"
+
+#: harwood/tasks/protools.py:481
+msgid "raise --maxchars, or leave it out"
+msgstr "aumente --maxchars, ou tire-o"
+
+#: harwood/tasks/protools.py:485
+#, python-brace-format
+msgid "{0}/{1} files completed"
+msgstr "{0}/{1} arquivos completos"
+
+#: harwood/tasks/protools.py:485
+msgid "the others have more lines: --no-shortest goes on to the end of the longest"
+msgstr "os outros têm mais linhas: --no-shortest vai até o fim do mais longo"
+
+#: harwood/tasks/protools.py:524
+#, python-brace-format
+msgid "Error reading x,y pairs: {0}, line {1}"
+msgstr "Erro ao ler pares x,y: {0}, linha {1}"
+
+#: harwood/tasks/protools.py:524
+msgid "the line was left out: write two numbers in it"
+msgstr "a linha ficou de fora: escreva dois números nela"
+
+#: harwood/tasks/protools.py:527
+msgid "the table is lines of x and y"
+msgstr "a tabela são linhas de x e y"
+
+#: harwood/tasks/protools.py:530
+#, python-brace-format
+msgid "the x's of {0} do not go one way"
+msgstr "os x de {0} não vão num só sentido"
+
+#: harwood/tasks/protools.py:530
+msgid "put its lines in order of x, each x once"
+msgstr "ponha as linhas em ordem de x, cada x uma vez"
+
+#: harwood/tasks/protools.py:541
+msgid "Values between the points of a table."
+msgstr "Valores entre os pontos de uma tabela."
+
+#: harwood/tasks/protools.py:549
+msgid "a curve needs --x1, --x2 and --dx"
+msgstr "uma curva precisa de --x1, --x2 e --dx"
+
+#: harwood/tasks/protools.py:549
+msgid "give the three"
+msgstr "dê os três"
+
+#: harwood/tasks/protools.py:55
+msgid "check the name, or give STDIN for a pipe"
+msgstr "confira o nome, ou dê STDIN para um pipe"
+
+#: harwood/tasks/protools.py:551
+msgid "give --dx the sign that goes from --x1 to --x2"
+msgstr "dê a --dx o sinal que vai de --x1 a --x2"
+
+#: harwood/tasks/protools.py:580
+#, python-brace-format
+msgid "{0}, line {1} is not a number: {2}"
+msgstr "{0}, linha {1}, não é um número: {2}"
+
+#: harwood/tasks/protools.py:580
+msgid "the line was left out"
+msgstr "a linha ficou de fora"
+
+#: harwood/tasks/protools.py:587
+#, python-brace-format
+msgid "{0} of the {1} x's are past the ends of the table, {2} to {3}"
+msgstr "{0} dos {1} x estão além das pontas da tabela, {2} a {3}"
+
+#: harwood/tasks/protools.py:587
+msgid "their y's are extrapolated, and only as good as that"
+msgstr "os y deles são extrapolados, e só valem como isso"
+
+#: harwood/tasks/protools.py:671
+msgid "Fix headers as text, with an editor or a command."
+msgstr "Corrige cabeçalhos como texto, com um editor ou um comando."
+
+#: harwood/tasks/protools.py:689
+msgid "there is no terminal or window to open an editor in"
+msgstr "não há terminal nem janela para abrir um editor"
+
+#: harwood/tasks/protools.py:689
+msgid "give a --command that changes $fname"
+msgstr "dê um --command que mude $fname"
+
+#: harwood/tasks/protools.py:70
+#, python-brace-format
+msgid "[{0}] not found"
+msgstr "[{0}] não encontrada"
+
+#: harwood/tasks/protools.py:700
+#, python-brace-format
+msgid "the command stopped with status {0}: {1}"
+msgstr "o comando parou com o código {0}: {1}"
+
+#: harwood/tasks/protools.py:700
+#, python-brace-format
+msgid "{0} was left as it was; try the command on a text file"
+msgstr "{0} ficou como estava; teste o comando num arquivo de texto"
+
+#: harwood/tasks/protools.py:721
+msgid "the command took the header's file away"
+msgstr "o comando apagou o arquivo do cabeçalho"
+
+#: harwood/tasks/protools.py:721
+msgid "it has to leave the changed text in $fname"
+msgstr "ele tem de deixar o texto mudado em $fname"
+
+#: harwood/tasks/protools.py:728
+#, python-brace-format
+msgid "{0}: line {1} is not a card of the header: {2}"
+msgstr "{0}: a linha {1} não é um cartão do cabeçalho: {2}"
+
+#: harwood/tasks/protools.py:728
+msgid "it was left out. The keyword is up to 8 capitals, and the = is in column 9 with a blank after it"
+msgstr "ficou de fora. A palavra-chave tem até 8 maiúsculas, e o = fica na coluna 9 com um espaço depois"
+
+#: harwood/tasks/protools.py:728
+msgid "it was left out: it says how the pixels are stored"
+msgstr "ficou de fora: diz como os pixels estão guardados"
+
+#: harwood/tasks/protools.py:771
+msgid "The header cards that a list of images have in common."
+msgstr "Os cartões de cabeçalho que uma lista de imagens tem em comum."
+
+#: harwood/tasks/protools.py:80
+#, python-brace-format
+msgid "{0} has {1} axes, and this is done in two"
+msgstr "{0} tem {1} eixos, e isto é feito em dois"
+
+#: harwood/tasks/protools.py:803
+#, python-brace-format
+msgid "{0} exists"
+msgstr "{0} já existe"
+
+#: harwood/tasks/protools.py:803
+msgid "delete it, or give another name"
+msgstr "apague-o, ou dê outro nome"
+
+#: harwood/tasks/protools.py:811
+msgid "the images have no card in common"
+msgstr "as imagens não têm nenhum cartão em comum"
+
+#: harwood/tasks/protools.py:811
+msgid "the output's header is empty"
+msgstr "o cabeçalho da saída está vazio"
 
 #: harwood/tasks/ptools.py:100
 #, python-brace-format
@@ -13989,6 +14391,184 @@ msgstr "A primeira linha de um catálogo de texto é #K IRAF, e uma tabela é FI
 #, python-brace-format
 msgid "list file '{0}' does not exist"
 msgstr "o arquivo de lista '{0}' não existe"
+
+#: harwood/tasks/rskysub.py:113
+#, python-brace-format
+msgid "The {0} and image lists don't match"
+msgstr "As listas de {0} e de imagens não batem"
+
+#: harwood/tasks/rskysub.py:113
+#, python-brace-format
+msgid "give one for each of the {0} images"
+msgstr "dê uma para cada uma das {0} imagens"
+
+#: harwood/tasks/rskysub.py:135
+msgid "give a file with one factor on each line"
+msgstr "dê um arquivo com um fator em cada linha"
+
+#: harwood/tasks/rskysub.py:144
+#, python-brace-format
+msgid "'{0}' is not a scale"
+msgstr "'{0}' não é uma escala"
+
+#: harwood/tasks/rskysub.py:144
+msgid "give median, none, !KEYWORD, a number, or @file with numbers"
+msgstr "dê median, none, !KEYWORD, um número, ou @arquivo com números"
+
+#: harwood/tasks/rskysub.py:149
+msgid "The scaling factor and image lists don't match"
+msgstr "As listas de fatores de escala e de imagens não batem"
+
+#: harwood/tasks/rskysub.py:149
+#, python-brace-format
+msgid "give one factor, or one for each of the {0} images"
+msgstr "dê um fator, ou um para cada uma das {0} imagens"
+
+#: harwood/tasks/rskysub.py:161
+#, python-brace-format
+msgid "{0} has no keyword {1} to name its mask"
+msgstr "{0} não tem a palavra-chave {1} com o nome da máscara"
+
+#: harwood/tasks/rskysub.py:161
+msgid "give the masks by name, or write the keyword with harwood hedit"
+msgstr "dê as máscaras pelo nome, ou escreva a palavra-chave com harwood hedit"
+
+#: harwood/tasks/rskysub.py:184
+msgid "The input image list is empty"
+msgstr "A lista de imagens de entrada está vazia"
+
+#: harwood/tasks/rskysub.py:189
+#, python-brace-format
+msgid "{0} is one of the input"
+msgstr "{0} é uma das imagens de entrada"
+
+#: harwood/tasks/rskysub.py:189
+msgid "give the output other names: the sky of the next exposures needs the input as it was"
+msgstr "dê outros nomes à saída: o céu das próximas exposições precisa da entrada como estava"
+
+#: harwood/tasks/rskysub.py:198
+msgid "--omasks were not written"
+msgstr "as --omasks não foram escritas"
+
+#: harwood/tasks/rskysub.py:198
+msgid "they come from the clipping of --scale median"
+msgstr "elas vêm do corte de --scale median"
+
+#: harwood/tasks/rskysub.py:20
+msgid "The sky changes from one exposure to the next. Each is multiplied by one over its median, and they all stand at the same level before they are combined."
+msgstr "O céu muda de uma exposição para a outra. Cada uma é multiplicada por um sobre a sua mediana, e ficam todas no mesmo nível antes de combinar."
+
+#: harwood/tasks/rskysub.py:20
+msgid "The sky of an exposure comes from its neighbours in time and never from itself: the stars are at other pixels in them, and the exposure would be taken from itself."
+msgstr "O céu de uma exposição vem das vizinhas no tempo e nunca dela mesma: nelas as estrelas estão em outros pixels, e a exposição seria subtraída de si mesma."
+
+#: harwood/tasks/rskysub.py:20
+msgid "The combined sky is brought to the level of the exposure by the median of the exposure over it, and taken away."
+msgstr "O céu combinado é levado ao nível da exposição pela mediana da exposição sobre ele, e subtraído."
+
+#: harwood/tasks/rskysub.py:20
+msgid "What the clipping threw out, stars above all, is masked too, and then does not enter the sky of the neighbours."
+msgstr "O que o corte jogou fora, estrelas sobretudo, também é mascarado, e não entra no céu das vizinhas."
+
+#: harwood/tasks/rskysub.py:204
+#, python-brace-format
+msgid "resetting nmin to {0}"
+msgstr "nmin passou a {0}"
+
+#: harwood/tasks/rskysub.py:204
+msgid "it cannot be more than --ncombine"
+msgstr "ele não pode ser maior que --ncombine"
+
+#: harwood/tasks/rskysub.py:207
+msgid "Too many rejected pixels"
+msgstr "Pixels rejeitados demais"
+
+#: harwood/tasks/rskysub.py:207
+#, python-brace-format
+msgid "with --nmin {0}, --nlorej and --nhirej can add up to {1}"
+msgstr "com --nmin {0}, --nlorej e --nhirej podem somar até {1}"
+
+#: harwood/tasks/rskysub.py:210
+msgid "There are too few images for sky subtraction"
+msgstr "Há imagens de menos para subtrair o céu"
+
+#: harwood/tasks/rskysub.py:210
+#, python-brace-format
+msgid "each needs {0} others: give {1} images, or a smaller --nmin"
+msgstr "cada uma precisa de {0} outras: dê {1} imagens, ou um --nmin menor"
+
+#: harwood/tasks/rskysub.py:247
+#, python-brace-format
+msgid "{0} has no number in {1}"
+msgstr "{0} não tem um número em {1}"
+
+#: harwood/tasks/rskysub.py:247
+msgid "check the keyword, or use --scale median"
+msgstr "confira a palavra-chave, ou use --scale median"
+
+#: harwood/tasks/rskysub.py:252
+#, python-brace-format
+msgid "{0} is not the size of {1}"
+msgstr "{0} não tem o tamanho de {1}"
+
+#: harwood/tasks/rskysub.py:263
+#, python-brace-format
+msgid "the median of {0} is {1}"
+msgstr "a mediana de {0} é {1}"
+
+#: harwood/tasks/rskysub.py:263
+msgid "the scale is one over it: see that the sky was not subtracted before, that --lower and --upper leave pixels, or give --scale none"
+msgstr "a escala é um sobre ela: veja se o céu já não foi subtraído, se --lower e --upper deixam pixels, ou dê --scale none"
+
+#: harwood/tasks/rskysub.py:275
+#, python-brace-format
+msgid "the scale factor of {0} is 0"
+msgstr "o fator de escala de {0} é 0"
+
+#: harwood/tasks/rskysub.py:275
+msgid "give one that is not"
+msgstr "dê um que não seja"
+
+#: harwood/tasks/rskysub.py:298
+#, python-brace-format
+msgid "{0} is not the size of the others"
+msgstr "{0} não tem o tamanho das outras"
+
+#: harwood/tasks/rskysub.py:298
+#: harwood/tasks/rskysub.py:252
+msgid "give exposures of one size"
+msgstr "dê exposições de um só tamanho"
+
+#: harwood/tasks/rskysub.py:344
+#, python-brace-format
+msgid "{0} has no good pixels to set the level of its sky"
+msgstr "{0} não tem pixels bons para achar o nível do céu"
+
+#: harwood/tasks/rskysub.py:344
+msgid "look at its mask: 0 is good, and ^ before the name turns it over"
+msgstr "olhe a máscara dela: 0 é bom, e ^ antes do nome a inverte"
+
+#: harwood/tasks/rskysub.py:363
+#, python-brace-format
+msgid "{0} pixels of {1} have no sky, and are {2}"
+msgstr "{0} pixels de {1} não têm céu, e valem {2}"
+
+#: harwood/tasks/rskysub.py:363
+msgid "they are masked in every exposure around it: --hmasks writes where they are"
+msgstr "eles estão mascarados em todas as exposições em volta: --hmasks escreve onde"
+
+#: harwood/tasks/rskysub.py:426
+#, python-brace-format
+msgid "{0} was not written in {1}: {2}"
+msgstr "{0} não foi escrita em {1}: {2}"
+
+#: harwood/tasks/rskysub.py:426
+msgid "the subtraction does not need it; --no-rescale would"
+msgstr "a subtração não precisa dela; o --no-rescale precisaria"
+
+#: harwood/tasks/rskysub.py:89
+msgid "Subtract from each exposure the sky of those around it."
+msgstr "Subtrai de cada exposição o céu das que estão em volta dela."
 
 #: harwood/tasks/runmed.py:101
 msgid "Window size exceeds number of images"

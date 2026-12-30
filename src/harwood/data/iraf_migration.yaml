@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 306, partial: 0, planned: 71, replaced: 75, wontport: 162
+#   available: 317, partial: 0, planned: 60, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -389,7 +389,8 @@ tasks:
   ccdlist: {pkg: imred.ccdred, domain: headers, status: available, milestone: mvp, harwood: ccdlist}
   hedit: {pkg: images.imutil, domain: headers, status: available, milestone: mvp, harwood: hedit,
     note: "hedit.x ported with IRAF's evexpr: parenthesised expressions ($, $I, $F, the functions, IRAF's integer and single-precision rules), . to print, wildcards, add, addonly, delete, verify, show -- the same lines and cards as IRAF 2.18 on 52 edits. Where IRAF writes an unquoted word into a numeric or logical card (invalid FITS) harwood writes the valid card; the old value goes to HISTORY"}
-  hfix: {pkg: proto, domain: headers, status: planned, milestone: later}
+  hfix: {pkg: proto, domain: headers, status: available, milestone: later, harwood: hfix,
+    note: "t_hfix.x: the same cards; the command is the system's, and a line that is not a card is told"}
   hselect: {pkg: images.imutil, domain: headers, status: available, milestone: mvp, harwood: hselect,
     note: "IRAF's evexpr (?= patterns, arithmetic, functions) and IRAF's output: tab-separated card text, identical to IRAF 2.18; a frame missing a keyword is skipped with a warning where IRAF stops"}
   imgets: {pkg: images.imutil, domain: headers, status: available, milestone: mvp, harwood: imgets,
@@ -400,7 +401,8 @@ tasks:
   keytab: {pkg: utilities.nttools, domain: headers, status: replaced,
     note: "astropy.table plus ECSV replace the t* family"}
   keywpars: {pkg: astutil, domain: headers, status: replaced, note: "absorbed into the task's Pydantic parameter model"}
-  mkglbhdr: {pkg: proto, domain: headers, status: planned, milestone: later}
+  mkglbhdr: {pkg: proto, domain: headers, status: available, milestone: later, harwood: mkglbhdr,
+    note: "t_mkglbhdr.x: the same cards, without the blank ones IRAF leaves"}
   mkheader: {pkg: artdata, domain: headers, status: available, milestone: later, harwood: mkheader,
     note: "mkheader.x: FITS cards from a file or an image, added or in place of the header; a keyword the image has keeps its value, which is the one IRAF reads of the two it leaves there, and that is said"}
   nhedit: {pkg: images.imutil, domain: headers, status: available, milestone: later, harwood: nhedit,
@@ -454,7 +456,8 @@ tasks:
     note: "IRAF's rules for the new name; refuses before renaming anything when one would clobber, where IRAF warns and goes on"}
   imreplace: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imreplace,
     note: "imrep.gx ported: the window and value as each pixel type takes them (integer limits truncated, lower raised when not whole), the radius with its ring buffer and what it leaves unwritten, NaN/Inf/-0/subnormals read as 0 by the IEEE input -- identical to IRAF 2.18 on short, ushort, int, real and double. IRAF stops on 8-bit and scaled images; harwood writes them as short and real. Writes a new file unless --output names the input"}
-  imscale: {pkg: proto, domain: arithmetic, status: planned, milestone: later}
+  imscale: {pkg: proto, domain: arithmetic, status: available, milestone: later, harwood: imscale,
+    note: "t_imscale.x: the mean is added in double, where IRAF's single loses digits in large images; limits with no pixels are refused"}
   imslice: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imslice,
     note: "pixels, names and world system (WAXMAP) IRAF's, for images of 2, 3 and 4 axes cut along each"}
   imstack: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: imstack,
@@ -470,7 +473,8 @@ tasks:
     note: "IRAF's values, positions and limits, line by line; a section is always measured and NaN left out"}
   phistogram: {pkg: plot, domain: arithmetic, status: planned, milestone: later}
   pradprof: {pkg: plot, domain: arithmetic, status: planned, milestone: later}
-  ringavg: {pkg: proto, domain: arithmetic, status: planned, milestone: later}
+  ringavg: {pkg: proto, domain: arithmetic, status: available, milestone: later, harwood: ringavg,
+    note: "ringavg.cl and t_pradprof.x: the same with the radii rounded to two decimals, as IRAF's list has them; here they are not rounded"}
   sections: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: sections}
 
   # --- filtering (later, 21 tasks) ------------------------------
@@ -512,7 +516,8 @@ tasks:
     note: "rmedian.x ported, the elliptical ring -- identical to IRAF 2.18 pixel for pixel, a real frame included; a ring with no pixels is refused"}
   rmode: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: rmode,
     note: "rmode.x ported -- identical to IRAF 2.18 pixel for pixel"}
-  rskysub: {pkg: proto, domain: filtering, status: planned, milestone: later}
+  rskysub: {pkg: proto, domain: filtering, status: available, milestone: later, harwood: rskysub,
+    note: "rsstats.x, rsmean.x, rsmmean.x and rsreject.x: identical without masks; with masks, identical to IRAF's source with three faults mended (last line of the first image, two exposures entering at once, ^ with omasks); integers are not kept as integers"}
   runmed: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: runmed,
     note: "runmed.x and xtools' rmmed.x ported; IRAF's stops with a segmentation violation in 64 bits, and was compared with two pointers of it mended: identical but for navg (ignored by IRAF away from the ends), nclip on ties, negative values in short storage, and a mode never set"}
 
@@ -535,7 +540,8 @@ tasks:
     note: "IRAF's CL script over the ported imcentroid and imshift, trim included; its output images checked against IRAF's"}
   imcentroid: {pkg: images.immatch, domain: geometry, status: available, milestone: later, harwood: imcentroid,
     note: "IRAF's centring, rejection, shifts, errors and trim section, ported and checked against IRAF's output"}
-  imcntr: {pkg: proto, domain: geometry, status: planned, milestone: later}
+  imcntr: {pkg: proto, domain: geometry, status: available, milestone: later, harwood: imcntr,
+    note: "t_imcntr.x: identical but where the edge cuts the box, and IRAF takes the wrong pixels for y"}
   imlintran: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: imlintran,
     note: "geotran without a database, as in IRAF: pixels and world system IRAF's"}
   imshift: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: imshift,
@@ -682,14 +688,16 @@ tasks:
     note: "apmask.x: the same pixels as IRAF's in six cases, both dispersion axes, with and without buffer; written as .pl or FITS"}
   bpmedit: {pkg: images.tv, domain: masks, status: available, milestone: later, harwood: bpmedit,
     note: "imedit's keys on the mask the image's BPM names, drawn over the image; the old mask is kept in the run's directory. IRAF 2.18 loses part of the regions next to the one edited in a .pl, and stops with display=no"}
-  epix: {pkg: proto, domain: masks, status: planned, milestone: later}
+  epix: {pkg: proto, domain: masks, status: available, milestone: later, harwood: epix,
+    note: "epix.x: identical; a value that does not fit in the pixels is refused"}
   fixpix: {pkg: proto, domain: masks, status: available, milestone: mvp,
     note: "IRAF's interpolation, ported and identical to IRAF's output; masks as FITS, .pl, BPM/!KEY, sections or region files (IRAF's 2/3 values), matched by LTV; verbose and the pixels listing, and the FIXPIX keyword, as IRAF writes them. Writes a new file unless --output names the input's directory"}
   imedit: {pkg: images.tv, domain: masks, status: available, milestone: later, harwood: imedit,
     note: "every editing key and colon command, in the window or from --cursor: IRAF's pixels, random noise included, its statistics and its log. =, < and > also work without maxvalue, where IRAF's change nothing. Writes a new file unless --output names the input"}
   mskexpr: {pkg: proto, domain: masks, status: available, milestone: mvp, harwood: mskexpr,
     note: "IRAF's bytes for every region and operand; more than 8 vertices allowed"}
-  mskregions: {pkg: proto, domain: masks, status: planned, milestone: later}
+  mskregions: {pkg: proto, domain: masks, status: available, milestone: later, harwood: mskregions,
+    note: "maskexpr's mesetreg.x and peregfuncs.x: the same masks, but for circles past the edge and for columns, which IRAF reads from memory never set"}
   objmasks: {pkg: nproto, domain: masks, status: available, milestone: later, harwood: objmasks,
     note: "masks and sky maps pixel for pixel as IRAF's (47 cases), with the kernels, the noise and one-block maps it gets wrong put right; objmasks1's hidden parameters are its own; no splitting of objects, catalogues, gains or reference image, which IRAF's objmasks leaves off or out"}
   text2mask: {pkg: proto, domain: masks, status: available, milestone: mvp, harwood: text2mask,
@@ -1075,7 +1083,8 @@ tasks:
     note: "t_fitprofs.x and splot's deblend.x, voigt.x and gasdev in real as f2c compiles them: gaussian, lorentzian and voigt profiles, every constraint, the background's ways, Monte-Carlo errors, components, model and difference outputs, clobber, apertures and bands, the log; 40 sessions held to IRAF's to the bit, its reading of a lorentzian's width kept; merge (a segmentation violation in IRAF 2.18.1) and plotfile refused; a verbose output IRAF corrupts its memory on is written"}
   identify: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: identify,
     note: "IRAF's identify arithmetic ported (center1d, the 'l' line list matching, the fit) with its automatic path being autoidentify's, checked against IRAF; the keys, colon commands and graphs are IRAF's too, from cursor files it ran, among them j, k and o through the lines of a 2-D or multispec image, each kept and written as IRAF keeps and writes it, and :read, :add, :write and :nsum; w and the / commands set the graph's window through gtools, as in IRAF. Not ported: :image, and REFSPEC1 written into the arc's header"}
-  interp: {pkg: proto, domain: spec-1d, status: planned, milestone: later}
+  interp: {pkg: proto, domain: spec-1d, status: available, milestone: later, harwood: interp,
+    note: "interp.x and intrp.f in double: identical; curves can be linear, go down, and keep their last point"}
   lcalib: {pkg: onedspec, domain: spec-1d, status: available, milestone: later, harwood: lcalib,
     note: "t_lcalib.x: bands, mags, fnu, flam, ext and stars, through the getcalib and ext_load standard already uses, in real, held to IRAF's print on both streams; caldir as IRAF names it (onedstds$redcal/) is understood"}
   match: {pkg: system, domain: spec-1d, status: wontport, note: the shell does this; harwood tasks run from bash (S4)}
@@ -1302,8 +1311,10 @@ tasks:
     note: "IRAF's digits in real and double; the session in the icfit panel or from a cursor file, held to IRAF's text"}
   detab: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
   entab: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
-  fields: {pkg: proto, domain: fitting-lists, status: planned, milestone: later}
-  joinlines: {pkg: proto, domain: fitting-lists, status: planned, milestone: later}
+  fields: {pkg: proto, domain: fitting-lists, status: available, milestone: later, harwood: fields,
+    note: "fields.x: identical"}
+  joinlines: {pkg: proto, domain: fitting-lists, status: available, milestone: later, harwood: joinlines,
+    note: "t_joinlines.x: identical; lines are not cut unless maxchars is given"}
   lcase: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
   lintran: {pkg: lists, domain: fitting-lists, status: planned, milestone: later}
   polyfit: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}

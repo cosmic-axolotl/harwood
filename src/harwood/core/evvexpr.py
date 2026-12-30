@@ -717,8 +717,14 @@ def _awvg(values, lcut, hcut):
 
 
 def _arav(a: Op, ksig):
-    """arav: reject and measure again until nothing goes. ksig 0 is Chauvenet's
-    relation, which is what a mean gets when not told otherwise."""
+    """The mean and the sigma of _arav_of."""
+    return _arav_of(a, ksig)[:2]
+
+
+def _arav_of(a: Op, ksig):
+    """arav: the mean, the sigma and how many are left. Reject and measure again until
+    nothing goes. ksig 0 is Chauvenet's relation, which is what a mean gets when not told
+    otherwise."""
     real = a.type in (SHORT, INT, REAL)
     values = np.asarray(a.value, np.float64).ravel()
     to = f32 if real else float
@@ -743,7 +749,7 @@ def _arav(a: Op, ksig):
         lcut, hcut = to(mean - deviation), to(mean + deviation)
         if ngpix >= old:
             break
-    return mean, sigma
+    return mean, sigma, ngpix
 
 
 def _moment(args, which: int):
