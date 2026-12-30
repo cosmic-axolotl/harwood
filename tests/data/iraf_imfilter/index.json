@@ -1,0 +1,11396 @@
+{
+"gauss-a": {
+"said": [],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"laplace-a": {
+"said": [],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"gradient-a": {
+"said": [],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"gauss-s": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"laplace-s": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"gradient-s": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"gauss-d": {
+"said": [],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"laplace-d": {
+"said": [],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"gradient-d": {
+"said": [],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"gauss-narrow": {
+"said": [],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"laplace-narrow": {
+"said": [],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"gradient-narrow": {
+"said": [],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"gauss-tiny": {
+"said": [],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"laplace-tiny": {
+"said": [],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"gradient-tiny": {
+"said": [],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"gauss-one": {
+"said": [],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"laplace-one": {
+"said": [],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"gradient-one": {
+"said": [],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"gauss-col": {
+"said": [],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"laplace-col": {
+"said": [],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"gradient-col": {
+"said": [],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"gauss-nan": {
+"said": [],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"laplace-nan": {
+"said": [],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"gradient-nan": {
+"said": [],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"gauss-r": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"laplace-r": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-r-c": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"laplace-r-c": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r-c": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-s-c": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"laplace-s-c": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"gradient-s-c": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"gauss-r-r": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"laplace-r-r": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r-r": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-s-r": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"laplace-s-r": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"gradient-s-r": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"gauss-r-w": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"laplace-r-w": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r-w": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-s-w": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"laplace-s-w": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"gradient-s-w": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"gauss-full": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-wide": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-short": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-flat": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-up": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-over": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-tilt": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-flatfull": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-x": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-y": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-turned": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-turnedfull": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-thin": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gauss-section": {
+"said": [],
+"images": [
+[
+-32,
+[
+26,
+26
+]
+]
+]
+},
+"gauss-cube": {
+"said": [],
+"images": [],
+"error": [
+"Error convolving image: cube"
+]
+},
+"gradient-r0": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r45": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r90": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r135": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r180": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r225": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r270": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-r315": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"gradient-one180": {
+"said": [],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"gradient-one90": {
+"said": [],
+"images": [],
+"error": [
+"ERROR: Error running IRAF task gradient"
+]
+},
+"laplace-rxycentral": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"laplace-rdiagonals": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"laplace-rxyall": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"laplace-rxydiagonals": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-3": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-file": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-row": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-col": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-even": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-even4": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-one": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-long": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-five": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-rad3": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-rad5": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-rad6": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-rad7": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-rad8": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-rad1": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-rad2": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-rad4": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-xy": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-xyeven": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-xyrad": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-xyradeven": {
+"said": [],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"convolve-s": {
+"said": [],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"convolve-one1": {
+"said": [],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"convolve-one2": {
+"said": [],
+"images": [],
+"error": [
+"Error convolving image: one"
+]
+},
+"mode-a-3x3": {
+"said": [
+"3x3 Box modal filter a to o099"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-5x1": {
+"said": [
+"5x1 Box modal filter a to o100"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-1x5": {
+"said": [
+"1x5 Box modal filter a to o101"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-4x6": {
+"said": [
+"5x7 Box modal filter a to o102"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-s-3x3": {
+"said": [
+"3x3 Box modal filter s to o103"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-s-5x1": {
+"said": [
+"5x1 Box modal filter s to o104"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-s-1x5": {
+"said": [
+"1x5 Box modal filter s to o105"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-s-4x6": {
+"said": [
+"5x7 Box modal filter s to o106"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-d-3x3": {
+"said": [
+"3x3 Box modal filter d to o107"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"mode-d-5x1": {
+"said": [
+"5x1 Box modal filter d to o108"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"mode-d-1x5": {
+"said": [
+"1x5 Box modal filter d to o109"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"mode-d-4x6": {
+"said": [
+"5x7 Box modal filter d to o110"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"mode-narrow-3x3": {
+"said": [
+"3x3 Box modal filter narrow to o111"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"mode-narrow-5x1": {
+"said": [
+"5x1 Box modal filter narrow to o112"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"mode-narrow-1x5": {
+"said": [
+"1x5 Box modal filter narrow to o113"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"mode-narrow-4x6": {
+"said": [
+"5x7 Box modal filter narrow to o114"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"mode-tiny-3x3": {
+"said": [
+"3x3 Box modal filter tiny to o115"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"mode-tiny-5x1": {
+"said": [
+"5x1 Box modal filter tiny to o116"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"mode-tiny-1x5": {
+"said": [
+"1x5 Box modal filter tiny to o117"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"mode-tiny-4x6": {
+"said": [
+"5x7 Box modal filter tiny to o118"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"mode-one-3x3": {
+"said": [
+"3x3 Box modal filter one to o119"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"mode-one-5x1": {
+"said": [
+"5x1 Box modal filter one to o120"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"mode-one-1x5": {
+"said": [
+"1x5 Box modal filter one to o121"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"mode-one-4x6": {
+"said": [
+"5x7 Box modal filter one to o122"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"mode-col-3x3": {
+"said": [
+"3x3 Box modal filter col to o123"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"mode-col-5x1": {
+"said": [
+"5x1 Box modal filter col to o124"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"mode-col-1x5": {
+"said": [
+"1x5 Box modal filter col to o125"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"mode-col-4x6": {
+"said": [
+"5x7 Box modal filter col to o126"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"mode-nan-3x3": {
+"said": [
+"3x3 Box modal filter nan to o127"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"mode-nan-5x1": {
+"said": [
+"5x1 Box modal filter nan to o128"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"mode-nan-1x5": {
+"said": [
+"1x5 Box modal filter nan to o129"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"mode-nan-4x6": {
+"said": [
+"5x7 Box modal filter nan to o130"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"mode-r-3x3": {
+"said": [
+"3x3 Box modal filter r to o131"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-r-5x1": {
+"said": [
+"5x1 Box modal filter r to o132"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-r-1x5": {
+"said": [
+"1x5 Box modal filter r to o133"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-r-4x6": {
+"said": [
+"5x7 Box modal filter r to o134"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-a-c": {
+"said": [
+"5x3 Box modal filter a to o135"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-r-c": {
+"said": [
+"5x3 Box modal filter r to o136"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-s-c": {
+"said": [
+"5x3 Box modal filter s to o137"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-a-c-y": {
+"said": [
+"1x5 Box modal filter a to o138"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-c-x": {
+"said": [
+"5x1 Box modal filter a to o139"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-r": {
+"said": [
+"5x3 Box modal filter a to o140"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-r-r": {
+"said": [
+"5x3 Box modal filter r to o141"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-s-r": {
+"said": [
+"5x3 Box modal filter s to o142"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-a-r-y": {
+"said": [
+"1x5 Box modal filter a to o143"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-r-x": {
+"said": [
+"5x1 Box modal filter a to o144"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-w": {
+"said": [
+"5x3 Box modal filter a to o145"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-r-w": {
+"said": [
+"5x3 Box modal filter r to o146"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-s-w": {
+"said": [
+"5x3 Box modal filter s to o147"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-a-w-y": {
+"said": [
+"1x5 Box modal filter a to o148"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-w-x": {
+"said": [
+"5x1 Box modal filter a to o149"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-lo": {
+"said": [
+"5x3 Box modal filter a to o150",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-r-lo": {
+"said": [
+"5x3 Box modal filter r to o151",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-s-lo": {
+"said": [
+"5x3 Box modal filter s to o152",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-a-lo-y": {
+"said": [
+"1x5 Box modal filter a to o153",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-lo-x": {
+"said": [
+"5x1 Box modal filter a to o154",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-hi": {
+"said": [
+"5x3 Box modal filter a to o155",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-r-hi": {
+"said": [
+"5x3 Box modal filter r to o156",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-s-hi": {
+"said": [
+"5x3 Box modal filter s to o157",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-a-hi-y": {
+"said": [
+"1x5 Box modal filter a to o158",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-hi-x": {
+"said": [
+"5x1 Box modal filter a to o159",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-both": {
+"said": [
+"5x3 Box modal filter a to o160",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-r-both": {
+"said": [
+"5x3 Box modal filter r to o161",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-s-both": {
+"said": [
+"5x3 Box modal filter s to o162",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-a-both-y": {
+"said": [
+"1x5 Box modal filter a to o163",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-both-x": {
+"said": [
+"5x1 Box modal filter a to o164",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-none": {
+"said": [
+"5x3 Box modal filter a to o165",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-r-none": {
+"said": [
+"5x3 Box modal filter r to o166",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-s-none": {
+"said": [
+"5x3 Box modal filter s to o167",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-a-none-y": {
+"said": [
+"1x5 Box modal filter a to o168",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-none-x": {
+"said": [
+"5x1 Box modal filter a to o169",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-back": {
+"said": [
+"5x3 Box modal filter a to o170",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-r-back": {
+"said": [
+"5x3 Box modal filter r to o171",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"mode-s-back": {
+"said": [
+"5x3 Box modal filter s to o172",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"mode-a-back-y": {
+"said": [
+"1x5 Box modal filter a to o173",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-a-back-x": {
+"said": [
+"5x1 Box modal filter a to o174",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"mode-section": {
+"said": [
+"5x5 Box modal filter r[5:30,31:6] to o175"
+],
+"images": [
+[
+-32,
+[
+26,
+26
+]
+]
+]
+},
+"fmode-a-3x3": {
+"said": [
+"3x3 Box modal filter a to o176",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-5x1": {
+"said": [
+"5x1 Box modal filter a to o177",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-1x5": {
+"said": [
+"1x5 Box modal filter a to o178",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-4x6": {
+"said": [
+"5x7 Box modal filter a to o179",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-s-3x3": {
+"said": [
+"3x3 Box modal filter s to o180",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-s-5x1": {
+"said": [
+"5x1 Box modal filter s to o181",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-s-1x5": {
+"said": [
+"1x5 Box modal filter s to o182",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-s-4x6": {
+"said": [
+"5x7 Box modal filter s to o183",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-d-3x3": {
+"said": [
+"3x3 Box modal filter d to o184",
+"    Pixels from -401.75 to 526.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"fmode-d-5x1": {
+"said": [
+"5x1 Box modal filter d to o185",
+"    Pixels from -401.75 to 526.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"fmode-d-1x5": {
+"said": [
+"1x5 Box modal filter d to o186",
+"    Pixels from -401.75 to 526.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"fmode-d-4x6": {
+"said": [
+"5x7 Box modal filter d to o187",
+"    Pixels from -401.75 to 526.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"fmode-narrow-3x3": {
+"said": [
+"3x3 Box modal filter narrow to o188",
+"    Pixels from -395.25 to 526.25 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"fmode-narrow-5x1": {
+"said": [
+"5x1 Box modal filter narrow to o189",
+"    Pixels from -395.25 to 526.25 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"fmode-narrow-1x5": {
+"said": [
+"1x5 Box modal filter narrow to o190",
+"    Pixels from -395.25 to 526.25 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"fmode-narrow-4x6": {
+"said": [
+"5x7 Box modal filter narrow to o191",
+"    Pixels from -395.25 to 526.25 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"fmode-tiny-3x3": {
+"said": [
+"3x3 Box modal filter tiny to o192",
+"    Pixels from 0.5 to 527.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"fmode-tiny-5x1": {
+"said": [
+"5x1 Box modal filter tiny to o193",
+"    Pixels from 0.5 to 527.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"fmode-tiny-1x5": {
+"said": [
+"1x5 Box modal filter tiny to o194",
+"    Pixels from 0.5 to 527.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"fmode-tiny-4x6": {
+"said": [
+"5x7 Box modal filter tiny to o195",
+"    Pixels from 0.5 to 527.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"fmode-one-3x3": {
+"said": [
+"3x3 Box modal filter one to o196",
+"    Pixels from -379.5 to 529. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"fmode-one-5x1": {
+"said": [
+"5x1 Box modal filter one to o197",
+"    Pixels from -379.5 to 529. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"fmode-one-1x5": {
+"said": [
+"1x5 Box modal filter one to o198",
+"    Pixels from -379.5 to 529. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"fmode-one-4x6": {
+"said": [
+"5x7 Box modal filter one to o199",
+"    Pixels from -379.5 to 529. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"fmode-col-3x3": {
+"said": [
+"3x3 Box modal filter col to o200",
+"    Pixels from -390.5 to 29.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"fmode-col-5x1": {
+"said": [
+"5x1 Box modal filter col to o201",
+"    Pixels from -390.5 to 29.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"fmode-col-1x5": {
+"said": [
+"1x5 Box modal filter col to o202",
+"    Pixels from -390.5 to 29.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"fmode-col-4x6": {
+"said": [
+"5x7 Box modal filter col to o203",
+"    Pixels from -390.5 to 29.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"fmode-nan-3x3": {
+"said": [
+"3x3 Box modal filter nan to o204",
+"    Pixels from -400.5 to 531. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"fmode-nan-5x1": {
+"said": [
+"5x1 Box modal filter nan to o205",
+"    Pixels from -400.5 to 531. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"fmode-nan-1x5": {
+"said": [
+"1x5 Box modal filter nan to o206",
+"    Pixels from -400.5 to 531. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"fmode-nan-4x6": {
+"said": [
+"5x7 Box modal filter nan to o207",
+"    Pixels from -400.5 to 531. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"fmode-r-3x3": {
+"said": [
+"3x3 Box modal filter r to o208",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-r-5x1": {
+"said": [
+"5x1 Box modal filter r to o209",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-r-1x5": {
+"said": [
+"1x5 Box modal filter r to o210",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-r-4x6": {
+"said": [
+"5x7 Box modal filter r to o211",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-a-c": {
+"said": [
+"5x3 Box modal filter a to o212",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-c": {
+"said": [
+"5x3 Box modal filter r to o213",
+"    Pixels from 37.5 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-c": {
+"said": [
+"5x3 Box modal filter s to o214",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-c-y": {
+"said": [
+"1x5 Box modal filter a to o215",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-c-x": {
+"said": [
+"5x1 Box modal filter a to o216",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-r": {
+"said": [
+"5x3 Box modal filter a to o217",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-r": {
+"said": [
+"5x3 Box modal filter r to o218",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-r": {
+"said": [
+"5x3 Box modal filter s to o219",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-r-y": {
+"said": [
+"1x5 Box modal filter a to o220",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-r-x": {
+"said": [
+"5x1 Box modal filter a to o221",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-w": {
+"said": [
+"5x3 Box modal filter a to o222",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-w": {
+"said": [
+"5x3 Box modal filter r to o223",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-w": {
+"said": [
+"5x3 Box modal filter s to o224",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-w-y": {
+"said": [
+"1x5 Box modal filter a to o225",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-w-x": {
+"said": [
+"5x1 Box modal filter a to o226",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-lo": {
+"said": [
+"5x3 Box modal filter a to o227",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-lo": {
+"said": [
+"5x3 Box modal filter r to o228",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-lo": {
+"said": [
+"5x3 Box modal filter s to o229",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-lo-y": {
+"said": [
+"1x5 Box modal filter a to o230",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-lo-x": {
+"said": [
+"5x1 Box modal filter a to o231",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-hi": {
+"said": [
+"5x3 Box modal filter a to o232",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-hi": {
+"said": [
+"5x3 Box modal filter r to o233",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-hi": {
+"said": [
+"5x3 Box modal filter s to o234",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-hi-y": {
+"said": [
+"1x5 Box modal filter a to o235",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-hi-x": {
+"said": [
+"5x1 Box modal filter a to o236",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-both": {
+"said": [
+"5x3 Box modal filter a to o237",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-both": {
+"said": [
+"5x3 Box modal filter r to o238",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-both": {
+"said": [
+"5x3 Box modal filter s to o239",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-both-y": {
+"said": [
+"1x5 Box modal filter a to o240",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-both-x": {
+"said": [
+"5x1 Box modal filter a to o241",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-none": {
+"said": [
+"5x3 Box modal filter a to o242",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-none": {
+"said": [
+"5x3 Box modal filter r to o243",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-none": {
+"said": [
+"5x3 Box modal filter s to o244",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-none-y": {
+"said": [
+"1x5 Box modal filter a to o245",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-none-x": {
+"said": [
+"5x1 Box modal filter a to o246",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-back": {
+"said": [
+"5x3 Box modal filter a to o247",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-back": {
+"said": [
+"5x3 Box modal filter r to o248",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-back": {
+"said": [
+"5x3 Box modal filter s to o249",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-back-y": {
+"said": [
+"1x5 Box modal filter a to o250",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-back-x": {
+"said": [
+"5x1 Box modal filter a to o251",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-h255": {
+"said": [
+"5x3 Box modal filter a to o252",
+"    Pixels from -399.75 to 538.5 mapped to integers from 0 to 255"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-h255": {
+"said": [
+"5x3 Box modal filter r to o253",
+"    Pixels from 299.195 to 5331.497 mapped to integers from 0 to 255"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-h255": {
+"said": [
+"5x3 Box modal filter s to o254",
+"    Pixels from -394. to 530. mapped to integers from 0 to 255"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-h255-y": {
+"said": [
+"1x5 Box modal filter a to o255",
+"    Pixels from -399.75 to 538.5 mapped to integers from 0 to 255"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-h255-x": {
+"said": [
+"5x1 Box modal filter a to o256",
+"    Pixels from -399.75 to 538.5 mapped to integers from 0 to 255"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-z": {
+"said": [
+"5x3 Box modal filter a to o257",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-z": {
+"said": [
+"5x3 Box modal filter r to o258",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-z": {
+"said": [
+"5x3 Box modal filter s to o259",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-z-y": {
+"said": [
+"1x5 Box modal filter a to o260",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-z-x": {
+"said": [
+"5x1 Box modal filter a to o261",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-raw": {
+"said": [
+"5x3 Box modal filter a to o262",
+"    Pixels from -399.75 to 538.5 mapped to integers from 0 to 1000"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-raw": {
+"said": [
+"5x3 Box modal filter r to o263",
+"    Pixels from 299.195 to 5331.497 mapped to integers from 0 to 1000"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-raw": {
+"said": [
+"5x3 Box modal filter s to o264",
+"    Pixels from -394. to 530. mapped to integers from 0 to 1000"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-raw-y": {
+"said": [
+"1x5 Box modal filter a to o265",
+"    Pixels from -399.75 to 538.5 mapped to integers from 0 to 1000"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-raw-x": {
+"said": [
+"5x1 Box modal filter a to o266",
+"    Pixels from -399.75 to 538.5 mapped to integers from 0 to 1000"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-same": {
+"said": [
+"5x3 Box modal filter a to o267"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-r-same": {
+"said": [
+"5x3 Box modal filter r to o268"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"fmode-s-same": {
+"said": [
+"5x3 Box modal filter s to o269"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"fmode-a-same-y": {
+"said": [
+"1x5 Box modal filter a to o270"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-a-same-x": {
+"said": [
+"5x1 Box modal filter a to o271"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"fmode-section": {
+"said": [
+"5x5 Box modal filter r[5:30,31:6] to o272",
+"    Pixels from 299.195 to 1213.48 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+26,
+26
+]
+]
+]
+},
+"rmedian-a-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter a to o273"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-a-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter a to o274"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-a-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter a to o275"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-s-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter s to o276"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-s-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter s to o277"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-s-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter s to o278"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-d-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter d to o279"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"rmedian-d-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter d to o280"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"rmedian-d-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter d to o281"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"rmedian-narrow-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter narrow to o282"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"rmedian-narrow-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter narrow to o283"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"rmedian-narrow-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter narrow to o284"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"rmedian-tiny-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter tiny to o285"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"rmedian-tiny-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter tiny to o286"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"rmedian-tiny-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter tiny to o287"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"rmedian-one-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter one to o288"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"rmedian-one-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter one to o289"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"rmedian-one-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter one to o290"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"rmedian-col-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter col to o291"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"rmedian-col-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter col to o292"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"rmedian-col-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter col to o293"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"rmedian-nan-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter nan to o294"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"rmedian-nan-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter nan to o295"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"rmedian-nan-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter nan to o296"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"rmedian-r-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter r to o297"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-r-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter r to o298"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-r-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter r to o299"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-a-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o300"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o301"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o302"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o303"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o304"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o305"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o306"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o307"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o308"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o309",
+"    Pixels < 10.5 or > INDEF excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o310",
+"    Pixels < 10.5 or > INDEF excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o311",
+"    Pixels < 10.5 or > INDEF excluded from the median filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o312",
+"    Pixels < INDEF or > 330. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o313",
+"    Pixels < INDEF or > 330. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o314",
+"    Pixels < INDEF or > 330. excluded from the median filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o315",
+"    Pixels < 0. or > 30. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o316",
+"    Pixels < 0. or > 30. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o317",
+"    Pixels < 0. or > 30. excluded from the median filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o318",
+"    Pixels < 9000. or > 9900. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o319",
+"    Pixels < 9000. or > 9900. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o320",
+"    Pixels < 9000. or > 9900. excluded from the median filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o321",
+"    Pixels < 20. or > 15. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o322",
+"    Pixels < 20. or > 15. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o323",
+"    Pixels < 20. or > 15. excluded from the median filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 median filter a to o324"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 median filter r to o325"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 median filter s to o326"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 median filter a to o327"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 median filter r to o328"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 median filter s to o329"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 median filter a to o330"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 median filter r to o331"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 median filter s to o332"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-a-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 median filter a to o333"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmedian-r-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 median filter r to o334"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmedian-s-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 median filter s to o335"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmedian-section": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r[5:30,31:6] to o336"
+],
+"images": [
+[
+-32,
+[
+26,
+26
+]
+]
+]
+},
+"rmedian-cube": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter cube to o337"
+],
+"images": [],
+"error": [
+"Error median filtering image: cube"
+]
+},
+"rmedian-lim": {
+"said": [
+"Ring rin=0.0 rout=2.0 median filter lim to o338"
+],
+"images": [
+[
+-32,
+[
+9,
+11
+]
+]
+]
+},
+"rmode-a-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter a to o339"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-a-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter a to o340"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-a-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter a to o341"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-s-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter s to o342"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-s-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter s to o343"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-s-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter s to o344"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-d-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter d to o345"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"rmode-d-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter d to o346"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"rmode-d-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter d to o347"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"rmode-narrow-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter narrow to o348"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"rmode-narrow-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter narrow to o349"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"rmode-narrow-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter narrow to o350"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"rmode-tiny-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter tiny to o351"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"rmode-tiny-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter tiny to o352"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"rmode-tiny-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter tiny to o353"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"rmode-one-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter one to o354"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"rmode-one-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter one to o355"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"rmode-one-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter one to o356"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"rmode-col-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter col to o357"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"rmode-col-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter col to o358"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"rmode-col-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter col to o359"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"rmode-nan-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter nan to o360"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"rmode-nan-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter nan to o361"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"rmode-nan-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter nan to o362"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"rmode-r-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter r to o363"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-r-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter r to o364"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-r-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter r to o365"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-a-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o366"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o367"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o368"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o369"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o370"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o371"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o372"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o373"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o374"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o375",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o376",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o377",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o378",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o379",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o380",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o381",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o382",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o383",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o384",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o385",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o386",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o387",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o388",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o389",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 modal filter a to o390"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 modal filter r to o391"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 modal filter s to o392"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 modal filter a to o393"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 modal filter r to o394"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 modal filter s to o395"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 modal filter a to o396"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 modal filter r to o397"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 modal filter s to o398"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-a-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 modal filter a to o399"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"rmode-r-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 modal filter r to o400"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"rmode-s-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 modal filter s to o401"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"rmode-section": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r[5:30,31:6] to o402"
+],
+"images": [
+[
+-32,
+[
+26,
+26
+]
+]
+]
+},
+"rmode-cube": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter cube to o403"
+],
+"images": [],
+"error": [
+"Error modal filtering image: cube"
+]
+},
+"rmode-lim": {
+"said": [
+"Ring rin=0.0 rout=2.0 modal filter lim to o404"
+],
+"images": [
+[
+-32,
+[
+9,
+11
+]
+]
+]
+},
+"frmedian-a-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter a to o405",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-a-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter a to o406",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-a-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter a to o407",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-s-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter s to o408",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-s-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter s to o409",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-s-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter s to o410",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-d-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter d to o411",
+"    Pixels from -401.75 to 526.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"frmedian-d-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter d to o412",
+"    Pixels from -401.75 to 526.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"frmedian-d-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter d to o413",
+"    Pixels from -401.75 to 526.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"frmedian-narrow-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter narrow to o414",
+"    Pixels from -395.25 to 526.25 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"frmedian-narrow-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter narrow to o415",
+"    Pixels from -395.25 to 526.25 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"frmedian-narrow-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter narrow to o416",
+"    Pixels from -395.25 to 526.25 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"frmedian-tiny-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter tiny to o417",
+"    Pixels from 0.5 to 527.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"frmedian-tiny-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter tiny to o418",
+"    Pixels from 0.5 to 527.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"frmedian-tiny-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter tiny to o419",
+"    Pixels from 0.5 to 527.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"frmedian-one-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter one to o420",
+"    Pixels from -379.5 to 529. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"frmedian-one-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter one to o421",
+"    Pixels from -379.5 to 529. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"frmedian-one-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter one to o422",
+"    Pixels from -379.5 to 529. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"frmedian-col-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter col to o423",
+"    Pixels from -390.5 to 29.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"frmedian-col-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter col to o424",
+"    Pixels from -390.5 to 29.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"frmedian-col-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter col to o425",
+"    Pixels from -390.5 to 29.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"frmedian-nan-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter nan to o426",
+"    Pixels from -400.5 to 531. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"frmedian-nan-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter nan to o427",
+"    Pixels from -400.5 to 531. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"frmedian-nan-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter nan to o428",
+"    Pixels from -400.5 to 531. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"frmedian-r-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 median filter r to o429",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-r-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 median filter r to o430",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-r-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 median filter r to o431",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-a-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o432",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o433",
+"    Pixels from 37.5 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o434",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o435",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o436",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o437",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o438",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o439",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o440",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o441",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o442",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o443",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the median filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o444",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o445",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o446",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the median filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o447",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o448",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o449",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the median filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o450",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o451",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o452",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the median filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o453",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o454",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the median filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o455",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the median filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 median filter a to o456",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 median filter r to o457",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 median filter s to o458",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 median filter a to o459",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 median filter r to o460",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 median filter s to o461",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 median filter a to o462",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 median filter r to o463",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 median filter s to o464",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 median filter a to o465",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 median filter r to o466",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 median filter s to o467",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-h255": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o468",
+"    Pixels from -399.75 to 538.5 mapped to integers from 0 to 255"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-h255": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o469",
+"    Pixels from 299.195 to 5331.497 mapped to integers from 0 to 255"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-h255": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o470",
+"    Pixels from -394. to 530. mapped to integers from 0 to 255"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-z": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o471",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-z": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o472",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-z": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o473",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-raw": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o474",
+"    Pixels from -399.75 to 538.5 mapped to integers from 0 to 1000"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-raw": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o475",
+"    Pixels from 299.195 to 5331.497 mapped to integers from 0 to 1000"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-raw": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o476",
+"    Pixels from -394. to 530. mapped to integers from 0 to 1000"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-a-same": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter a to o477"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmedian-r-same": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r to o478"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmedian-s-same": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter s to o479"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmedian-section": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter r[5:30,31:6] to o480",
+"    Pixels from 299.195 to 1213.48 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+26,
+26
+]
+]
+]
+},
+"frmedian-cube": {
+"said": [
+"Ring rin=1.0 rout=2.6 median filter cube to o481"
+],
+"images": [],
+"error": [
+"Error median filtering image: cube"
+]
+},
+"frmedian-lim": {
+"said": [
+"Ring rin=0.0 rout=2.0 median filter lim to o482",
+"    Pixels from -100. to 300. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+11
+]
+]
+]
+},
+"frmode-a-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter a to o483",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-a-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter a to o484",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-a-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter a to o485",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-s-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter s to o486",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-s-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter s to o487",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-s-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter s to o488",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-d-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter d to o489",
+"    Pixels from -401.75 to 526.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"frmode-d-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter d to o490",
+"    Pixels from -401.75 to 526.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"frmode-d-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter d to o491",
+"    Pixels from -401.75 to 526.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-64,
+[
+10,
+12
+]
+]
+]
+},
+"frmode-narrow-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter narrow to o492",
+"    Pixels from -395.25 to 526.25 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"frmode-narrow-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter narrow to o493",
+"    Pixels from -395.25 to 526.25 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"frmode-narrow-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter narrow to o494",
+"    Pixels from -395.25 to 526.25 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+4
+]
+]
+]
+},
+"frmode-tiny-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter tiny to o495",
+"    Pixels from 0.5 to 527.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"frmode-tiny-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter tiny to o496",
+"    Pixels from 0.5 to 527.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"frmode-tiny-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter tiny to o497",
+"    Pixels from 0.5 to 527.75 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+2,
+3
+]
+]
+]
+},
+"frmode-one-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter one to o498",
+"    Pixels from -379.5 to 529. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"frmode-one-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter one to o499",
+"    Pixels from -379.5 to 529. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"frmode-one-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter one to o500",
+"    Pixels from -379.5 to 529. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+30
+]
+]
+]
+},
+"frmode-col-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter col to o501",
+"    Pixels from -390.5 to 29.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"frmode-col-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter col to o502",
+"    Pixels from -390.5 to 29.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"frmode-col-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter col to o503",
+"    Pixels from -390.5 to 29.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+12,
+1
+]
+]
+]
+},
+"frmode-nan-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter nan to o504",
+"    Pixels from -400.5 to 531. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"frmode-nan-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter nan to o505",
+"    Pixels from -400.5 to 531. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"frmode-nan-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter nan to o506",
+"    Pixels from -400.5 to 531. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+8,
+9
+]
+]
+]
+},
+"frmode-r-disk": {
+"said": [
+"Ring rin=0.0 rout=1.5 modal filter r to o507",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-r-ring": {
+"said": [
+"Ring rin=1.5 rout=3.2 modal filter r to o508",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-r-wide": {
+"said": [
+"Ring rin=3.0 rout=5.0 modal filter r to o509",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-a-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o510",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o511",
+"    Pixels from 37.5 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-c": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o512",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o513",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o514",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-r": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o515",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o516",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o517",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-w": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o518",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o519",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o520",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-lo": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o521",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 10.5 or > INDEF excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o522",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o523",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-hi": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o524",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < INDEF or > 330. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o525",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o526",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-both": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o527",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 0. or > 30. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o528",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o529",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-none": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o530",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 9000. or > 9900. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o531",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o532",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-back": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o533",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767",
+"    Pixels < 20. or > 15. excluded from the modal filter"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 modal filter a to o534",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 modal filter r to o535",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-flat": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.50 theta=0.0 modal filter s to o536",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 modal filter a to o537",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 modal filter r to o538",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-tilt": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.40 theta=30.0 modal filter s to o539",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 modal filter a to o540",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 modal filter r to o541",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-up": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=90.0 modal filter s to o542",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 modal filter a to o543",
+"    Pixels from -399.75 to 538.5 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 modal filter r to o544",
+"    Pixels from 299.195 to 5331.497 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-line": {
+"said": [
+"Ring rin=1.0 rout=2.6 ratio=0.00 theta=0.0 modal filter s to o545",
+"    Pixels from -394. to 530. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-h255": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o546",
+"    Pixels from -399.75 to 538.5 mapped to integers from 0 to 255"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-h255": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o547",
+"    Pixels from 299.195 to 5331.497 mapped to integers from 0 to 255"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-h255": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o548",
+"    Pixels from -394. to 530. mapped to integers from 0 to 255"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-z": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o549",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-z": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o550",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-z": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o551",
+"    Pixels from -100. to 400. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-raw": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o552",
+"    Pixels from -399.75 to 538.5 mapped to integers from 0 to 1000"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-raw": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o553",
+"    Pixels from 299.195 to 5331.497 mapped to integers from 0 to 1000"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-raw": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o554",
+"    Pixels from -394. to 530. mapped to integers from 0 to 1000"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-a-same": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter a to o555"
+],
+"images": [
+[
+-32,
+[
+17,
+23
+]
+]
+]
+},
+"frmode-r-same": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r to o556"
+],
+"images": [
+[
+-32,
+[
+40,
+50
+]
+]
+]
+},
+"frmode-s-same": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter s to o557"
+],
+"images": [
+[
+16,
+[
+11,
+15
+]
+]
+]
+},
+"frmode-section": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter r[5:30,31:6] to o558",
+"    Pixels from 299.195 to 1213.48 mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+26,
+26
+]
+]
+]
+},
+"frmode-cube": {
+"said": [
+"Ring rin=1.0 rout=2.6 modal filter cube to o559"
+],
+"images": [],
+"error": [
+"Error modal filtering image: cube"
+]
+},
+"frmode-lim": {
+"said": [
+"Ring rin=0.0 rout=2.0 modal filter lim to o560",
+"    Pixels from -100. to 300. mapped to integers from -32768 to 32767"
+],
+"images": [
+[
+-32,
+[
+9,
+11
+]
+]
+]
+},
+"runmed-3": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Writing o561_1 ...",
+"  Writing mask p561_1.pl ...",
+"  Writing o561_2 ...",
+"  Writing mask p561_2.pl ...",
+"  Reading i4 ...",
+"  Writing o561_3 ...",
+"  Writing mask p561_3.pl ...",
+"  Reading i5 ...",
+"  Writing o561_4 ...",
+"  Writing mask p561_4.pl ...",
+"  Reading i6 ...",
+"  Writing o561_5 ...",
+"  Writing mask p561_5.pl ...",
+"  Reading i7 ...",
+"  Writing o561_6 ...",
+"  Writing mask p561_6.pl ...",
+"  Writing o561_7 ...",
+"  Writing mask p561_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-5": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Reading i4 ...",
+"  Reading i5 ...",
+"  Writing o562_1 ...",
+"  Writing mask p562_1.pl ...",
+"  Writing o562_2 ...",
+"  Writing mask p562_2.pl ...",
+"  Writing o562_3 ...",
+"  Writing mask p562_3.pl ...",
+"  Reading i6 ...",
+"  Writing o562_4 ...",
+"  Writing mask p562_4.pl ...",
+"  Reading i7 ...",
+"  Writing o562_5 ...",
+"  Writing mask p562_5.pl ...",
+"  Writing o562_6 ...",
+"  Writing mask p562_6.pl ...",
+"  Writing o562_7 ...",
+"  Writing mask p562_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-7": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Reading i4 ...",
+"  Reading i5 ...",
+"  Reading i6 ...",
+"  Reading i7 ...",
+"  Writing o563_1 ...",
+"  Writing mask p563_1.pl ...",
+"  Writing o563_2 ...",
+"  Writing mask p563_2.pl ...",
+"  Writing o563_3 ...",
+"  Writing mask p563_3.pl ...",
+"  Writing o563_4 ...",
+"  Writing mask p563_4.pl ...",
+"  Writing o563_5 ...",
+"  Writing mask p563_5.pl ...",
+"  Writing o563_6 ...",
+"  Writing mask p563_6.pl ...",
+"  Writing o563_7 ...",
+"  Writing mask p563_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-4": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Reading i4 ...",
+"  Writing o564_1 ...",
+"  Writing mask p564_1.pl ...",
+"  Writing o564_2 ...",
+"  Writing mask p564_2.pl ...",
+"  Writing o564_3 ...",
+"  Writing mask p564_3.pl ...",
+"  Reading i5 ...",
+"  Writing o564_4 ...",
+"  Writing mask p564_4.pl ...",
+"  Reading i6 ...",
+"  Writing o564_5 ...",
+"  Writing mask p564_5.pl ...",
+"  Reading i7 ...",
+"  Writing o564_6 ...",
+"  Writing mask p564_6.pl ...",
+"  Writing o564_7 ...",
+"  Writing mask p564_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-diff": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Writing o565_1 ...",
+"  Writing mask p565_1.pl ...",
+"  Writing o565_2 ...",
+"  Writing mask p565_2.pl ...",
+"  Reading i4 ...",
+"  Writing o565_3 ...",
+"  Writing mask p565_3.pl ...",
+"  Reading i5 ...",
+"  Writing o565_4 ...",
+"  Writing mask p565_4.pl ...",
+"  Reading i6 ...",
+"  Writing o565_5 ...",
+"  Writing mask p565_5.pl ...",
+"  Reading i7 ...",
+"  Writing o565_6 ...",
+"  Writing mask p565_6.pl ...",
+"  Writing o565_7 ...",
+"  Writing mask p565_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-ratio": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Writing o566_1 ...",
+"  Writing mask p566_1.pl ...",
+"  Writing o566_2 ...",
+"  Writing mask p566_2.pl ...",
+"  Reading i4 ...",
+"  Writing o566_3 ...",
+"  Writing mask p566_3.pl ...",
+"  Reading i5 ...",
+"  Writing o566_4 ...",
+"  Writing mask p566_4.pl ...",
+"  Reading i6 ...",
+"  Writing o566_5 ...",
+"  Writing mask p566_5.pl ...",
+"  Reading i7 ...",
+"  Writing o566_6 ...",
+"  Writing mask p566_6.pl ...",
+"  Writing o566_7 ...",
+"  Writing mask p566_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-excl": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Writing o567_1 ...",
+"  Writing mask p567_1.pl ...",
+"  Writing o567_2 ...",
+"  Writing mask p567_2.pl ...",
+"  Reading i4 ...",
+"  Writing o567_3 ...",
+"  Writing mask p567_3.pl ...",
+"  Reading i5 ...",
+"  Writing o567_4 ...",
+"  Writing mask p567_4.pl ...",
+"  Reading i6 ...",
+"  Writing o567_5 ...",
+"  Writing mask p567_5.pl ...",
+"  Reading i7 ...",
+"  Writing o567_6 ...",
+"  Writing mask p567_6.pl ...",
+"  Writing o567_7 ...",
+"  Writing mask p567_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-excldiff": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Reading i4 ...",
+"  Reading i5 ...",
+"  Writing o568_1 ...",
+"  Writing mask p568_1.pl ...",
+"  Writing o568_2 ...",
+"  Writing mask p568_2.pl ...",
+"  Writing o568_3 ...",
+"  Writing mask p568_3.pl ...",
+"  Reading i6 ...",
+"  Writing o568_4 ...",
+"  Writing mask p568_4.pl ...",
+"  Reading i7 ...",
+"  Writing o568_5 ...",
+"  Writing mask p568_5.pl ...",
+"  Writing o568_6 ...",
+"  Writing mask p568_6.pl ...",
+"  Writing o568_7 ...",
+"  Writing mask p568_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-clip": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Reading i4 ...",
+"  Reading i5 ...",
+"  Writing o569_1 ...",
+"  Writing mask p569_1.pl ...",
+"  Writing o569_2 ...",
+"  Writing mask p569_2.pl ...",
+"  Writing o569_3 ...",
+"  Writing mask p569_3.pl ...",
+"  Reading i6 ...",
+"  Writing o569_4 ...",
+"  Writing mask p569_4.pl ...",
+"  Reading i7 ...",
+"  Writing o569_5 ...",
+"  Writing mask p569_5.pl ...",
+"  Writing o569_6 ...",
+"  Writing mask p569_6.pl ...",
+"  Writing o569_7 ...",
+"  Writing mask p569_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-clip7": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Reading i4 ...",
+"  Reading i5 ...",
+"  Reading i6 ...",
+"  Reading i7 ...",
+"  Writing o570_1 ...",
+"  Writing mask p570_1.pl ...",
+"  Writing o570_2 ...",
+"  Writing mask p570_2.pl ...",
+"  Writing o570_3 ...",
+"  Writing mask p570_3.pl ...",
+"  Writing o570_4 ...",
+"  Writing mask p570_4.pl ...",
+"  Writing o570_5 ...",
+"  Writing mask p570_5.pl ...",
+"  Writing o570_6 ...",
+"  Writing mask p570_6.pl ...",
+"  Writing o570_7 ...",
+"  Writing mask p570_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-clipexcl": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Reading i4 ...",
+"  Reading i5 ...",
+"  Reading i6 ...",
+"  Reading i7 ...",
+"  Writing o571_1 ...",
+"  Writing mask p571_1.pl ...",
+"  Writing o571_2 ...",
+"  Writing mask p571_2.pl ...",
+"  Writing o571_3 ...",
+"  Writing mask p571_3.pl ...",
+"  Writing o571_4 ...",
+"  Writing mask p571_4.pl ...",
+"  Writing o571_5 ...",
+"  Writing mask p571_5.pl ...",
+"  Writing o571_6 ...",
+"  Writing mask p571_6.pl ...",
+"  Writing o571_7 ...",
+"  Writing mask p571_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-navg": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Reading i4 ...",
+"  Reading i5 ...",
+"  Reading i6 ...",
+"  Reading i7 ...",
+"  Writing o572_1 ...",
+"  Writing mask p572_1.pl ...",
+"  Writing o572_2 ...",
+"  Writing mask p572_2.pl ...",
+"  Writing o572_3 ...",
+"  Writing mask p572_3.pl ...",
+"  Writing o572_4 ...",
+"  Writing mask p572_4.pl ...",
+"  Writing o572_5 ...",
+"  Writing mask p572_5.pl ...",
+"  Writing o572_6 ...",
+"  Writing mask p572_6.pl ...",
+"  Writing o572_7 ...",
+"  Writing mask p572_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-navgexcl": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Reading i4 ...",
+"  Reading i5 ...",
+"  Writing o573_1 ...",
+"  Writing mask p573_1.pl ...",
+"  Writing o573_2 ...",
+"  Writing mask p573_2.pl ...",
+"  Writing o573_3 ...",
+"  Writing mask p573_3.pl ...",
+"  Reading i6 ...",
+"  Writing o573_4 ...",
+"  Writing mask p573_4.pl ...",
+"  Reading i7 ...",
+"  Writing o573_5 ...",
+"  Writing mask p573_5.pl ...",
+"  Writing o573_6 ...",
+"  Writing mask p573_6.pl ...",
+"  Writing o573_7 ...",
+"  Writing mask p573_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-mask": {
+"said": [
+"  Reading i1 ...",
+"  Reading mask k1.fits ...",
+"  Reading i2 ...",
+"  Reading mask k2.fits ...",
+"  Reading i3 ...",
+"  Writing o574_1 ...",
+"  Writing mask p574_1.pl ...",
+"  Writing o574_2 ...",
+"  Writing mask p574_2.pl ...",
+"  Reading i4 ...",
+"  Reading mask k4.fits ...",
+"  Writing o574_3 ...",
+"  Writing mask p574_3.pl ...",
+"  Reading i5 ...",
+"  Reading mask k5.fits ...",
+"  Writing o574_4 ...",
+"  Writing mask p574_4.pl ...",
+"  Reading i6 ...",
+"  Reading mask k6.fits ...",
+"  Writing o574_5 ...",
+"  Writing mask p574_5.pl ...",
+"  Reading i7 ...",
+"  Reading mask k7.fits ...",
+"  Writing o574_6 ...",
+"  Writing mask p574_6.pl ...",
+"  Writing o574_7 ...",
+"  Writing mask p574_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-mask5": {
+"said": [
+"  Reading i1 ...",
+"  Reading mask k1.fits ...",
+"  Reading i2 ...",
+"  Reading mask k2.fits ...",
+"  Reading i3 ...",
+"  Reading i4 ...",
+"  Reading mask k4.fits ...",
+"  Reading i5 ...",
+"  Reading mask k5.fits ...",
+"  Writing o575_1 ...",
+"  Writing mask p575_1.pl ...",
+"  Writing o575_2 ...",
+"  Writing mask p575_2.pl ...",
+"  Writing o575_3 ...",
+"  Writing mask p575_3.pl ...",
+"  Reading i6 ...",
+"  Reading mask k6.fits ...",
+"  Writing o575_4 ...",
+"  Writing mask p575_4.pl ...",
+"  Reading i7 ...",
+"  Reading mask k7.fits ...",
+"  Writing o575_5 ...",
+"  Writing mask p575_5.pl ...",
+"  Writing o575_6 ...",
+"  Writing mask p575_6.pl ...",
+"  Writing o575_7 ...",
+"  Writing mask p575_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-maskexcl": {
+"said": [
+"  Reading i1 ...",
+"  Reading mask k1.fits ...",
+"  Reading i2 ...",
+"  Reading mask k2.fits ...",
+"  Reading i3 ...",
+"  Writing o576_1 ...",
+"  Writing mask p576_1.pl ...",
+"  Writing o576_2 ...",
+"  Writing mask p576_2.pl ...",
+"  Reading i4 ...",
+"  Reading mask k4.fits ...",
+"  Writing o576_3 ...",
+"  Writing mask p576_3.pl ...",
+"  Reading i5 ...",
+"  Reading mask k5.fits ...",
+"  Writing o576_4 ...",
+"  Writing mask p576_4.pl ...",
+"  Reading i6 ...",
+"  Reading mask k6.fits ...",
+"  Writing o576_5 ...",
+"  Writing mask p576_5.pl ...",
+"  Reading i7 ...",
+"  Reading mask k7.fits ...",
+"  Writing o576_6 ...",
+"  Writing mask p576_6.pl ...",
+"  Writing o576_7 ...",
+"  Writing mask p576_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-key": {
+"said": [
+"  Reading i1 ...",
+"    scale = 1.",
+"  Reading i2 ...",
+"    scale = 0.5",
+"  Reading i3 ...",
+"    scale = 0.3333333",
+"  Writing o577_1 ...",
+"  Writing mask p577_1.pl ...",
+"  Writing o577_2 ...",
+"  Writing mask p577_2.pl ...",
+"  Reading i4 ...",
+"    scale = 0.25",
+"  Writing o577_3 ...",
+"  Writing mask p577_3.pl ...",
+"  Reading i5 ...",
+"    scale = 0.2",
+"  Writing o577_4 ...",
+"  Writing mask p577_4.pl ...",
+"  Reading i6 ...",
+"    scale = 0.1666667",
+"  Writing o577_5 ...",
+"  Writing mask p577_5.pl ...",
+"  Reading i7 ...",
+"    scale = 0.1428571",
+"  Writing o577_6 ...",
+"  Writing mask p577_6.pl ...",
+"  Writing o577_7 ...",
+"  Writing mask p577_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-file": {
+"said": [
+"  Reading i1 ...",
+"    scale = 1.",
+"  Reading i2 ...",
+"    scale = 0.9333333",
+"  Reading i3 ...",
+"    scale = 0.8666666",
+"  Reading i4 ...",
+"    scale = 0.7333333",
+"  Reading i5 ...",
+"    scale = 0.6",
+"  Writing o578_1 ...",
+"  Writing mask p578_1.pl ...",
+"  Writing o578_2 ...",
+"  Writing mask p578_2.pl ...",
+"  Writing o578_3 ...",
+"  Writing mask p578_3.pl ...",
+"  Reading i6 ...",
+"    scale = 0.5333334",
+"  Writing o578_4 ...",
+"  Writing mask p578_4.pl ...",
+"  Reading i7 ...",
+"    scale = 0.4666667",
+"  Writing o578_5 ...",
+"  Writing mask p578_5.pl ...",
+"  Writing o578_6 ...",
+"  Writing mask p578_6.pl ...",
+"  Writing o578_7 ...",
+"  Writing mask p578_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-fileout": {
+"said": [
+"  Reading i1 ...",
+"    scale = 1.",
+"  Reading i2 ...",
+"    scale = 0.9333333",
+"  Reading i3 ...",
+"    scale = 0.8666666",
+"  Writing o579_1 ...",
+"  Writing mask p579_1.pl ...",
+"  Writing o579_2 ...",
+"  Writing mask p579_2.pl ...",
+"  Reading i4 ...",
+"    scale = 0.7333333",
+"  Writing o579_3 ...",
+"  Writing mask p579_3.pl ...",
+"  Reading i5 ...",
+"    scale = 0.6",
+"  Writing o579_4 ...",
+"  Writing mask p579_4.pl ...",
+"  Reading i6 ...",
+"    scale = 0.5333334",
+"  Writing o579_5 ...",
+"  Writing mask p579_5.pl ...",
+"  Reading i7 ...",
+"    scale = 0.4666667",
+"  Writing o579_6 ...",
+"  Writing mask p579_6.pl ...",
+"  Writing o579_7 ...",
+"  Writing mask p579_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-filenorm": {
+"said": [
+"  Reading i1 ...",
+"    scale = 1.5",
+"  Reading i2 ...",
+"    scale = 1.4",
+"  Reading i3 ...",
+"    scale = 1.3",
+"  Writing o580_1 ...",
+"  Writing mask p580_1.pl ...",
+"  Writing o580_2 ...",
+"  Writing mask p580_2.pl ...",
+"  Reading i4 ...",
+"    scale = 1.1",
+"  Writing o580_3 ...",
+"  Writing mask p580_3.pl ...",
+"  Reading i5 ...",
+"    scale = 0.9",
+"  Writing o580_4 ...",
+"  Writing mask p580_4.pl ...",
+"  Reading i6 ...",
+"    scale = 0.8",
+"  Writing o580_5 ...",
+"  Writing mask p580_5.pl ...",
+"  Reading i7 ...",
+"    scale = 0.7",
+"  Writing o580_6 ...",
+"  Writing mask p580_6.pl ...",
+"  Writing o580_7 ...",
+"  Writing mask p580_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-mode": {
+"said": [
+"  Reading i1 ...",
+"    nsample=168, mean=110.7571, median=110.9955, mode=110.4393",
+"    scale = 1.",
+"  Reading i2 ...",
+"    nsample=168, mean=121.7791, median=122.827, mode=123.1087",
+"    scale = 0.8970875",
+"  Reading i3 ...",
+"    nsample=168, mean=133.5759, median=134.1917, mode=134.025",
+"    scale = 0.8240202",
+"  Reading i4 ...",
+"    nsample=168, mean=143.8271, median=144.8122, mode=145.0372",
+"    scale = 0.7614548",
+"  Reading i5 ...",
+"    nsample=168, mean=155.6696, median=157.252, mode=154.9658",
+"    scale = 0.712669",
+"  Writing o581_1 ...",
+"  Writing mask p581_1.pl ...",
+"  Writing o581_2 ...",
+"  Writing mask p581_2.pl ...",
+"  Writing o581_3 ...",
+"  Writing mask p581_3.pl ...",
+"  Reading i6 ...",
+"    nsample=168, mean=166.1259, median=167.639, mode=167.639",
+"    scale = 0.6587923",
+"  Writing o581_4 ...",
+"  Writing mask p581_4.pl ...",
+"  Reading i7 ...",
+"    nsample=168, mean=177.9252, median=179.0123, mode=176.6444",
+"    scale = 0.6252068",
+"  Writing o581_5 ...",
+"  Writing mask p581_5.pl ...",
+"  Writing o581_6 ...",
+"  Writing mask p581_6.pl ...",
+"  Writing o581_7 ...",
+"  Writing mask p581_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-modediff": {
+"said": [
+"  Reading i1 ...",
+"    nsample=168, mean=110.7571, median=110.9955, mode=110.4393",
+"    scale = 1.",
+"  Reading i2 ...",
+"    nsample=168, mean=121.7791, median=122.827, mode=123.1087",
+"    scale = 0.8970875",
+"  Reading i3 ...",
+"    nsample=168, mean=133.5759, median=134.1917, mode=134.025",
+"    scale = 0.8240202",
+"  Writing o582_1 ...",
+"  Writing mask p582_1.pl ...",
+"  Writing o582_2 ...",
+"  Writing mask p582_2.pl ...",
+"  Reading i4 ...",
+"    nsample=168, mean=143.8271, median=144.8122, mode=145.0372",
+"    scale = 0.7614548",
+"  Writing o582_3 ...",
+"  Writing mask p582_3.pl ...",
+"  Reading i5 ...",
+"    nsample=168, mean=155.6696, median=157.252, mode=154.9658",
+"    scale = 0.712669",
+"  Writing o582_4 ...",
+"  Writing mask p582_4.pl ...",
+"  Reading i6 ...",
+"    nsample=168, mean=166.1259, median=167.639, mode=167.639",
+"    scale = 0.6587923",
+"  Writing o582_5 ...",
+"  Writing mask p582_5.pl ...",
+"  Reading i7 ...",
+"    nsample=168, mean=177.9252, median=179.0123, mode=176.6444",
+"    scale = 0.6252068",
+"  Writing o582_6 ...",
+"  Writing mask p582_6.pl ...",
+"  Writing o582_7 ...",
+"  Writing mask p582_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-short": {
+"said": [
+"  Reading i1 ...",
+"    scale = 1.",
+"  Reading i2 ...",
+"    scale = 0.9333333",
+"  Reading i3 ...",
+"    scale = 0.8666666",
+"  Reading i4 ...",
+"    scale = 0.7333333",
+"  Reading i5 ...",
+"    scale = 0.6",
+"  Writing o583_1 ...",
+"  Writing mask p583_1.pl ...",
+"  Writing o583_2 ...",
+"  Writing mask p583_2.pl ...",
+"  Writing o583_3 ...",
+"  Writing mask p583_3.pl ...",
+"  Reading i6 ...",
+"    scale = 0.5333334",
+"  Writing o583_4 ...",
+"  Writing mask p583_4.pl ...",
+"  Reading i7 ...",
+"    scale = 0.4666667",
+"  Writing o583_5 ...",
+"  Writing mask p583_5.pl ...",
+"  Writing o583_6 ...",
+"  Writing mask p583_6.pl ...",
+"  Writing o583_7 ...",
+"  Writing mask p583_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-shortdiff": {
+"said": [
+"  Reading i1 ...",
+"  Reading i2 ...",
+"  Reading i3 ...",
+"  Writing o584_1 ...",
+"  Writing mask p584_1.pl ...",
+"  Writing o584_2 ...",
+"  Writing mask p584_2.pl ...",
+"  Reading i4 ...",
+"  Writing o584_3 ...",
+"  Writing mask p584_3.pl ...",
+"  Reading i5 ...",
+"  Writing o584_4 ...",
+"  Writing mask p584_4.pl ...",
+"  Reading i6 ...",
+"  Writing o584_5 ...",
+"  Writing mask p584_5.pl ...",
+"  Reading i7 ...",
+"  Writing o584_6 ...",
+"  Writing mask p584_6.pl ...",
+"  Writing o584_7 ...",
+"  Writing mask p584_7.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-int": {
+"said": [
+"  Reading j1 ...",
+"  Reading j2 ...",
+"  Reading j3 ...",
+"  Writing o585_1 ...",
+"  Writing mask p585_1.pl ...",
+"  Writing o585_2 ...",
+"  Writing mask p585_2.pl ...",
+"  Reading j4 ...",
+"  Writing o585_3 ...",
+"  Writing mask p585_3.pl ...",
+"  Reading j5 ...",
+"  Writing o585_4 ...",
+"  Writing mask p585_4.pl ...",
+"  Writing o585_5 ...",
+"  Writing mask p585_5.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-intmode": {
+"said": [
+"  Reading j1 ...",
+"    nsample=168, mean=-8.782895, median=-9., mode=-9.",
+"    scale = 1.",
+"  Reading j2 ...",
+"    nsample=168, mean=1.559211, median=2., mode=0.",
+"    scale = -9.",
+"  Reading j3 ...",
+"    nsample=168, mean=13.0921, median=14., mode=11.",
+"    scale = -0.8181818",
+"  Writing o586_1 ...",
+"  Writing mask p586_1.pl ...",
+"  Writing o586_2 ...",
+"  Writing mask p586_2.pl ...",
+"  Reading j4 ...",
+"    nsample=168, mean=23.34868, median=24., mode=24.",
+"    scale = -0.375",
+"  Writing o586_3 ...",
+"  Writing mask p586_3.pl ...",
+"  Reading j5 ...",
+"    nsample=168, mean=35.15789, median=37., mode=37.",
+"    scale = -0.2432432",
+"  Writing o586_4 ...",
+"  Writing mask p586_4.pl ...",
+"  Writing o586_5 ...",
+"  Writing mask p586_5.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-intclip": {
+"said": [
+"  Reading j1 ...",
+"  Reading j2 ...",
+"  Reading j3 ...",
+"  Writing o587_1 ...",
+"  Writing mask p587_1.pl ...",
+"  Writing o587_2 ...",
+"  Writing mask p587_2.pl ...",
+"  Reading j4 ...",
+"  Writing o587_3 ...",
+"  Writing mask p587_3.pl ...",
+"  Reading j5 ...",
+"  Writing o587_4 ...",
+"  Writing mask p587_4.pl ...",
+"  Writing o587_5 ...",
+"  Writing mask p587_5.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+},
+"runmed-intshort": {
+"said": [
+"  Reading j1 ...",
+"    scale = 1.",
+"  Reading j2 ...",
+"    scale = 0.9333333",
+"  Reading j3 ...",
+"    scale = 0.8666666",
+"  Writing o588_1 ...",
+"  Writing mask p588_1.pl ...",
+"  Writing o588_2 ...",
+"  Writing mask p588_2.pl ...",
+"  Reading j4 ...",
+"    scale = 0.7333333",
+"  Writing o588_3 ...",
+"  Writing mask p588_3.pl ...",
+"  Reading j5 ...",
+"    scale = 0.6",
+"  Writing o588_4 ...",
+"  Writing mask p588_4.pl ...",
+"  Writing o588_5 ...",
+"  Writing mask p588_5.pl ..."
+],
+"images": [
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+-32,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+],
+[
+16,
+[
+12,
+14
+]
+]
+]
+}
+}

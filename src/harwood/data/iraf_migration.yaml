@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 295, partial: 0, planned: 82, replaced: 75, wontport: 162
+#   available: 306, partial: 0, planned: 71, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -480,30 +480,41 @@ tasks:
     note: "boxcar.x and aboxcar.x ported: the running sums in single precision, the box not made odd (an even side reaches further one way), the boundary extension and sections as IMIO reads them -- identical to IRAF 2.18"}
   colbias: {pkg: imred.bias, domain: filtering, status: available, milestone: later, harwood: colbias,
     note: "colbias.x ported: the bias columns averaged or medianed line by line, ICFIT over the whole axis, by hand in the icfit window or from a cursor file, the trim section's world system, the logfile -- identical to IRAF 2.18 on 11 cases; sections of a single column stay columns"}
-  convolve: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
+  convolve: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: convolve,
+    note: "convolve.x, xyconvolve.x and radcnv.x ported: any kernel, a file or numbers, the kernel not turned round -- identical to IRAF 2.18 pixel for pixel; --radsym of a kernel that is not symmetric is refused"}
   fit1d: {pkg: images.imfit, domain: filtering, status: available, milestone: later, harwood: fit1d,
     note: "fit1d.x ported with ic_fit as fit1d calls it (set up once, then cvrefit with the earlier factorization after a line without rejections, afresh after one with), fit, difference and ratio, masks, sections into new or existing images, in place; by hand from 'Fit line =' and the icfit window or a cursor file -- identical to IRAF 2.18 on 23 cases"}
   fmedian: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: fmedian,
     note: "fmedian.x ported line for line: the digitizing of zmin..zmax onto hmin..hmax (DATAMIN/DATAMAX believed), the running histogram median, amed for the first pixel, unmap -- identical to IRAF 2.18"}
-  fmode: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
-  frmedian: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
-  frmode: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
-  gauss: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
-  gradient: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
+  fmode: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: fmode,
+    note: "fmode.x ported on fmedian's histogram -- identical to IRAF 2.18 pixel for pixel, a real frame included"}
+  frmedian: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: frmedian,
+    note: "frmedian.x ported -- identical to IRAF 2.18 pixel for pixel"}
+  frmode: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: frmode,
+    note: "frmode.x ported -- identical to IRAF 2.18 pixel for pixel, a real frame included"}
+  gauss: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: gauss,
+    note: "t_gauss.x ported: round, elliptical, in one direction, bilinear or full -- identical to IRAF 2.18 pixel for pixel, a real frame of M92 included"}
+  gradient: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: gradient,
+    note: "t_gradient.x ported, the eight directions -- identical to IRAF 2.18 pixel for pixel"}
   imsurfit: {pkg: images.imfit, domain: filtering, status: available, milestone: later, harwood: imsurfit,
     note: "imsurfit.x and math/surfit ported line by line: four functions, cross terms, regions, median boxes, rejection with growing, the four outputs -- identical to IRAF 2.18 on 38 cases; a Legendre surface of order 1 in y is evaluated as Legendre, where IRAF's isvector uses Chebyshev; --pixtype for ratios of integer images"}
-  laplace: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
+  laplace: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: laplace,
+    note: "t_laplace.x ported, the four kernels and the 1-D one of the opposite sign -- identical to IRAF 2.18 pixel for pixel, a real frame included"}
   linebias: {pkg: imred.bias, domain: filtering, status: available, milestone: later, harwood: linebias,
     note: "linebias.x ported, colbias along the other axis -- identical to IRAF 2.18 on 5 cases"}
   lineclean: {pkg: images.imfit, domain: filtering, status: available, milestone: later, harwood: lineclean,
     note: "t_lineclean.x and ic_clean ported on fit1d's fit: sampling, averaging, sections, any number of axes, by hand line by line -- identical to IRAF 2.18 on 12 cases"}
   median: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: median,
     note: "median.x ported line for line: the sorted linked list walked back and forth, the odd window, zloreject/zhireject and what is returned when nothing is left, the boundary extension and image sections as IMIO reads them (imrbpx), and the defects that come with them (images no wider than the window, subsampled sections at the edge) -- identical to IRAF 2.18"}
-  mode: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
-  rmedian: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
-  rmode: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
+  mode: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: mode,
+    note: "mode.x ported: median's linked list with a running sum, 3 x median - 2 x mean -- identical to IRAF 2.18 pixel for pixel, a real frame included"}
+  rmedian: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: rmedian,
+    note: "rmedian.x ported, the elliptical ring -- identical to IRAF 2.18 pixel for pixel, a real frame included; a ring with no pixels is refused"}
+  rmode: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: rmode,
+    note: "rmode.x ported -- identical to IRAF 2.18 pixel for pixel"}
   rskysub: {pkg: proto, domain: filtering, status: planned, milestone: later}
-  runmed: {pkg: images.imfilter, domain: filtering, status: planned, milestone: later}
+  runmed: {pkg: images.imfilter, domain: filtering, status: available, milestone: later, harwood: runmed,
+    note: "runmed.x and xtools' rmmed.x ported; IRAF's stops with a segmentation violation in 64 bits, and was compared with two pointers of it mended: identical but for navg (ignored by IRAF away from the ends), nclip on ties, negative values in short storage, and a mode never set"}
 
   # --- geometry (later, 33 tasks) -------------------------------
   blkavg: {pkg: images.imgeom, domain: geometry, status: available, milestone: later, harwood: blkavg,

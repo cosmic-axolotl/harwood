@@ -6014,6 +6014,7 @@ msgstr "dê um --navg maior para deixar mais pixels fora da média"
 
 #: harwood/tasks/crclean.py:382
 #: harwood/tasks/proto.py:198
+#: harwood/tasks/runmed.py:236
 #, python-brace-format
 msgid "{0} has no {1} keyword"
 msgstr "{0} não tem a palavra-chave {1}"
@@ -7567,6 +7568,102 @@ msgstr "{0} das {1} imagens não têm variância ({2}{3}), então a combinada ta
 msgid "give them one: ccdproc writes it when it knows the gain."
 msgstr "dê-lhes uma: o ccdproc a grava quando sabe o ganho."
 
+#: harwood/tasks/imconvolve.py:137
+msgid "Convolve images with a kernel of your own."
+msgstr "Convolui imagens com um núcleo seu."
+
+#: harwood/tasks/imconvolve.py:147
+msgid "the kernel is missing"
+msgstr "falta o núcleo"
+
+#: harwood/tasks/imconvolve.py:147
+msgid "give the row, and the column in --ykernel"
+msgstr "dê a linha, e a coluna em --ykernel"
+
+#: harwood/tasks/imconvolve.py:147
+msgid "give it after the output: a file, or numbers such as '1 2 1; 2 4 2; 1 2 1'"
+msgstr "dê o núcleo depois da saída: um arquivo, ou números como '1 2 1; 2 4 2; 1 2 1'"
+
+#: harwood/tasks/imconvolve.py:154
+#, python-brace-format
+msgid "write numbers apart by blanks or commas, each row ended by '{0}'"
+msgstr "escreva os números separados por espaços ou vírgulas, cada linha terminada por '{0}'"
+
+#: harwood/tasks/imconvolve.py:157
+msgid "the row and the column of a bilinear kernel have one row each"
+msgstr "a linha e a coluna de um núcleo bilinear têm uma linha cada"
+
+#: harwood/tasks/imconvolve.py:157
+msgid "give a kernel of several rows without --ykernel"
+msgstr "dê um núcleo de várias linhas sem --ykernel"
+
+#: harwood/tasks/imconvolve.py:161
+msgid "the kernel is not symmetric, and --radsym reads only half of it"
+msgstr "o núcleo não é simétrico, e --radsym lê só metade dele"
+
+#: harwood/tasks/imconvolve.py:161
+msgid "leave --radsym out"
+msgstr "tire o --radsym"
+
+#: harwood/tasks/imconvolve.py:202
+msgid "Smooth images with a Gaussian."
+msgstr "Suaviza imagens com uma gaussiana."
+
+#: harwood/tasks/imconvolve.py:209
+msgid "Cannot make 1D Gaussian at given theta."
+msgstr "Não dá para fazer uma gaussiana em 1D nesse theta."
+
+#: harwood/tasks/imconvolve.py:209
+#: harwood/tasks/imring.py:116
+msgid "with --ratio 0, --theta is 0, 90 or 180"
+msgstr "com --ratio 0, --theta é 0, 90 ou 180"
+
+#: harwood/tasks/imconvolve.py:21
+msgid "Each pixel becomes the sum of the pixels around it, each times its number in the kernel. Numbers that add up to 1 keep the level of the image; numbers that add up to 0 leave only its changes."
+msgstr "Cada pixel vira a soma dos pixels em volta, cada um multiplicado pelo seu número no núcleo. Números que somam 1 mantêm o nível da imagem; números que somam 0 deixam só as variações dela."
+
+#: harwood/tasks/imconvolve.py:21
+msgid "The kernel is a row times a column, so each line is convolved with the row and then each column with the column: for a kernel of n x n, 2n products a pixel and not n x n."
+msgstr "O núcleo é uma linha vezes uma coluna, então cada linha é convoluída com a linha e depois cada coluna com a coluna: num núcleo de n x n, são 2n produtos por pixel e não n x n."
+
+#: harwood/tasks/imconvolve.py:21
+msgid "A star of this shape is what the filter looks like, and noise finer than it is averaged out. A star of width s comes out with sqrt(s^2 + sigma^2)."
+msgstr "O filtro tem a cara de uma estrela dessa forma, e o ruído mais fino que ela some na média. Uma estrela de largura s sai com sqrt(s^2 + sigma^2)."
+
+#: harwood/tasks/imconvolve.py:21
+msgid "The three pixels on one side less the three on the other, the middle ones weighing more: the slope of the image in that direction, in counts a pixel."
+msgstr "Os três pixels de um lado menos os três do outro, os do meio pesando mais: a inclinação da imagem naquela direção, em contagens por pixel."
+
+#: harwood/tasks/imconvolve.py:21
+msgid "The pixels around less the pixel itself: 0 on a flat sky and on a slope, and far from 0 where the slope changes, at an edge or a point."
+msgstr "Os pixels em volta menos o próprio pixel: 0 num céu plano e numa rampa, e longe de 0 onde a inclinação muda, numa borda ou num ponto."
+
+#: harwood/tasks/imconvolve.py:241
+msgid "The slope of images in one of eight directions."
+msgstr "A inclinação de imagens em uma de oito direções."
+
+#: harwood/tasks/imconvolve.py:267
+msgid "The curvature of images: edges and points."
+msgstr "A curvatura de imagens: bordas e pontos."
+
+#: harwood/tasks/imconvolve.py:71
+msgid "In the input's pixel type, as IRAF writes it: an image of integers loses the fractions."
+msgstr "No tipo de pixel da entrada, como o IRAF grava: uma imagem de inteiros perde as frações."
+
+#: harwood/tasks/imconvolve.py:88
+#, python-brace-format
+msgid "Error convolving image: {0}: {1}"
+msgstr "Erro ao convoluir a imagem: {0}: {1}"
+
+#: harwood/tasks/imconvolve.py:90
+#, python-brace-format
+msgid "{0} holds integers, and so does the output: its fractions are lost"
+msgstr "{0} guarda inteiros, e a saída também: as frações dela se perdem"
+
+#: harwood/tasks/imconvolve.py:90
+msgid "make the input real first, with harwood chpixtype"
+msgstr "passe a entrada para real antes, com harwood chpixtype"
+
 #: harwood/tasks/imcoords.py:1063
 #, python-brace-format
 msgid "results file {0} not written: IRAF leaves it open and loses it"
@@ -8119,24 +8216,21 @@ msgstr "Não consigo abrir a máscara ({0})"
 msgid "check the name in the image's header."
 msgstr "confira o nome no cabeçalho da imagem."
 
-#: harwood/tasks/imfilter.py:122
-#: harwood/tasks/imfilter.py:313
+#: harwood/tasks/imfilter.py:130
+#: harwood/tasks/imfilter.py:325
+#: harwood/tasks/imring.py:145
 #, python-brace-format
-msgid "Error median filtering image: {0}: {1}"
-msgstr "Error median filtering image: {0}: {1}"
+msgid "Error {0} filtering image: {1}: {2}"
+msgstr "Erro no filtro {0} da imagem: {1}: {2}"
 
-#: harwood/tasks/imfilter.py:204
+#: harwood/tasks/imfilter.py:212
 msgid "Number of input and output images not the same."
 msgstr "Number of input and output images not the same."
 
-#: harwood/tasks/imfilter.py:204
+#: harwood/tasks/imfilter.py:212
 #, python-brace-format
 msgid "give one output for each of the {0} inputs, a directory (ending in /) or a template like '{1}'"
 msgstr "dê uma saída para cada uma das {0} entradas, uma pasta (terminando em /) ou um modelo como '{1}'"
-
-#: harwood/tasks/imfilter.py:222
-msgid "The pixels are made integers first, zmin..zmax mapped onto hmin..hmax, so that the median can be kept as a histogram as the window moves. That is what makes fmedian fast, and also what it costs: the output is quantized to (zmax - zmin)/(hmax - hmin) of the data."
-msgstr "Os pixels viram inteiros antes, zmin..zmax mapeados em hmin..hmax, para que a mediana possa ser mantida como um histograma enquanto a janela anda. É isso que torna o fmedian rápido, e também o que ele custa: a saída é quantizada em (zmax - zmin)/(hmax - hmin) dos dados."
 
 #: harwood/tasks/imfilter.py:23
 msgid "Each pixel becomes the median of the window around it -- the middle value, which one deviant pixel cannot move as it moves a mean. A window of even size is made odd by one, as IRAF makes it, so that it has a centre."
@@ -8147,6 +8241,10 @@ msgid "Values outside the limits are left out of each window's median: a saturat
 msgstr "Os valores fora dos limites ficam fora da mediana de cada janela: uma estrela saturada ou uma coluna ruim que de outro modo entraria."
 
 #: harwood/tasks/imfilter.py:23
+msgid "The mean and the median of a skewed distribution lie on the same side of its peak, the median closer: three medians less two means is where the peak should be. Over a crowded sky it falls below the median, nearer the sky."
+msgstr "A média e a mediana de uma distribuição assimétrica ficam do mesmo lado do pico, a mediana mais perto: três medianas menos duas médias é onde o pico deve estar. Num céu cheio de estrelas isso cai abaixo da mediana, mais perto do céu."
+
+#: harwood/tasks/imfilter.py:23
 msgid "Near the edge the window reaches past the image, and the pixels it finds there are the boundary extension's: the nearest edge pixel, a constant, the image reflected about its edge, or wrapped round. Off an image section they are the image's own pixels."
 msgstr "Perto da borda a janela passa da imagem, e os pixels que ela acha ali são os da extensão da borda: o pixel de borda mais próximo, uma constante, a imagem refletida na borda, ou dando a volta. Fora de uma seção de imagem, são os pixels da própria imagem."
 
@@ -8154,24 +8252,36 @@ msgstr "Perto da borda a janela passa da imagem, e os pixels que ela acha ali s�
 msgid "In the input's pixel type, as IRAF writes it: a median that is not whole is truncated in an integer image."
 msgstr "No tipo de pixel da entrada, como o IRAF grava: uma mediana não inteira é truncada numa imagem de inteiros."
 
-#: harwood/tasks/imfilter.py:273
+#: harwood/tasks/imfilter.py:230
+msgid "The pixels are made integers first, zmin..zmax mapped onto hmin..hmax, so that the median can be kept as a histogram as the window moves. That is what makes fmedian fast, and also what it costs: the output is quantized to (zmax - zmin)/(hmax - hmin) of the data."
+msgstr "Os pixels viram inteiros antes, zmin..zmax mapeados em hmin..hmax, para que a mediana possa ser mantida como um histograma enquanto a janela anda. É isso que torna o fmedian rápido, e também o que ele custa: a saída é quantizada em (zmax - zmin)/(hmax - hmin) dos dados."
+
+#: harwood/tasks/imfilter.py:281
 msgid "Fast median filter, over a histogram of digitized pixels."
 msgstr "Filtro de mediana rápido, sobre um histograma de pixels digitalizados."
 
-#: harwood/tasks/imfilter.py:341
+#: harwood/tasks/imfilter.py:360
+msgid "Replace each pixel by the mode of a rectangular window."
+msgstr "Troca cada pixel pela moda de uma janela retangular."
+
+#: harwood/tasks/imfilter.py:371
+msgid "Fast mode filter, over a histogram of digitized pixels."
+msgstr "Filtro de moda rápido, sobre um histograma de pixels digitalizados."
+
+#: harwood/tasks/imfilter.py:378
 msgid "Each pixel becomes the mean of the box around it. The box is not made odd: an even side reaches a pixel further one way than the other, which shifts the image by half a pixel, as IRAF's does."
 msgstr "Cada pixel vira a média da caixa em volta dele. A caixa não é feita ímpar: um lado par alcança um pixel a mais para um lado que para o outro, o que desloca a imagem meio pixel, como no IRAF."
 
-#: harwood/tasks/imfilter.py:375
+#: harwood/tasks/imfilter.py:412
 msgid "Smooth images with the mean over a box."
 msgstr "Suavizar imagens com a média numa caixa."
 
-#: harwood/tasks/imfilter.py:396
+#: harwood/tasks/imfilter.py:433
 #, python-brace-format
 msgid "Error smoothing image: {0}: {1}"
 msgstr "Error smoothing image: {0}: {1}"
 
-#: harwood/tasks/imfilter.py:79
+#: harwood/tasks/imfilter.py:82
 msgid "Median filter images over a rectangular window."
 msgstr "Filtro de mediana em imagens, sobre uma janela retangular."
 
@@ -9185,6 +9295,42 @@ msgstr "o geotran do harwood reamostra imagens, não espectros"
 #: harwood/tasks/immatch.py:945
 msgid "check the database, the record and the output geometry"
 msgstr "confira o banco de dados, o registro e a geometria da saída"
+
+#: harwood/tasks/imring.py:114
+msgid "Rinner must be less than router."
+msgstr "Rinner tem de ser menor que router."
+
+#: harwood/tasks/imring.py:114
+msgid "give the inner radius first"
+msgstr "dê primeiro o raio interno"
+
+#: harwood/tasks/imring.py:116
+msgid "Cannot make 1D ring filter at given theta."
+msgstr "Não dá para fazer um anel em 1D nesse theta."
+
+#: harwood/tasks/imring.py:145
+msgid "give a plane of the cube, such as [*,*,1]"
+msgstr "dê um plano do cubo, como [*,*,1]"
+
+#: harwood/tasks/imring.py:145
+msgid "make --router larger, or --rinner smaller"
+msgstr "aumente --router, ou diminua --rinner"
+
+#: harwood/tasks/imring.py:181
+msgid "Replace each pixel by the median of a ring around it."
+msgstr "Troca cada pixel pela mediana de um anel em volta dele."
+
+#: harwood/tasks/imring.py:192
+msgid "Replace each pixel by the mode of a ring around it."
+msgstr "Troca cada pixel pela moda de um anel em volta dele."
+
+#: harwood/tasks/imring.py:204
+msgid "The median of a ring around each pixel, over digitized pixels."
+msgstr "A mediana de um anel em volta de cada pixel, sobre pixels digitalizados."
+
+#: harwood/tasks/imring.py:216
+msgid "The mode of a ring around each pixel, over digitized pixels."
+msgstr "A moda de um anel em volta de cada pixel, sobre pixels digitalizados."
 
 #: harwood/tasks/imstacks.py:113
 msgid "Store images in another pixel type."
@@ -13843,6 +13989,98 @@ msgstr "A primeira linha de um catálogo de texto é #K IRAF, e uma tabela é FI
 #, python-brace-format
 msgid "list file '{0}' does not exist"
 msgstr "o arquivo de lista '{0}' não existe"
+
+#: harwood/tasks/runmed.py:101
+msgid "Window size exceeds number of images"
+msgstr "A janela é maior que o número de imagens"
+
+#: harwood/tasks/runmed.py:101
+#, python-brace-format
+msgid "give a window of {0} or less, or more images"
+msgstr "dê uma janela de {0} ou menos, ou mais imagens"
+
+#: harwood/tasks/runmed.py:16
+msgid "Images with different skies or exposures are brought to one level before they are compared, or the median would choose the image and not the value."
+msgstr "Imagens com céus ou exposições diferentes são levadas a um mesmo nível antes de comparar, ou a mediana escolheria a imagem e não o valor."
+
+#: harwood/tasks/runmed.py:16
+msgid "At each pixel, the values of the images around this one in the list, sorted. Near the ends of the list the window stops at the first or the last image."
+msgstr "Em cada pixel, os valores das imagens em volta desta na lista, em ordem. Perto das pontas da lista a janela para na primeira ou na última imagem."
+
+#: harwood/tasks/runmed.py:16
+msgid "The image itself stays out of its own filter. In a difference, this avoids the zeros of the pixels that are their own median."
+msgstr "A própria imagem fica fora do filtro dela. Numa diferença, isso evita os zeros dos pixels que são a sua própria mediana."
+
+#: harwood/tasks/runmed.py:16
+msgid "Values too far over the median are stars that moved into this pixel. How far is counted in distances from the median to the lowest value."
+msgstr "Valores longe demais acima da mediana são estrelas que passaram por este pixel. Essa distância é contada em vezes a da mediana ao menor valor."
+
+#: harwood/tasks/runmed.py:16
+msgid "The middle values, as many as asked for: 1 is the median. An even number of values has two in the middle, and both are averaged."
+msgstr "Os valores do meio, quantos se pedir: 1 é a mediana. Um número par de valores tem dois no meio, e a média é dos dois."
+
+#: harwood/tasks/runmed.py:16
+msgid "Always real, with the header of the image it belongs to."
+msgstr "Sempre em real, com o cabeçalho da imagem a que pertence."
+
+#: harwood/tasks/runmed.py:162
+#, python-brace-format
+msgid "Image sizes are not the same: {0}"
+msgstr "As imagens não têm o mesmo tamanho: {0}"
+
+#: harwood/tasks/runmed.py:162
+msgid "give images of one size, or sections of them"
+msgstr "dê imagens de um só tamanho, ou seções delas"
+
+#: harwood/tasks/runmed.py:173
+#, python-brace-format
+msgid "{0} has no {1} keyword: all its pixels are used"
+msgstr "{0} não tem a palavra-chave {1}: todos os pixels dela são usados"
+
+#: harwood/tasks/runmed.py:173
+msgid "add it with hedit if the image has a mask"
+msgstr "acrescente-a com o hedit se a imagem tem uma máscara"
+
+#: harwood/tasks/runmed.py:206
+#, python-brace-format
+msgid "Bad scale specification: {0}"
+msgstr "Escala não reconhecida: {0}"
+
+#: harwood/tasks/runmed.py:206
+msgid "give none, mode, !KEYWORD or @file"
+msgstr "dê none, mode, !KEYWORD ou @arquivo"
+
+#: harwood/tasks/runmed.py:210
+#, python-brace-format
+msgid "there is no file {0}"
+msgstr "não existe o arquivo {0}"
+
+#: harwood/tasks/runmed.py:210
+msgid "write one number a line in it, or give none, mode or !KEYWORD"
+msgstr "escreva nele um número por linha, ou dê none, mode ou !KEYWORD"
+
+#: harwood/tasks/runmed.py:218
+#, python-brace-format
+msgid "Scale file error: {0} has something that is not a number"
+msgstr "Erro no arquivo de escalas: {0} tem algo que não é número"
+
+#: harwood/tasks/runmed.py:221
+#, python-brace-format
+msgid "Scale file error: {0} has {1} numbers for {2} images"
+msgstr "Erro no arquivo de escalas: {0} tem {1} números para {2} imagens"
+
+#: harwood/tasks/runmed.py:221
+#: harwood/tasks/runmed.py:218
+msgid "write one number a line, in the order of the images"
+msgstr "escreva um número por linha, na ordem das imagens"
+
+#: harwood/tasks/runmed.py:236
+msgid "name one all the images have, or give the scales in an @file"
+msgstr "dê uma que todas as imagens tenham, ou as escalas num @arquivo"
+
+#: harwood/tasks/runmed.py:74
+msgid "The running median of a list of images, pixel by pixel."
+msgstr "A mediana corrida de uma lista de imagens, pixel a pixel."
 
 #: harwood/tasks/rv.py:114
 msgid "Radial velocities from lines marked by hand (IRAF's rvidlines)."

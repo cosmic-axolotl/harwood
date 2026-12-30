@@ -27,6 +27,9 @@ WHY = {
               "centre.",
     "reject": "Values outside the limits are left out of each window's median: a "
               "saturated star or a bad column that would otherwise take part.",
+    "mode": "The mean and the median of a skewed distribution lie on the same side of its "
+            "peak, the median closer: three medians less two means is where the peak should "
+            "be. Over a crowded sky it falls below the median, nearer the sky.",
     "boundary": "Near the edge the window reaches past the image, and the pixels it "
                 "finds there are the boundary extension's: the nearest edge pixel, a "
                 "constant, the image reflected about its edge, or wrapped round. Off "
@@ -78,12 +81,16 @@ class Median(Task[MedianParams]):
     package = "imfilter"
     description = "Median filter images over a rectangular window."
     Params = MedianParams
+    modal = False
+    word = "median"
 
     def plan(self, params: MedianParams) -> list[Step]:
         from ..core import median
 
         xbox, ybox = median.boxes(params.xwindow, params.ywindow, 2)
         steps = [Step("window", f"{xbox}x{ybox}", why=WHY["window"])]
+        if self.modal:
+            steps.append(Step("mode", "3 x median - 2 x mean", why=WHY["mode"]))
         if params.zloreject is not None or params.zhireject is not None:
             low = "INDEF" if params.zloreject is None else f"{params.zloreject:g}"
             high = "INDEF" if params.zhireject is None else f"{params.zhireject:g}"
@@ -105,23 +112,24 @@ class Median(Task[MedianParams]):
             frame = _read(spec)
             xbox, ybox = median.boxes(params.xwindow, params.ywindow, frame.real.ndim)
             if params.verbose:
-                text.append(f"{xbox}x{ybox} Box median filter {spec} to {destination}")
+                asked = "x".join(map(str, median.boxes(params.xwindow, params.ywindow, 2)))
+                text.append(f"{asked} Box {self.word} filter {spec} to {destination}")
                 if params.zloreject is not None or params.zhireject is not None:
                     low = "INDEF" if params.zloreject is None else \
                         printf(float(np.float32(params.zloreject)))
                     high = "INDEF" if params.zhireject is None else \
                         printf(float(np.float32(params.zhireject)))
                     text.append(f"    Pixels < {low} or > {high} excluded from the "
-                                "median filter")
+                                f"{self.word} filter")
             try:
                 result = median.filter2d(frame.real, params.xwindow, params.ywindow,
                                          params.zloreject, params.zhireject,
                                          params.boundary, frame.constant(params.constant),
-                                         section=frame.section)
+                                         section=frame.section, modal=self.modal)
             except median.MedianError as error:
-                advice.fail(f"Error median filtering image: {spec}: {error}",
+                advice.fail(f"Error {self.word} filtering image: {spec}: {error}",
                             REFLECT_FIX)
-            frame.header.add_history(f"median: {xbox}x{ybox} box from {spec}")
+            frame.header.add_history(f"{self.name}: {xbox}x{ybox} box from {spec}")
             _save(frame, result, destination, params.format, written, warnings)
             rows.append({"image": str(spec), "window": f"{xbox}x{ybox}",
                          "output": str(destination)})
@@ -130,7 +138,7 @@ class Median(Task[MedianParams]):
         if text:
             data["text"] = text
         return TaskResult(outputs=written, steps=steps, data=data, warnings=warnings,
-                          history=[f"median: {len(rows)} image(s)"])
+                          history=[f"{self.name}: {len(rows)} image(s)"])
 
 
 # ------------------------------------------------------------- shared reading
@@ -272,6 +280,8 @@ class Fmedian(Task[FmedianParams]):
     package = "imfilter"
     description = "Fast median filter, over a histogram of digitized pixels."
     Params = FmedianParams
+    modal = False
+    word = "median"
 
     def plan(self, params: FmedianParams) -> list[Step]:
         from ..core import median
@@ -282,6 +292,8 @@ class Fmedian(Task[FmedianParams]):
         steps = [Step("digitize", f"{low} to {high} onto {params.hmin} to {params.hmax}",
                       why=FWHY["digitize"]),
                  Step("window", f"{xbox}x{ybox}", why=WHY["window"])]
+        if self.modal:
+            steps.append(Step("mode", "3 x median - 2 x mean", why=WHY["mode"]))
         if params.zloreject is not None or params.zhireject is not None:
             steps.append(Step("reject", f"below {params.zloreject}, above "
                               f"{params.zhireject}", why=WHY["reject"]))
@@ -302,15 +314,16 @@ class Fmedian(Task[FmedianParams]):
             xbox, ybox = median.boxes(params.xwindow, params.ywindow, 2)
             constant = frame.constant(params.constant)
             if params.verbose:
-                text.append(f"{xbox}x{ybox} Box median filter {spec} to {destination}")
+                text.append(f"{xbox}x{ybox} Box {self.word} filter {spec} to {destination}")
             try:
                 result, low, high = fmedian.filter2d(
                     frame.real, params.xwindow, params.ywindow, frame.raw, params.hmin,
                     params.hmax, params.zmin, params.zmax, params.zloreject,
                     params.zhireject, params.unmap, params.boundary, constant,
-                    section=frame.section, integer=frame.integer)
+                    section=frame.section, integer=frame.integer, modal=self.modal)
             except fmedian.FmedianError as error:
-                advice.fail(f"Error median filtering image: {spec}: {error}", REFLECT_FIX)
+                advice.fail(f"Error {self.word} filtering image: {spec}: {error}",
+                            REFLECT_FIX)
             if params.verbose:
                 z1 = 1.6e38 if params.zmin is None else float(np.float32(params.zmin))
                 z2 = 1.6e38 if params.zmax is None else float(np.float32(params.zmax))
@@ -324,8 +337,8 @@ class Fmedian(Task[FmedianParams]):
                     hi = "INDEF" if params.zhireject is None else \
                         printf(float(np.float32(params.zhireject)))
                     text.append(f"    Pixels < {lo} or > {hi} excluded from the "
-                                "median filter")
-            frame.header.add_history(f"fmedian: {xbox}x{ybox} box from {spec}")
+                                f"{self.word} filter")
+            frame.header.add_history(f"{self.name}: {xbox}x{ybox} box from {spec}")
             _save(frame, result, destination, params.format, written, warnings)
             rows.append({"image": str(spec), "window": f"{xbox}x{ybox}",
                          "zmin": low, "zmax": high, "output": str(destination)})
@@ -333,7 +346,31 @@ class Fmedian(Task[FmedianParams]):
         if text:
             data["text"] = text
         return TaskResult(outputs=written, steps=self.plan(params), data=data,
-                          warnings=warnings, history=[f"fmedian: {len(rows)} image(s)"])
+                          warnings=warnings, history=[f"{self.name}: {len(rows)} image(s)"])
+
+
+# ------------------------------------------------------------------- the mode
+
+@register
+class Mode(Median):
+    """IRAF's mode, from images/imfilter/src/mode.x: median's window, and 3 x median -
+    2 x mean of it, the sum kept running in single precision."""
+
+    name = "mode"
+    description = "Replace each pixel by the mode of a rectangular window."
+    modal = True
+    word = "modal"
+
+
+@register
+class Fmode(Fmedian):
+    """IRAF's fmode, from images/imfilter/src/fmode.x: fmedian's histogram, and
+    3 x median - 2 x mean of the digitized pixels."""
+
+    name = "fmode"
+    description = "Fast mode filter, over a histogram of digitized pixels."
+    modal = True
+    word = "modal"
 
 
 # -------------------------------------------------------------------- boxcar

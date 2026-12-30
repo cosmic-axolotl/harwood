@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from .convolve import ring
 from .jit import jit
 
 f32 = np.float32
@@ -305,42 +306,6 @@ def grow(mask, radius: float, inval: int | None = None, outval: int | None = Non
 
 
 # -------------------------------------------------------- the ring median
-
-def _ellipse(sigma: float, ratio: float, theta: float):
-    """med_ell_gauss: the ellipse a x**2 + b x y + c y**2, its level and the kernel's size."""
-    if sigma <= 0:
-        return f32(0), f32(0), f32(0), f32(0), 0, 0
-    sigma, ratio = f32(sigma), f32(ratio)
-    angle = f32(f32(theta) / f32(57.295779513082320877))
-    sx2, sy2 = f32(sigma * sigma), f32((ratio * sigma) * (ratio * sigma))
-    cost, sint, one = f32(np.cos(angle)), f32(np.sin(angle)), f32(1)
-    if ratio == 0:
-        flat = abs(theta - 90.0) > 1e-4
-        a, c = (one / sx2, f32(0)) if flat else (f32(0), one / sx2)
-        b, f = f32(0), f32(0.5)
-        nx = int(f32(2) * sigma * abs(cost) + one)
-        ny = int(f32(2) * sigma * abs(sint) + one)
-    else:
-        a = cost * cost / sx2 + sint * sint / sy2
-        b = f32(2) * (one / sx2 - one / sy2) * cost * sint
-        c = sint * sint / sx2 + cost * cost / sy2
-        disc = b * b - f32(4) * a * c
-        f = f32(0.5)
-        nx = int(f32(2) * np.sqrt(f32(-8) * c * f / disc) + one)
-        ny = int(f32(2) * np.sqrt(f32(-8) * a * f / disc) + one)
-    return a, b, c, f, nx + (nx % 2 == 0), ny + (ny % 2 == 0)
-
-
-def ring(inner: float, outer: float, ratio: float = 1.0, theta: float = 0.0) -> np.ndarray:
-    """The pixels of the ring, True in a small image of them."""
-    a1, b1, c1, f1, _, _ = _ellipse(inner, ratio, theta)
-    a2, b2, c2, f2, nx, ny = _ellipse(outer, ratio, theta)
-    y, x = np.mgrid[:ny, :nx]
-    x, y = (x - nx // 2).astype(f32), (y - ny // 2).astype(f32)
-    k1 = f32(0.5) * (a1 * (x * x) + c1 * (y * y) + b1 * x * y)
-    k2 = f32(0.5) * (a2 * (x * x) + c2 * (y * y) + b2 * x * y)
-    return (k1 >= f1) & (k2 <= f2)
-
 
 @jit
 def _ring_medians(data, dx, dy, reach_x, reach_y, nl, nc):

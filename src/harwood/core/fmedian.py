@@ -106,37 +106,46 @@ def median_fp_equal(a: float, b: float) -> bool:
     return fp_equalr(a, b)
 
 
-def filter2d(image, xwindow: int, ywindow: int, header=None, hmin: int = -32768,
-             hmax: int = 32767, zmin: float | None = None, zmax: float | None = None,
-             zloreject: float | None = None, zhireject: float | None = None,
-             unmap: bool = True, boundary: str = "nearest", constant: float = 0.0,
-             section=None, integer: bool = False) -> tuple[np.ndarray, float, float]:
-    """IRAF's fmedian of `image` (read as reals), or of a section of it: the
-    output in single precision, and the zmin and zmax it used. `integer` says
-    the image's pixels are an integer type (fmd_buf reads those as ints when
-    nothing is mapped)."""
-    image = np.asarray(image, dtype=f32)
-    xbox, ybox = median.boxes(xwindow, ywindow, 2)
-    low, high = zmin, zmax
+def scaling(image, header, xbox: int, ybox: int, hmin: int, hmax: int, zmin, zmax, zloreject,
+            zhireject, boundary: str, constant: float, section=None):
+    """The zmin and zmax used, whether the pixels are mapped, and the integers the limits
+    become."""
     if zmin is None or zmax is None:
         found = limits(image, header, xbox, ybox, boundary, constant, section)
         low = found[0] if zmin is None else float(f32(zmin))
         high = found[1] if zmax is None else float(f32(zmax))
     else:
         low, high = float(f32(zmin)), float(f32(zmax))
-    if image.ndim == 1:
-        ybox = 1
     mapped = not (median_fp_equal(float(hmin), low) and median_fp_equal(float(hmax), high))
     hlo = hmin if zloreject is None else int(np.trunc(
         amapr([zloreject], low, high, float(hmin), float(hmax))[0]))
     hhi = hmax if zhireject is None else int(np.trunc(
         amapr([zhireject], low, high, float(hmin), float(hmax))[0]))
+    return low, high, mapped, hlo, hhi
+
+
+def filter2d(image, xwindow: int, ywindow: int, header=None, hmin: int = -32768,
+             hmax: int = 32767, zmin: float | None = None, zmax: float | None = None,
+             zloreject: float | None = None, zhireject: float | None = None,
+             unmap: bool = True, boundary: str = "nearest", constant: float = 0.0,
+             section=None, integer: bool = False,
+             modal: bool = False) -> tuple[np.ndarray, float, float]:
+    """IRAF's fmedian (or, `modal`, fmode) of `image` (read as reals), or of a section of
+    it: the output in single precision, and the zmin and zmax it used. `integer` says
+    the image's pixels are an integer type (fmd_buf reads those as ints when
+    nothing is mapped)."""
+    image = np.asarray(image, dtype=f32)
+    xbox, ybox = median.boxes(xwindow, ywindow, 2)
+    low, high, mapped, hlo, hhi = scaling(image, header, xbox, ybox, hmin, hmax, zmin, zmax,
+                                          zloreject, zhireject, boundary, constant, section)
+    if image.ndim == 1:
+        ybox = 1
     try:
         ext, ny, nx = median.extended(image, section, xbox, ybox, boundary, constant)
     except median.MedianError as error:
         raise FmedianError(str(error)) from None
     data = digitize(ext, mapped, integer, low, high, hmin, hmax)
-    out = _fmdbox(data, ny, nx, xbox, ybox, hmin, hmax, hlo, hhi)
+    out = _fmdbox(data, ny, nx, xbox, ybox, hmin, hmax, hlo, hhi, modal)
     if unmap and mapped:
         out = amapr(out, float(hmin), float(hmax), low, high)
     out = out.astype(f32)
@@ -166,7 +175,18 @@ def _amedi(values, n):
 
 
 @jit
-def _fmdbox(data, ny, ncols, xbox, ybox, hmin, hmax, hlo, hhi):
+def _value(median, total, nhlo, nhhi, size, hlo, hhi, modal):
+    count = size - nhlo - nhhi
+    if count > 0:
+        if modal:
+            return (np.float32(3) * np.float32(median)
+                    - np.float32(2) * total / np.float32(count))
+        return np.float32(median)
+    return np.float32(hhi if nhlo < nhhi else hlo)
+
+
+@jit
+def _fmdbox(data, ny, ncols, xbox, ybox, hmin, hmax, hlo, hhi, modal):
     """fmd_medbox: fmd_medboxset and the filter line by line. data[l, c] is
     the digitized ext; hist[1..nbins] as IRAF's, with room either side."""
     nbins = hmax - hmin + 1
@@ -179,6 +199,7 @@ def _fmdbox(data, ny, ncols, xbox, ybox, hmin, hmax, hlo, hhi):
     nltmedian = 0
     nhlo = 0
     nhhi = 0
+    total = np.float32(0)
     for line in range(1, ny + 1):
         base = line - 1                    # data[i, j] is data[base + j - 1, i - 1]
         # ------------------------------------------------- fmd_medboxset
@@ -196,6 +217,7 @@ def _fmdbox(data, ny, ncols, xbox, ybox, hmin, hmax, hlo, hhi):
                         nhhi += 1
                         continue
                     filt[index] = v
+                    total = total + np.float32(v)
                     index += 1
             if index > 0 and nbins >= 2:
                 dz = np.float32(np.float32(nbins - 1) / np.float32(hmax - hmin))
@@ -232,22 +254,21 @@ def _fmdbox(data, ny, ncols, xbox, ybox, hmin, hmax, hlo, hhi):
                     nhhi += 1
                     continue
                 hist[v - hmin + 1] += 1
+                total = total + np.float32(v)
                 if v < median:
                     nltmedian += 1
             nzero = xbox * ybox - nhlo - nhhi
             nmedian = (nzero - 1) // 2 if nzero > 0 else 0
-            median, nltmedian = _settle(hist, median, nltmedian, nmedian, hmin, nbins)
+            if nzero > 0:         # with none left there is nowhere to go
+                median, nltmedian = _settle(hist, median, nltmedian, nmedian, hmin,
+                                            nbins)
         # ------------------------------------------------ the line's filter
         forward = line % 2 != 0
         dindex = 1 if forward else nx
         i = 1 if forward else ncols
         for _ in range(ncols - 1):
-            if xbox * ybox - nhlo - nhhi > 0:
-                out[line - 1, i - 1] = median
-            elif nhlo < nhhi:
-                out[line - 1, i - 1] = hhi
-            else:
-                out[line - 1, i - 1] = hlo
+            out[line - 1, i - 1] = _value(median, total, nhlo, nhhi, xbox * ybox, hlo,
+                                          hhi, modal)
             for j in range(1, ybox + 1):
                 v = data[base + j - 1, dindex - 1]
                 if v < hlo:
@@ -257,6 +278,7 @@ def _fmdbox(data, ny, ncols, xbox, ybox, hmin, hmax, hlo, hhi):
                     nhhi -= 1
                     continue
                 hist[v - hmin + 1] -= 1
+                total = total - np.float32(v)
                 if v < median:
                     nltmedian -= 1
             add = dindex + xbox if forward else dindex - xbox
@@ -269,23 +291,22 @@ def _fmdbox(data, ny, ncols, xbox, ybox, hmin, hmax, hlo, hhi):
                     nhhi += 1
                     continue
                 hist[v - hmin + 1] += 1
+                total = total + np.float32(v)
                 if v < median:
                     nltmedian += 1
             nzero = xbox * ybox - nhlo - nhhi
             nmedian = (nzero - 1) // 2 if nzero > 0 else 0
-            median, nltmedian = _settle(hist, median, nltmedian, nmedian, hmin, nbins)
+            if nzero > 0:         # with none left there is nowhere to go
+                median, nltmedian = _settle(hist, median, nltmedian, nmedian, hmin,
+                                            nbins)
             if forward:
                 dindex += 1
                 i += 1
             else:
                 dindex -= 1
                 i -= 1
-        if xbox * ybox - nhlo - nhhi > 0:
-            out[line - 1, i - 1] = median
-        elif nhlo < nhhi:
-            out[line - 1, i - 1] = hhi
-        else:
-            out[line - 1, i - 1] = hlo
+        out[line - 1, i - 1] = _value(median, total, nhlo, nhhi, xbox * ybox, hlo,
+                                      hhi, modal)
         # The first row of the window leaves with the line.
         if forward:
             c0, c1 = nx - xbox + 1, nx
@@ -300,6 +321,7 @@ def _fmdbox(data, ny, ncols, xbox, ybox, hmin, hmax, hlo, hhi):
                 nhhi -= 1
                 continue
             hist[v - hmin + 1] -= 1
+            total = total - np.float32(v)
             if v < median:
                 nltmedian -= 1
         nzero = xbox * ybox - nhlo - nhhi

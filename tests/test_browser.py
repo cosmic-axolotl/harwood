@@ -167,7 +167,7 @@ def test_the_missing_tasks_are_there_when_asked_for(browser):
 
     missing, package = next((name, entry["pkg"]) for name, entry in migration.tasks().items()
                             if entry["status"] == "planned" and "." in entry["pkg"])
-    browser.go(package)
+    browser.go(package if package.startswith("images.") else f"noao.{package}")
     shown = {card.name for card in _cards(browser)}
     browser.missing_box.setChecked(True)
     everything = {card.name for card in _cards(browser)}

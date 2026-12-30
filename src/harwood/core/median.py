@@ -153,15 +153,15 @@ def extended(image: np.ndarray, section: tuple[slice, ...] | None, xbox: int, yb
 
 def filter2d(image: np.ndarray, xwindow: int, ywindow: int, zlo: float | None = None,
              zhi: float | None = None, boundary: str = "nearest", constant: float = 0.0,
-             section: tuple[slice, ...] | None = None) -> np.ndarray:
-    """IRAF's median of `image` (read as reals), or of a section of it: the
-    output in single precision, the shape of the section."""
+             section: tuple[slice, ...] | None = None, modal: bool = False) -> np.ndarray:
+    """IRAF's median (or, `modal`, its mode: 3 x median - 2 x mean) of `image` (read as
+    reals), or of a section of it: the output in single precision, the shape of the section."""
     image = np.asarray(image, dtype=f32)
     xbox, ybox = boxes(xwindow, ywindow, image.ndim)
     low = f32(-MAX_REAL if zlo is None else zlo)
     high = f32(MAX_REAL if zhi is None else zhi)
     ext, ny, nx = extended(image, section, xbox, ybox, boundary, constant)
-    out = _medbox(ext, ny, nx, xbox, ybox, low, high)
+    out = _medbox(ext, ny, nx, xbox, ybox, low, high, modal)
     return out[0] if image.ndim == 1 else out
 
 
@@ -200,21 +200,32 @@ def _ashsrt(a, npts):
 
 
 @jit
-def _pick(flt, right, start, npts, nlo, nhi, zlo, zhi):
+def _mode(middle, total, count):
+    return np.float32(3) * middle - np.float32(2) * total / np.float32(count)
+
+
+@jit
+def _middle(flt, npts, total, modal):
+    value = flt[(npts + 1) // 2]
+    return _mode(value, total, npts) if modal else value
+
+
+@jit
+def _pick(flt, right, start, npts, nlo, nhi, zlo, zhi, total, modal):
     nzero = npts - nlo - nhi
     k = start
     nhalf = int((nzero - 1) / 2)
     for _ in range(nlo + nhalf):
         k = right[k]
     if nzero > 0:
-        return flt[k]
+        return _mode(flt[k], total, nzero) if modal else flt[k]
     if nlo < nhi:
         return zhi
     return zlo
 
 
 @jit
-def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
+def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi, modal):
     """mde_medbox: every line through mde_medboxset and its filter. Arrays are
     1-based as IRAF's, with one spare at each end."""
     nbuf = ncols + 2 * (xbox // 2)
@@ -226,6 +237,7 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
     insert = np.zeros(full + 2, dtype=np.float32)
     out = np.zeros((ny, ncols), dtype=np.float32)
     npts = nptsp1 = mp = start = finish = nlo = nhi = 0
+    total = np.float32(0)
 
     for line in range(1, ny + 1):
         base = line - 1          # data[i, j] is ext[base + j - 1, i - 1]
@@ -235,6 +247,7 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
             npts = 0
             nlo = 0
             nhi = 0
+            total = np.float32(0)
             for i in range(1, ybox + 1):
                 v = ext[base + i - 1, 0]
                 if v < zlo:
@@ -245,6 +258,7 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
                     continue
                 npts += 1
                 flt[npts] = v
+                total = total + v
             if npts > 0:
                 _ashsrt(flt, npts)
             nptsp1 = npts + 1
@@ -255,14 +269,17 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
             mp = 1
             nlo = 0
             nhi = 0
+            total = np.float32(0)
             k = 1
             for i in range(1, xbox + 1):
                 for j in range(1, ybox + 1):
                     v = ext[base + j - 1, i - 1]
                     if v < zlo:
                         nlo += 1
-                    if v > zhi:
+                    if v > zhi and not (modal and v < zlo):
                         nhi += 1
+                    if zlo <= v <= zhi:
+                        total = total + v
                     flt[k] = v
                     index[k] = k
                     k += 1
@@ -280,8 +297,10 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
             for i in range(1, npts + 1, ybox):
                 if flt[i] < zlo:
                     nlo -= 1
-                if flt[i] > zhi:
+                if flt[i] > zhi and not (modal and flt[i] < zlo):
                     nhi -= 1
+                if zlo <= flt[i] <= zhi:
+                    total = total - flt[i]
                 if i == start:
                     start = right[i]
                     left[right[i]] = 0
@@ -298,8 +317,10 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
                 v = ext[base + ybox - 1, col0 + i - 2]
                 if v < zlo:
                     nlo += 1
-                if v > zhi:
+                if v > zhi and not (modal and v < zlo):
                     nhi += 1
+                if zlo <= v <= zhi:
+                    total = total + v
                 insert[i] = v
                 index[i] = i
             _gshsrt(insert, index, xbox)
@@ -339,7 +360,7 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
             # mde_yefilter
             for i in range(1, ncols):
                 if npts > 0:
-                    out[line - 1, i - 1] = flt[(npts + 1) // 2]
+                    out[line - 1, i - 1] = _middle(flt, npts, total, modal)
                 elif nlo < nhi:
                     out[line - 1, i - 1] = zhi
                 else:
@@ -347,6 +368,7 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
                 npts = 0
                 nlo = 0
                 nhi = 0
+                total = np.float32(0)
                 for j in range(1, ybox + 1):
                     v = ext[base + j - 1, i]
                     if v < zlo:
@@ -357,10 +379,11 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
                         continue
                     npts += 1
                     flt[npts] = v
+                    total = total + v
                 if npts > 0:
                     _ashsrt(flt, npts)
             if npts > 0:
-                out[line - 1, ncols - 1] = flt[(npts + 1) // 2]
+                out[line - 1, ncols - 1] = _middle(flt, npts, total, modal)
             elif nlo < nhi:
                 out[line - 1, ncols - 1] = zhi
             else:
@@ -368,11 +391,14 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
         elif ybox == 1:
             # mde_xefilter
             for i in range(1, ncols):
-                out[line - 1, i - 1] = _pick(flt, right, start, npts, nlo, nhi, zlo, zhi)
+                out[line - 1, i - 1] = _pick(flt, right, start, npts, nlo, nhi, zlo, zhi,
+                                             total, modal)
                 if flt[mp] < zlo:
                     nlo -= 1
-                if flt[mp] > zhi:
+                if flt[mp] > zhi and not (modal and flt[mp] < zlo):
                     nhi -= 1
+                if zlo <= flt[mp] <= zhi:
+                    total = total - flt[mp]
                 if mp == start:
                     start = right[mp]
                     left[right[mp]] = 0
@@ -386,8 +412,10 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
                 v = ext[base, i + xbox - 1]
                 if v < zlo:
                     nlo += 1
-                if v > zhi:
+                if v > zhi and not (modal and v < zlo):
                     nhi += 1
+                if zlo <= v <= zhi:
+                    total = total + v
                 flt[mp] = v
                 k = start
                 while k != right[finish] and flt[mp] > flt[k]:
@@ -410,18 +438,22 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
                 mp += 1
                 if mp > npts:
                     mp = 1
-            out[line - 1, ncols - 1] = _pick(flt, right, start, npts, nlo, nhi, zlo, zhi)
+            out[line - 1, ncols - 1] = _pick(flt, right, start, npts, nlo, nhi, zlo, zhi,
+                                             total, modal)
         else:
             forward = line % 2 == 1
             col = 1 + xbox if forward else nbuf - xbox
             i = 1 if forward else ncols
             for _ in range(ncols - 1):
-                out[line - 1, i - 1] = _pick(flt, right, start, npts, nlo, nhi, zlo, zhi)
+                out[line - 1, i - 1] = _pick(flt, right, start, npts, nlo, nhi, zlo, zhi,
+                                             total, modal)
                 for j in range(mp, mp + ybox):
                     if flt[j] < zlo:
                         nlo -= 1
-                    if flt[j] > zhi:
+                    if flt[j] > zhi and not (modal and flt[j] < zlo):
                         nhi -= 1
+                    if zlo <= flt[j] <= zhi:
+                        total = total - flt[j]
                     if j == start:
                         start = right[j]
                         left[right[j]] = 0
@@ -435,8 +467,10 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
                     v = ext[base + j - 1, col - 1]
                     if v < zlo:
                         nlo += 1
-                    if v > zhi:
+                    if v > zhi and not (modal and v < zlo):
                         nhi += 1
+                    if zlo <= v <= zhi:
+                        total = total + v
                     flt[mp + j - 1] = v
                     index[j] = j
                 _gshsrt(flt[mp - 1:], index, ybox)
@@ -472,5 +506,6 @@ def _medbox(ext, ny, ncols, xbox, ybox, zlo, zhi):
                         mp = mp + npts
                     col -= 1
                     i -= 1
-            out[line - 1, i - 1] = _pick(flt, right, start, npts, nlo, nhi, zlo, zhi)
+            out[line - 1, i - 1] = _pick(flt, right, start, npts, nlo, nhi, zlo, zhi,
+                                         total, modal)
     return out
