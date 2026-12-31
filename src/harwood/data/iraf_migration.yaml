@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 317, partial: 0, planned: 60, replaced: 75, wontport: 162
+#   available: 326, partial: 0, planned: 51, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -433,7 +433,8 @@ tasks:
     note: "astropy.table plus ECSV replace the t* family"}
 
   # --- arithmetic (core, 25 tasks) ------------------------------
-  bitcount: {pkg: obsutil, domain: arithmetic, status: planned, milestone: later}
+  bitcount: {pkg: obsutil, domain: arithmetic, status: available, milestone: later, harwood: bitcount,
+    note: "IRAF's table and counts; 64 bits only where the image has them (IRAF's makes 64 of 32), and a cube's percentages are of all its planes"}
   bscale: {pkg: proto, domain: arithmetic, status: available, milestone: later, harwood: bscale,
     note: "pixels and lines IRAF's, 17 sessions; sections that run backwards and axes shorter than the step are sampled right"}
   chpixtype: {pkg: images.imutil, domain: arithmetic, status: available, milestone: later, harwood: chpixtype,
@@ -637,7 +638,8 @@ tasks:
     note: "IRAF's pixels in real; into whole counts it rounds, where IRAF truncates the dark; DARKTIME or EXPTIME when no keyword is named"}
   dematch: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,
     note: "photographic plate density-to-intensity: out of scope"}
-  findgain: {pkg: obsutil, domain: ccd-reduction, status: planned, milestone: later}
+  findgain: {pkg: obsutil, domain: ccd-reduction, status: available, milestone: later, harwood: findgain,
+    note: "IRAF's text and numbers; two equal flats, where IRAF's divides by zero, are refused with the reason"}
   findthresh: {pkg: nproto, domain: ccd-reduction, status: available, milestone: later, harwood: findthresh,
     note: "IRAF's numbers and lines; the gain and the read noise from the header too"}
   flat1d: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: flat1d,
@@ -679,7 +681,8 @@ tasks:
   qzerocombine: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
   selftest: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,
     note: "photographic plate density-to-intensity: out of scope"}
-  shutcor: {pkg: obsutil, domain: ccd-reduction, status: planned, milestone: later}
+  shutcor: {pkg: obsutil, domain: ccd-reduction, status: available, milestone: later, harwood: shutcor,
+    note: "IRAF's levels, fit and warnings; --section is obeyed, and only the images that have a flat are said to"}
   spotlist: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,
     note: "photographic plate density-to-intensity: out of scope"}
 
@@ -1183,20 +1186,26 @@ tasks:
     note: "ast_grating, whatever is missing, with IRAF's two refusals; it says when a wavelength or dispersion given is not what the others make"}
   observatory: {pkg: noao, domain: time-observatory, status: available, milestone: mvp, harwood: observatory,
     note: "IRAF's obsdb.dat, shipped; list, set (this reduction's default, and sites of its own in an obsdb.dat beside harwood.yaml) and images"}
-  pairmass: {pkg: obsutil, domain: time-observatory, status: planned, milestone: later}
+  pairmass: {pkg: obsutil, domain: time-observatory, status: available, milestone: later, harwood: pairmass,
+    note: "list and plot IRAF's; the plot goes to the window or to an SVG"}
   pdm: {pkg: astutil, domain: time-observatory, status: available, milestone: later, harwood: pdm,
     note: "batch and all the keys and colon commands (window or cursor file), icfit in it, graphs in SVG; nine light curves and eight sessions are IRAF's to the digits printed. Phases start at the epoch, m gives the period on a frequency graph, and , and . set the right limit: IRAF does not"}
 
   # --- instrument (later, 7 tasks) -----------------------------
   ccdtime: {pkg: astutil, domain: instrument, status: available, milestone: later, harwood: ccdtime,
     note: "IRAF's kpno and ctio tables shipped, or a file; times, magnitudes and signal to noise are IRAF's line for line"}
-  cgiparse: {pkg: obsutil, domain: instrument, status: planned, milestone: later}
-  psfmeasure: {pkg: obsutil, domain: instrument, status: planned, milestone: later}
-  specfocus: {pkg: obsutil, domain: instrument, status: planned, milestone: later}
+  cgiparse: {pkg: obsutil, domain: instrument, status: available, milestone: later, harwood: cgiparse,
+    note: "parses as IRAF's does, and leaves the parameters in the directory's harwood.yaml, where the next runs and --editpar take them"}
+  psfmeasure: {pkg: obsutil, domain: instrument, status: available, milestone: later, harwood: psfmeasure,
+    note: "stf_measure ported: logs, pages and keys IRAF's in 37 cases; FWHM by level of flux drawn whole, where IRAF's is broken on 64 bits"}
+  specfocus: {pkg: obsutil, domain: instrument, status: available, milestone: later, harwood: specfocus,
+    note: "logs, pages and keys IRAF's; spectra shorter than 100 pixels, which IRAF's divides by zero on, are measured"}
   specpars: {pkg: obsutil, domain: instrument, status: replaced,
     note: "absorbed into the task's Pydantic parameter model"}
-  sptime: {pkg: obsutil, domain: instrument, status: planned, milestone: later}
-  starfocus: {pkg: obsutil, domain: instrument, status: planned, milestone: later}
+  sptime: {pkg: obsutil, domain: instrument, status: available, milestone: later, harwood: sptime,
+    note: "st_results, st_check and the graphs ported, with specpars as options, as a table or from a .par; IRAF's S/N, and a warning with the one that counts all the sky's error. Compared with IRAF 2.18 in 31 set-ups"}
+  starfocus: {pkg: obsutil, domain: instrument, status: available, milestone: later, harwood: starfocus,
+    note: "as psfmeasure, with several exposures in an image; --fstep is obeyed with one exposure an image, which IRAF's ignores"}
 
   # --- synthetic-data (core, 14 tasks) --------------------------
   aptest: {pkg: digiphot.apphot, domain: synthetic-data, status: available, milestone: later, harwood: aptest,

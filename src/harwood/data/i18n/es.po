@@ -559,8 +559,8 @@ msgid "give its background noise, and its zero point as a factor"
 msgstr "dé su ruido de fondo, y su punto cero como un factor"
 
 #: harwood/core/columns.py:258
+#: harwood/core/sptime.py:390
 #: harwood/tasks/apextract.py:669
-#: harwood/tasks/artspec.py:626
 #, python-brace-format
 msgid "{0}: {1}"
 msgstr "{0}: {1}"
@@ -2295,6 +2295,8 @@ msgid "turn the magnitudes over"
 msgstr "da la vuelta a las magnitudes"
 
 #: harwood/core/pdm.py:45
+#: harwood/core/specfocusplot.py:24
+#: harwood/core/starfocusplot.py:23
 msgid "draw again"
 msgstr "dibuja de nuevo"
 
@@ -3163,6 +3165,43 @@ msgstr "ningún pico en la correlación dentro del alcance"
 msgid "give a larger --reach, or check that both have lines"
 msgstr "dé un --reach mayor, o compruebe que los dos tengan líneas"
 
+#: harwood/core/specfocusplot.py:24
+msgid "best focus at each sample"
+msgstr "mejor foco en cada muestra"
+
+#: harwood/core/specfocusplot.py:24
+msgid "profiles: all images at a sample, all samples of an image"
+msgstr "perfiles: todas las imágenes en una muestra, todas las muestras de una imagen"
+
+#: harwood/core/specfocusplot.py:24
+msgid "spectra: all images at a sample, all samples of an image"
+msgstr "espectros: todas las imágenes en una muestra, todas las muestras de una imagen"
+
+#: harwood/core/specfocusplot.py:24
+msgid "widths against focus, and where on the image they are"
+msgstr "anchuras contra el foco, y dónde están en la imagen"
+
+#: harwood/core/specfocusplot.py:24
+msgid "one sample: its profile and its spectrum"
+msgstr "una muestra: su perfil y su espectro"
+
+#: harwood/core/specfocusplot.py:24
+msgid "tell the image and the sample under the cursor"
+msgstr "dice la imagen y la muestra bajo el cursor"
+
+#: harwood/core/specfocusplot.py:24
+msgid "leave out, and then: i the image, s the sample, p the point"
+msgstr "deja fuera, y después: i la imagen, s la muestra, p el punto"
+
+#: harwood/core/specfocusplot.py:24
+msgid "bring back, and then: i, s or p"
+msgstr "trae de vuelta, y después: i, s o p"
+
+#: harwood/core/specfocusplot.py:24
+#: harwood/core/starfocusplot.py:23
+msgid "quit, and log"
+msgstr "sale, y graba el log"
+
 #: harwood/core/specplot.py:41
 msgid "add a spectrum after, before"
 msgstr "agregar un espectro después, antes"
@@ -3352,6 +3391,163 @@ msgstr "salir, imagen siguiente"
 msgid "units, log, # note, show, label, mabove, mbelow, nsum, dispaxis"
 msgstr "units, log, # nota, show, label, mabove, mbelow, nsum, dispaxis"
 
+#: harwood/core/sptext.py:190
+#, python-brace-format
+msgid "{0} table extrapolated in wavelength"
+msgstr "Tabla {0} extrapolada en longitud de onda"
+
+#: harwood/core/sptext.py:190
+#, python-brace-format
+msgid "past its ends it is held at the last value: look for a table that goes from {0} to {1} Angstroms"
+msgstr "más allá de sus extremos se queda en el último valor: busque una tabla que vaya de {0} a {1} Angstroms"
+
+#: harwood/core/sptext.py:195
+msgid "Sky table extrapolated in lunar phase"
+msgstr "Tabla del cielo extrapolada en la fase de la Luna"
+
+#: harwood/core/sptext.py:195
+#, python-brace-format
+msgid "--phase goes from {0} to {1} in it"
+msgstr "en ella, --phase va de {0} a {1}"
+
+#: harwood/core/sptext.py:198
+msgid "Slit is too short for sky subtraction"
+msgstr "La rendija es demasiado corta para restar el cielo"
+
+#: harwood/core/sptext.py:198
+msgid "the source takes all of it: give a longer --length, or --skysub"
+msgstr "la fuente la ocupa entera: use un --length mayor, o --skysub"
+
+#: harwood/core/sptext.py:213
+msgid "Exposure may saturate."
+msgstr "La exposición puede saturar."
+
+#: harwood/core/sptext.py:213
+#: harwood/core/sptext.py:215
+msgid "give a shorter --maxexp"
+msgstr "use un --maxexp menor"
+
+#: harwood/core/sptext.py:215
+msgid "Exposure may overflow DN maximum."
+msgstr "La exposición puede pasar del ADU máximo."
+
+#: harwood/core/sptext.py:217
+msgid "More than 10% contribution from other orders."
+msgstr "Más del 10% viene de otros órdenes."
+
+#: harwood/core/sptext.py:217
+msgid "a --filter that keeps them out is missing; --block yes says there is one"
+msgstr "falta un --filter que los deje fuera; --block yes dice que existe"
+
+#: harwood/core/sptext.py:225
+msgid "Orders overlap"
+msgstr "Los órdenes se superponen"
+
+#: harwood/core/sptext.py:225
+#, python-brace-format
+msgid "they are {0} pixels apart: give a shorter --length"
+msgstr "están a {0} píxeles uno de otro: use un --length menor"
+
+#: harwood/core/sptime.py:177
+#, python-brace-format
+msgid "{0} must be greater than 0"
+msgstr "{0} debe ser mayor que 0"
+
+#: harwood/core/sptime.py:177
+#, python-brace-format
+msgid "give --{0}"
+msgstr "dé --{0}"
+
+#: harwood/core/sptime.py:281
+#, python-brace-format
+msgid "unknown flux units '{0}'"
+msgstr "unidad de flujo desconocida: '{0}'"
+
+#: harwood/core/sptime.py:281
+#: harwood/core/sptime.py:331
+#: harwood/core/sptime.py:348
+#, python-brace-format
+msgid "use {0}"
+msgstr "use {0}"
+
+#: harwood/core/sptime.py:308
+#, python-brace-format
+msgid "Unknown aperture type ({0})"
+msgstr "Tipo de abertura desconocido ({0})"
+
+#: harwood/core/sptime.py:308
+msgid "use circular or rectangular"
+msgstr "use circular o rectangular"
+
+#: harwood/core/sptime.py:331
+#, python-brace-format
+msgid "unknown sky subtraction '{0}'"
+msgstr "resta de cielo desconocida: '{0}'"
+
+#: harwood/core/sptime.py:348
+#, python-brace-format
+msgid "unknown disperser type '{0}'"
+msgstr "tipo de dispersor desconocido: '{0}'"
+
+#: harwood/core/sptime.py:385
+#, python-brace-format
+msgid "{0}: {1}, so it is taken to have 300 lines/mm and a blaze of 6 degrees"
+msgstr "{0}: {1}, así que se toma como de 300 líneas/mm y blaze de 6 grados"
+
+#: harwood/core/sptime.py:385
+#, python-brace-format
+msgid "give --{0}gmm and --{1}blaze, or what says them: --{2}wavelength and --{3}dispersion"
+msgstr "dé --{0}gmm y --{1}blaze, o lo que los determina: --{2}wavelength y --{3}dispersion"
+
+#: harwood/core/sptime.py:390
+#, python-brace-format
+msgid "give --{0}wavelength and --{1}dispersion for a generic one, --{2}gmm and --{3}blaze for a grating, and --{4}indexref too for a grism; and see that --wave is within its reach"
+msgstr "dé --{0}wavelength y --{1}dispersion para uno genérico, --{2}gmm y --{3}blaze para una red, y también --{4}indexref para un grisma; y vea que --wave esté a su alcance"
+
+#: harwood/core/sptime.py:419
+#, python-brace-format
+msgid "{0}: a grism needs its index of refraction"
+msgstr "{0}: un grisma necesita su índice de refracción"
+
+#: harwood/core/sptime.py:419
+#, python-brace-format
+msgid "give --{0}indexref, or index1 in its table"
+msgstr "dé --{0}indexref, o index1 en su tabla"
+
+#: harwood/core/sptime.py:468
+#, python-brace-format
+msgid "Monochromatic flux ({0}) must be greater than 0"
+msgstr "El flujo monocromático ({0}) debe ser mayor que 0"
+
+#: harwood/core/sptime.py:468
+msgid "give --refflux in ergs/s/cm^2"
+msgstr "dé --refflux en ergs/s/cm^2"
+
+#: harwood/core/sptime.py:652
+msgid "Total Exposure Time must be greater than 0"
+msgstr "El tiempo total de exposición debe ser mayor que 0"
+
+#: harwood/core/sptime.py:652
+msgid "give --time"
+msgstr "dé --time"
+
+#: harwood/core/sptime.py:657
+msgid "Desired S/N must be greater than 0"
+msgstr "El S/N deseado debe ser mayor que 0"
+
+#: harwood/core/sptime.py:657
+msgid "give --sn, or --time"
+msgstr "dé --sn, o --time"
+
+#: harwood/core/sptime.py:696
+#, python-brace-format
+msgid "the S/N of {0} was not reached in {1} tries"
+msgstr "el S/N de {0} no se alcanzó en {1} intentos"
+
+#: harwood/core/sptime.py:696
+msgid "look at the S/N the results give; a longer --maxexp, or --time, may do"
+msgstr "vea el S/N que dan los resultados; un --maxexp mayor, o --time, puede bastar"
+
 #: harwood/core/starfinder/session.py:236
 msgid "no star chosen for the PSF"
 msgstr "ninguna estrella elegida para la PSF"
@@ -3433,6 +3629,78 @@ msgstr "ninguna estrella tiene flujo en ambas listas"
 #: harwood/core/starfinder/session.py:441
 msgid "give a larger distance, or match the frames first"
 msgstr "da una distancia mayor, o haz coincidir antes los marcos"
+
+#: harwood/core/starfocusplot.py:23
+msgid "sizes and ellipticities over the field, at a focus"
+msgstr "tamaños y elipticidades por el campo, en un foco"
+
+#: harwood/core/starfocusplot.py:23
+msgid "best focuses over the field"
+msgstr "mejores focos por el campo"
+
+#: harwood/core/starfocusplot.py:23
+msgid "enclosed flux of each"
+msgstr "flujo encerrado de cada una"
+
+#: harwood/core/starfocusplot.py:23
+msgid "radial profile of each"
+msgstr "perfil radial de cada una"
+
+#: harwood/core/starfocusplot.py:23
+msgid "FWHM by the radius of each part of the flux"
+msgstr "FWHM por el radio de cada parte del flujo"
+
+#: harwood/core/starfocusplot.py:23
+msgid "size and ellipticity against focus"
+msgstr "tamaño y elipticidad contra el foco"
+
+#: harwood/core/starfocusplot.py:23
+msgid "against magnitude"
+msgstr "contra la magnitud"
+
+#: harwood/core/starfocusplot.py:23
+msgid "against the distance to the field's centre"
+msgstr "contra la distancia al centro del campo"
+
+#: harwood/core/starfocusplot.py:23
+msgid "one measurement: its flux, its profile and its FWHM"
+msgstr "una medida: su flujo, su perfil y su FWHM"
+
+#: harwood/core/starfocusplot.py:23
+msgid "the next focus or star"
+msgstr "el foco o la estrella siguiente"
+
+#: harwood/core/starfocusplot.py:23
+msgid "tell the one under the cursor"
+msgstr "dice cuál está bajo el cursor"
+
+#: harwood/core/starfocusplot.py:23
+msgid "leave the star out"
+msgstr "deja fuera la estrella"
+
+#: harwood/core/starfocusplot.py:23
+msgid "leave out, and then: i the image, s the star, f the focus, p the point"
+msgstr "deja fuera, y después: i la imagen, s la estrella, f el foco, p el punto"
+
+#: harwood/core/starfocusplot.py:23
+msgid "bring all back"
+msgstr "trae todas de vuelta"
+
+#: harwood/core/starfocusplot.py:23
+msgid "make the enclosed flux 1 at the cursor"
+msgstr "hace que el flujo encerrado sea 1 en el cursor"
+
+#: harwood/core/starfocusplot.py:23
+msgid "make it pass by the cursor, by another sky"
+msgstr "hace que pase por el cursor, con otro cielo"
+
+#: harwood/core/starfocusplot.py:23
+msgid "magnitudes in the field, or not"
+msgstr "magnitudes en el campo, o no"
+
+#: harwood/core/starfocusplot.py:23
+msgid "show level size scale radius xcenter ycenter overplot beta"
+msgstr "show level size scale radius xcenter ycenter overplot beta"
 
 #: harwood/core/stdstar.py:109
 #, python-brace-format
@@ -5581,172 +5849,172 @@ msgstr "Ajusta las líneas de bias y quita el bias de cada columna."
 msgid "write --{0} as '[x1:x2,y1:y2]', inside the image's {1} x {2} pixels"
 msgstr "escriba --{0} como '[x1:x2,y1:y2]', dentro de los {1} x {2} píxeles de la imagen"
 
-#: harwood/tasks/ccdred.py:1167
+#: harwood/tasks/ccdred.py:1171
 #, python-brace-format
 msgid "{0} flag missing from the {1} image {2}, so it was not used."
 msgstr "falta la marca {0} en la imagen de {1} {2}, así que no se usó."
 
-#: harwood/tasks/ccdred.py:1167
+#: harwood/tasks/ccdred.py:1171
 #, python-brace-format
 msgid "mark it with `hedit {0} {1} --value yes --add` if it is what mk{2}cor makes."
 msgstr "márquela con `hedit {0} {1} --value yes --add` si es lo que hace mk{2}cor."
 
-#: harwood/tasks/ccdred.py:1588
+#: harwood/tasks/ccdred.py:1594
 #, python-brace-format
 msgid "graphics '{0}': harwood fits the overscan by hand in its window, stdgraph"
 msgstr "graphics '{0}': harwood ajusta el overscan a mano en su ventana, stdgraph"
 
-#: harwood/tasks/ccdred.py:1588
+#: harwood/tasks/ccdred.py:1594
 msgid "give --graphics stdgraph, or --cursor with a file of keys to fit without the window"
 msgstr "dé --graphics stdgraph, o --cursor con un archivo de teclas para ajustar sin la ventana"
 
-#: harwood/tasks/ccdred.py:1800
+#: harwood/tasks/ccdred.py:1823
 msgid "Choose the header translation this reduction uses."
 msgstr "Elegir la traducción de cabecera que usa esta reducción."
 
-#: harwood/tasks/ccdred.py:1807
+#: harwood/tasks/ccdred.py:1830
 msgid "A translation file says which keyword holds the filter, and what each IMAGETYP value means. Without one, harwood reads the common keywords and reports anything else as unknown."
 msgstr "Un archivo de traducción dice qué palabra clave guarda el filtro, y qué significa cada valor de IMAGETYP. Sin uno, harwood lee las palabras clave comunes e informa cualquier otra cosa como desconocida."
 
-#: harwood/tasks/ccdred.py:1811
+#: harwood/tasks/ccdred.py:1834
 msgid "It goes in the project file rather than a setting on the machine, so the reduction carries its own conventions and someone else can repeat it."
 msgstr "Va en el archivo del proyecto en vez de en un ajuste de la máquina, para que la reducción lleve sus propias convenciones y otra persona pueda repetirla."
 
-#: harwood/tasks/ccdred.py:1870
+#: harwood/tasks/ccdred.py:1893
 #, python-brace-format
 msgid "{0} of the instrument's settings have no harwood counterpart and were not applied; the table says why"
 msgstr "{0} de los ajustes del instrumento no tienen equivalente en harwood y no se aplicaron; la tabla dice por qué"
 
-#: harwood/tasks/ccdred.py:1870
+#: harwood/tasks/ccdred.py:1893
 msgid "nothing to do for the reduction: the table says what each was for"
 msgstr "nada que hacer para la reducción: la tabla dice para qué servía cada uno"
 
-#: harwood/tasks/ccdred.py:2017
+#: harwood/tasks/ccdred.py:2040
 msgid "List images as the reduction sees them: type, subset, what is done."
 msgstr "Listar imágenes como las ve la reducción: tipo, subconjunto, lo que ya se hizo."
 
-#: harwood/tasks/ccdred.py:2021
+#: harwood/tasks/ccdred.py:2044
 msgid "This is the check to run before ccdproc: if a frame comes back 'unknown', ccdproc will not know what to do with it either, and the translation file is what to fix."
 msgstr "Esta es la comprobación a hacer antes de ccdproc: si un cuadro vuelve 'unknown', ccdproc tampoco sabrá qué hacer con él, y lo que hay que arreglar es el archivo de traducción."
 
-#: harwood/tasks/ccdred.py:2073
+#: harwood/tasks/ccdred.py:2096
 #, python-brace-format
 msgid "{0} image(s) came back 'unknown'. ccdproc will refuse them too, so they would drop out of the reduction silently."
 msgstr "{0} imagen(es) volvieron 'unknown'. ccdproc también las rechazará, así que saldrían de la reducción en silencio."
 
-#: harwood/tasks/ccdred.py:2073
+#: harwood/tasks/ccdred.py:2096
 #, python-brace-format
 msgid "add the missing IMAGETYP value to the '{0}' translation, or pick another with 'harwood setinstrument'. 'harwood imheader <image> IMAGETYP' shows what the frames actually say."
 msgstr "agregue el valor de IMAGETYP que falta a la traducción '{0}', o elija otra con 'harwood setinstrument'. 'harwood imheader <imagen> IMAGETYP' muestra lo que dicen realmente los cuadros."
 
-#: harwood/tasks/ccdred.py:2163
+#: harwood/tasks/ccdred.py:2186
 msgid "Group CCD images into lists by position, title, date, type or subset."
 msgstr "Agrupar imágenes de CCD en listas por posición, título, fecha, tipo o subconjunto."
 
-#: harwood/tasks/ccdred.py:2171
+#: harwood/tasks/ccdred.py:2194
 msgid "A night is easier to reduce as lists: the flats of one filter, the frames of one field, one date at a time."
 msgstr "Una noche es más fácil de reducir en listas: los flats de un filtro, los cuadros de un campo, una fecha a la vez."
 
-#: harwood/tasks/ccdred.py:2174
+#: harwood/tasks/ccdred.py:2197
 msgid "Each file lists one group's images, one per line, for any task's @list input."
 msgstr "Cada archivo lista las imágenes de un grupo, una por línea, para la entrada @lista de cualquier tarea."
 
-#: harwood/tasks/ccdred.py:2225
+#: harwood/tasks/ccdred.py:2248
 #, python-brace-format
 msgid "{0}: {1} -- not grouped"
 msgstr "{0}: {1} -- no agrupada"
 
-#: harwood/tasks/ccdred.py:2225
+#: harwood/tasks/ccdred.py:2248
 msgid "check the header with 'harwood imheader', or the keyword names in the instrument translation"
 msgstr "compruebe la cabecera con 'harwood imheader', o los nombres de las palabras clave en la traducción del instrumento"
 
-#: harwood/tasks/ccdred.py:2246
+#: harwood/tasks/ccdred.py:2269
 #, python-brace-format
 msgid "{0} already exists; the names are added to it, as IRAF does"
 msgstr "{0} ya existe; los nombres se agregan a él, como en IRAF"
 
-#: harwood/tasks/ccdred.py:2246
+#: harwood/tasks/ccdred.py:2269
 #, python-brace-format
 msgid "delete {0} first to start the list afresh"
 msgstr "borre {0} antes para empezar la lista de cero"
 
-#: harwood/tasks/ccdred.py:2250
+#: harwood/tasks/ccdred.py:2273
 #, python-brace-format
 msgid "{0} already listed {1} of these images ({2}{3}): they were not added again, where IRAF would list them twice"
 msgstr "{0} ya tenía {1} de estas imágenes ({2}{3}): no se agregaron de nuevo, mientras que IRAF las listaría dos veces"
 
-#: harwood/tasks/ccdred.py:2250
+#: harwood/tasks/ccdred.py:2273
 #, python-brace-format
 msgid "nothing, unless the list should start afresh: then delete {0}"
 msgstr "nada, a menos que la lista deba empezar de cero: entonces borre {0}"
 
-#: harwood/tasks/ccdred.py:2313
-#: harwood/tasks/ccdred.py:2318
+#: harwood/tasks/ccdred.py:2336
+#: harwood/tasks/ccdred.py:2341
 msgid "Parameter value is not a number"
 msgstr "Parameter value is not a number"
 
-#: harwood/tasks/ccdred.py:2313
-#: harwood/tasks/ccdred.py:2318
+#: harwood/tasks/ccdred.py:2336
+#: harwood/tasks/ccdred.py:2341
 #, python-brace-format
 msgid "give a number for {0}"
 msgstr "dé un número para {0}"
 
-#: harwood/tasks/ccdred.py:2342
+#: harwood/tasks/ccdred.py:2365
 msgid "Edit CCD image headers through the instrument's translation."
 msgstr "Edita cabeceras de imágenes CCD mediante la traducción del instrumento."
 
-#: harwood/tasks/ccdred.py:2348
+#: harwood/tasks/ccdred.py:2371
 msgid "ccdred's name, not the keyword: the translation says which keyword and, for an image type, how this instrument writes it."
 msgstr "El nombre de ccdred, no la palabra clave: la traducción dice cuál palabra clave y, para un tipo de imagen, cómo lo escribe este instrumento."
 
-#: harwood/tasks/ccdred.py:2379
+#: harwood/tasks/ccdred.py:2402
 msgid "An image of the bad pixels from a bad pixel file."
 msgstr "Una imagen de los píxeles malos a partir de un archivo de píxeles malos."
 
-#: harwood/tasks/ccdred.py:2383
+#: harwood/tasks/ccdred.py:2406
 msgid "To see the bad pixels against the data, blink one against the other, or to carry them through arithmetic."
 msgstr "Para ver los píxeles malos contra los datos, alternar uno con otro, o llevarlos por la aritmética."
 
-#: harwood/tasks/ccdred.py:2398
+#: harwood/tasks/ccdred.py:2421
 msgid "check the bad pixel file's name"
 msgstr "compruebe el nombre del archivo de píxeles malos"
 
-#: harwood/tasks/ccdred.py:2481
+#: harwood/tasks/ccdred.py:2504
 msgid "A bad pixel mask from a flat field or a ratio of flats."
 msgstr "Una máscara de píxeles malos a partir de un flat o de un cociente de flats."
 
-#: harwood/tasks/ccdred.py:2485
+#: harwood/tasks/ccdred.py:2508
 msgid "A ratio of two flats at different levels leaves only what does not flat field, and what stands out from it is really bad."
 msgstr "Un cociente de dos flats a niveles distintos deja solo lo que no se corrige con flat, y lo que se destaca de eso es malo de verdad."
 
-#: harwood/tasks/ccdred.py:2489
+#: harwood/tasks/ccdred.py:2512
 msgid "A mask, to give to fixpix or ccdproc."
 msgstr "Una máscara, para dar a fixpix o a ccdproc."
 
-#: harwood/tasks/ccdred.py:2499
+#: harwood/tasks/ccdred.py:2522
 #: harwood/tasks/immatch.py:913
 #, python-brace-format
 msgid "{0} is not two-dimensional"
 msgstr "{0} no es bidimensional"
 
-#: harwood/tasks/ccdred.py:2499
+#: harwood/tasks/ccdred.py:2522
 msgid "give a frame, or a section of one"
 msgstr "dé un cuadro, o una sección de uno"
 
-#: harwood/tasks/ccdred.py:2502
+#: harwood/tasks/ccdred.py:2525
 #, python-brace-format
 msgid "{0} is smaller than the box for the sigma, {1}x{2}"
 msgstr "{0} es menor que la caja del sigma, {1}x{2}"
 
-#: harwood/tasks/ccdred.py:2502
+#: harwood/tasks/ccdred.py:2525
 msgid "use a larger frame, or a smaller --ncsig and --nlsig"
 msgstr "use un cuadro mayor, o --ncsig y --nlsig menores"
 
-#: harwood/tasks/ccdred.py:2535
+#: harwood/tasks/ccdred.py:2558
 msgid "Review and edit instrument translation files."
 msgstr "Revisar y editar archivos de traducción del instrumento."
 
-#: harwood/tasks/ccdred.py:2540
+#: harwood/tasks/ccdred.py:2563
 msgid "A wrong keyword here is a frame processed as what it is not."
 msgstr "Una palabra clave errónea aquí es un cuadro procesado como lo que no es."
 
@@ -5800,91 +6068,91 @@ msgstr "el archivo de respuestas '{0}' no existe"
 msgid "write one answer a line: no, yes, NO or YES"
 msgstr "escriba una respuesta por línea: no, yes, NO o YES"
 
-#: harwood/tasks/ccdred.py:575
+#: harwood/tasks/ccdred.py:579
 #, python-brace-format
 msgid "no gain for {0} of {1} image(s) ({2}{3}), so no variance was written for them: it cannot be known without one."
 msgstr "sin ganancia para {0} de {1} imagen(es) ({2}{3}), así que no se escribió varianza para ellas: no se puede conocer sin ella."
 
-#: harwood/tasks/ccdred.py:575
+#: harwood/tasks/ccdred.py:579
 msgid "give --gain (electrons per ADU) and --readnoise, or the header keywords that hold them; the instrument's sheet or the observatory's web page has them."
 msgstr "dé --gain (electrones por ADU) y --readnoise, o las palabras clave de la cabecera que los guardan; la ficha del instrumento o la página del observatorio los tienen."
 
-#: harwood/tasks/ccdred.py:583
+#: harwood/tasks/ccdred.py:587
 #, python-brace-format
 msgid "{0} image(s) were corrected in place. The header marks mean running again corrects nothing twice, but the originals are gone."
 msgstr "{0} imagen(es) se corrigieron en el lugar. Las marcas de la cabecera hacen que ejecutarlo otra vez no corrija nada dos veces, pero los originales se perdieron."
 
-#: harwood/tasks/ccdred.py:583
+#: harwood/tasks/ccdred.py:587
 msgid "give --output next time so the raw frames survive. To get them back now you would have to copy them from the archive again."
 msgstr "dé --output la próxima vez para que sobrevivan los cuadros crudos. Para recuperarlos ahora habría que copiarlos otra vez del archivo."
 
-#: harwood/tasks/ccdred.py:666
+#: harwood/tasks/ccdred.py:670
 #, python-brace-format
 msgid "Can't delete or make backup of original image {0}: {1} is not a directory"
 msgstr "Can't delete or make backup of original image {0}: {1} no es un directorio"
 
-#: harwood/tasks/ccdred.py:666
+#: harwood/tasks/ccdred.py:670
 msgid "make the directory the backup prefix names, or give a prefix such as B for Bobj001.fits"
 msgstr "cree el directorio que nombra el prefijo del backup, o dé un prefijo como B para Bobj001.fits"
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "Bad columns and hot pixels carry no information, and a bad column running through a star ruins its photometry silently. Each bad region is replaced by interpolating across its narrowest side, as IRAF does -- a bad column along the rows, a bad row along the columns -- which makes the image look right without making the data real, so the mask travels with the frame."
 msgstr "Las columnas malas y los píxeles calientes no llevan información, y una columna mala que atraviesa una estrella arruina su fotometría en silencio. Cada región mala se reemplaza interpolando por su lado más estrecho, como hace IRAF -- una columna mala a lo largo de las filas, una fila mala a lo largo de las columnas --, lo que hace que la imagen parezca correcta sin volver reales los datos, así que la máscara viaja con el cuadro."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "The overscan is a strip of pixels the detector reads out without exposing them, so it carries the electronic offset the amplifier adds to every pixel and nothing else. That offset drifts during a readout, so it is fitted as a function of row rather than averaged to one number, and the fit is subtracted from the whole frame."
 msgstr "El overscan es una franja de píxeles que el detector lee sin exponer, así que lleva el desplazamiento electrónico que el amplificador suma a todo píxel y nada más. Ese desplazamiento deriva durante la lectura, así que se ajusta como función de la fila en vez de promediarse en un número, y el ajuste se resta del cuadro entero."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "The edges of a CCD are not illuminated: the overscan strip, and usually a row or two at each border that the shutter or the mask clips. Keeping them means every later statistic is computed over pixels that never saw sky."
 msgstr "Los bordes de un CCD no se iluminan: la franja de overscan, y por lo general una o dos filas en cada borde que recortan el obturador o la máscara. Conservarlos hace que toda estadística posterior se calcule sobre píxeles que nunca vieron cielo."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "Even with the overscan removed, the bias has structure that varies from pixel to pixel and not from row to row -- fixed pattern in the amplifier and the clocking. A bias frame is a zero-second exposure, so it holds that pattern and nothing else; subtracting it removes what the overscan fit could not see."
 msgstr "Aun sin el overscan, el bias tiene estructura que varía de píxel a píxel y no de fila a fila -- patrón fijo del amplificador y del reloj. Un cuadro de bias es una exposición de cero segundos, así que guarda ese patrón y nada más; restarlo quita lo que el ajuste del overscan no podía ver."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "Thermal electrons accumulate in each pixel whether or not light falls on it, at a rate that depends on the temperature and varies across the chip. The dark frame measures that rate, and is scaled to this exposure's time before subtraction -- twice the exposure, twice the dark."
 msgstr "Los electrones térmicos se acumulan en cada píxel caiga luz en él o no, a un ritmo que depende de la temperatura y varía por el chip. El cuadro de dark mide ese ritmo, y se escala al tiempo de esta exposición antes de restarlo -- el doble de exposición, el doble de dark."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "Above its full well a pixel stops counting, and its value is a floor, not a measurement. It is flagged in the DQ while the frame is raw -- after the bias and the flat are off, the level it hit is no longer the number the detector reported."
 msgstr "Por encima del pozo lleno un píxel deja de contar, y su valor es un piso, no una medida. Se marca en el DQ mientras el cuadro está crudo -- después de quitar el bias y el flat, el nivel que alcanzó ya no es el número que informó el detector."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "With the overscan and the bias subtracted, what is left in a pixel counts the electrons it collected -- star, sky and dark current. Their number fluctuates as Poisson says, and the amplifier adds its read noise, so the variance is data/gain + (readnoise/gain)^2, in ADU^2. From here on it travels with the data: the dark and the flat add their own."
 msgstr "Con el overscan y el bias restados, lo que queda en un píxel cuenta los electrones que recogió -- estrella, cielo y corriente oscura. Su número fluctúa como dice Poisson, y el amplificador suma su ruido de lectura, así que la varianza es data/gain + (readnoise/gain)^2, en ADU^2. De aquí en adelante viaja con los datos: el dark y el flat suman la suya."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "A flat is about to be divided into every frame of the night, so a pixel near zero in it -- a dead column, a vignetted corner -- would turn into an enormous value in each of them. IRAF raises anything below minreplace to it when it processes a flat, and so does harwood."
 msgstr "Un flat se va a dividir en cada cuadro de la noche, así que un píxel cerca de cero en él -- una columna muerta, una esquina viñeteada -- se volvería un valor enorme en cada uno. IRAF sube todo lo que está debajo de minreplace hasta ese valor cuando procesa un flat, y harwood también."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "Pixels do not respond equally: quantum efficiency varies across the chip, dust on the window shadows it, and the optics vignette the corners. A flat field is a uniformly lit exposure, so it measures the response of every pixel relative to the rest. Dividing by it, normalised to one, turns counts into a quantity proportional to the light that arrived."
 msgstr "Los píxeles no responden igual: la eficiencia cuántica varía por el chip, el polvo en la ventana hace sombra, y la óptica viñetea las esquinas. Un flat es una exposición iluminada de manera uniforme, así que mide la respuesta de cada píxel respecto del resto. Dividir por él, normalizado a uno, convierte cuentas en una magnitud proporcional a la luz que llegó."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "A dome flat is lit differently from the sky, by a pattern that is smooth across the chip. An illumination image holds that pattern, usually from dark-sky flats, and dividing by it, normalised by its mean, flattens the sky."
 msgstr "Un flat de cúpula se ilumina de manera distinta que el cielo, con un patrón suave por el chip. Una imagen de iluminación guarda ese patrón, por lo general de flats de cielo oscuro, y dividir por ella, normalizada por su media, aplana el cielo."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "In the red, night-sky lines interfere in the thin chip and print a pattern that adds to the sky and does not divide. A fringe image holds it for some exposure, and it is subtracted scaled by the exposure times."
 msgstr "En el rojo, las líneas del cielo nocturno interfieren en el chip delgado e imprimen un patrón que se suma al cielo y no divide. Una imagen de franjas lo guarda para alguna exposición, y se resta escalado por los tiempos de exposición."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "A zero's structure can run only along the readout, the same for every line. Averaging across that axis leaves the structure and removes the noise of all those pixels."
 msgstr "La estructura de un zero solo puede correr a lo largo de la lectura, la misma en cada línea. Promediar en ese eje deja la estructura y quita el ruido de todos esos píxeles."
 
-#: harwood/tasks/ccdred.py:677
+#: harwood/tasks/ccdred.py:681
 msgid "A scanned detector moves the charge while it exposes, so each pixel of the image was seen by several real pixels, and the calibrations have to be made the same way: a moving average over the scan, or a single line for a scan as long as the exposure."
 msgstr "Un detector de barrido mueve la carga mientras expone, así que cada píxel de la imagen fue visto por varios píxeles reales, y las calibraciones tienen que hacerse de la misma manera: una media móvil sobre el barrido, o una sola línea para un barrido tan largo como la exposición."
 
-#: harwood/tasks/ccdred.py:851
+#: harwood/tasks/ccdred.py:855
 #, python-brace-format
 msgid "{0} is a cube of {1}; ccdproc corrects planes"
 msgstr "{0} es un cubo de {1}; ccdproc corrige planos"
 
-#: harwood/tasks/ccdred.py:851
+#: harwood/tasks/ccdred.py:855
 #, python-brace-format
 msgid "name one plane, e.g. '{0}[*,*,1]', or copy each one out first: harwood imcopy '{1}[*,*,1]' plane1.fits"
 msgstr "indique un plano, por ejemplo '{0}[*,*,1]', o copie cada uno antes: harwood imcopy '{1}[*,*,1]' plane1.fits"
@@ -7300,6 +7568,235 @@ msgstr "se dio --no-flux, así que este espectro son cuentas corregidas por exti
 #: harwood/tasks/fluxcal.py:952
 msgid "run standard and sensfunc on a flux standard, then drop --no-flux, to get a physical flux."
 msgstr "ejecute standard y sensfunc sobre una estándar de flujo, después quite --no-flux, para tener un flujo físico."
+
+#: harwood/tasks/focus.py:138
+#, python-brace-format
+msgid "Focus list ended prematurely: {0} values for {1} images"
+msgstr "La lista de focos terminó antes: {0} valores para {1} imágenes"
+
+#: harwood/tasks/focus.py:138
+msgid "give one for each, or a start and a step, as 400x-50"
+msgstr "dé uno para cada una, o un comienzo y un paso, como 400x-50"
+
+#: harwood/tasks/focus.py:144
+#: harwood/tasks/focus.py:414
+#, python-brace-format
+msgid "{0} has {1} axes"
+msgstr "{0} tiene {1} ejes"
+
+#: harwood/tasks/focus.py:144
+#: harwood/tasks/focus.py:414
+msgid "give a plane of it, as 'cube.fits[*,*,1]'"
+msgstr "dé un plano de él, como 'cube.fits[*,*,1]'"
+
+#: harwood/tasks/focus.py:149
+#, python-brace-format
+msgid "{0} has no {1}, and '{2}' is not a list of focuses"
+msgstr "{0} no tiene {1}, y '{2}' no es una lista de focos"
+
+#: harwood/tasks/focus.py:149
+msgid "name the header's keyword, or give the values, as 400x-50"
+msgstr "dé la palabra clave de la cabecera, o los valores, como 400x-50"
+
+#: harwood/tasks/focus.py:163
+msgid "--slit1 and --slit2 are pixels of the image"
+msgstr "--slit1 y --slit2 son píxeles de la imagen"
+
+#: harwood/tasks/focus.py:166
+#, python-brace-format
+msgid "{0}: samples of {1} pixels are too short to be moved by {2}"
+msgstr "{0}: muestras de {1} píxeles son demasiado cortas para desplazarlas {2}"
+
+#: harwood/tasks/focus.py:166
+msgid "check --dispaxis, or make --corwidth smaller"
+msgstr "revise --dispaxis, o use un --corwidth menor"
+
+#: harwood/tasks/focus.py:169
+msgid "Input images have different formats"
+msgstr "Las imágenes de entrada tienen formatos distintos"
+
+#: harwood/tasks/focus.py:169
+#, python-brace-format
+msgid "{0} is not as {1}: take them apart"
+msgstr "{0} no es como {1}: trátelas por separado"
+
+#: harwood/tasks/focus.py:175
+#, python-brace-format
+msgid "{0} has nothing to measure in part of it"
+msgstr "{0} no tiene qué medir en una parte"
+
+#: harwood/tasks/focus.py:175
+msgid "leave the empty part of the slit out, with --slit1 and --slit2"
+msgstr "deje fuera la parte vacía de la rendija, con --slit1 y --slit2"
+
+#: harwood/tasks/focus.py:186
+#: harwood/tasks/focus.py:613
+#: harwood/tasks/imutil.py:1667
+#, python-brace-format
+msgid "no graphics device '{0}'"
+msgstr "no hay dispositivo gráfico '{0}'"
+
+#: harwood/tasks/focus.py:186
+#: harwood/tasks/focus.py:613
+#: harwood/tasks/imutil.py:1667
+msgid "use stdgraph (the window, or a file without a screen) or a name ending in .svg"
+msgstr "use stdgraph (la ventana, o un archivo sin pantalla) o un nombre terminado en .svg"
+
+#: harwood/tasks/focus.py:191
+msgid "write one key a line, 'x y wcs key', or leave it out for the window"
+msgstr "escriba una tecla por línea, 'x y wcs tecla', o déjelo vacío para usar la ventana"
+
+#: harwood/tasks/focus.py:21
+msgid "Lines of the slit added up have less noise. Kept apart, they tell whether the focus is the same all along the slit."
+msgstr "Las líneas de la rendija sumadas tienen menos ruido. Separadas, dicen si el foco es el mismo a lo largo de toda la rendija."
+
+#: harwood/tasks/focus.py:21
+msgid "A spectrum of narrow lines, multiplied by itself moved by some pixels, only matches when it has not moved. The width of that peak, over the square root of two, is that of the lines, all of them at once."
+msgstr "Un espectro de líneas estrechas, multiplicado por sí mismo desplazado unos píxeles, solo coincide cuando no se ha desplazado. La anchura de ese pico, dividida por la raíz de dos, es la de las líneas, todas a la vez."
+
+#: harwood/tasks/focus.py:21
+msgid "Against the spectrum of the middle of the slit, the peak falls off centre by as much as the lines moved: the slit is not along the pixels."
+msgstr "Contra el espectro del centro de la rendija, el pico cae fuera del centro tanto como se movieron las líneas: la rendija no está a lo largo de los píxeles."
+
+#: harwood/tasks/focus.py:21
+msgid "A parabola through the narrowest and its neighbours has its bottom at the best focus, between the ones that were tried."
+msgstr "Una parábola por el más estrecho y sus vecinos tiene el fondo en el mejor foco, entre los que se probaron."
+
+#: harwood/tasks/focus.py:21
+msgid "Nothing is looked for: the stars are the ones pointed at. Bright, alone and not saturated ones measure the telescope; the others measure themselves."
+msgstr "Nada se busca: las estrellas son las señaladas. Las brillantes, aisladas y sin saturar miden el telescopio; las otras se miden a sí mismas."
+
+#: harwood/tasks/focus.py:21
+msgid "The flux inside each radius, over the sky around, grows until the star ends. How fast it grows is the size, and noise far out weighs little in it."
+msgstr "El flujo dentro de cada radio, sobre el cielo de alrededor, crece hasta que la estrella termina. Lo rápido que crece es el tamaño, y el ruido lejano pesa poco en él."
+
+#: harwood/tasks/focus.py:21
+msgid "The first radius is a guess. The size found says how far to look, and it is measured again."
+msgstr "El primer radio es una conjetura. El tamaño hallado dice hasta dónde mirar, y se mide de nuevo."
+
+#: harwood/tasks/focus.py:21
+msgid "The FWHM read off the profile takes no model for granted. A gaussian or a Moffat fit is steadier on faint stars, and wrong where the star is not one."
+msgstr "La FWHM leída en el perfil no supone ningún modelo. Un ajuste de gaussiana o de Moffat es más estable en estrellas débiles, y erróneo donde la estrella no es una de ellas."
+
+#: harwood/tasks/focus.py:21
+msgid "A parabola through the narrowest of a star and its neighbours has its bottom at that star's best focus. The mean of the stars goes by their light."
+msgstr "Una parábola por la medida más estrecha de una estrella y sus vecinas tiene el fondo en el mejor foco de ella. La media de las estrellas pesa por la luz de cada una."
+
+#: harwood/tasks/focus.py:216
+#, python-brace-format
+msgid "the narrowest is the first or the last focus in {0} of {1} samples"
+msgstr "el más estrecho es el primer o el último foco en {0} de {1} muestras"
+
+#: harwood/tasks/focus.py:222
+#, python-brace-format
+msgid "lines {0} pixels wide, in a --corwidth of {1}"
+msgstr "líneas de {0} píxeles de ancho, en un --corwidth de {1}"
+
+#: harwood/tasks/focus.py:222
+#, python-brace-format
+msgid "give --corwidth {0}: with a short one the widest come out too narrow"
+msgstr "use --corwidth {0}: con uno corto, las más anchas salen demasiado estrechas"
+
+#: harwood/tasks/focus.py:325
+msgid "No input data"
+msgstr "Ningún dato de entrada"
+
+#: harwood/tasks/focus.py:325
+msgid "mark a star with m, or give the places with --imagecur"
+msgstr "marque una estrella con m, o dé los lugares con --imagecur"
+
+#: harwood/tasks/focus.py:354
+#, python-brace-format
+msgid "the narrowest is the first or the last focus in {0} of {1} stars"
+msgstr "el más estrecho es el primer o el último foco en {0} de {1} estrellas"
+
+#: harwood/tasks/focus.py:354
+#: harwood/tasks/focus.py:216
+msgid "the best may be past it: take more, on that side"
+msgstr "el mejor puede estar más allá: haga más exposiciones, de ese lado"
+
+#: harwood/tasks/focus.py:376
+#: harwood/tasks/focus.py:392
+msgid "write one place a line, 'x y', or leave it out for the window"
+msgstr "escriba un lugar por línea, 'x y', o déjelo vacío para usar la ventana"
+
+#: harwood/tasks/focus.py:392
+#, python-brace-format
+msgid "cursor file '{0}': {1}"
+msgstr "archivo de cursor '{0}': {1}"
+
+#: harwood/tasks/focus.py:428
+msgid "Images have different sizes"
+msgstr "Las imágenes tienen tamaños distintos"
+
+#: harwood/tasks/focus.py:428
+msgid "the plots over the field are drawn on the first one's"
+msgstr "los gráficos del campo se dibujan con el tamaño de la primera"
+
+#: harwood/tasks/focus.py:450
+#, python-brace-format
+msgid "{0} has no {1}, for --{2}"
+msgstr "{0} no tiene {1}, para --{2}"
+
+#: harwood/tasks/focus.py:450
+msgid "give a number, or a keyword of the header"
+msgstr "dé un número, o una palabra clave de la cabecera"
+
+#: harwood/tasks/focus.py:477
+#, python-brace-format
+msgid "Focus list ended prematurely: {0} values"
+msgstr "La lista de focos terminó antes: {0} valores"
+
+#: harwood/tasks/focus.py:477
+msgid "give one for each, or a start and a step, as 3000x50"
+msgstr "dé uno para cada una, o un comienzo y un paso, como 3000x50"
+
+#: harwood/tasks/focus.py:507
+#, python-brace-format
+msgid "{0} at ({1}, {2}): {3}"
+msgstr "{0} en ({1}, {2}): {3}"
+
+#: harwood/tasks/focus.py:507
+msgid "it is not measured: point at the star, and give a --radius that has it all"
+msgstr "no se mide: señale la estrella, y dé un --radius que la contenga entera"
+
+#: harwood/tasks/focus.py:513
+#, python-brace-format
+msgid "{0}: the star at ({1}, {2}) was measured at ({3}, {4})"
+msgstr "{0}: la estrella en ({1}, {2}) se midió en ({3}, {4})"
+
+#: harwood/tasks/focus.py:513
+msgid "a neighbour is in the second measure, in three times the FWHM: give --iterations 1, or leave the star out"
+msgstr "una vecina entró en la segunda medida, en tres veces la FWHM: use --iterations 1, o deje fuera la estrella"
+
+#: harwood/tasks/focus.py:532
+#, python-brace-format
+msgid "{0}: Saturated pixels found"
+msgstr "{0}: hay píxeles saturados"
+
+#: harwood/tasks/focus.py:532
+msgid "a saturated star is wider than it is: --ignore_sat leaves it out"
+msgstr "una estrella saturada parece más ancha de lo que es: --ignore_sat la deja fuera"
+
+#: harwood/tasks/focus.py:603
+msgid "There is no window to mark the stars in"
+msgstr "No hay ventana para marcar las estrellas"
+
+#: harwood/tasks/focus.py:603
+msgid "run it where there is a screen, or give the places with --imagecur"
+msgstr "ejecútelo donde haya una pantalla, o dé los lugares con --imagecur"
+
+#: harwood/tasks/focus.py:643
+msgid "The best focus of a telescope, from stars taken at several."
+msgstr "El mejor foco de un telescopio, a partir de estrellas tomadas en varios."
+
+#: harwood/tasks/focus.py:657
+msgid "The size and the shape of stars, over the field."
+msgstr "El tamaño y la forma de las estrellas, por el campo."
+
+#: harwood/tasks/focus.py:85
+msgid "The best focus of a spectrograph, from arcs taken at several."
+msgstr "El mejor foco de un espectrógrafo, a partir de arcos tomados en varios."
 
 #: harwood/tasks/generic.py:100
 #, python-brace-format
@@ -9595,15 +10092,6 @@ msgstr "la imagen '{0}' no tiene rango de datos"
 msgid "give z1 and z2 around the values it does have"
 msgstr "dé z1 y z2 alrededor de los valores que tiene"
 
-#: harwood/tasks/imutil.py:1667
-#, python-brace-format
-msgid "no graphics device '{0}'"
-msgstr "no hay dispositivo gráfico '{0}'"
-
-#: harwood/tasks/imutil.py:1667
-msgid "use stdgraph (the window, or a file without a screen) or a name ending in .svg"
-msgstr "use stdgraph (la ventana, o un archivo sin pantalla) o un nombre terminado en .svg"
-
 #: harwood/tasks/imutil.py:1720
 msgid "Rename images, or move them into a directory."
 msgstr "Renombrar imágenes, o moverlas a una carpeta."
@@ -10675,68 +11163,68 @@ msgstr "No images to combine"
 msgid "check the names given"
 msgstr "revise los nombres dados"
 
-#: harwood/tasks/mkillum.py:119
+#: harwood/tasks/mkillum.py:120
 #, python-brace-format
 msgid "{0} is already marked {1}, and was only copied."
 msgstr "{0} ya está marcada con {1}, y solo se copió."
 
-#: harwood/tasks/mkillum.py:119
+#: harwood/tasks/mkillum.py:120
 msgid "give the image it was made from"
 msgstr "dé la imagen de la que se hizo"
 
-#: harwood/tasks/mkillum.py:171
+#: harwood/tasks/mkillum.py:173
 #, python-brace-format
 msgid "{0} has not been divided by a flat, so the flat's own pattern goes into the illumination."
 msgstr "{0} no se dividió por un flat, así que el patrón del propio flat entra en la iluminación."
 
-#: harwood/tasks/mkillum.py:171
+#: harwood/tasks/mkillum.py:173
 msgid "give --flatcor and --flat, or the image ccdproc has corrected"
 msgstr "dé --flatcor y --flat, o la imagen que ccdproc ya corrigió"
 
-#: harwood/tasks/mkillum.py:178
+#: harwood/tasks/mkillum.py:180
 #, python-brace-format
 msgid "{0}: {1} divisions by zero, replaced by {2}."
 msgstr "{0}: {1} divisiones por cero, reemplazadas por {2}."
 
-#: harwood/tasks/mkillum.py:178
+#: harwood/tasks/mkillum.py:180
 msgid "look at the image: an illumination has no zeros unless part of the detector had no light; --trim leaves it out"
 msgstr "mire la imagen: una iluminación no tiene ceros, salvo que parte del detector haya quedado sin luz; --trim la deja fuera"
 
-#: harwood/tasks/mkillum.py:208
+#: harwood/tasks/mkillum.py:210
 #, python-brace-format
 msgid "{0}: a sky flat needs the flat, and none was given"
 msgstr "{0}: un flat de cielo necesita el flat, y no se dio ninguno"
 
-#: harwood/tasks/mkillum.py:208
+#: harwood/tasks/mkillum.py:210
 msgid "give --flat"
 msgstr "dé --flat"
 
-#: harwood/tasks/mkillum.py:215
+#: harwood/tasks/mkillum.py:217
 #, python-brace-format
 msgid "the flat {0} has not the pixels of {1}"
 msgstr "el flat {0} no tiene los mismos píxeles que {1}"
 
-#: harwood/tasks/mkillum.py:215
+#: harwood/tasks/mkillum.py:217
 msgid "trim both the same way: --trim"
 msgstr "recorte los dos de la misma manera: --trim"
 
-#: harwood/tasks/mkillum.py:226
+#: harwood/tasks/mkillum.py:228
 msgid "Make an illumination correction from images of blank sky."
 msgstr "Hace una corrección de iluminación a partir de imágenes de cielo vacío."
 
-#: harwood/tasks/mkillum.py:248
+#: harwood/tasks/mkillum.py:250
 msgid "Make an illumination correction from flats, taking the lamp out of them."
 msgstr "Hace una corrección de iluminación a partir de flats, quitándoles la lámpara."
 
-#: harwood/tasks/mkillum.py:276
+#: harwood/tasks/mkillum.py:278
 msgid "Take the large-scale illumination out of flats, leaving the pixels' part."
 msgstr "Quita de los flats la iluminación de gran escala y deja la parte de los píxeles."
 
-#: harwood/tasks/mkillum.py:308
+#: harwood/tasks/mkillum.py:310
 msgid "Make a sky flat: a flat with the illumination of blank sky images."
 msgstr "Hace un flat de cielo: un flat con la iluminación de imágenes de cielo vacío."
 
-#: harwood/tasks/mkillum.py:341
+#: harwood/tasks/mkillum.py:343
 msgid "Make a fringe correction from images of blank sky."
 msgstr "Hace una corrección de franjas a partir de imágenes de cielo vacío."
 
@@ -11674,6 +12162,228 @@ msgstr "el {0}% de {1} está enmascarado: no se encontró el cielo, o su sigma e
 #: harwood/tasks/objmasks.py:378
 msgid "look at the maps (--skys, --sigmas), and try larger blocks: --blksize -3"
 msgstr "mire los mapas (--skys, --sigmas) y pruebe bloques mayores: --blksize -3"
+
+#: harwood/tasks/obsutil.py:100
+msgid "the images have different pixel types"
+msgstr "las imágenes tienen tipos de píxel distintos"
+
+#: harwood/tasks/obsutil.py:100
+msgid "count each type apart: the last bit of one is not that of another"
+msgstr "cuente cada tipo por separado: el último bit de uno no es el del otro"
+
+#: harwood/tasks/obsutil.py:109
+#, python-brace-format
+msgid "{0}: bit {1}"
+msgstr "{0}: bit {1}"
+
+#: harwood/tasks/obsutil.py:109
+msgid "look at another exposure with more light: if it is still so, the converter is losing that bit, or the image was multiplied"
+msgstr "mire otra exposición con más luz: si sigue así, el conversor está perdiendo ese bit, o la imagen fue multiplicada"
+
+#: harwood/tasks/obsutil.py:170
+#, python-brace-format
+msgid "'{0}' is {1} images, and one is wanted"
+msgstr "'{0}' son {1} imágenes, y se necesita una"
+
+#: harwood/tasks/obsutil.py:170
+msgid "name one image"
+msgstr "dé una sola imagen"
+
+#: harwood/tasks/obsutil.py:18
+msgid "A converter that works gives each low bit as many zeros as ones. One that is always 0, or always 1, is stuck, and the levels it should tell apart are lost."
+msgstr "Un conversor que funciona da a cada bit bajo tantos ceros como unos. Uno que es siempre 0, o siempre 1, está trabado, y los niveles que debería separar se pierden."
+
+#: harwood/tasks/obsutil.py:18
+msgid "Two frames of the same light differ only by noise: what the detector does the same way every time cancels out."
+msgstr "Dos imágenes de la misma luz solo difieren en el ruido: lo que el detector hace igual todas las veces se cancela."
+
+#: harwood/tasks/obsutil.py:18
+msgid "Cosmic rays and bad pixels make the scatter larger, and the gain smaller."
+msgstr "Los rayos cósmicos y los píxeles malos aumentan la dispersión, y disminuyen la ganancia."
+
+#: harwood/tasks/obsutil.py:18
+msgid "Photons scatter as the square root of their number, and the gain is the one that makes the scatter in ADU fit that. The biases' part is taken out first."
+msgstr "Los fotones se dispersan como la raíz de su número, y la ganancia es la que hace que la dispersión en ADU lo cumpla. La parte de los bias se quita antes."
+
+#: harwood/tasks/obsutil.py:18
+msgid "Each flat's level, against the exposure time its header has."
+msgstr "El nivel de cada flat, contra el tiempo de exposición de su cabecera."
+
+#: harwood/tasks/obsutil.py:18
+msgid "The level grows in a straight line with the time the shutter was really open. Where the line reaches zero light is how far the header's time is off."
+msgstr "El nivel crece en línea recta con el tiempo que el obturador estuvo realmente abierto. Donde la recta llega a cero de luz es cuánto yerra el tiempo de la cabecera."
+
+#: harwood/tasks/obsutil.py:18
+msgid "The hour angle at each time gives the zenith distance, and that the airmass, with the coordinates precessed to the date."
+msgstr "El ángulo horario en cada instante da la distancia cenital, y ella la masa de aire, con las coordenadas precesadas a la fecha."
+
+#: harwood/tasks/obsutil.py:180
+msgid "The gain and the read noise, from two flats and two biases."
+msgstr "La ganancia y el ruido de lectura, a partir de dos flats y dos bias."
+
+#: harwood/tasks/obsutil.py:199
+#, python-brace-format
+msgid "{0} does not have the size of {1}"
+msgstr "{0} no tiene el tamaño de {1}"
+
+#: harwood/tasks/obsutil.py:199
+msgid "give four frames of the same detector, read the same way"
+msgstr "dé cuatro imágenes del mismo detector, leídas del mismo modo"
+
+#: harwood/tasks/obsutil.py:210
+msgid "no pixel is left to measure"
+msgstr "no queda ningún píxel que medir"
+
+#: harwood/tasks/obsutil.py:210
+#: harwood/tasks/obsutil.py:311
+msgid "clip less: --nclip 0"
+msgstr "recorte menos: --nclip 0"
+
+#: harwood/tasks/obsutil.py:214
+#, python-brace-format
+msgid "no gain: {0}"
+msgstr "sin ganancia: {0}"
+
+#: harwood/tasks/obsutil.py:214
+msgid "check that the flats are two exposures, and not the same file, and that they have light"
+msgstr "revise que los flats sean dos exposiciones, y no el mismo archivo, y que tengan luz"
+
+#: harwood/tasks/obsutil.py:219
+#, python-brace-format
+msgid "a gain of {0} makes no sense"
+msgstr "una ganancia de {0} no tiene sentido"
+
+#: harwood/tasks/obsutil.py:219
+msgid "check the order: the two flats, then the two biases"
+msgstr "revise el orden: los dos flats, después los dos bias"
+
+#: harwood/tasks/obsutil.py:222
+#, python-brace-format
+msgid "the flats' levels are {0} and {1}"
+msgstr "los niveles de los flats son {0} y {1}"
+
+#: harwood/tasks/obsutil.py:222
+msgid "use two of the same exposure: the pattern of the detector only cancels out when the light is the same"
+msgstr "use dos de la misma exposición: el patrón del detector solo se cancela cuando la luz es la misma"
+
+#: harwood/tasks/obsutil.py:267
+msgid "How late or early the shutter is, from flats of several exposure times."
+msgstr "Cuánto se atrasa o se adelanta el obturador, a partir de flats de varios tiempos de exposición."
+
+#: harwood/tasks/obsutil.py:284
+msgid "You need a minimum of four images!"
+msgstr "¡Se necesitan al menos cuatro imágenes!"
+
+#: harwood/tasks/obsutil.py:284
+msgid "take flats of the same lamp with exposures from very short to long"
+msgstr "tome flats de la misma lámpara con exposiciones de muy cortas a largas"
+
+#: harwood/tasks/obsutil.py:295
+#, python-brace-format
+msgid "{0} has no {1}"
+msgstr "{0} no tiene {1}"
+
+#: harwood/tasks/obsutil.py:295
+msgid "name the keyword of the exposure time with --exposure"
+msgstr "diga la palabra clave del tiempo de exposición con --exposure"
+
+#: harwood/tasks/obsutil.py:298
+#, python-brace-format
+msgid "{0} is not overscan corrected! (Check with ccdlist)"
+msgstr "¡{0} no tiene corregido el overscan! (Compruébelo con ccdlist)"
+
+#: harwood/tasks/obsutil.py:298
+msgid "subtract it with harwood ccdproc: the level of the bias would be taken for light"
+msgstr "réstelo con harwood ccdproc: el nivel del bias se tomaría por luz"
+
+#: harwood/tasks/obsutil.py:303
+#, python-brace-format
+msgid "{0} has zero exposure time!"
+msgstr "¡{0} tiene tiempo de exposición cero!"
+
+#: harwood/tasks/obsutil.py:303
+msgid "leave the biases out"
+msgstr "deje fuera los bias"
+
+#: harwood/tasks/obsutil.py:311
+#, python-brace-format
+msgid "no pixel is left to measure in {0}"
+msgstr "no queda ningún píxel que medir en {0}"
+
+#: harwood/tasks/obsutil.py:314
+#, python-brace-format
+msgid "{0}: already divided by a flat"
+msgstr "{0}: ya dividida por un flat"
+
+#: harwood/tasks/obsutil.py:314
+msgid "it does no harm if the flat's exposure was long"
+msgstr "no hace daño si la exposición del flat fue larga"
+
+#: harwood/tasks/obsutil.py:320
+msgid "no line goes through these levels"
+msgstr "ninguna recta pasa por esos niveles"
+
+#: harwood/tasks/obsutil.py:320
+msgid "give exposures of different times, whose level grows with the time"
+msgstr "dé exposiciones de tiempos distintos, cuyo nivel crezca con el tiempo"
+
+#: harwood/tasks/obsutil.py:389
+msgid "The airmass of an object through a night, plotted or listed."
+msgstr "La masa de aire de un objeto a lo largo de una noche, en gráfico o lista."
+
+#: harwood/tasks/obsutil.py:412
+#, python-brace-format
+msgid "{0} is not a {1}"
+msgstr "{0} no es {1}"
+
+#: harwood/tasks/obsutil.py:412
+#, python-brace-format
+msgid "give it from {0} to {1}, as 17:17:07 or 17.285"
+msgstr "dé de {0} a {1}, como 17:17:07 o 17.285"
+
+#: harwood/tasks/obsutil.py:421
+#, python-brace-format
+msgid "there is no day {0}-{1}-{2}"
+msgstr "no existe el día {0}-{1}-{2}"
+
+#: harwood/tasks/obsutil.py:421
+msgid "give the year, the month and the day, in this order"
+msgstr "dé el año, el mes y el día, en este orden"
+
+#: harwood/tasks/obsutil.py:426
+#, python-brace-format
+msgid "no observatory called '{0}'"
+msgstr "ningún observatorio llamado '{0}'"
+
+#: harwood/tasks/obsutil.py:426
+msgid "no observatory was given"
+msgstr "no se dio ningún observatorio"
+
+#: harwood/tasks/obsutil.py:426
+msgid "give --observatory; `harwood observatory list` has their names"
+msgstr "dé --observatory; `harwood observatory list` tiene los nombres"
+
+#: harwood/tasks/obsutil.py:442
+#, python-brace-format
+msgid "it never gets above airmass {0} from {1} that day"
+msgstr "el objeto nunca baja de masa de aire {0} en {1} ese día"
+
+#: harwood/tasks/obsutil.py:442
+msgid "check the declination's sign and the site"
+msgstr "revise el signo de la declinación y el lugar"
+
+#: harwood/tasks/obsutil.py:55
+msgid "How many pixels have each bit at 0 and at 1."
+msgstr "Cuántos píxeles tienen cada bit en 0 y en 1."
+
+#: harwood/tasks/obsutil.py:73
+#, python-brace-format
+msgid "{0}: image pixels aren't integers"
+msgstr "{0}: los píxeles de la imagen no son enteros"
+
+#: harwood/tasks/obsutil.py:73
+msgid "give the image as the camera wrote it: once it is processed, its bits say nothing of the converter"
+msgstr "dé la imagen como la grabó la cámara: una vez procesada, sus bits no dicen nada del conversor"
 
 #: harwood/tasks/onedspec.py:1058
 msgid "Can't access wavelength table"
@@ -13786,11 +14496,6 @@ msgstr "dé una máscara de salida para cada imagen"
 msgid "no field in '{0}'"
 msgstr "ningún campo en '{0}'"
 
-#: harwood/tasks/proto.py:481
-#, python-brace-format
-msgid "use {0}"
-msgstr "use {0}"
-
 #: harwood/tasks/proto.py:538
 #, python-brace-format
 msgid "the mask {0} is not the shape of {1}"
@@ -15206,6 +15911,153 @@ msgstr "quita la tecla del archivo de cursor: bplot no pregunta"
 #: harwood/tasks/splot.py:86
 msgid "Plot and measure spectra with the cursor's keys."
 msgstr "Graficar y medir espectros con las teclas del cursor."
+
+#: harwood/tasks/sptime.py:18
+msgid "A spectrograph is described once, in a file, and a run only says what changes. What is given here comes before what a table says."
+msgstr "Un espectrógrafo se describe una vez, en un archivo, y cada ejecución solo dice lo que cambia. Lo que se da aquí va antes de lo que dice una tabla."
+
+#: harwood/tasks/sptime.py:18
+msgid "The lines per mm, the blaze and the angle of the instrument say where each wavelength falls and how much of its light goes there, when nobody has measured it."
+msgstr "Las líneas por mm, el blaze y el ángulo del instrumento dicen dónde cae cada longitud de onda y cuánta de su luz va allí, cuando nadie lo ha medido."
+
+#: harwood/tasks/sptime.py:18
+msgid "The slit in pixels decides how many of them the star's light is spread over, and each one brings its own readout noise."
+msgstr "La rendija en píxeles decide por cuántos de ellos se reparte la luz de la estrella, y cada uno trae su propio ruido de lectura."
+
+#: harwood/tasks/sptime.py:18
+msgid "The photons that arrive, over the root of all that were counted: the star's, the sky's, the dark current's, and the noise of each readout squared."
+msgstr "Los fotones que llegan, sobre la raíz de todos los contados: los de la estrella, los del cielo, la corriente oscura, y el cuadrado del ruido de cada lectura."
+
+#: harwood/tasks/sptime.py:18
+msgid "The S/N does not grow in step with the time when the readout weighs, so the time is tried and corrected until the S/N asked for comes out."
+msgstr "El S/N no crece al paso del tiempo cuando pesa la lectura, así que el tiempo se prueba y se corrige hasta que sale el S/N pedido."
+
+#: harwood/tasks/sptime.py:18
+msgid "The time is divided so that no exposure is longer than --maxexp."
+msgstr "El tiempo se divide para que ninguna exposición pase de --maxexp."
+
+#: harwood/tasks/sptime.py:18
+msgid "The centre is one wavelength; the blaze, the detector and the sky change along the spectrum."
+msgstr "El centro es una sola longitud de onda; el blaze, el detector y el cielo cambian a lo largo del espectro."
+
+#: harwood/tasks/sptime.py:253
+msgid "The S/N of a spectrum before taking it, or the time it takes to get one."
+msgstr "El S/N de un espectro antes de tomarlo, o el tiempo que hace falta para lograrlo."
+
+#: harwood/tasks/sptime.py:287
+#, python-brace-format
+msgid "--search: no directory '{0}'"
+msgstr "--search: no hay la carpeta '{0}'"
+
+#: harwood/tasks/sptime.py:287
+msgid "give those with the tables"
+msgstr "dé las que tienen las tablas"
+
+#: harwood/tasks/sptime.py:297
+msgid "a table is a text file with its columns in increasing order, looked for here, in --search, and among harwood's own"
+msgstr "una tabla es un archivo de texto con sus columnas en orden creciente, buscado aquí, en --search y entre las del propio harwood"
+
+#: harwood/tasks/sptime.py:324
+msgid "no light of the source arrives at the central wavelength"
+msgstr "ninguna luz de la fuente llega en la longitud de onda central"
+
+#: harwood/tasks/sptime.py:324
+msgid "see that the tables and the disperser reach it: --wave, --order"
+msgstr "vea que las tablas y el dispersor lleguen hasta ella: --wave, --order"
+
+#: harwood/tasks/sptime.py:329
+#, python-brace-format
+msgid "with all the noise of taking the sky out the S/N is {0}, not {1}"
+msgstr "con todo el ruido de quitar el cielo, el S/N es {0}, y no {1}"
+
+#: harwood/tasks/sptime.py:329
+#, python-brace-format
+msgid "IRAF counts the sky's error in one pixel, and it is taken out of {0}: more sky pixels, with --length or --nskyaps, make it matter less"
+msgstr "IRAF cuenta el error del cielo en un píxel, y se quita de {0}: más píxeles de cielo, con --length o --nskyaps, hacen que pese menos"
+
+#: harwood/tasks/sptime.py:336
+#, python-brace-format
+msgid "a generic disperser is centred on its own {0} Angstroms, not on the {1} asked for"
+msgstr "un dispersor genérico queda centrado en sus propios {0} Angstroms, y no en los {1} pedidos"
+
+#: harwood/tasks/sptime.py:336
+msgid "give the same --wavelength, or a grating's --gmm and --blaze"
+msgstr "dé el mismo --wavelength, o --gmm y --blaze de una red"
+
+#: harwood/tasks/sptime.py:342
+#, python-brace-format
+msgid "there is no {0} to show"
+msgstr "no hay {0} que mostrar"
+
+#: harwood/tasks/sptime.py:342
+msgid "give its table, or leave it out of --output"
+msgstr "dé su tabla, o déjelo fuera de --output"
+
+#: harwood/tasks/sptime.py:354
+msgid "use stdgraph (the window, or files without a screen), a name ending in .svg, or nothing"
+msgstr "use stdgraph (la ventana, o archivos donde no hay pantalla), un nombre terminado en .svg, o nada"
+
+#: harwood/tasks/sptime.py:374
+msgid "the next graph"
+msgstr "el gráfico siguiente"
+
+#: harwood/tasks/sptime.py:374
+msgid "the one before"
+msgstr "el anterior"
+
+#: harwood/tasks/sptime.py:386
+#, python-brace-format
+msgid "unknown output '{0}'"
+msgstr "salida desconocida: '{0}'"
+
+#: harwood/tasks/sptime.py:386
+#, python-brace-format
+msgid "use ALL, or {0}"
+msgstr "use ALL, o {0}"
+
+#: harwood/tasks/sptime.py:399
+#, python-brace-format
+msgid "no parameter file '{0}'"
+msgstr "no hay el archivo de parámetros '{0}'"
+
+#: harwood/tasks/sptime.py:399
+msgid "save IRAF's with :e name.par in eparam, or put the parameters in a --spectrograph table"
+msgstr "guarde el de IRAF con :e name.par en eparam, o ponga los parámetros en una tabla de --spectrograph"
+
+#: harwood/tasks/sptime.py:428
+msgid "Set tasks' parameters from a web form's query."
+msgstr "Fija parámetros de tareas a partir de la consulta de un formulario web."
+
+#: harwood/tasks/sptime.py:432
+msgid "A form sends its fields in one line, with & between them, + for a blank and %XX for the characters that would be taken for these."
+msgstr "Un formulario manda sus campos en una sola línea, con & entre ellos, + por el espacio y %XX por los caracteres que se confundirían con estos."
+
+#: harwood/tasks/sptime.py:435
+msgid "It is where a directory keeps its parameters: the next run of each task here takes them, and --editpar shows them."
+msgstr "Es donde una carpeta guarda sus parámetros: la próxima ejecución de cada tarea aquí los toma, y --editpar los muestra."
+
+#: harwood/tasks/sptime.py:452
+#, python-brace-format
+msgid "'{0}' is no parameter of a task"
+msgstr "'{0}' no es un parámetro de una tarea"
+
+#: harwood/tasks/sptime.py:452
+#, python-brace-format
+msgid "'{0}' does not say whose it is"
+msgstr "'{0}' no dice de quién es"
+
+#: harwood/tasks/sptime.py:452
+msgid "write task.param=value; 'harwood help task' lists them"
+msgstr "escriba tarea.parámetro=valor; 'harwood help tarea' los lista"
+
+#: harwood/tasks/sptime.py:463
+#, python-brace-format
+msgid "{0}={1} is not taken: {2}"
+msgstr "{0}={1} no se acepta: {2}"
+
+#: harwood/tasks/sptime.py:463
+msgid "it stays as it was"
+msgstr "queda como estaba"
 
 #: harwood/tasks/starfinder.py:1029
 msgid "Two lists of stars paired by distance."

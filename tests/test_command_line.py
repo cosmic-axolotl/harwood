@@ -135,7 +135,7 @@ def test_tab_completes_files_lists_and_directories(tmp_path, monkeypatch):
     assert _values("imstatistics raw") == [r"raw\ night/"], "a space stays in the word"
     assert ".hidden" not in _values("imstatistics ")
     assert _values("ccdproc --zero bi") == ["bias.lis"], "an option's value too"
-    assert _values("help bi") == [], "help takes a task, never a file"
+    assert _values("help bias.") == [], "help takes a task, never a file"
 
 
 def test_tab_completes_the_word_under_the_cursor_of_the_last_command():

@@ -246,6 +246,12 @@ def _subpixels(dx: np.ndarray, dy: np.ndarray):
 
 def _profile(raster, x1, y1, xc, yc, background, miso, radius, npmax):
     """stf_profile: the enclosed flux at each sample radius, normalised."""
+    return _measured(raster, x1, y1, xc, yc, background, miso, radius, npmax)[0]
+
+
+def _measured(raster, x1, y1, xc, yc, background, miso, radius, npmax):
+    """stf_profile's enclosed flux, normalised, and what it was divided by; and the
+    ellipticity and position angle of what is above the background's spread."""
     from scipy.interpolate import RectBivariateSpline
 
     ny, nx = raster.shape
@@ -274,12 +280,19 @@ def _profile(raster, x1, y1, xc, yc, background, miso, radius, npmax):
         top = profile.max()
         if top <= 0:
             raise ValueError("invalid flux profile -- is there a star here?")
-        return profile / top
+        up = keep & (flux > miso)
+        xx, yy, xy = ((a[up] * b[up] * flux[up]).sum() for a, b in
+                      ((sx, sx), (sy, sy), (sx, sy)))
+        ellip = angle = 0.0
+        if xx + yy > 0:
+            a, b = (xx - yy) / (xx + yy), 2 * xy / (xx + yy)
+            ellip, angle = math.hypot(a, b), math.degrees(math.atan2(b, a) / 2)
+        return profile / top, top, ellip, angle
 
-    profile = enclosed(raster)
+    result = enclosed(raster)
 
     # A narrow star: take a gaussian out before interpolating.
-    fwhm = 2 * _radius(profile, npmax, 0.8) * np.sqrt(np.log(2) / np.log(1 / (1 - 0.8)))
+    fwhm = 2 * _radius(result[0], npmax, 0.8) * np.sqrt(np.log(2) / np.log(1 / (1 - 0.8)))
     if fwhm < 5.0:
         if fwhm <= 2.0:
             fwhm = _narrow_correction(fwhm, xc, yc)
@@ -299,8 +312,8 @@ def _profile(raster, x1, y1, xc, yc, background, miso, radius, npmax):
         model[1:-1, 1:-1] = (peak * integrated(dx, dy)).reshape(ny - 2, nx - 2)
         e = (sx ** 2 + sy ** 2) / sigma2
         analytic = np.where(e < 25, peak * np.exp(-np.minimum(e, 25)), 0.0)
-        profile = enclosed(raster - model, analytic)
-    return profile
+        result = enclosed(raster - model, analytic)
+    return result
 
 
 def _narrow_correction(measured: float, xc: float, yc: float) -> float:
@@ -320,31 +333,44 @@ def _narrow_correction(measured: float, xc: float, yc: float) -> float:
 def _spline(values: np.ndarray):
     """IRAF's asi spline3 over the sample index, which starts at 1 -- the
     port in core/asi.py, evaluated in single precision as asieval is."""
-    from .asi import Interpolant
+    from .asi import Interpolant, _poly
 
     asi = Interpolant("spline3", values)
 
     def evaluate(x):
         if np.ndim(x) == 0:
             return np.float32(asi(float(x)))
-        return np.array([asi(float(v)) for v in np.ravel(x)], dtype=np.float32)
+        x = np.ravel(x).astype(f32)
+        at = x.astype(int)
+        dx = x - at.astype(f32)
+        c0, c1, c2, c3 = _poly(asi.coeff, at + 1)
+        return (c0 + dx * (c1 + dx * (c2 + dx * c3))).astype(f32)
 
     return evaluate
 
 
+def _grid(npmax: int, step: float = 0.01) -> np.ndarray:
+    """1, 1 + step, 1 + 2 step... to npmax, added up in single precision as IRAF's loops."""
+    steps = np.full(int((npmax - 1) / step) + 3, f32(step), f32)
+    steps[0] = 1
+    grid = np.add.accumulate(steps, dtype=f32)
+    return grid[grid <= npmax]
+
+
 def _radius(profile, npmax, level) -> float:
     """stf_radius: the radius where the enclosed flux first reaches `level`."""
-    spline = _spline(profile)
-    grid = np.arange(1.0, npmax + 1e-9, 0.01)
+    spline = profile if callable(profile) else _spline(profile)
+    grid = _grid(npmax)
     values = spline(grid)
-    reached = np.flatnonzero(values >= level)
+    reached = np.flatnonzero(values >= f32(level))
     index = grid[reached[0]] if reached.size else grid[int(np.argmax(values))]
     return float(i2r(index))
 
 
-def _derivative(profile, npmax):
-    """The radial profile, as the derivative of the enclosed flux."""
-    spline = _spline(profile)
+def _derivative(profile, npmax, averaged: bool = True):
+    """The radial profile, as the derivative of the enclosed flux. At the centre it is the
+    mean of the first ones; stf_norm takes the last of them (`averaged` False)."""
+    spline = profile if callable(profile) else _spline(profile)
     out = np.zeros(npmax)
     dx, count, k, j = 0.25, 0, npmax + 1, 1
     for i in range(1, npmax + 1):
@@ -357,7 +383,7 @@ def _derivative(profile, npmax):
         if lower < 1:
             if i > 1:
                 value = float(spline(i)) / r ** 2
-                out[0] = (count * out[0] + value) / (count + 1)
+                out[0] = (count * out[0] + value) / (count + 1) if averaged else value
                 count += 1
             j = i
         else:
@@ -371,8 +397,8 @@ def _derivative(profile, npmax):
 
 def _dfwhm(derivative, npmax) -> float:
     """stf_dfwhm: twice the radius at half the peak of the radial profile."""
-    spline = _spline(derivative)
-    grid = np.arange(1.0, npmax + 1e-9, 0.01)
+    spline = derivative if callable(derivative) else _spline(derivative)
+    grid = _grid(npmax)
     values = spline(grid)
     start = int(np.argmax(values))
     half = values[start] / 2
@@ -430,9 +456,14 @@ def dmoffat(x, p):
 def _fit(profile, npmax, beta):
     """stf_fit: gaussian and Moffat fits to one minus the enclosed flux, by
     IRAF's own nlfit (core/nlfit.py), in its single precision."""
+    return _models(profile, npmax, beta)[:3]
+
+
+def _models(profile, npmax, beta, scale: float = 1.0):
+    """stf_fit's two FWHMs and beta, and the gaussian's sigma and the Moffat's alpha."""
     from . import nlfit
 
-    spline = _spline(profile)
+    spline = profile if callable(profile) else _spline(profile)
     x, y = [], []
     j = 0
     for i in range(1, npmax + 1):
@@ -442,7 +473,7 @@ def _fit(profile, npmax, beta):
             break
         if (n < npmax // 3 and z > 0.01) or z > 0.5:
             j = n
-        x.append(f32(i2r(i)))
+        x.append(f32(f32(i2r(i)) * f32(scale)))
         y.append(z)
     xs, ys = np.array(x, dtype=f32), np.array(y, dtype=f32)
     yj = min(f32(0.99), ys[j])
@@ -483,4 +514,4 @@ def _fit(profile, npmax, beta):
     alpha, fitted_beta = params[1], f32(f32(1) - params[2])
     mfwhm = float(f32(float(alpha) * 2
                       * _sqrt(_pow(2.0, f32(f32(1) / fitted_beta)) - 1.0)))
-    return gfwhm, mfwhm, float(fitted_beta)
+    return gfwhm, mfwhm, float(fitted_beta), float(sigma), float(alpha)
