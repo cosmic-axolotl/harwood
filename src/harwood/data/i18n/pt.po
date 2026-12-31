@@ -871,12 +871,12 @@ msgstr "Impossible redshift"
 msgid "a redshift is more than -1."
 msgstr "um redshift é maior que -1."
 
-#: harwood/core/ecidentify.py:635
+#: harwood/core/ecidentify.py:643
 #, python-brace-format
 msgid "no echelle dispersion solution for '{0}'. Looked for {1}."
 msgstr "nenhuma solução de dispersão de echelle para '{0}'. Procurada em {1}."
 
-#: harwood/core/ecidentify.py:635
+#: harwood/core/ecidentify.py:643
 msgid "run ecidentify on the arc first; its solution goes in database/ec<arc>."
 msgstr "rode antes o ecidentify no arco; a solução dele vai para database/ec<arco>."
 
@@ -3269,12 +3269,12 @@ msgstr "liste os intervalos no próprio arquivo."
 msgid "write ranges as 1,3:5 or *."
 msgstr "escreva os intervalos como 1,3:5 ou *."
 
-#: harwood/core/shdr.py:426
+#: harwood/core/shdr.py:435
 #, python-brace-format
 msgid "{0}: IRAF's old multispec format (APFORMAT) is not read"
 msgstr "{0}: o formato multispec antigo do IRAF (APFORMAT) não é lido"
 
-#: harwood/core/shdr.py:426
+#: harwood/core/shdr.py:435
 msgid "convert it with IRAF's imcopy first, or extract the spectra again with harwood"
 msgstr "converta-o antes com o imcopy do IRAF, ou extraia os espectros de novo com o harwood"
 
@@ -7475,21 +7475,21 @@ msgstr "{0} não tem linhas nas ordens de {1}"
 msgid "the apertures of both must have the same numbers"
 msgstr "as aberturas dos dois precisam ter os mesmos números"
 
-#: harwood/tasks/echelle.py:346
+#: harwood/tasks/echelle.py:347
 #, python-brace-format
 msgid "{0}: {1}; it has no solution."
 msgstr "{0}: {1}; está sem solução."
 
-#: harwood/tasks/echelle.py:346
+#: harwood/tasks/echelle.py:347
 msgid "too few lines were found: check the shift, or give INDEF"
 msgstr "foram achadas linhas de menos: confira o deslocamento, ou dê INDEF"
 
-#: harwood/tasks/echelle.py:368
+#: harwood/tasks/echelle.py:369
 #, python-brace-format
 msgid "{0}: {1} of the reference's {2} lines were found. Those may be other lines, near where the right ones should have been."
 msgstr "{0}: foram achadas {1} das {2} linhas da referência. Podem ser outras linhas, perto de onde as certas deveriam estar."
 
-#: harwood/tasks/echelle.py:368
+#: harwood/tasks/echelle.py:369
 msgid "give --shift INDEF, which finds the shift from the peaks, or identify this arc by hand with ecidentify"
 msgstr "dê --shift INDEF, que acha o deslocamento pelos picos, ou identifique este arco à mão com o ecidentify"
 

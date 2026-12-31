@@ -337,7 +337,8 @@ class EcReidentify(Task[EcReidentifyParams]):
             for feature, fit in old:
                 if id(feature) in wanted:
                     total += (ec.fitpt(feature.ap, feature.pix) - fit) * (feature.order or 0)
-                    feature.used = True
+                    # those the reference rejected are fitted again, or stay out of a shift
+                    feature.used = params.refit or ecidentify._trusted(feature)
             ec.features = kept
             if params.refit and len(kept) > 1 and ec.fitted:
                 try:

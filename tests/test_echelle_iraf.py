@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 from astropy.io import fits
 
-from harwood.core import spectrum
+from harwood.core import ecidentify, spectrum
 from harwood.core.registry import get_task
 from harwood.tasks import doechelle
 
@@ -56,6 +56,8 @@ def run(task, monkeypatch=None, **case):
         Path("q").write_text(cursor, encoding="utf-8")
         Path("a").write_text(answers, encoding="utf-8")
         marking = doechelle._Orders.marking
+        # IRAF counts the lines the fit rejected in a shift
+        monkeypatch.setattr(ecidentify, "_trusted", lambda feature: True)
         monkeypatch.setattr(doechelle._Orders, "marking", lambda self, work: marking(
             self, work) | dict(gcommands="q", answers="a"))
         monkeypatch.setattr(doechelle._Orders, "identify", _marked)

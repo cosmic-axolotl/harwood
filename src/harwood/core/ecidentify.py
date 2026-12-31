@@ -184,6 +184,13 @@ class EcFeature:
     used: bool = True               #: False: rejected by the fit, and kept
 
 
+def _trusted(feature: EcFeature) -> bool:
+    """Whether a line counts for a shift: not when the fit rejected it, as in identify. IRAF's
+    echelle version counts those too, and how wrong they were goes in as if the spectrograph
+    had moved."""
+    return feature.used
+
+
 @dataclass
 class Line:
     """One order of the spectrum: its aperture, what order it is, its pixels."""
@@ -471,8 +478,9 @@ class Echelle:
     def doshift(self) -> tuple[float, float, int] | None:
         """ec_doshift: the mean of order * residual added to the shift; it, its scatter
         and how many features."""
+        known = [f for f in self.features if f.user is not None]
         delta = [(f.user - self.fitpt(f.ap, f.pix)) * (f.order or 0)
-                 for f in self.features if f.user is not None]
+                 for f in [f for f in known if _trusted(f)] or known]
         if not delta:
             return None
         mean = square = 0.0

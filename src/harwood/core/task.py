@@ -19,6 +19,7 @@ Two project rules for anyone writing one:
 from __future__ import annotations
 
 import time
+import warnings
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path, PurePath
@@ -27,6 +28,10 @@ from typing import Annotated, Any, ClassVar, Generic, TypeVar
 from pydantic import BaseModel, BeforeValidator, Field
 
 from . import provenance
+
+# astropy says it for every HIERARCH keyword copied, and an ESO header has hundreds: it is
+# the standard's own way of writing them, and nothing for anyone to do.
+warnings.filterwarnings("ignore", message=r"Keyword name .* a HIERARCH card will be created")
 
 
 def _as_text(value: Any) -> Any:

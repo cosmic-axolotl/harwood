@@ -121,3 +121,41 @@ def test_an_arc_left_out_by_its_type_says_so(tmp_path, monkeypatch):
         get_task("dofoe").run(objects="star.fits", apref="f.fits", arcs="arc.fits", arcaps="",
                               norders=3)
     assert "harwood hedit arc.fits IMAGETYP --value comp" in error.value.fix
+
+
+def test_the_lines_a_fit_rejected_do_not_move_the_spectrograph(monkeypatch):
+    """HARPS, 2004 November 26: 24 rejected lines of 354 made 45 m/s of drift out of 1."""
+    echelle = _arc(3, 3, 120)
+    echelle.ecf.niterate, echelle.ecf.low, echelle.ecf.high = 5, 3.0, 3.0
+    for feature in echelle.features[::20]:
+        feature.user += 0.5
+    echelle.dofit(fixed=True)
+    out = [f.used for f in echelle.features].count(False)
+    assert out >= len(echelle.features[::20])
+    mean, scatter, count = echelle.doshift()
+    assert abs(mean) < 0.03 and count == len(echelle.features) - out
+    echelle.ecf.shift = 0.0
+    monkeypatch.setattr(ecidentify, "_trusted", lambda feature: True)
+    assert echelle.doshift()[0] > 1
+
+
+def test_a_header_with_long_names_is_read_in_silence():
+    """ESO's names do not fit in a FITS card; astropy says so for each, hundreds of times."""
+    import subprocess
+    import sys
+
+    code = ("import harwood.core.task\nfrom astropy.io import fits\n"
+            "h = fits.Header()\nh['ESO TEL TARG RADVEL'] = -16.7\nprint(len(h))")
+    ran = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                         encoding="utf-8", check=True)
+    assert ran.stdout.strip() == "1" and "HIERARCH" not in ran.stderr
+
+
+def test_a_kept_transformation_follows_its_numbers():
+    from harwood.core import shdr
+
+    ltm, ltv = np.eye(2), np.zeros(2)
+    assert shdr._compile(ltm, ltv, None, None, None, 1, False)[0] == (1.0, 0.0)
+    ltm[0, 0], ltv[0] = 0.5, 3.0            # the same arrays, changed in place
+    assert shdr._compile(ltm, ltv, None, None, None, 1, False)[0] == (2.0, -6.0)
+    assert shdr._compile(ltm, ltv, None, None, None, 2, False)[0] == (1.0, 0.0)

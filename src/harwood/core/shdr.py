@@ -29,6 +29,7 @@ from __future__ import annotations
 import math
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 import numpy as np
 
@@ -114,13 +115,22 @@ class Linear:
 
 def _compile(ltm, ltv, r, w, cd, axis: int, world: bool):
     """mw_sctran logical -> world (world True) or logical -> physical, and back,
-    for one axis of a diagonal system: the row of the composed matrix and vector."""
+    for one axis of a diagonal system: the row of the composed matrix and vector.
+    Kept, as it is asked for at every pixel."""
+    return _compiled(*(None if a is None else np.asarray(a, float).tobytes()
+                       for a in (ltm, ltv, r, w, cd)), axis, world)
+
+
+@lru_cache(maxsize=64)
+def _compiled(ltm, ltv, r, w, cd, axis: int, world: bool):
+    ltm, ltv, r, w, cd = (None if a is None else np.frombuffer(a)
+                           for a in (ltm, ltv, r, w, cd))
     n = len(ltv)
-    ltm, ltv = np.asarray(ltm, float), np.asarray(ltv, float)
+    ltm = ltm.reshape(n, n)
+    cd = None if cd is None else cd.reshape(n, n)
     inverse = np.linalg.inv(ltm)
     i_ltv = -mwcs._vmul(inverse, ltv)
     if world:
-        cd, r, w = np.asarray(cd, float), np.asarray(r, float), np.asarray(w, float)
         o_ltv = mwcs._vmul(cd, -r) + w
         fwd_m = mwcs._mmul(cd, inverse)
         fwd_v = mwcs._vmul(cd, i_ltv) + o_ltv
@@ -132,7 +142,6 @@ def _compile(ltm, ltv, r, w, cd, axis: int, world: bool):
         fwd_m, fwd_v = inverse, i_ltv
         inv_m, inv_v = ltm, ltv
     a = axis - 1
-    del n
     return (float(fwd_m[a, a]), float(fwd_v[a])), (float(inv_m[a, a]), float(inv_v[a]))
 
 

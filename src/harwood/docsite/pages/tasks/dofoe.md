@@ -46,8 +46,30 @@ pixel, and typically to 1 in ten thousand, once the first difference below is al
   shift measured against the second arc to the first arc's solution, and leaves the second
   with none. Here each arc has its own. In our test it put one of the two objects a tenth
   of a pixel off. With one arc, or with no arc fibre, the two agree.
+- **A line the fit rejected does not count in the shift.** IRAF's echelle version counts it, and
+  what was wrong with it goes in as if the spectrograph had moved. With a real arc of HARPS, IRAF
+  gives 10 m/s to an arc measured against itself; here it is 0.003. Its `identify` does leave
+  those lines out.
 - Your frames are only read. IRAF takes the scattered light off your own files.
 - `--interactive` is off unless asked for. Without it and without `--solution`, harwood
   stops at the first arc and says how to go on.
 - `splot` and `batch` are not here; `--plan` shows what would be done, as `listonly`
   does.
+
+## On a real instrument
+
+HARPS, at the ESO 3.6 m, is made for this: the star in one fibre and thorium in the other. On the
+night of 2004 November 26, its red CCD gave 26 orders and 52 apertures, all found with
+`--norders 26` and `--width 5`. From 14 lines marked, 342 were fitted in the star's fibre, with
+0.001 Å of scatter. In three exposures of τ Ceti the arc's fibre says the spectrograph had moved
+1 to 2 m/s since the arc, and the star's velocity is the same in all three to 3 m/s.
+
+IRAF 2.18 was run whole on the first of them. The shift is IRAF's when the rejected lines are
+counted as it does, and the flux agrees to 0.0003. The wavelengths agree to 0.0003 Å with the same
+solution, which is how finely IRAF writes the ends of an order.
+
+**Do not trust an order beyond its lines.** With IRAF's 100 lines, two fits that agree to 0.00003 Å
+at the lines are 0.02 Å apart at the red end, where there are none.
+
+Number the orders with care in a CCD like that one, with only 26 of about 100. One order off, the
+fit still looks good on its own: 0.006 Å, against 0.001. See [ecidentify](task:ecidentify).

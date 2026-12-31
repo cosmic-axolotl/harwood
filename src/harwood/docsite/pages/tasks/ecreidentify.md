@@ -33,4 +33,6 @@ look at.
 ## With IRAF
 
 The log and the records agree with IRAF 2.18's, with a shift given, with none, and with one
-to be found, refitting or not.
+to be found, refitting or not. One rule is different: with `--no-refit`, the lines
+the reference's fit had rejected do not count in the shift, as in [reidentify](task:reidentify) and
+IRAF's own `identify`. IRAF counts them here, and an arc measured against itself has a shift.
