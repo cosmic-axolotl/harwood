@@ -485,7 +485,7 @@ def test_the_whole_reduction(night, pixels, kind, near) -> None:
     done = go("process")
     assert said(done) == ["standard: done", "sensfunc: done"] + ["bswitch: done"] * 2 + \
         ["calibrate: done"] * 4 + ["addsets: done"]
-    assert "writing [ao.0001]" in Path("ttylog").read_text()
+    assert "writing [ao.0001]" in Path("ttylog").read_text(encoding="utf-8")
     from harwood.core import spectrum
 
     for name in ("bo.0001", "bo.0002", "bo.0003", "bo.0004"):

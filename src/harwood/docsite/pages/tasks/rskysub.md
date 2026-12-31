@@ -55,3 +55,6 @@ here, and it was compared with its own source with the first three mended:
 - a pixel with no sky is the image less `--blank`, where the help says it is `--blank`;
 - in images of integers the image over its sky, some 1.0, is kept in integers, and the level is
   off. Here the output is real.
+
+On a real night (OSIRIS at the SOAR, 27 exposures in J with the sky rising by a third) the levels and
+the images are IRAF's, bit by bit.

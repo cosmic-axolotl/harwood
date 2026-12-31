@@ -541,13 +541,14 @@ class ImCombine(Task[ImCombineParams]):
         valid &= ~over
         variances, qualities, own = self._planes(specs, frames, where, stack.shape,
                                                  params.project)
-        flagged_everywhere = None
+        flagged_everywhere, masked = None, 0
         if params.masktype == "dq":
             good = qualities == 0
             masks = [plane != 0 for plane in own]
             # A pixel every image flags is still combined -- the DQ of the
             # result keeps what they all said -- rather than left empty.
             flagged_everywhere = ~(good & valid).any(axis=0)
+            masked = int(np.count_nonzero(valid & ~(good | flagged_everywhere[None])))
             valid &= good | flagged_everywhere[None]
 
         sections = _sections(params.statsec, frames, geometry, out_shape)
@@ -687,6 +688,7 @@ class ImCombine(Task[ImCombineParams]):
             data={
                 "images": nimages,
                 "rejected": int(np.asarray(nrej).sum()),
+                **({"masked": masked} if masked else {}),
                 "mean_level": float(np.nanmean(combined)),
             },
             history=history,

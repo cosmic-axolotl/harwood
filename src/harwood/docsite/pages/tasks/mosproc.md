@@ -24,4 +24,4 @@ you.
 In IRAF 2.18 mosproc stops when it has to make the sky: it asks imcombine for a
 parameter, `plfile`, that no longer exists. The comparison is with IRAF's own
 script without that word: 14 sessions, the same pixels in the mosaic, the sky,
-the flat and the frames.
+the flat and the frames. The same pixels too on nine real frames of OSIRIS, at the SOAR.

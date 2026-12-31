@@ -415,6 +415,24 @@ msgstr "Erro na especificação da seção da imagem: {0}"
 msgid "write it as '[x1:x2,y1:y2]' or, with a step, '[x1:x2:step,*]', inside the image"
 msgstr "escreva como '[x1:x2,y1:y2]' ou, com um passo, '[x1:x2:passo,*]', dentro da imagem"
 
+#: harwood/core/catalog.py:134
+#, python-brace-format
+msgid "'{0}' has columns '{1}'/'{2}' and no harwood convention in its metadata, so its pixel origin is unknown"
+msgstr "'{0}' tem colunas '{1}'/'{2}' e nenhuma convenção do harwood nos metadados, então não se sabe onde começa a contagem dos pixels"
+
+#: harwood/core/catalog.py:134
+msgid "if its first pixel is 1, as IRAF and DS9 write, name the columns x and y: in a plain list, with a first line that says x y"
+msgstr "se o primeiro pixel é o 1, como o IRAF e o DS9 escrevem, chame as colunas de x e y: numa lista simples, com uma primeira linha que diga x y"
+
+#: harwood/core/catalog.py:145
+#, python-brace-format
+msgid "'{0}' has something other than numbers under {1} and {2}: {3}"
+msgstr "'{0}' tem algo que não é número em {1} e {2}: {3}"
+
+#: harwood/core/catalog.py:145
+msgid "leave one line of names at the top, and only numbers below it"
+msgstr "deixe uma linha só de nomes no topo, e apenas números abaixo dela"
+
 #: harwood/core/ccdsections.py:101
 #, python-brace-format
 msgid "the sizes of DATASEC {0} and CCDSEC {1} do not agree"
@@ -8962,19 +8980,19 @@ msgstr "Os espectros não estão em quádruplos"
 msgid "each aperture needs a sky for each object, as they were taken; check the records, or give --no-ids-mode, which takes any number of each."
 msgstr "cada abertura precisa de um céu para cada objeto, na ordem em que foram tirados; confira os registros, ou dê --no-ids-mode, que aceita qualquer número de cada."
 
-#: harwood/tasks/imcombine.py:1067
+#: harwood/tasks/imcombine.py:1069
 msgid "Combine bias frames. Preset of imcombine."
 msgstr "Combinar quadros de bias. Predefinição do imcombine."
 
-#: harwood/tasks/imcombine.py:1073
+#: harwood/tasks/imcombine.py:1075
 msgid "Combine dark frames, scaled by exposure time. Preset of imcombine."
 msgstr "Combinar quadros de dark, escalados pelo tempo de exposição. Predefinição do imcombine."
 
-#: harwood/tasks/imcombine.py:1079
+#: harwood/tasks/imcombine.py:1081
 msgid "Combine flat fields, one per filter, scaled to a common level. Preset of imcombine."
 msgstr "Combinar flats, um por filtro, escalados a um nível comum. Predefinição do imcombine."
 
-#: harwood/tasks/imcombine.py:1088
+#: harwood/tasks/imcombine.py:1090
 msgid "ccdred's combine: images of a type, by subset if asked, with ccdred's scaling. Preset of imcombine."
 msgstr "O combine do ccdred: imagens de um tipo, por subconjunto se pedido, com a escala do ccdred. Predefinição do imcombine."
 
@@ -9083,29 +9101,29 @@ msgstr "{0} não tem grow nem peso no IRAF -- o combine do ccdred é chamado com
 msgid "use imcombine for those, with this preset's other values"
 msgstr "use o imcombine para esses, com os outros valores desta predefinição"
 
-#: harwood/tasks/imcombine.py:727
+#: harwood/tasks/imcombine.py:729
 msgid "can't project one dimensional images"
 msgstr "can't project one dimensional images"
 
-#: harwood/tasks/imcombine.py:727
+#: harwood/tasks/imcombine.py:729
 msgid "--project is for a cube"
 msgstr "--project é para um cubo"
 
-#: harwood/tasks/imcombine.py:801
+#: harwood/tasks/imcombine.py:803
 #, python-brace-format
 msgid "an image has no keyword {0}"
 msgstr "uma imagem não tem a palavra-chave {0}"
 
-#: harwood/tasks/imcombine.py:801
+#: harwood/tasks/imcombine.py:803
 msgid "give the number, or a keyword every image has"
 msgstr "dê o número, ou uma palavra-chave que toda imagem tenha"
 
-#: harwood/tasks/imcombine.py:921
+#: harwood/tasks/imcombine.py:923
 #, python-brace-format
 msgid "{0} of the {1} images carry no variance ({2}{3}), so the combined one has none either."
 msgstr "{0} das {1} imagens não têm variância ({2}{3}), então a combinada também não tem."
 
-#: harwood/tasks/imcombine.py:921
+#: harwood/tasks/imcombine.py:923
 msgid "give them one: ccdproc writes it when it knows the gain."
 msgstr "dê-lhes uma: o ccdproc a grava quando sabe o ganho."
 

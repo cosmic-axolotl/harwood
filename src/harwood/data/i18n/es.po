@@ -415,6 +415,24 @@ msgstr "Error en la especificación de la sección de la imagen: {0}"
 msgid "write it as '[x1:x2,y1:y2]' or, with a step, '[x1:x2:step,*]', inside the image"
 msgstr "escríbala como '[x1:x2,y1:y2]' o, con un paso, '[x1:x2:paso,*]', dentro de la imagen"
 
+#: harwood/core/catalog.py:134
+#, python-brace-format
+msgid "'{0}' has columns '{1}'/'{2}' and no harwood convention in its metadata, so its pixel origin is unknown"
+msgstr "'{0}' tiene columnas '{1}'/'{2}' y ninguna convención de harwood en los metadatos, así que no se sabe dónde empieza la cuenta de los píxeles"
+
+#: harwood/core/catalog.py:134
+msgid "if its first pixel is 1, as IRAF and DS9 write, name the columns x and y: in a plain list, with a first line that says x y"
+msgstr "si el primer píxel es el 1, como escriben IRAF y DS9, llame a las columnas x e y: en una lista simple, con una primera línea que diga x y"
+
+#: harwood/core/catalog.py:145
+#, python-brace-format
+msgid "'{0}' has something other than numbers under {1} and {2}: {3}"
+msgstr "'{0}' tiene algo que no es un número en {1} y {2}: {3}"
+
+#: harwood/core/catalog.py:145
+msgid "leave one line of names at the top, and only numbers below it"
+msgstr "deje una sola línea de nombres arriba, y solo números debajo"
+
 #: harwood/core/ccdsections.py:101
 #, python-brace-format
 msgid "the sizes of DATASEC {0} and CCDSEC {1} do not agree"
@@ -8962,19 +8980,19 @@ msgstr "Los espectros no están en cuádruplos"
 msgid "each aperture needs a sky for each object, as they were taken; check the records, or give --no-ids-mode, which takes any number of each."
 msgstr "cada apertura necesita un cielo para cada objeto, en el orden en que se tomaron; revise los registros, o dé --no-ids-mode, que acepta cualquier número de cada uno."
 
-#: harwood/tasks/imcombine.py:1067
+#: harwood/tasks/imcombine.py:1069
 msgid "Combine bias frames. Preset of imcombine."
 msgstr "Combinar cuadros de bias. Preajuste de imcombine."
 
-#: harwood/tasks/imcombine.py:1073
+#: harwood/tasks/imcombine.py:1075
 msgid "Combine dark frames, scaled by exposure time. Preset of imcombine."
 msgstr "Combinar cuadros de dark, escalados por el tiempo de exposición. Preajuste de imcombine."
 
-#: harwood/tasks/imcombine.py:1079
+#: harwood/tasks/imcombine.py:1081
 msgid "Combine flat fields, one per filter, scaled to a common level. Preset of imcombine."
 msgstr "Combinar flats, uno por filtro, escalados a un nivel común. Preajuste de imcombine."
 
-#: harwood/tasks/imcombine.py:1088
+#: harwood/tasks/imcombine.py:1090
 msgid "ccdred's combine: images of a type, by subset if asked, with ccdred's scaling. Preset of imcombine."
 msgstr "El combine de ccdred: imágenes de un tipo, por subconjunto si se pide, con la escala de ccdred. Preajuste de imcombine."
 
@@ -9083,29 +9101,29 @@ msgstr "{0} no tiene grow ni peso en IRAF -- el combine de ccdred se llama con g
 msgid "use imcombine for those, with this preset's other values"
 msgstr "use imcombine para esos, con los demás valores de este preajuste"
 
-#: harwood/tasks/imcombine.py:727
+#: harwood/tasks/imcombine.py:729
 msgid "can't project one dimensional images"
 msgstr "can't project one dimensional images"
 
-#: harwood/tasks/imcombine.py:727
+#: harwood/tasks/imcombine.py:729
 msgid "--project is for a cube"
 msgstr "--project es para un cubo"
 
-#: harwood/tasks/imcombine.py:801
+#: harwood/tasks/imcombine.py:803
 #, python-brace-format
 msgid "an image has no keyword {0}"
 msgstr "una imagen no tiene la palabra clave {0}"
 
-#: harwood/tasks/imcombine.py:801
+#: harwood/tasks/imcombine.py:803
 msgid "give the number, or a keyword every image has"
 msgstr "dé el número, o una palabra clave que tengan todas las imágenes"
 
-#: harwood/tasks/imcombine.py:921
+#: harwood/tasks/imcombine.py:923
 #, python-brace-format
 msgid "{0} of the {1} images carry no variance ({2}{3}), so the combined one has none either."
 msgstr "{0} de las {1} imágenes no tienen varianza ({2}{3}), así que la combinada tampoco tiene."
 
-#: harwood/tasks/imcombine.py:921
+#: harwood/tasks/imcombine.py:923
 msgid "give them one: ccdproc writes it when it knows the gain."
 msgstr "deles una: ccdproc la escribe cuando conoce la ganancia."
 

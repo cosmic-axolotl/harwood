@@ -129,14 +129,22 @@ def coordinates(table: Any, path: Path | str) -> tuple[Any, Any]:
                        ("xc", "yc"), ("col1", "col2")):
         if xcol in names and ycol in names:
             if xcol != "x" and "harwood_convention" not in table.meta:
-                raise ValueError(
+                from . import advice
+
+                advice.fail(
                     f"'{path}' has columns '{names[xcol]}'/'{names[ycol]}' and no "
-                    "harwood convention in its metadata, so its pixel origin is "
-                    "unknown. Rename them to x/y once you have confirmed they are "
-                    "1-based, as IRAF and DS9 write them."
-                )
-            return (np.asarray(table[names[xcol]], dtype=float),
-                    np.asarray(table[names[ycol]], dtype=float))
+                    "harwood convention in its metadata, so its pixel origin is unknown",
+                    "if its first pixel is 1, as IRAF and DS9 write, name the columns x and "
+                    "y: in a plain list, with a first line that says x y")
+            try:
+                return (np.asarray(table[names[xcol]], dtype=float),
+                        np.asarray(table[names[ycol]], dtype=float))
+            except ValueError as error:
+                from . import advice
+
+                advice.fail(f"'{path}' has something other than numbers under "
+                            f"{names[xcol]} and {names[ycol]}: {error}",
+                            "leave one line of names at the top, and only numbers below it")
     raise ValueError(
         f"'{path}' has no coordinate columns. Looked for x/y, xcenter/ycenter, "
         f"xcentroid/ycentroid; found {', '.join(table.colnames)}."

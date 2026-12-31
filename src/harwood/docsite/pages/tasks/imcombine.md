@@ -111,7 +111,11 @@ with the data. A simulated stack scatters as the variance says, case by case
 Each input's DQ leaves its flagged pixels out of the combination --
 saturated, cosmic rays, bad columns -- unless every frame flags that pixel,
 when the result keeps what they all said; a pixel nothing went into is
-marked *no data*. `--masktype none` uses every pixel, as IRAF does by
-default; IRAF's own images have no DQ, so for them nothing changes.
+marked *no data*. An image with no DQ and a `BPM` in its header has that mask read as one, moved with
+the image when [imalign](task:imalign) or another task shifted it (`LTV`): in a dithered
+sequence the bad pixels of each frame stay out, wherever they went. The run says how many
+values were left out (`masked`).
+
+`--masktype none` uses every pixel, as IRAF does by default.
 `--format iraf` writes the result as IRAF reads it ([coming from
 IRAF](page:iraf/migration)).

@@ -33,7 +33,8 @@ field, `--residual` the image less the stars and the background. Pixels the DQ f
 those that are not finite, are left out of the fits.
 
 Held to StarFinder's own IDL code run in GDL: the same stars, in the same order, positions
-within 2e-5 pixel and fluxes within 3e-7. One thing harwood does differently: since
+within 2e-5 pixel and fluxes within 3e-7, in drawn fields and in a real one of M92. There, the
+185 stars it shares with [allstar](task:allstar) have the same magnitudes within the errors. One thing harwood does differently: since
 StarFinder's list of stars became a structure of arrays (September 2024), its deblending fits
 the brightest star of the field where the new component of a blend should be, so that no
 blend is ever split; harwood splits them, as the code means to.
