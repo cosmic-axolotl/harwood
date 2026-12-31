@@ -54,6 +54,18 @@ def _label(value: float) -> str:
     return f"{value:.6g}"
 
 
+def elog_ticks(low: float, high: float) -> list[tuple[float, float]]:
+    """Where to tick an elog axis, and the value there: the powers of ten with their signs
+    and zero, as IRAF's; or round values when there are fewer than two of them."""
+    from .gtools import unelog
+
+    low, high = min(low, high), max(low, high)
+    whole = [float(p) for p in range(math.ceil(low - 1e-6), math.floor(high + 1e-6) + 1)]
+    if len(whole) < 2:
+        whole = ticks(low, high)
+    return [(p, float(f"{unelog(p):.6g}")) for p in whole]
+
+
 #: IRAF's colours 1-9 (gio's G_PLCOLOR): the foreground, then red, green, blue,
 #: cyan, yellow, magenta, purple and dark slate grey. Written as they are, and not as
 #: a page's var(): Inkscape and other editors draw those black.
@@ -287,9 +299,14 @@ class Graph:
                        'fill="none"/>')
             xt = ([10.0 ** p for p in range(math.ceil(x1), math.floor(x2) + 1)]
                   if self.logx and not self.xelog else ticks(*sorted((x1, x2))))
+            if self.xelog:
+                xt = elog_ticks(x1, x2)
             for value in xt:
-                x = float(px(value)) if not self.xelog else \
-                    left + (value - x1) / (x2 - x1) * w
+                if self.xelog:
+                    at, value = value
+                    x = left + (at - x1) / (x2 - x1) * w
+                else:
+                    x = float(px(value))
                 out.append(f'<line class="line" x1="{x:.1f}" y1="{top + h}" x2="{x:.1f}" '
                            f'y2="{top + h + 5}"/>')
                 out.append(f'<text class="ink" x="{x:.1f}" y="{top + h + 19}" '
@@ -297,9 +314,14 @@ class Graph:
             decades = range(math.ceil(min(y1, y2)), math.floor(max(y1, y2)) + 1)
             yt = ([10.0 ** p for p in decades]
                   if self.logy and not self.elog else ticks(*sorted((y1, y2))))
+            if self.elog:
+                yt = elog_ticks(y1, y2)
             for value in yt:
-                y = (float(py(value)) if not self.elog
-                     else top + h - (value - y1) / (y2 - y1) * h)
+                if self.elog:
+                    at, value = value
+                    y = top + h - (at - y1) / (y2 - y1) * h
+                else:
+                    y = float(py(value))
                 out.append(f'<line class="line" x1="{left - 5}" y1="{y:.1f}" x2="{left}" '
                            f'y2="{y:.1f}"/>')
                 out.append(f'<text class="ink" x="{left - 8}" y="{y + 4:.1f}" '

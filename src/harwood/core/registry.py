@@ -86,6 +86,7 @@ _MODULES = (
     "harwood.tasks.splot",
     "harwood.tasks.specplot",
     "harwood.tasks.plot",
+    "harwood.tasks.plotvector",
     "harwood.tasks.rvsao",
     "harwood.tasks.starfinder",
     "harwood.tasks.rv",

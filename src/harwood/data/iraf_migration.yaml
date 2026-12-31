@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 326, partial: 0, planned: 51, replaced: 75, wontport: 162
+#   available: 334, partial: 0, planned: 43, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -472,8 +472,10 @@ tasks:
     note: "IRAF's lines through masks, limits and clipping; output masks as .pl"}
   minmax: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: minmax,
     note: "IRAF's values, positions and limits, line by line; a section is always measured and NaN left out"}
-  phistogram: {pkg: plot, domain: arithmetic, status: planned, milestone: later}
-  pradprof: {pkg: plot, domain: arithmetic, status: planned, milestone: later}
+  phistogram: {pkg: plot, domain: arithmetic, status: available, milestone: later, harwood: phistogram,
+    note: "phistogram.x whole: the limits, the bins (integers' too), the four types, the lists and every point of the line, box and fullbox graphs are IRAF's; a log axis's numbers are the values"}
+  pradprof: {pkg: plot, domain: arithmetic, status: available, milestone: later, harwood: pradprof,
+    note: "t_pradprof.x: the centre, the list and the graph are IRAF's; the azimuth goes from the centre to the pixel, as the help says and IRAF does not (180 degrees off), and limits through 0 take both sides"}
   ringavg: {pkg: proto, domain: arithmetic, status: available, milestone: later, harwood: ringavg,
     note: "ringavg.cl and t_pradprof.x: the same with the radii rounded to two decimals, as IRAF's list has them; here they are not rounded"}
   sections: {pkg: images.imutil, domain: arithmetic, status: available, milestone: mvp, harwood: sections}
@@ -826,13 +828,18 @@ tasks:
     note: "IIS display-server control: legacy hardware (S2); the native viewer replaces it (S8)"}
   nsppkern: {pkg: plot, domain: display, status: wontport,
     note: "GKI metacode and plotter devices: legacy graphics (S2)"}
-  pcol: {pkg: plot, domain: display, status: planned, milestone: later}
-  pcols: {pkg: plot, domain: display, status: planned, milestone: later}
-  prow: {pkg: plot, domain: display, status: planned, milestone: later}
-  prows: {pkg: plot, domain: display, status: planned, milestone: later}
+  pcol: {pkg: plot, domain: display, status: available, milestone: later, harwood: pcol,
+    note: "t_pcol.x with plt_wcs: window, labels and every point IRAF's, in logical, physical and world"}
+  pcols: {pkg: plot, domain: display, status: available, milestone: later, harwood: pcols,
+    note: "t_pcols.x: as pcol, the mean of some columns"}
+  prow: {pkg: plot, domain: display, status: available, milestone: later, harwood: prow,
+    note: "t_prow.x: as pcol, along x"}
+  prows: {pkg: plot, domain: display, status: available, milestone: later, harwood: prows,
+    note: "t_prows.x: as prow, the mean of some rows"}
   pseudocolor: {pkg: images.tv.iis, domain: display, status: wontport,
     note: "IIS display-server control: legacy hardware (S2); the native viewer replaces it (S8)"}
-  pvector: {pkg: plot, domain: display, status: planned, milestone: later}
+  pvector: {pkg: plot, domain: display, status: available, milestone: later, harwood: pvector,
+    note: "t_pvector.x: the points, --theta, the widths, the boundaries and the text and image written are IRAF's; the VSLICE card has the ends in order, and project works"}
   pvol: {pkg: proto.vol, domain: display, status: wontport,
     note: "raster and text-image conversion: any image library does this. For pictures of an image as displayed (PNG, JPEG, TIFF, WebP), harwood has impicture"}
   rgb: {pkg: images.tv.iis, domain: display, status: wontport,
@@ -864,7 +871,8 @@ tasks:
     note: "t_surface.x, surf_limits and NCAR ported -- EZSRFC, SRFGK, TRN32S, SRFACE's floating horizon (DRAWS), srf_perimeter and PWRZS's stroked labels, through SPPS and IRAF's GKS to gio: every polyline IRAF 2.18 puts into its metacode identical, to the GKI unit, on 18 cases, with the messages and the title; append is not here"}
   tvmark: {pkg: images.tv, domain: display, status: available, milestone: mvp, harwood: tvmark,
     note: "IRAF's parameters, marks (point, circle, rectangle, plus, cross, none), numbers and labels; the cursor keys and colon commands, logfile/autolog, command files, a and d updating the list, deletions, and the snapshot as the frame's grey levels with the marks at their colour (or a PNG). Marks are harwood's own raster, IRAF's sizes"}
-  velvect: {pkg: plot, domain: display, status: planned, milestone: later}
+  velvect: {pkg: plot, domain: display, status: available, milestone: later, harwood: velvect,
+    note: "t_velvect.x and NCAR's velvct.f: every arrow IRAF's; the key's words are by its arrow, where IRAF puts them in the corner of the page"}
   window: {pkg: images.tv.iis, domain: display, status: wontport,
     note: "IIS display-server control: legacy hardware (S2); the native viewer replaces it (S8)"}
   zoom: {pkg: images.tv.iis, domain: display, status: wontport,

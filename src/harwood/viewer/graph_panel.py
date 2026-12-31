@@ -7,6 +7,7 @@ import numpy as np
 import pyqtgraph as pg
 from PySide6 import QtCore, QtWidgets
 
+from ..core.graph import elog_ticks
 from . import theme
 from .theme import palette as _c
 
@@ -141,15 +142,14 @@ class GraphPanel(QtWidgets.QWidget):
         x1, x2, y1, y2 = graph.window
         if graph.xelog:
             x1, x2 = float(graph.on_xaxis(x1)), float(graph.on_xaxis(x2))
+            self.plot.getAxis("bottom").setTicks(
+                [[(at, f"{value:g}") for at, value in elog_ticks(x1, x2)]])
         elif graph.logx:
             x1, x2 = float(np.log10(x1)), float(np.log10(x2))
         if graph.elog:
-            top = max(abs(y1), abs(y2))
-            powers = [10.0 ** k for k in range(1, int(np.log10(top)) + 1)]
-            values = sorted({0.0, *powers, *(-p for p in powers if y1 < 0)})
-            self.plot.getAxis("left").setTicks(
-                [[(float(graph.on_axis(v)), f"{v:g}") for v in values]])
             y1, y2 = float(graph.on_axis(y1)), float(graph.on_axis(y2))
+            self.plot.getAxis("left").setTicks(
+                [[(at, f"{value:g}") for at, value in elog_ticks(y1, y2)]])
         elif graph.logy:
             y1, y2 = float(np.log10(y1)), float(np.log10(y2))
         # A window from high to low is an axis turned round, as the SVG draws it

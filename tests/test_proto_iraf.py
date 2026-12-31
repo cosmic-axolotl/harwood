@@ -12,6 +12,7 @@ import functools
 import importlib.util
 import json
 import shutil
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -143,6 +144,8 @@ def as_iraf(monkeypatch):
 
 @pytest.mark.parametrize("name", SAME)
 def test_the_same_as_iraf(name, folder, tmp_path, monkeypatch, as_iraf):
+    if name.startswith("hfix") and sys.platform == "win32":
+        pytest.skip("IRAF's commands are for sh; test_hfix has one that runs anywhere")
     for item in folder.iterdir():
         shutil.copy(item, tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -306,8 +309,6 @@ def test_hfix(folder, tmp_path):
         "text = open(sys.argv[1]).read().replace('M 92', 'M 13')\n"
         "open(sys.argv[1], 'w').write(text + 'NEW     = 4\\nNAXIS   = 7\\nbad line\\n')\n",
         encoding="utf-8")
-    import sys
-
     command = f'"{sys.executable}" "{script}" $fname'
     data = fits.getdata(image).copy()
     kept = get_task("hfix").run(images=[image], command=command, update=False)

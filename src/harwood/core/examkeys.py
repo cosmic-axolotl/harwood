@@ -120,9 +120,10 @@ def _boundary(data, column: int, line: int, btype: str, constant: float):
         if btype == "wrap":
             return (at - 1) % n + 1
         if btype == "reflect":
-            period = 2 * n
+            # about the pixel of the edge, which is not repeated
+            period = max(2 * n - 2, 1)
             at = (at - 1) % period
-            return (at if at < n else period - 1 - at) + 1
+            return (at if at < n else period - at) + 1
         return at
 
     if btype == "project":
@@ -177,7 +178,7 @@ def _get_row(data, x1, y1, x2, y2, nvals, width, btype, constant):
     col2 = _nint(float(max(x1, x2))) + nedge
     line1 = int(y1) - nedge
     line2 = _nint(float(y1)) + nedge
-    dx = 0.0 if nvals == 1 else float(REAL(x2 - x1)) / (nvals - 1)
+    dx = 0.0 if nvals == 1 else float(REAL(REAL(x2 - x1) / REAL(nvals - 1)))
     noff = float(REAL(REAL(REAL(width) - REAL(1.0)) / REAL(2.0)))
     xv = float(x1) - col1 + 1
     xs = np.empty(nvals, REAL)
@@ -213,7 +214,7 @@ def _get_col(data, x1, y1, x2, y2, nvals, width, btype, constant):
     col2 = _nint(float(x1)) + nedge
     line1 = int(min(y1, y2)) - nedge
     line2 = _nint(float(max(y1, y2))) + nedge
-    dy = 0.0 if nvals == 1 else float(REAL(y2 - y1)) / (nvals - 1)
+    dy = 0.0 if nvals == 1 else float(REAL(REAL(y2 - y1) / REAL(nvals - 1)))
     noff = float(REAL(REAL(REAL(width) - REAL(1.0)) / REAL(2.0)))
     xv = float(x1) - noff
     xs = [REAL(xv + float(j + 1 - col1)) for j in range(width)]
@@ -246,8 +247,8 @@ def _get_col(data, x1, y1, x2, y2, nvals, width, btype, constant):
 
 
 def _get_vector(data, x1, y1, x2, y2, nvals, width, btype, constant):
-    dx = float(REAL(x2 - x1)) / (nvals - 1)
-    dy = float(REAL(y2 - y1)) / (nvals - 1)
+    dx = float(REAL(REAL(x2 - x1) / REAL(nvals - 1)))
+    dy = float(REAL(REAL(y2 - y1) / REAL(nvals - 1)))
     if x1 < x2:
         dpx, dpy = -dy, dx
     else:

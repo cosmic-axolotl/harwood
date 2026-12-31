@@ -530,6 +530,20 @@ def _ints(text: str) -> list[int]:
     return [int(w) for w in re.findall(r"[+-]?\d+", text.replace(",", " "))]
 
 
+def settled(window, xtran: str, ytran: str, p: dict):
+    """What glabax makes of a window: no axis without extent, elog where a log one reaches
+    zero, and out to the ticks with `round`."""
+    x1, x2, _ = fp_nondegenr(window[0], window[1])
+    y1, y2, _ = fp_nondegenr(window[2], window[3])
+    if xtran != "linear" and (x1 <= 0 or x2 <= 0):
+        xtran = "elog"
+    if ytran != "linear" and (y1 <= 0 or y2 <= 0):
+        ytran = "elog"
+    x1, x2 = round_axis(x1, x2, int(p["majrx"]), xtran, bool(p["round"]))
+    y1, y2 = round_axis(y1, y2, int(p["majry"]), ytran, bool(p["round"]))
+    return [x1, x2, y1, y2], xtran, ytran
+
+
 def graph(params: dict, stdin: str | None = None) -> Plot:
     """t_graph and ggplot. `params` are the task's (graph.par's names); `stdin` the
     text of a redirected standard input, which IRAF's graph then reads whatever the
@@ -631,16 +645,7 @@ def graph(params: dict, stdin: str | None = None) -> Plot:
         window[2 * axis], window[2 * axis + 1] = low, high
 
     if box:
-        window[0], window[1], _ = fp_nondegenr(window[0], window[1])
-        window[2], window[3], _ = fp_nondegenr(window[2], window[3])
-        if xtran != "linear" and (window[0] <= 0 or window[1] <= 0):
-            xtran = "elog"
-        if ytran != "linear" and (window[2] <= 0 or window[3] <= 0):
-            ytran = "elog"
-        window[0], window[1] = round_axis(window[0], window[1], int(p["majrx"]), xtran,
-                                          bool(p["round"]))
-        window[2], window[3] = round_axis(window[2], window[3], int(p["majry"]), ytran,
-                                          bool(p["round"]))
+        window, xtran, ytran = settled(window, xtran, ytran, p)
 
     ltypes, colors = _ints(str(p["ltypes"])), _ints(str(p["colors"]))
     ltype = color = 0
