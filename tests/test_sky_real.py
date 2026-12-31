@@ -137,3 +137,70 @@ def test_a_mask_the_header_names_and_that_is_not_used_is_said_once(
         assert warnings == []
     else:
         assert len(warnings) == 1 and said in warnings[0] and "i0.fits (+2)" in warnings[0]
+
+
+def _crowded(n=300, side=200):
+    """Three PSF stars among many, each a core on a halo, and the true PSF."""
+    rng = np.random.default_rng(5)
+    xy = rng.uniform(4, side - 4, (2, n))
+    peaks = np.minimum(100 * rng.pareto(1.1, n) + 60, 2000)
+    bright = [(50.0, 50.0, 5000.0), (150.0, 60.0, 4500.0), (100.0, 145.0, 4000.0)]
+    stars = bright + [(x, y, p) for x, y, p in zip(*xy, peaks, strict=True)
+                      if min(np.hypot(x - a, y - b) for a, b, _ in bright) > 6]
+    yy, xx = np.indices((side, side), dtype=float)
+
+    def light(r2):
+        return np.exp(-r2 / 4.5) + 0.03 * np.exp(-r2 / 128.0)
+
+    image = 20 + sum(p * light((xx - x) ** 2 + (yy - y) ** 2) for x, y, p in stars)
+    yy, xx = np.indices((65, 65), dtype=float) - 32
+    psf = light(xx ** 2 + yy ** 2)
+    return image.astype(np.float32), stars, psf
+
+
+def test_a_psf_whose_halo_was_taken_for_background_says_so(tmp_path, monkeypatch):
+    """NACO, the Galactic Centre: the total within 23 pixels was 2.3 times the box's, and
+    with a box of 200 the PSF came out upside down, without a word."""
+    from harwood.tasks import starfinder as tasks
+
+    monkeypatch.chdir(tmp_path)
+    yy, xx = np.indices((65, 65), dtype=float)
+    r = np.hypot(xx - 32, yy - 32)
+    good = np.exp(-r ** 2 / 4.5) + 0.02 * np.exp(-r ** 2 / 60.0)
+    assert tasks._psf_advice([good / good.sum()]) == []
+    low = good - 0.5 * good.sum() / good.size
+    low /= low.sum()
+    (said,) = [str(w) for w in tasks._psf_advice([low])]
+    radius = int(said.split("beyond ")[1].split()[0])
+    grown = low[np.ceil(r) <= radius].sum()
+    assert f"{grown:.2f} times" in said and f"{2.5 * np.log10(grown):.2f} mag" in said
+    assert "region 2" in str(tasks._psf_advice([good / good.sum(), low], regions=True)[0])
+    over = good - 1.5 * good.sum() / good.size
+    over /= over.sum()
+    (said,) = tasks._psf_advice([over])
+    assert said.level == "problem" and "upside down" in str(said)
+
+    fits.writeto("over.fits", over.astype(np.float32))
+    fits.writeto("field.fits", _crowded(5)[0])
+    with pytest.raises(ValueError, match="no star at its middle"):
+        get_task("starfinder").run(image="field.fits", psf="over.fits", output="s.ecsv")
+
+
+@pytest.mark.parametrize("task", ["psf_extract", "svpsf_extract"])
+def test_the_background_is_estimated_without_the_stars_known(tmp_path, monkeypatch, task):
+    """With them in, the total of its box was negative, and the PSF came out upside down."""
+    monkeypatch.chdir(tmp_path)
+    image, stars, psf = _crowded()
+    fits.writeto("field.fits", image)
+    fits.writeto("true.fits", (psf / psf.sum()).astype(np.float32))
+    (tmp_path / "psf.coo").write_text(
+        "x y\n" + "".join(f"{x + 1} {y + 1}\n" for x, y, _ in stars[:3]))
+    (tmp_path / "all.ecsv").write_text(
+        "x y flux\n" + "".join(f"{x + 1} {y + 1} {p * psf.sum()}\n" for x, y, p in stars))
+    values = (dict(stars="psf.coo", known="all.ecsv") if task == "psf_extract" else
+              dict(stars="all.ecsv", nx=1, ny=1, threshold=3000.0))
+    result = get_task(task).run(image="field.fits", psf_size=64, known_psf="true.fits",
+                                output="psf.fits", **values)
+    assert not [w for w in result.warnings if "negative" in str(w) or "upside" in str(w)]
+    made = np.squeeze(fits.getdata("psf.fits"))
+    assert made.max() == pytest.approx((psf / psf.sum()).max(), rel=0.1)

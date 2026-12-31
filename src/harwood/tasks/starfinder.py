@@ -144,6 +144,50 @@ def _read_psf(path, shape=None):
     return stack, sv
 
 
+#: A PSF whose total grows past this many times the box's, within some radius, is reported.
+OVERSUBTRACTED = 1.05
+
+
+def _upside_down(psf) -> bool:
+    return not float(psf.max()) > -float(psf.min())
+
+
+def _psf_advice(psfs, regions: bool = False) -> list:
+    """What is wrong with the PSF extracted, or with the worst of a stack. Too much background
+    taken out around the stars adds up over a large box: the total the PSF is divided by comes
+    out small, and so do the fluxes measured with it; when it is negative, the PSF is upside
+    down."""
+    import numpy as np
+
+    worst, radius, where = 1.0, 0, 0
+    for n, psf in enumerate(psfs, 1):
+        if _upside_down(psf):
+            return [advice.problem(
+                (f"the PSF of region {n} is upside down" if regions else
+                 "the PSF is upside down: the total of its box is negative, because more "
+                 "than the background was taken out around the stars"),
+                "make it again with a smaller --psf-size")]
+        y0, x0 = np.unravel_index(psf.argmax(), psf.shape)
+        yy, xx = np.indices(psf.shape)
+        away = np.ceil(np.hypot(yy - y0, xx - x0)).astype(int)
+        grown = np.cumsum(np.bincount(away.ravel(), psf.ravel().astype(float)))
+        if grown.max() / grown[-1] > worst:
+            worst, radius, where = float(grown.max() / grown[-1]), int(grown.argmax()), n
+    if worst <= OVERSUBTRACTED:
+        return []
+    faint = 2.5 * np.log10(worst)
+    if regions:
+        return [advice.warn(
+            f"the PSF of region {where} is negative beyond {radius} pixels, and the fluxes "
+            f"measured with it come out {faint:.2f} mag too faint",
+            f"make them again with a --psf-size of about {2 * radius}")]
+    return [advice.warn(
+        f"the PSF is negative beyond {radius} pixels, and its total within them is "
+        f"{worst:.2f} times the box's: the fluxes measured with it come out {faint:.2f} mag "
+        "too faint",
+        f"cut it there: harwood image_support PSF NEW --radius {radius} --normalize")]
+
+
 def _positions(path, flux: bool = False):
     """1-based x, y (and the flux) of a catalogue -> 0-based arrays."""
     import numpy as np
@@ -200,7 +244,8 @@ class PsfExtractParams(TaskParams):
     known_background: Path | None = Field(None, description="The background, an image "
                                                             "(starfinder's "
                                                             "background_out). Left out, it "
-                                                            "is estimated.")
+                                                            "is estimated once the known "
+                                                            "stars are taken out.")
     background: Path | None = Field(None, description="Where to write the background "
                                                       "estimated.")
     repaired: Path | None = Field(None, description="Where to write the image with its "
@@ -250,7 +295,7 @@ class PsfExtract(Task[PsfExtractParams]):
         import numpy as np
 
         from ..core import output
-        from ..core.starfinder import lists, model, search
+        from ..core.starfinder import idl, lists, model, search
         from ..core.starfinder import psf as sfpsf
 
         if params.psf_size is None:
@@ -296,6 +341,16 @@ class PsfExtract(Task[PsfExtractParams]):
                                         max_distance=np.sqrt(2) * 1.5)
             if match.sub2[0] >= 0:
                 x2, y2 = x2_0[match.sub2], y2_0[match.sub2]
+        if params.known and not params.known_background:
+            # Their neighbours go before they are combined, so the background must be the one
+            # under them: estimated with the stars in, it is too high, and XStarFinder's
+            # second PSF comes out negative around its core.
+            peak = data[y, x] if upper is None else np.where(data[y, x] < upper, data[y, x], 0)
+            k = int(np.argmax(peak))
+            width = sfpsf.peak_fwhm(data, x=x[k], y=y[k], mag=3, cubic=True)
+            kw["background"] = search.estimate_background(
+                (data - kw["stars"]).astype(np.float32),
+                idl.iround(np.float32(params.back_box) * width), cubic=True)
         e = sfpsf.psf_extract(x, y, data, params.psf_size, x2, y2,
                               n_fwhm_back=np.float32(params.back_box),
                               n_fwhm_fit=np.float32(params.n_fwhm_fit), upper_level=upper,
@@ -323,6 +378,7 @@ class PsfExtract(Task[PsfExtractParams]):
             warnings.append(advice.warn(
                 f"{x_in.size - x.size} of the stars given fell on the same maximum as another",
                 "each star counts once; give stars further apart"))
+        warnings += _psf_advice([e.psf])
         return TaskResult(outputs=outputs, steps=steps, warnings=warnings,
                           data={"fwhm": float(e.psf_fwhm), "stars": int(x.size),
                                 "saturated": n_satur})
@@ -416,6 +472,16 @@ class SvpsfExtract(Task[SvpsfExtractParams]):
         if params.nx > nx // 3 or params.ny > ny // 3:
             advice.fail("the regions are smaller than 3 pixels", "give fewer --nx and --ny")
         satur = None if params.satur_lev is None else np.float32(params.satur_lev)
+        kw = {}
+        if params.known_psf:
+            xs, ys, fs = _positions(params.stars, flux=True)
+            old, sv_in = _read_psf(params.known_psf, data.shape)
+            kw = {"x_stars": xs, "y_stars": ys, "fluxes": fs, "psf_stars": old,
+                  "sv_par_in": sv_in,
+                  "stars": model.image_model(xs, ys, fs, nx, ny, old, **(sv_in or {}))}
+        elif params.stars:
+            xs, ys = _positions(params.stars)
+            kw = {"x_stars": xs, "y_stars": ys}
         steps = self.plan(params)
         if params.background:
             background = _read_array(params.background)
@@ -427,7 +493,9 @@ class SvpsfExtract(Task[SvpsfExtractParams]):
             yp, xp = np.unravel_index(int(np.argmax(usable)), data.shape)
             fwhm = sfpsf.peak_fwhm(data, x=xp, y=yp, mag=3, cubic=True)
             box = idl.iround(np.float32(params.back_box) * fwhm)
-            background = search.estimate_background(data, box, cubic=np.float32(-0.5))
+            # without the stars known, as psf_extract does
+            left = (data - kw["stars"]).astype(np.float32) if params.known_psf else data
+            background = search.estimate_background(left, box, cubic=np.float32(-0.5))
             steps[0].measured = {"box": f"{int(box)} px"}
         threshold = params.threshold
         if threshold is None:
@@ -436,16 +504,6 @@ class SvpsfExtract(Task[SvpsfExtractParams]):
                 advice.fail("the Gaussian fit to the image's histogram did not settle",
                             "give --threshold, in ADU above the background")
             threshold = 50 * sigma
-        kw = {}
-        if params.known_psf:
-            xs, ys, fs = _positions(params.stars, flux=True)
-            old, sv_in = _read_psf(params.known_psf, data.shape)
-            kw = {"x_stars": xs, "y_stars": ys, "fluxes": fs, "psf_stars": old,
-                  "sv_par_in": sv_in,
-                  "stars": model.image_model(xs, ys, fs, nx, ny, old, **(sv_in or {}))}
-        elif params.stars:
-            xs, ys = _positions(params.stars)
-            kw = {"x_stars": xs, "y_stars": ys}
         try:
             e = sfpsf.svpsf_extract(
                 data, background, threshold, params.nx, params.ny, params.psf_size,
@@ -471,6 +529,7 @@ class SvpsfExtract(Task[SvpsfExtractParams]):
                 f"{few} of the {len(e.nstars)} regions have fewer than 3 PSF stars",
                 "a neighbour or a cosmic ray stays in a median of 1 or 2: lower threshold, "
                 "or cut the image in fewer regions"))
+        warnings += _psf_advice(e.stack, regions=True)
         return TaskResult(outputs=[_write_stack(destination, e, header)], steps=steps,
                           warnings=warnings,
                           data={"regions": len(e.nstars), "stars": int(e.nstars.sum()),
@@ -807,6 +866,13 @@ class Starfinder(Task[StarfinderParams]):
 
         data, header, bad = _image(params.image)
         psf, sv_par = _read_psf(params.psf, data.shape)
+        for one in (psf if sv_par else [psf]):
+            y0, x0 = np.unravel_index(one.argmax(), one.shape)
+            if _upside_down(one) or min(y0, x0, one.shape[0] - 1 - y0,
+                                        one.shape[1] - 1 - x0) < 2:
+                advice.fail(f"'{params.psf}' has no star at its middle: it is upside down, or "
+                            "its maximum is at its edge",
+                            "make the PSF again with a smaller --psf-size, and look at it")
         if psf.shape[-2] > data.shape[0] or psf.shape[-1] > data.shape[1]:
             advice.fail("the PSF is larger than the image", "cut the PSF to a smaller side")
         thresholds = _thresholds(params.threshold)

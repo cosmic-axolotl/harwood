@@ -34,6 +34,25 @@ PSF is extracted for the second time.
 $ harwood psf_extract field.fits psfstars.coo --psf-size 64 --known field.sf.ecsv --known-psf field.psf.fits
 ```
 
+Left without `--known-background`, the background is estimated once the known stars are taken
+out of the image. Estimated with them in, it is too high, and since the neighbours are gone when
+the stars are combined, the PSF is left negative around its core. The PSF is divided by the total
+of its box, so the fluxes come out too faint, and with a large box the PSF comes out upside down.
+XStarFinder has no such case: it always goes on with the background starfinder left.
+
+A PSF that is still negative outwards gets a warning with the radius to cut it at, which
+[image_support](task:image_support) does:
+
+```console
+$ harwood image_support field.psf.fits field.cut.psf.fits --radius 43 --normalize
+```
+
+On NACO's image of the Galactic Centre of 2006 April 29 (adaptive optics, FWHM 3.6 pixels, a
+halo tens of pixels wide), the magnitudes came out 1.15 too faint with the stars left in the
+background and 0.12 without them, against the stars Schödel et al. (2010, A&A 511, A18) print
+around Sgr A*. In crowded images with adaptive optics, compare the PSF's total within a few radii
+before trusting an absolute flux: the halo carries a good part of the light.
+
 The PSF is normalized to a total of 1; its FWHM is in the header (`PSFFWHM`). Coordinates
 are 1-based, as daofind and DS9 write them. [halo_smooth](task:halo_smooth) smooths its
 wings, and [starfinder](task:starfinder) uses it.

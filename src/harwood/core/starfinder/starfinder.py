@@ -411,6 +411,7 @@ class Result:
     messages: list
 
 
+@np.errstate(over="ignore", invalid="ignore")      # as IDL: a fit that diverges is dropped
 def starfinder(image, psf, threshold, min_correlation, *, sv_par=None, x_bad=None,
                y_bad=None, background=None, back_box=None, rel_threshold=False,
                noise_std=None, deblend=False, deblost=False, n_iter=1,

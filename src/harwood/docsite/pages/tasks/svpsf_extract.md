@@ -22,7 +22,8 @@ What it does:
    their median. `--noise-level` and `--cc-threshold` clean the wings.
 
 The third command above is the second pass: with the stars found and the PSF they were fitted
-with (`--known-psf`), each PSF star's neighbours are taken out before it is combined.
+with (`--known-psf`), each PSF star's neighbours are taken out before it is combined. Without `--background`, it is estimated
+once those stars are taken out.
 
 More regions follow the PSF more closely and leave fewer stars in each; every region needs one
 at least, and a median wants 3 or more. The file is a cube, one plane for each region (x
