@@ -23,7 +23,7 @@ from dataclasses import dataclass, field, fields
 
 import numpy as np
 
-from . import apphot
+from . import apphot, cursorfile
 
 #: The keys, as the window's Keys panel lists them (the docstring above, key
 #: by key).
@@ -386,7 +386,7 @@ def read_commands(path) -> list[tuple[float, float, str]]:
 
     out = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
-        words = line.split(None, 3)
+        words = cursorfile.words(line, 3)
         if len(words) < 4 or line.lstrip().startswith("#"):
             continue
         key = words[3].strip()

@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import advice, flux
+from . import advice, cursorfile, flux
 from .gtools import DRAWN, GTools, span
 from .nlfit import square
 
@@ -738,7 +738,7 @@ class CursorFile:
     def __init__(self, path) -> None:
         self.events = []
         for line in Path(path).read_text(encoding="utf-8").splitlines():
-            words = line.split(None, 3)
+            words = cursorfile.words(line, 3)
             if len(words) < 4 or line.lstrip().startswith("#"):
                 continue
             key = words[3].strip()

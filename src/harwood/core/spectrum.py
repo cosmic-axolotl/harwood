@@ -76,6 +76,9 @@ class Aperture:
     #: The units of the wavelength column, IRAF's (APUNITS): empty is Angstroms, as
     #: every task but disptrans writes and reads them.
     units: str = ""
+    #: The coordinate an IRAF image gives each pixel when it has no wavelengths and does not
+    #: count from 1: the frame's pixel, before the overscan was cut. None otherwise.
+    axis: Any = None
 
     @property
     def width(self) -> float:
@@ -241,11 +244,14 @@ def _of_iraf(path: str, hdul, number: int | None) -> tuple[list[Aperture], list[
         present.append(sh.ap)
         if number is not None and sh.ap != number:
             continue
-        wavelength = None
+        wavelength = axis = None
+        if sh.dc != shdr.DCNO and shdr._convertible(sh.mwun, sh.un):
+            sh.set_units("angstroms")
+        along = np.array([sh.lw(float(i)) for i in range(1, sh.sn + 1)])
         if sh.dc != shdr.DCNO:
-            if shdr._convertible(sh.mwun, sh.un):
-                sh.set_units("angstroms")
-            wavelength = np.array([sh.lw(float(i)) for i in range(1, sh.sn + 1)])
+            wavelength = along
+        elif along[0] != 1 or along[-1] != sh.sn:
+            axis = along
         use = slice(sh.np1 - 1, sh.np2)
         low, high = sh.aplow[0], sh.aphigh[0]
         known = low is not None and high is not None and np.isfinite([low, high]).all()
@@ -254,7 +260,7 @@ def _of_iraf(path: str, hdul, number: int | None) -> tuple[list[Aperture], list[
             number=sh.ap, centre=centre, low=low - centre if known else 0.0,
             high=high - centre if known else 0.0, pixel=np.arange(1.0, sh.sn + 1),
             flux=planes[0][line - 1][use].astype(float), wavelength=wavelength,
-            title=sh.title, beam=sh.beam, redshift=sh.spec.z if sh.spec else 0.0,
+            axis=axis, title=sh.title, beam=sh.beam, redshift=sh.spec.z if sh.spec else 0.0,
             **{name: plane[line - 1][use].astype(float) for name, plane in columns.items()}))
     return found, present
 

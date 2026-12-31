@@ -39,7 +39,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import fitprofs, iraffmt, shdr
+from . import cursorfile, fitprofs, iraffmt, shdr
 from . import units as unitsmod
 
 f32 = np.float32
@@ -2217,7 +2217,7 @@ def cursor_reads(text: str):
         if line.startswith(":"):
             yield (0.0, 0.0, 1, ":", line[1:])
             continue
-        words = line.split(None, 3)
+        words = cursorfile.words(line, 3)
         if len(words) < 4:
             continue
         key = words[3]

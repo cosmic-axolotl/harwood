@@ -474,6 +474,16 @@ class ApAll(Task[ApAllParams]):
                     "sky": f"{float(np.median(first.sky)):.1f} counts in the aperture"}
 
         warnings: list = []
+        off = {a.number: apextract.lines_off(a, *frame.shape) for a in wanted} \
+            if params.extract else {}
+        if any(off.values()):
+            said = ", ".join(f"{number} ({n})" for number, n in off.items() if n)
+            warnings.append(advice.warn(
+                f"apertures with part of their {frame.shape[0]} lines off the frame, where "
+                f"the spectrum is 0 (how many): {said}",
+                "nothing, if they are orders at the edge of an echelle. If the frame shows "
+                "nothing there, delete them with apedit; if the trace runs away from the "
+                "order, try --t-function legendre"))
         outputs.extend(self._after(params, frame, dispaxis, apertures, line, steps, warnings))
         stored = database.write(_solution(params, apertures), params.database, prefix="ap")
         outputs.append(stored)

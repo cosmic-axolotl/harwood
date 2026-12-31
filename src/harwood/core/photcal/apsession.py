@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .. import iraffmt
+from .. import cursorfile, iraffmt
 from ..gio import widened
 from .apfile import (
     MAX_MTERMS,
@@ -468,7 +468,7 @@ class ApSession:
         printed, the first status first."""
         out = list(self.printed)
         for line in text.splitlines():
-            words = line.split(None, 4)
+            words = cursorfile.words(line, 4)
             if len(words) < 4 or line.lstrip().startswith("#"):
                 continue
             x, y, key = float(words[0]), float(words[1]), words[3]

@@ -37,11 +37,17 @@ it is divided by its own; without a flat use [quadscale](task:quadscale).
 ## Against IRAF
 
 The same pixels, header and log, for four amplifiers, two side by side and two one over the other,
-with both kinds of header (28 runs), and in a real flat of the CTIO 0.9 m, of 2046 by 2048 pixels. What is different:
+with both kinds of header (28 runs), and in a real flat of the CTIO 0.9 m, of 2046 by 2048 pixels.
+The same pixels too in three frames of the echelle of the CTIO 1.5 m, read by two amplifiers. What
+is different:
 
 - IRAF has all the corrections on. Here, as in ccdproc, each is asked for.
 - IRAF writes over the images and over the calibrations. Here `--output` or `--inplace` is needed,
   and a calibration is never rewritten.
+- IRAF reads the sections of each amplifier only if the header has `HDR_REV`. Without it, it stops at
+  `biassec=[0:0,0:0]`. Here it is enough that `ASEC` and the others are there.
+- A `CSEC` that is not the size of its `DSEC`, as in the CTIO 1.5 m's frames of 2010, is said, with the
+  command that corrects it.
 - `xskip1` and the other margins are parameters of IRAF's quadproc that it never reads.
 - With an older header, IRAF writes `Overscan section is  with mean=`, with no section.
 - IRAF refuses a bad pixel file unless it has the word `single_readout` in it.

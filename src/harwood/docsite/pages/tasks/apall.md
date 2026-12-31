@@ -139,6 +139,10 @@ IRAF's sigma, for variance weights only. `dq` is each line's bits of the
 pixels the aperture took, and dispcor carries it onto the wavelength grid. Every number is in the file, so nothing has
 to be recomputed to read it; [wspectext](task:wspectext) writes it as text.
 
+Where an aperture is off the frame, as the first and last orders of an echelle are for part of their
+length, the flux is 0, as in IRAF. Here `dq` says there are no data, and the run says which apertures
+and on how many lines. One that is off on more than half of them is refused: it is probably noise.
+
 ## IRAF's formats
 
 `--format` writes the spectra as IRAF does instead, for taking them to IRAF,

@@ -15,7 +15,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from ..core import advice
+from ..core import advice, cursorfile
 from ..core.registry import register
 from ..core.task import Step, Task, TaskParams, TaskResult
 
@@ -462,7 +462,7 @@ class _IllumHand:
         self.sessions.append(session)
         if self.params.cursor:
             for line in _keys(self.params.cursor):
-                words = line.split(None, 3)
+                words = cursorfile.words(line, 3)
                 key = words[3].strip()
                 if key.startswith(":"):
                     session.key(":", rest=key[1:])

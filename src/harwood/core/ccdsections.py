@@ -98,8 +98,10 @@ def sections(header, shape, biassec, trimsec) -> Sections:
     if cs != 1 or ls != 1:
         advice.fail(f"error in the CCDSEC {header.get('CCDSEC')}", "a section with no step")
     if in_c2 - in_c1 != cc2 - cc1 or in_l2 - in_l1 != cl2 - cl1:
-        advice.fail("the sizes of DATASEC and CCDSEC do not agree",
-                    f"{header.get('DATASEC')} and {header.get('CCDSEC')}")
+        advice.fail(f"the sizes of DATASEC {header.get('DATASEC')} and CCDSEC "
+                    f"{header.get('CCDSEC')} do not agree",
+                    "they are the same pixels, in the image and on the detector: correct the "
+                    "one that is wrong with harwood hedit")
     return Sections(nc, nl, in_c1, in_c2, in_l1, in_l2, in_c1, in_c2, in_l1, in_l2, cc1, cc2,
                     cl1, cl2, tc1, tc2, tl1, tl2, bc1, bc2, bl1, bl2)
 

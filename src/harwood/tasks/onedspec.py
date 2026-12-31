@@ -827,14 +827,17 @@ def _by_hand(params) -> bool:
 
 
 def _own(aperture):
-    """The wavelengths a spectrum has already, where IRAF's identify starts; None without."""
+    """The coordinates a spectrum has already, where IRAF's identify starts: wavelengths, or
+    the pixels of the frame it was cut from. None without."""
     import numpy as np
 
     from ..core import dispcor
 
-    if aperture is None or aperture.wavelength is None or not np.any(aperture.wavelength):
+    if aperture is None:
         return None
-    return dispcor.SpectrumDispersion(aperture.wavelength)
+    if aperture.wavelength is not None and np.any(aperture.wavelength):
+        return dispcor.SpectrumDispersion(aperture.wavelength)
+    return None if aperture.axis is None else dispcor.SpectrumDispersion(aperture.axis)
 
 
 def _curve(solution):
@@ -958,7 +961,7 @@ def _dispersions(name: str, apertures, header, params, cache: dict, said: list) 
             record = _find(records, number, params.ignoreaps, spec)
             shift = float(record.extra.get("shift", 0.0)) + extra(record)
             if record.extra.get("own"):     # dc_gms: its own wavelengths, and the shift
-                own = _own(aperture)
+                own = None if aperture.wavelength is None else _own(aperture)
                 if own is None:
                     advice.fail(f"the solution of {spec} is a shift of the wavelengths it "
                                 "had, and it has none", "run dispcor on it with the arc first",
@@ -967,8 +970,10 @@ def _dispersions(name: str, apertures, header, params, cache: dict, said: list) 
             else:
                 terms.append((weight, shift, _curve(record)))
             aperture.beam = record.extra.get("beam", aperture.beam)     # dc_gecdb
-            if covered is None and record.used is not None and np.any(record.used):
-                pix = record.pixel[record.used]
+            # an echelle's surface is fitted to the lines of every order at once
+            pix = [f.pix for f in getattr(records, "features", ()) if f.used] or (
+                None if record.used is None else record.pixel[record.used])
+            if covered is None and pix is not None and len(pix):
                 covered = (float(np.min(pix)), float(np.max(pix)))
         solved.append(_Solved(number, npts,
                               lambda t=terms, n=npts: dispcor.Dispersion(t, n), covered))

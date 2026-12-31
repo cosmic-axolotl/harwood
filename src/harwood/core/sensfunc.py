@@ -29,7 +29,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import advice, flux
+from . import advice, cursorfile, flux
 from .curfit import NO_DEG_FREEDOM, OK, SINGULAR, Curve
 from .nlfit import square
 
@@ -1313,7 +1313,7 @@ class CursorFile:
 
         self.events = []
         for line in Path(path).read_text(encoding="utf-8").splitlines():
-            words = line.split(None, 3)
+            words = cursorfile.words(line, 3)
             if len(words) < 4 or line.lstrip().startswith("#"):
                 continue
             key = {"\\040": " ", "\\40": " "}.get(words[3].strip(), words[3].strip())

@@ -34,7 +34,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import icfit, iraffmt
+from . import cursorfile, icfit, iraffmt
 from .gtools import DRAWN, GTools, span
 
 f32 = np.float32
@@ -828,7 +828,7 @@ class IcfitSession:
 
         def next_cursor():
             for line in lines:
-                words = line.split(None, 4)
+                words = cursorfile.words(line, 4)
                 if len(words) >= 4 and not line.lstrip().startswith("#"):
                     return words
             return None

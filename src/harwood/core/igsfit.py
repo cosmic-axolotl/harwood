@@ -46,8 +46,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+from . import cursorfile, iraffmt
 from . import fitcoords as fc
-from . import iraffmt
 from .gtools import GTools, Scan, pagefile, strdic
 
 f32 = np.float32
@@ -435,7 +435,7 @@ def reads(text: str) -> Iterator[tuple[float, float, int, str, str]]:
         if stripped.startswith(":"):
             yield 0.0, 0.0, 1, ":", stripped[1:]
             continue
-        words = stripped.split(None, 3)
+        words = cursorfile.words(stripped, 3)
         if len(words) < 4:
             continue
         key = words[3]

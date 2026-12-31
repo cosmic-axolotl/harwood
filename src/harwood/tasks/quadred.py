@@ -184,6 +184,7 @@ class QuadProc(CcdProc):
                         "without one of its parts the image cannot be put together: process "
                         "the parts there are, from harwood quadsplit, with ccdproc")
         name = str(spec)
+        quadgeom.check_ccd(geo, name)
         run.log(name, [_stamp(geo.describe())])
         given, state, only = run.current, run.state, ("fixpix", "overscan", "trim")
         if params.overscan and not _already(whole.header, "overscan") and \

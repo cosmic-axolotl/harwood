@@ -14,7 +14,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from ..core import advice
+from ..core import advice, cursorfile
 from ..core.registry import register
 from ..core.task import (
     Step,
@@ -917,7 +917,7 @@ class Implot(Task[ImplotParams]):
                             "write 'x y 1 key' lines, or leave --coords empty for the "
                             "window", FileNotFoundError)
             for line in Path(params.coords).read_text(encoding="utf-8").splitlines():
-                words = line.split(None, 3)
+                words = cursorfile.words(line, 3)
                 if len(words) < 4 or line.lstrip().startswith("#"):
                     continue
                 x, y, key = float(words[0]), float(words[1]), words[3].strip()

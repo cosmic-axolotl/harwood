@@ -6,7 +6,8 @@ $ harwood dofoe star1.fits,star2.fits --apref flat.fits --flat flat.fits \
 ```
 
 Made for a spectrograph with two fibres: one carries the star, and the other the arc lamp,
-during the same exposure. With a single fibre, give `--arcaps ""`. If the light comes
+during the same exposure. With a single fibre, give `--arcaps ""`,
+or half of the orders will be taken for the arc's. If the light comes
 through a slit, the task is [doecslit](task:doecslit).
 
 ## The second fibre

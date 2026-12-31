@@ -34,6 +34,7 @@ import numpy as np
 from . import advice, icfit
 from .asi import Interpolant
 from .center1d import center1d
+from .dq import NO_DATA
 from .nlfit import square
 
 f32 = np.float32
@@ -672,6 +673,18 @@ class Extracted:
     model: tuple | None = None  # (profile, each line's first pixel, sky), for apmodel
 
 
+def _shifts(ap: Aperture, nb: int) -> np.ndarray:
+    """The trace at every line, in single precision as ap_cveval gives it."""
+    return ap.trace(np.arange(1.0, nb + 1)).astype(f32).astype(float)
+
+
+def lines_off(ap: Aperture, nb: int, namax: int) -> int:
+    """On how many of its lines the whole aperture is off a frame `namax` pixels across, as
+    an echelle's first and last orders are. There is nothing to sum there: 0, as IRAF's."""
+    at = ap.centre + _shifts(ap, nb)
+    return int(np.count_nonzero((at + ap.high < 0) | (at + ap.low > namax + 1)))
+
+
 def extract(data: np.ndarray, apertures: list[Aperture], background: str = "none",
             skybox: int = 1, weights: str = "none", pfit: str = "fit1d",
             clean: bool = False, saturation: float | None = None,
@@ -707,14 +720,13 @@ def extract(data: np.ndarray, apertures: list[Aperture], background: str = "none
 
     a1, a2, cmins, cmaxs = [], [], [], []
     for ap in apertures:
-        shifts = [float(f32(ap.trace(j))) for j in range(1, nb + 1)]
-        cmin, cmax = min(shifts), max(shifts)
-        off = [j for j, s in enumerate(shifts, 1)
-               if ap.centre + ap.high + s < 0 or ap.centre + ap.low + s > namax + 1]
-        if off:
+        shifts = _shifts(ap, nb)
+        cmin, cmax = float(shifts.min()), float(shifts.max())
+        off = lines_off(ap, nb, namax)
+        if off > nb / 2:
             advice.fail(
                 f"aperture {ap.number}, centred at {ap.centre:.1f} on line {ap.line:.0f}, is "
-                f"off the frame on {len(off)} of its {nb} lines: its trace goes from "
+                f"off the frame on {off} of its {nb} lines: its trace goes from "
                 f"{ap.centre + cmin:.0f} to {ap.centre + cmax:.0f}",
                 "it is probably noise taken for a spectrum: look at it with apedit, delete "
                 "it, or ask for fewer spectra (--nfind, dofibers's --fibers)")
@@ -743,14 +755,14 @@ def extract(data: np.ndarray, apertures: list[Aperture], background: str = "none
             xmin = float(f32(f32(ap.centre + ap.low) - f32(interpbuf)))
             xmax = float(f32(f32(ap.centre + ap.high) + f32(interpbuf)))
             na1 = nint(xmax) - nint(xmin) + 1
-            xs = np.array([nint(f32(xmin + f32(ap.trace(j)))) for j in range(1, nb + 1)])
+            xs = np.array([nint(f32(xmin + f32(s))) for s in _shifts(ap, nb)])
         elif pfit == "fit2d":
             # Marsh's profile follows the trace line by line, with two pixels
             # either side for its overlapping polynomials.
             xmin = float(f32(f32(f32(ap.centre + ap.low) - f32(2)) - f32(interpbuf)))
             xmax = float(f32(f32(f32(ap.centre + ap.high) + f32(2)) + f32(interpbuf)))
             na1 = nint(xmax) - nint(xmin) + 1
-            xs = np.array([nint(f32(xmin + f32(ap.trace(j)))) for j in range(1, nb + 1)])
+            xs = np.array([nint(f32(xmin + f32(s))) for s in _shifts(ap, nb)])
         else:
             xmin = float(f32(ap.centre + ap.low + cmins[k])) - interpbuf
             xmax = float(f32(ap.centre + ap.high + cmaxs[k])) + interpbuf
@@ -1040,6 +1052,7 @@ def _line_quality(ap, qbuf, c1, xs, nb, part=None):
     for iy in range(1, nb + 1):
         x1, x2, _, _, _ = _edges(ap, nc, c1, xs[iy - 1], iy, part)
         if x2 <= x1:
+            out[iy - 1] = NO_DATA
             continue
         first = max(0, nint(x1) + xs[iy - 1] - c1 - 1)
         last = min(nc - 1, nint(x2) + xs[iy - 1] - c1 - 1)

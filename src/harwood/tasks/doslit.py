@@ -614,6 +614,7 @@ class Doslit(Task[DoslitParams]):
             lines = Path(params.arctable).read_text(encoding="utf-8").splitlines()
             tables = ",".join(w[1] for w in map(str.split, lines)
                               if len(w) > 1 and not w[0].startswith("#"))
+        left: dict = {}
         for kind, given in (("arcs", params.arcs), ("arcs", tables),
                             ("standards", getattr(params, "standards", "")),
                             ("objects", params.objects)):
@@ -640,9 +641,18 @@ class Doslit(Task[DoslitParams]):
                     run.warnings.append(advice.warn(
                         f"{name} was left out: its IMAGETYP is {kindof}",
                         "correct it with hedit if it is wrong"))
+                    left.setdefault(kind, []).append((spec.path, kindof))
                     continue
                 if name not in found[target]:
                     found[target].append(name)
+        for kind, what, right in (("objects", "No object spectra", "object"),
+                                  ("arcs", "No reference arcs", "comp")):
+            if left.get(kind) and not found[kind] and (kind == "objects" or params.dispcor):
+                path, kindof = left[kind][0]
+                advice.fail(f"{what}: {path} was left out, because its IMAGETYP is {kindof} "
+                            f"and not {right}",
+                            f"if the frame is one, harwood hedit {path} IMAGETYP --value "
+                            f"{right}, and the same for the others")
         found["objects"] = [n for n in found["objects"] if n not in found["standards"]
                             or not (params.dispcor and getattr(params, "fluxcal", False))]
         return found["objects"], found["arcs"], found["standards"]

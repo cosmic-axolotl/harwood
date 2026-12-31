@@ -191,6 +191,23 @@ def _by_amplifier(header, nx: int, ny: int, names: list[str], inst) -> Geometry:
     return out
 
 
+def check_ccd(geo: Geometry, image: str) -> None:
+    """Each amplifier's DSEC and CSEC of one size, said with the keywords of the image: the
+    parts are given DATASEC and CCDSEC, which are not in it."""
+    for amp in geo.amps:
+        if amp.ccd is None:
+            continue
+        d, c = amp.data, amp.ccd
+        nx, ny = d[1] - d[0], d[3] - d[2]
+        if (nx, ny) != (c[1] - c[0], c[3] - c[2]):
+            right = text((c[0], c[0] + nx, c[2], c[2] + ny))
+            advice.fail(
+                f"{image}: DSEC{amp.name} is {nx + 1} by {ny + 1} pixels and CSEC{amp.name}, "
+                f"where they are on the detector, is {c[1] - c[0] + 1} by {c[3] - c[2] + 1}",
+                f"one of the two is wrong. If it is CSEC{amp.name}, harwood hedit {image} "
+                f"CSEC{amp.name} --value '{right}'")
+
+
 def _within(box: Box, a: Box) -> Box:
     return box[0] - a[0] + 1, box[1] - a[0] + 1, box[2] - a[2] + 1, box[3] - a[2] + 1
 

@@ -33,7 +33,7 @@ from dataclasses import dataclass, field, replace
 
 import numpy as np
 
-from . import apextract, icfit, icfitsession, iraffmt
+from . import apextract, cursorfile, icfit, icfitsession, iraffmt
 from .apextract import Aperture
 from .center1d import center1d
 from .gtools import GTools, span
@@ -711,7 +711,7 @@ class ApeditSession:
 
         def next_cursor():
             for line in lines:
-                words = line.split(None, 4)
+                words = cursorfile.words(line, 4)
                 if len(words) >= 4 and not line.lstrip().startswith("#"):
                     return words
             return None

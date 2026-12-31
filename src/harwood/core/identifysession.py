@@ -38,7 +38,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import icfitsession, iraffmt
+from . import cursorfile, icfitsession, iraffmt
 from .gtools import DRAWN, GTools
 from .identify import Feature, Identify, find_peaks
 
@@ -1193,7 +1193,7 @@ class IdentifySession:
 
         def next_cursor():
             for line in lines:
-                words = line.split(None, 4)
+                words = cursorfile.words(line, 4)
                 if len(words) >= 4 and not line.lstrip().startswith("#"):
                     return words
             return None

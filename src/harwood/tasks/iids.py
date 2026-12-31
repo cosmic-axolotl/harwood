@@ -16,7 +16,7 @@ from typing import Literal
 import numpy as np
 from pydantic import Field
 
-from ..core import advice, iraffmt
+from ..core import advice, cursorfile, iraffmt
 from ..core import idsrecords as ids
 from ..core.registry import register
 from ..core.task import Step, Task, TaskParams, TaskResult, format_field
@@ -655,7 +655,7 @@ def _keys_of(path: str) -> list[tuple]:
                     FileNotFoundError)
     out = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
-        words = line.split(None, 4)
+        words = cursorfile.words(line, 4)
         if len(words) >= 4:
             out.append((float(words[0]), float(words[1]), int(float(words[2])), words[3][0],
                         words[4] if len(words) > 4 else ""))

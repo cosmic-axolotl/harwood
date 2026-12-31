@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from . import iraffmt
+from . import cursorfile, iraffmt
 from .gtools import GTools
 from .jit import jit
 
@@ -713,7 +713,7 @@ class Session:
 def reads(text: str) -> Iterator[tuple[float, float, int, str]]:
     """The lines of a cursor file, x y wcs key: a blank is written \\040."""
     for line in text.splitlines():
-        words = line.split(None, 3)
+        words = cursorfile.words(line, 3)
         if len(words) < 4:
             continue
         key = " " if words[3].strip() == "\\040" else words[3].strip()

@@ -44,7 +44,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import iraffmt
+from . import cursorfile, iraffmt
 from . import units as unitsmod
 from .center1d import center1d
 from .gtools import DRAWN, GTools
@@ -2060,7 +2060,7 @@ class RvidlinesSession:
 
         def next_cursor():
             for line in lines:
-                words = line.split(None, 4)
+                words = cursorfile.words(line, 4)
                 if len(words) >= 4 and not line.lstrip().startswith("#"):
                     return words
             return None

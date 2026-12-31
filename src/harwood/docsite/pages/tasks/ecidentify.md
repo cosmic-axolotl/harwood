@@ -45,6 +45,20 @@ the shift is constant in order × wavelength.
 
 `--gcommands` and `--answers` give the keys and the answers from files.
 
+## Which order is which
+
+A surface with many terms bends enough to take in orders numbered wrong. On a real arc of 35 orders,
+with `:xorder 3` and `:yorder 3` the right offset leaves half the residuals of its neighbours; with 5
+and 4 they are level, and the fit, here and in IRAF, chose the wrong one. The wavelengths near the lines
+were still good.
+
+When it happens the run says so, and which offset the simple surface prefers. So: find the offset with 3
+and 3, raise the orders, `f`, and then type the offset with `o`, which fits again and keeps it.
+
+If you do not know any line of the arc, look at a star like the Sun first. Hα, the sodium pair and the
+magnesium triplet are easy to see, and a line that is there twice gives the order: the distance between
+the two, in Angstroms, is the wavelength divided by the order.
+
 ## With IRAF
 
 Fourteen whole sessions on a ten-order thorium arc give what IRAF 2.18 prints and the
@@ -54,3 +68,8 @@ records it writes. What differs:
   feature at the same pixel; here only the features of this order count.
 - In the fit, IRAF's `:show` prints the high rejection limit where the number of rejected
   points goes. Here each is in its place.
+
+Held to IRAF in a real arc too, of the fibre echelle of the CTIO 1.5 m (2010 February 18): from 14 lines
+marked, 368 found in 35 orders, the same ones, with 0.0076 Å of scatter.
+
+In a cursor file, a line may be only the key or only the `:command`, as IRAF takes it.

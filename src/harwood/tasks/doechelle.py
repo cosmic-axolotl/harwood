@@ -237,7 +237,10 @@ class _Orders(_Run):
             self.warnings.append(advice.warn(
                 f"{found} apertures were found on {name}, and {wanted} were asked for",
                 "check them against the frame (apedit shows them), and --norders and "
-                "--width"))
+                "--width" if not getattr(self.p, "arcaps", "").strip() else
+                "each order counts twice, for the star's fibre and the arc's. If the "
+                "instrument has one fibre, give --arcaps \"\"; if it has two, look at the "
+                "frame with apedit, and check --norders and --width"))
         self.written.append(self.record("ap", name))
 
     def dark(self, name: str, reference: str = "", **changes) -> None:

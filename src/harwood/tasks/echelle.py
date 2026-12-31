@@ -68,9 +68,8 @@ def _orders(name: str) -> tuple[list, str]:
     apertures = spectra.read(path)
     lines = []
     for a in apertures:
-        own = None
-        if a.wavelength is not None and np.any(a.wavelength):
-            own = dispcor.SpectrumDispersion(a.wavelength)
+        own = a.wavelength if a.wavelength is not None and np.any(a.wavelength) else a.axis
+        own = None if own is None else dispcor.SpectrumDispersion(own)
         lines.append(ecidentify.Line(a.number, a.number if a.beam is None else a.beam,
                                      np.asarray(a.flux, dtype=np.float32), own))
     if len({line.data.size for line in lines}) > 1:
@@ -234,6 +233,16 @@ class EcIdentify(Task[EcIdentifyParams]):
                     "the orders have the wrong numbers.",
                     "mark two lines in each of three orders far apart, fit with :xorder 2 "
                     "and :yorder 2, and raise them only after l has found the rest"))
+            rival = ec.rival()
+            if rival is not None and rival[1] < 1.1 * rival[2] and rival[3] != ec.ecf.offset:
+                other, value, here, simple = rival
+                warnings.append(advice.warn(
+                    f"the lines do not settle the numbers of the orders: with the offset "
+                    f"{ec.ecf.offset} the surface leaves {here:.4f}, and with {other} "
+                    f"{value:.4f}. The wavelengths are good either way where there are "
+                    "lines, and may not be where there are none.",
+                    f"with :xorder 3 and :yorder 3 the best offset is {simple}; if the "
+                    "instrument's manual agrees, type it with o in the fit, after the last f"))
             if len(used) <= ec.ecf.xorder * ec.ecf.yorder:
                 warnings.append(advice.warn(
                     f"{len(used)} lines for the {ec.ecf.xorder * ec.ecf.yorder} coefficients "

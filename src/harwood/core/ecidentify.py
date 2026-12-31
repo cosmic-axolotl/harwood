@@ -30,7 +30,7 @@ Astronomy Inc.; the notice it is distributed under is in LICENSES/IRAF-COPYRIGHT
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
@@ -237,6 +237,34 @@ class Echelle:
     @property
     def fitted(self) -> bool:
         return self.ecf.surface is not None
+
+    def rival(self) -> tuple[int, float, float, int] | None:
+        """The other offset that fits these lines best, its rms and the one kept's, and the
+        offset the smallest surface chooses: the more a surface bends, the better it takes
+        up orders numbered wrong. None without lines enough to tell."""
+        used = [f for f in self.features if f.user is not None and f.used]
+        if len(used) <= self.ecf.xorder * self.ecf.yorder + 1:
+            return None
+        x, y, z = (np.array(v, dtype=float) for v in zip(
+            *((f.pix, f.ap, f.user - self.ecf.shift / f.order) for f in used), strict=True))
+        w = np.ones(len(used))
+
+        def fit(offset, terms=99):
+            trial = replace(self.ecf, xorder=min(terms, self.ecf.xorder),
+                            yorder=min(terms, self.ecf.yorder), surface=None)
+            return rms(trial._products(x, y, z, w, offset)[1], w)
+
+        def near(offset):
+            low = offset + min(self.ecf.slope * y)
+            return [offset + d for d in range(-3, 4) if d and low + d >= 1]
+
+        try:
+            here = fit(self.ecf.offset)
+            value, other = min((fit(o), o) for o in near(self.ecf.offset))
+            simple = min([self.ecf.offset, *near(self.ecf.offset)], key=lambda o: fit(o, 3))
+        except (EcfitError, ValueError):
+            return None
+        return other, value, here, simple
 
     def index(self, ap: int) -> int | None:
         """ec_line: which line an aperture is."""
