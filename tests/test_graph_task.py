@@ -51,8 +51,8 @@ def test_nothing_to_read_stops_with_irafs_reason(run):
     assert "No curves read" in result.output
 
 
-def test_irafs_device_is_refused(run):
-    result = run("graph", "one.txt", "--append")
+def test_other_axes_over_the_last_graph_are_refused(run):
+    result = run("graph", "one.txt", "--overplot")
     assert result.exit_code != 0
     assert "one graph" in result.output
 

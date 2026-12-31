@@ -231,3 +231,86 @@ def mark(graph, start: float):
 
     panel = show(MarkPanel(graph, start), graph.title[0], size=(900, 560))
     return [*panel.events, (float("nan"), float("nan"), "q")]
+
+
+class CursorPanel(GraphPanel):
+    """rgcursor's graph: every key, or a click, is a read of the cursor and : a command, as
+    IRAF's list has them; Ctrl-D or Ctrl-Z ends, IRAF's end of file."""
+    keep_after_quit = False     # a step in a task, not a result
+
+    def __init__(self, graph, parent=None) -> None:
+        super().__init__(graph, parent)
+        self.lines: list[str] = []
+        (x1, x2), (y1, y2) = self.plot.getViewBox().viewRange()
+        self._cursor = self._at = ((x1 + x2) / 2, (y1 + y2) / 2)
+        self.said = QtWidgets.QLabel("point and press any key, or : for a command; Ctrl-D "
+                                     "ends the list")
+        self.said.setObjectName("status")
+        self.command = QtWidgets.QLineEdit()
+        self.command.setObjectName("command")
+        self.command.setPlaceholderText(":radius 7")
+        self.command.returnPressed.connect(self._commanded)
+        for widget in (self.said, self.command):
+            self.layout().addWidget(widget)
+        self.plot.scene().sigMouseMoved.connect(self._moved)
+        self.plot.scene().sigMouseClicked.connect(self._clicked)
+
+    def _moved(self, position) -> None:
+        point = self.plot.getViewBox().mapSceneToView(position)
+        self._cursor = (point.x(), point.y())
+
+    def _clicked(self, event) -> None:
+        if event.button() == QtCore.Qt.MouseButton.LeftButton:
+            self._moved(event.scenePos())
+            self.read(" ")
+
+    def _data(self, at: tuple[float, float]) -> tuple[float, float]:
+        """What the axes say at a place of the view."""
+        from ..core.gtools import unelog
+
+        graph, (x, y) = self.graph, at
+        x = unelog(x) if graph.xelog else 10.0 ** x if graph.logx else x
+        y = unelog(y) if graph.elog else 10.0 ** y if graph.logy else y
+        return float(x), float(y)
+
+    def read(self, key: str, command: str = "", at=None) -> None:
+        """rcursor's line: x y wcs key, and the command after a colon."""
+        from ..core import iraffmt
+
+        at = at or self._cursor
+        x, y = (iraffmt.g(np.float32(v)) for v in self._data(at))
+        name = "\\40" if key == " " else key if key.isprintable() else f"\\{ord(key[0]):03o}"
+        self.lines.append(f"{x} {y} 1 {name} {command}".rstrip())
+        self.plot.plot([at[0]], [at[1]], pen=None, symbol="+", symbolSize=13,
+                       symbolPen=pg.mkPen(_c().warning, width=1.4)).setLogMode(False, False)
+        self.said.setText(self.lines[-1])
+
+    def _commanded(self) -> None:
+        text = self.command.text().strip().removeprefix(":").strip()
+        self.command.clear()
+        self.plot.setFocus()
+        if text:
+            self.read(":", text, self._at)
+
+    def eventFilter(self, obj, event) -> bool:  # noqa: N802 (Qt's name)
+        if event.type() == QtCore.QEvent.Type.KeyPress and event.text():
+            key = event.text()
+            if key in ("\x04", "\x1a"):
+                self.finished.emit()
+            elif key == ":":
+                self._at = self._cursor
+                self.command.setText(":")
+                self.command.setFocus()
+            else:
+                self.read(key)
+            return True
+        return super().eventFilter(obj, event)
+
+
+def cursor(graph) -> list[str]:
+    """Show the graph and give back the reads of the cursor on it."""
+    from .dock import application, show
+
+    application()   # before the panel: a widget made with no QApplication aborts Qt
+
+    return show(CursorPanel(graph), "rgcursor", size=(900, 600)).lines

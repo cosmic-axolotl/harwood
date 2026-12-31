@@ -82,7 +82,7 @@ class GraphParams(TaskParams):
     minry: int = Field(5, description="Minor divisions on y.")
     overplot: bool = Field(False, description="IRAF's overplot on the device: refused, "
                                               "give all the curves to one graph.")
-    append: bool = Field(False, description="IRAF's append to the device: refused.")
+    append: bool = Field(False, description="Draw over the last graph, in its axes.")
     device: str = Field("stdgraph", description="stdgraph: the window when there is a "
                                                 "screen, else an SVG in this run's "
                                                 "directory; a name ending in .svg "
@@ -144,21 +144,32 @@ class Graph(Task[GraphParams]):
                             "pipe a list in: `... | harwood graph`")
             stdin = sys.stdin.read()
         values["input"] = ",".join(names)
+        last = onto = None
+        if params.append:
+            last = graphmod.last()
+            if last is None:
+                advice.fail("there is no graph to draw over",
+                            "draw one first, without --append")
+            onto = (last.window or last.axes_window(),
+                    last.xtran or ("log" if last.logx else "linear"),
+                    last.ytran or ("log" if last.logy else "linear"))
         try:
-            plot = plotgraph.graph(values, stdin)
+            plot = plotgraph.graph(values, stdin, onto)
         except plotgraph.GraphError as error:
             advice.fail(f"graph stopped: {error}", "check the names and the axis")
         warnings = [advice.warn(line.removeprefix("Warning: "), _fix(line))
                     for line in plot.err.splitlines() if line.strip()]
 
-        g = graphmod.Graph(plot.title_lines if plot.box else [],
-                           plot.xlabel, plot.ylabel, logy=plot.ytran != "linear",
-                           logx=plot.xtran != "linear")
-        g.xtran, g.ytran = plot.xtran, plot.ytran
-        x1, x2, y1, y2 = plot.window
-        x1, x2, _ = plotgraph.fp_nondegenr(x1, x2)
-        y1, y2, _ = plotgraph.fp_nondegenr(y1, y2)
-        g.window = (float(x1), float(x2), float(y1), float(y2))
+        g = last
+        if g is None:
+            g = graphmod.Graph(plot.title_lines if plot.box else [],
+                               plot.xlabel, plot.ylabel, logy=plot.ytran != "linear",
+                               logx=plot.xtran != "linear")
+            g.xtran, g.ytran = plot.xtran, plot.ytran
+            x1, x2, y1, y2 = plot.window
+            x1, x2, _ = plotgraph.fp_nondegenr(x1, x2)
+            y1, y2, _ = plotgraph.fp_nondegenr(y1, y2)
+            g.window = (float(x1), float(x2), float(y1), float(y2))
         for s in plot.strokes:
             if s.kind == "line":
                 g.line(s.x, s.y, s.ltype, s.color)
@@ -172,7 +183,8 @@ class Graph(Task[GraphParams]):
                       Path(first).stem.split("[")[0] + ".graph.svg", task="graph")
         data = {"curves": [{"points": int(len(c.x)), "ltype": c.ltype, "color": c.color}
                            for c in plot.curves],
-                "window": list(g.window), "xtran": plot.xtran, "ytran": plot.ytran}
+                "window": [float(w) for w in (plot.window if last else g.window)],
+                "xtran": plot.xtran, "ytran": plot.ytran}
         return TaskResult(data=data, steps=self.plan(params), warnings=warnings,
                           outputs=[where] if where else [])
 

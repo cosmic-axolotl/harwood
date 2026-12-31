@@ -316,6 +316,7 @@ class Imtranspose(Task[ImtransposeParams]):
                 advice.fail(f"{spec} has one axis: there is nothing to transpose",
                             "imtranspose is for images; a spectrum stays as it is")
             kind, source = _type(spec), header.copy()
+            source.remove("NAXIS", ignore_missing=True)
             source.insert(0, ("NAXIS", data.ndim))
             im3dtran.wcs(source, header, (2, 1))
             for key in ("BSCALE", "BZERO"):
@@ -382,6 +383,7 @@ class _Blocks(Task):
         for spec, name in zip(specs, names, strict=True):
             data, header, var, quality = mef.load(spec)
             kind, source = _type(spec), header.copy()
+            source.remove("NAXIS", ignore_missing=True)
             source.insert(0, ("NAXIS", data.ndim))
             factors = self.factors(params, data.ndim)
             extra = [axis for axis in range(data.ndim + 1, 8)
@@ -612,6 +614,7 @@ class Magnify(Task[MagnifyParams]):
         for spec, src, name in zip(specs, given, names, strict=True):
             data, header, var, quality = mef.load(spec)
             source = header.copy()
+            source.remove("NAXIS", ignore_missing=True)
             source.insert(0, ("NAXIS", data.ndim))
             if data.ndim > 2:
                 advice.fail(f"{spec} has {data.ndim} axes: magnify takes one or two",
@@ -710,6 +713,7 @@ class Shiftlines(Task[ShiftlinesParams]):
         for spec, name in zip(specs, names, strict=True):
             data, header, var, quality = mef.load(spec)
             source = header.copy()
+            source.remove("NAXIS", ignore_missing=True)
             source.insert(0, ("NAXIS", data.ndim))
             kind = _type(spec)
             if abs(params.shift) > data.shape[-1]:

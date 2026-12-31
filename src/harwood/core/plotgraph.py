@@ -544,10 +544,11 @@ def settled(window, xtran: str, ytran: str, p: dict):
     return [x1, x2, y1, y2], xtran, ytran
 
 
-def graph(params: dict, stdin: str | None = None) -> Plot:
+def graph(params: dict, stdin: str | None = None, onto: tuple | None = None) -> Plot:
     """t_graph and ggplot. `params` are the task's (graph.par's names); `stdin` the
     text of a redirected standard input, which IRAF's graph then reads whatever the
-    input says."""
+    input says. `onto`, for append, is the last graph's window and the transforms of its
+    axes: those of the parameters, and the box, are then not looked at."""
     p = {**DEFAULTS, **params}
     err: list[str] = []
     say = err.append
@@ -592,16 +593,18 @@ def graph(params: dict, stdin: str | None = None) -> Plot:
         raise GraphError("No curves read")
 
     append = bool(p["append"])
-    if append or p["overplot"]:
-        raise GraphError("harwood has no graphics device to append to: give every "
-                         "curve to one graph")
+    if p["overplot"]:
+        raise GraphError("harwood has no graphics device to draw other axes over: give every "
+                         "curve to one graph, or use append")
+    if append and onto is None:
+        raise GraphError("there is no graph to append to")
     wx1, wx2, wy1, wy2 = (f32(p[k]) for k in ("wx1", "wx2", "wy1", "wy2"))
     xauto, yauto = fp_equalr(wx1, wx2), fp_equalr(wy1, wy2)
     viewport = None
     vx = tuple(float(f32(p[k])) for k in ("vx1", "vx2", "vy1", "vy2"))
     if not fp_equalr(vx[0], vx[1]) and not fp_equalr(vx[2], vx[3]):
         viewport = vx
-    box = bool(p["box"])
+    box = bool(p["box"]) and not append
     ylabel = yformat = ""
     ticklabels = False
     if box:
@@ -631,6 +634,9 @@ def graph(params: dict, stdin: str | None = None) -> Plot:
         for c in curves:
             c.x, c.y = c.y, c.x
 
+    if append:
+        window, xtran, ytran = [f32(w) for w in onto[0]], *onto[1:]
+        xauto = yauto = False
     for axis, auto in ((0, xauto), (1, yauto)):
         if not auto:
             continue

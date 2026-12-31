@@ -139,3 +139,26 @@ def test_the_panel_has_the_window_iraf_gives():
     assert plot.elog and plot.window == (1.0, 3.0, 0.0, 1000.0)
     (low, high) = panel.plot.getViewBox().viewRange()[1]
     assert low == pytest.approx(0.0) and high == pytest.approx(3.0)
+
+
+def test_append_draws_in_the_axes_of_the_last_graph(tmp_path, monkeypatch):
+    """ggplot with append: the window and the transforms are the last graph's, and there is no
+    box of its own."""
+    from harwood.core import graph as graphmod
+
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    monkeypatch.chdir(tmp_path)
+    Path("points.txt").write_text("1 10\n2 200\n3 3000\n")
+    Path("trend.txt").write_text("1 20\n2 300\n9 90000\n")
+    with pytest.raises(Exception, match="no graph to draw over"):
+        get_task("graph").run(input=["points.txt"], append=True, device="a.svg")
+    get_task("graph").run(input=["points.txt"], pointmode=True, logy=True, title="the points",
+                          device="a.svg")
+    before = graphmod.last()
+    result = get_task("graph").run(input=["trend.txt"], append=True, title="other",
+                                   device="a.svg")
+    after = graphmod.last()
+    assert (after.window, after.ytran, after.title) == (before.window, "log", before.title)
+    assert len(after.marklist) == len(before.marklist) == 3
+    assert len(after.curves) == len(before.curves) + 1
+    assert result.data["window"] == list(before.window) and result.data["ytran"] == "log"

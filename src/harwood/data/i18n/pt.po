@@ -9141,83 +9141,83 @@ msgstr "{0} tem um eixo só: não há o que transpor"
 msgid "imtranspose is for images; a spectrum stays as it is"
 msgstr "o imtranspose é para imagens; um espectro fica como está"
 
-#: harwood/tasks/imgeom.py:390
+#: harwood/tasks/imgeom.py:392
 #, python-brace-format
 msgid "{0} has {1} axes: --b{2} was not used."
 msgstr "{0} tem {1} eixos: --b{2} não foi usado."
 
-#: harwood/tasks/imgeom.py:390
+#: harwood/tasks/imgeom.py:392
 msgid "axis 1 is the columns, 2 the lines, 3 the bands of a cube."
 msgstr "o eixo 1 são as colunas, o 2 as linhas, o 3 as bandas de um cubo."
 
-#: harwood/tasks/imgeom.py:439
+#: harwood/tasks/imgeom.py:441
 msgid "Average or sum blocks of pixels: software binning."
 msgstr "Média ou soma de blocos de pixels: binning por software."
 
-#: harwood/tasks/imgeom.py:471
+#: harwood/tasks/imgeom.py:473
 #, python-brace-format
 msgid "the sums do not fit in the input's type, {0}"
 msgstr "as somas não cabem no tipo da entrada, {0}"
 
-#: harwood/tasks/imgeom.py:471
+#: harwood/tasks/imgeom.py:473
 msgid "leave --pixtype out, or give int or double"
 msgstr "não dê --pixtype, ou dê int ou double"
 
-#: harwood/tasks/imgeom.py:501
+#: harwood/tasks/imgeom.py:503
 msgid "Repeat each pixel into a block, enlarging without interpolation."
 msgstr "Repete cada pixel num bloco, ampliando sem interpolar."
 
-#: harwood/tasks/imgeom.py:574
+#: harwood/tasks/imgeom.py:576
 msgid "Enlarge or reduce images by interpolation."
 msgstr "Amplia ou reduz imagens por interpolação."
 
-#: harwood/tasks/imgeom.py:582
+#: harwood/tasks/imgeom.py:584
 msgid "no magnification given"
 msgstr "nenhuma ampliação foi dada"
 
-#: harwood/tasks/imgeom.py:582
+#: harwood/tasks/imgeom.py:584
 msgid "give --xmag, as in --xmag 2, or the step with --dx"
 msgstr "dê --xmag, como em --xmag 2, ou o passo com --dx"
 
-#: harwood/tasks/imgeom.py:589
+#: harwood/tasks/imgeom.py:591
 msgid "a magnification of 0 leaves no image"
 msgstr "uma ampliação de 0 não deixa imagem"
 
-#: harwood/tasks/imgeom.py:589
+#: harwood/tasks/imgeom.py:591
 msgid "above 1 enlarges, between 0 and 1 reduces, and -3 is one pixel for each 3"
 msgstr "acima de 1 amplia, entre 0 e 1 reduz, e -3 é um pixel para cada 3"
 
-#: harwood/tasks/imgeom.py:617
+#: harwood/tasks/imgeom.py:620
 #, python-brace-format
 msgid "{0} has {1} axes: magnify takes one or two"
 msgstr "{0} tem {1} eixos: magnify aceita um ou dois"
 
-#: harwood/tasks/imgeom.py:617
+#: harwood/tasks/imgeom.py:620
 msgid "magnify each plane apart, giving it as a section: 'cube.fits[*,*,3]'"
 msgstr "amplie cada plano em separado, dando-o como seção: 'cube.fits[*,*,3]'"
 
-#: harwood/tasks/imgeom.py:628
+#: harwood/tasks/imgeom.py:631
 msgid "look at --x1, --x2, --y1 and --y2, and at the size of the image"
 msgstr "veja --x1, --x2, --y1 e --y2, e o tamanho da imagem"
 
-#: harwood/tasks/imgeom.py:692
+#: harwood/tasks/imgeom.py:695
 msgid "Shift every line of an image by the same amount."
 msgstr "Desloca todas as linhas de uma imagem o mesmo tanto."
 
-#: harwood/tasks/imgeom.py:716
+#: harwood/tasks/imgeom.py:720
 #, python-brace-format
 msgid "{0} has lines of {1} pixels: a shift of {2} leaves nothing of them"
 msgstr "{0} tem linhas de {1} pixels: um deslocamento de {2} não deixa nada delas"
 
-#: harwood/tasks/imgeom.py:716
+#: harwood/tasks/imgeom.py:720
 msgid "give a shift no longer than the lines"
 msgstr "dê um deslocamento que não passe do comprimento das linhas"
 
-#: harwood/tasks/imgeom.py:837
+#: harwood/tasks/imgeom.py:841
 msgid "Rotate images by any angle."
 msgstr "Gira imagens por qualquer ângulo."
 
-#: harwood/tasks/imgeom.py:854
+#: harwood/tasks/imgeom.py:858
 msgid "Rotate, scale and shift images in one step."
 msgstr "Gira, muda a escala e desloca imagens num só passo."
 
@@ -10782,6 +10782,236 @@ msgstr "a moda do céu é {0}: ele não pode ser um flat field"
 #: harwood/tasks/irred.py:707
 msgid "give a flat field in --flat, or leave it out with --no-flatten"
 msgstr "dê um flat field em --flat, ou dispense-o com --no-flatten"
+
+#: harwood/tasks/lists.py:105
+msgid "The mean and the scatter of a list of numbers."
+msgstr "A média e a dispersão de uma lista de números."
+
+#: harwood/tasks/lists.py:122
+msgid "there is no sample to change"
+msgstr "não há amostra para mudar"
+
+#: harwood/tasks/lists.py:122
+msgid "run average on a list first, and then add to it or take from it"
+msgstr "rode average numa lista primeiro, e depois acrescente ou tire números"
+
+#: harwood/tasks/lists.py:134
+msgid "more numbers were taken out than there were"
+msgstr "foram tirados mais números do que havia"
+
+#: harwood/tasks/lists.py:134
+msgid "begin again with average new_sample"
+msgstr "comece de novo com average new_sample"
+
+#: harwood/tasks/lists.py:146
+#, python-brace-format
+msgid "{0} lines do not begin with a number, and were left out"
+msgstr "{0} linhas não começam com um número e ficaram de fora"
+
+#: harwood/tasks/lists.py:146
+msgid "take the column that has the numbers with fields"
+msgstr "tire com fields a coluna que tem os números"
+
+#: harwood/tasks/lists.py:168
+msgid "The running mean and scatter of a list."
+msgstr "A média e a dispersão móveis de uma lista."
+
+#: harwood/tasks/lists.py:196
+#, python-brace-format
+msgid "{0} lines with INDEF were left out"
+msgstr "{0} linhas com INDEF ficaram de fora"
+
+#: harwood/tasks/lists.py:196
+msgid "windows about them take points from further away"
+msgstr "as janelas em volta delas pegam pontos mais distantes"
+
+#: harwood/tasks/lists.py:199
+#, python-brace-format
+msgid "the list has {0} points, fewer than the window"
+msgstr "a lista tem {0} pontos, menos que a janela"
+
+#: harwood/tasks/lists.py:199
+msgid "give a smaller window: this is the mean of the whole list"
+msgstr "dê uma janela menor: esta é a média da lista inteira"
+
+#: harwood/tasks/lists.py:21
+msgid "The sigma is the scatter of the numbers, not the error of their mean: that is smaller by the square root of how many there are."
+msgstr "O sigma é a dispersão dos números, e não o erro da média deles: este é menor pela raiz quadrada de quantos são."
+
+#: harwood/tasks/lists.py:21
+msgid "The sums of the last sample were kept, so numbers can go in or come out without the others being read again."
+msgstr "As somas da última amostra ficaram guardadas, então dá para pôr ou tirar números sem ler os outros de novo."
+
+#: harwood/tasks/lists.py:21
+msgid "Each line is the mean of as many points as the window has, and the next one drops the oldest and takes one more: what is slow stays and the noise goes down."
+msgstr "Cada linha é a média de tantos pontos quantos a janela tem, e a seguinte larga o mais antigo e pega mais um: o que varia devagar fica e o ruído diminui."
+
+#: harwood/tasks/lists.py:21
+msgid "Points that are near in x have to be near in the list, for the window goes by their order."
+msgstr "Pontos próximos em x têm de estar próximos na lista, porque a janela segue a ordem dela."
+
+#: harwood/tasks/lists.py:21
+msgid "Each column is a file, line for line, for a task that takes one list for each thing."
+msgstr "Cada coluna é um arquivo, linha por linha, para uma tarefa que pede uma lista para cada coisa."
+
+#: harwood/tasks/lists.py:21
+msgid "From the old origin, scaled, turned from x towards y, and then put at the new origin. Everything else on the line stays."
+msgstr "Da origem antiga, multiplicadas pela escala, giradas de x para y e então postas na origem nova. Tudo o mais na linha fica como está."
+
+#: harwood/tasks/lists.py:21
+msgid "The texts go down each column and then to the next, as many columns as fit."
+msgstr "Os textos descem por cada coluna e passam à seguinte, em tantas colunas quantas couberem."
+
+#: harwood/tasks/lists.py:21
+msgid "A name, a number, an operator, a text in quotes: one a line, for a program or a count to go through."
+msgstr "Um nome, um número, um operador, um texto entre aspas: um por linha, para um programa ler ou para contar."
+
+#: harwood/tasks/lists.py:21
+msgid "Only a line equal to the one before it is dropped, so a list has to be sorted first for all the repeated ones to go."
+msgstr "Só sai a linha igual à anterior, então a lista tem de estar ordenada para que todas as repetidas saiam."
+
+#: harwood/tasks/lists.py:21
+msgid "Blanks separate words, and quotes keep some together."
+msgstr "Os espaços separam as palavras, e as aspas mantêm algumas juntas."
+
+#: harwood/tasks/lists.py:21
+msgid "A list made by pointing, for any task that takes the cursor from a file."
+msgstr "Uma lista feita apontando, para qualquer tarefa que leia o cursor de um arquivo."
+
+#: harwood/tasks/lists.py:230
+msgid "Each column of a text file in a file of its own."
+msgstr "Cada coluna de um arquivo de texto num arquivo só dela."
+
+#: harwood/tasks/lists.py:243
+#, python-brace-format
+msgid "{0} has no lines with data"
+msgstr "{0} não tem linhas com dados"
+
+#: harwood/tasks/lists.py:243
+msgid "check the file: comments and blank lines do not count"
+msgstr "confira o arquivo: comentários e linhas em branco não contam"
+
+#: harwood/tasks/lists.py:249
+#: harwood/tasks/pexamine.py:245
+#: harwood/tasks/plotvector.py:370
+#, python-brace-format
+msgid "{0} already exists"
+msgstr "{0} já existe"
+
+#: harwood/tasks/lists.py:249
+msgid "give another --outroot, or delete it"
+msgstr "dê outro --outroot, ou apague o arquivo"
+
+#: harwood/tasks/lists.py:258
+#, python-brace-format
+msgid "{0} lines have fewer than {1} columns"
+msgstr "{0} linhas têm menos de {1} colunas"
+
+#: harwood/tasks/lists.py:258
+msgid "the files have a blank line there, and so go on being in step"
+msgstr "os arquivos têm ali uma linha em branco, e assim continuam alinhados"
+
+#: harwood/tasks/lists.py:262
+#, python-brace-format
+msgid "{0} lines have more than {1} columns"
+msgstr "{0} linhas têm mais de {1} colunas"
+
+#: harwood/tasks/lists.py:262
+msgid "the first line has that many: say how many to take after the file's name"
+msgstr "a primeira linha tem essa quantidade: diga quantas pegar depois do nome do arquivo"
+
+#: harwood/tasks/lists.py:294
+msgid "Shift, scale and turn the coordinates of a list."
+msgstr "Desloca, escala e gira as coordenadas de uma lista."
+
+#: harwood/tasks/lists.py:324
+#, python-brace-format
+msgid "Not enough fields in file '{0}', line {1}"
+msgstr "Faltam colunas no arquivo '{0}', linha {1}"
+
+#: harwood/tasks/lists.py:324
+#: harwood/tasks/lists.py:329
+msgid "they are as they were: check --xfield and --yfield"
+msgstr "ficaram como estavam: confira --xfield e --yfield"
+
+#: harwood/tasks/lists.py:329
+#, python-brace-format
+msgid "Bad {0} value in file '{1}' at line {2}"
+msgstr "Valor de {0} ilegível no arquivo '{1}', linha {2}"
+
+#: harwood/tasks/lists.py:359
+msgid "A list of names, in columns side by side."
+msgstr "Uma lista de nomes, em colunas lado a lado."
+
+#: harwood/tasks/lists.py:376
+#, python-brace-format
+msgid "the table would end at column {0}, before it begins"
+msgstr "a tabela terminaria na coluna {0}, antes de começar"
+
+#: harwood/tasks/lists.py:376
+msgid "give a --last_col greater than --first_col"
+msgstr "dê um --last_col maior que --first_col"
+
+#: harwood/tasks/lists.py:390
+#, python-brace-format
+msgid "{0} texts are longer than the table, and were cut"
+msgstr "{0} textos são mais compridos que a tabela e foram cortados"
+
+#: harwood/tasks/lists.py:390
+msgid "give a greater --last_col"
+msgstr "dê um --last_col maior"
+
+#: harwood/tasks/lists.py:413
+msgid "Break a program or a text into its tokens, one a line."
+msgstr "Separa um programa ou um texto em seus tokens, um por linha."
+
+#: harwood/tasks/lists.py:429
+#, python-brace-format
+msgid "{0} ends inside a comment"
+msgstr "{0} termina dentro de um comentário"
+
+#: harwood/tasks/lists.py:429
+msgid "what is after its beginning was left out: check --end_comment"
+msgstr "o que vem depois do começo dele ficou de fora: confira --end_comment"
+
+#: harwood/tasks/lists.py:448
+msgid "Drop the lines equal to the one before."
+msgstr "Tira as linhas iguais à anterior."
+
+#: harwood/tasks/lists.py:482
+msgid "The words of a text, one a line."
+msgstr "As palavras de um texto, uma por linha."
+
+#: harwood/tasks/lists.py:509
+msgid "Read the cursor on the last graph, and print the positions."
+msgstr "Lê o cursor no último gráfico e escreve as posições."
+
+#: harwood/tasks/lists.py:529
+msgid "there is no graph to point at"
+msgstr "não há gráfico onde apontar"
+
+#: harwood/tasks/lists.py:529
+msgid "draw one first, with contour, graph or another task of plot"
+msgstr "desenhe um antes, com contour, graph ou outra tarefa do plot"
+
+#: harwood/tasks/lists.py:532
+#: harwood/tasks/utilities.py:435
+msgid "There is no window to read the cursor from"
+msgstr "Não há janela de onde ler o cursor"
+
+#: harwood/tasks/lists.py:532
+#: harwood/tasks/utilities.py:435
+msgid "run it where there is a screen, or give the reads with --cursor."
+msgstr "rode onde houver uma tela, ou dê as leituras com --cursor."
+
+#: harwood/tasks/lists.py:93
+#, python-brace-format
+msgid "the sample could not be kept in {0}"
+msgstr "a amostra não pôde ser guardada em {0}"
+
+#: harwood/tasks/lists.py:93
+msgid "average add and average sub will not find it: give all the files at once in --input"
+msgstr "average add e average sub não vão encontrá-la: dê todos os arquivos de uma vez em --input"
 
 #: harwood/tasks/longslit.py:129
 msgid "response and illumination calibrate long-slit frames"
@@ -13631,12 +13861,6 @@ msgid "Run the ptools package on IRAF's test catalogues."
 msgstr "Roda o pacote ptools nos catálogos de teste do IRAF."
 
 #: harwood/tasks/pexamine.py:245
-#: harwood/tasks/plotvector.py:370
-#, python-brace-format
-msgid "{0} already exists"
-msgstr "{0} já existe"
-
-#: harwood/tasks/pexamine.py:245
 msgid "give another rootname, or delete it"
 msgstr "dê outro rootname, ou apague-o"
 
@@ -14282,24 +14506,35 @@ msgstr "o graph não tem nada para desenhar"
 msgid "name lists or images, or pipe a list in: `... | harwood graph`"
 msgstr "dê listas ou imagens, ou mande uma lista pelo pipe: `... | harwood graph`"
 
-#: harwood/tasks/plot.py:150
+#: harwood/tasks/plot.py:151
+#: harwood/tasks/plotvector.py:94
+#: harwood/tasks/tv.py:1033
+msgid "there is no graph to draw over"
+msgstr "não há gráfico sobre o qual desenhar"
+
+#: harwood/tasks/plot.py:151
+#: harwood/tasks/plotvector.py:94
+msgid "draw one first, without --append"
+msgstr "desenhe um antes, sem --append"
+
+#: harwood/tasks/plot.py:159
 #, python-brace-format
 msgid "graph stopped: {0}"
 msgstr "o graph parou: {0}"
 
-#: harwood/tasks/plot.py:150
+#: harwood/tasks/plot.py:159
 msgid "check the names and the axis"
 msgstr "confira os nomes e o eixo"
 
-#: harwood/tasks/plot.py:182
+#: harwood/tasks/plot.py:194
 msgid "The image reduced to about xres by yres points, by block averaging (or subsampling), as IRAF's contour does; the aspect ratio kept with preserve."
 msgstr "A imagem reduzida a cerca de xres por yres pontos, por média de blocos (ou subamostragem), como o contour do IRAF faz; a proporção mantida com preserve."
 
-#: harwood/tasks/plot.py:182
+#: harwood/tasks/plot.py:194
 msgid "NCAR's CLGEN: from the floor (the minimum) to the ceiling (the maximum) by the interval, or a round step for about ncontours (16 by default); every fourth level labelled."
 msgstr "O CLGEN da NCAR: do piso (o mínimo) ao teto (o máximo) pelo intervalo, ou um passo redondo para cerca de ncontours (16 por padrão); um nível a cada quatro com rótulo."
 
-#: harwood/tasks/plot.py:182
+#: harwood/tasks/plot.py:194
 msgid "The curves where the grid crosses each level, negative ones dashed; the perimeter in the image's pixels, the title and the levels' line under it."
 msgstr "As curvas onde a grade cruza cada nível, as negativas tracejadas; a moldura nos pixels da imagem, o título e a linha dos níveis embaixo dele."
 
@@ -14315,33 +14550,33 @@ msgstr "A extensão dos dados, ou a janela dada; com a moldura, os ajustes do gl
 msgid "Lines, histogram steps or marks, in the line types and colours of the lists, as GIO draws them."
 msgstr "Linhas, degraus de histograma ou marcas, nos tipos de linha e cores das listas, como o GIO os desenha."
 
-#: harwood/tasks/plot.py:228
+#: harwood/tasks/plot.py:240
 msgid "Contour map of an image."
 msgstr "Mapa de contornos de uma imagem."
 
-#: harwood/tasks/plot.py:254
+#: harwood/tasks/plot.py:266
 #, python-brace-format
 msgid "contour: {0}"
 msgstr "contour: {0}"
 
-#: harwood/tasks/plot.py:254
-#: harwood/tasks/plot.py:346
+#: harwood/tasks/plot.py:266
+#: harwood/tasks/plot.py:358
 msgid "give a floor and a ceiling the data cross"
 msgstr "dê um piso e um teto que os dados cruzem"
 
-#: harwood/tasks/plot.py:282
+#: harwood/tasks/plot.py:294
 msgid "The image reduced to about xres by yres points (block averaged or subsampled), clipped to the floor and the ceiling."
 msgstr "A imagem reduzida a cerca de xres por yres pontos (média de blocos ou subamostragem), cortada no piso e no teto."
 
-#: harwood/tasks/plot.py:282
+#: harwood/tasks/plot.py:294
 msgid "EZSRFC's: the grid twice as wide as the data's range is high, the eye ten ranges away at angh (horizontal) and angv (vertical), TRN32S's perspective."
 msgstr "O do EZSRFC: a grade com o dobro da largura da altura do intervalo dos dados, o olho a dez intervalos de distância em angh (horizontal) e angv (vertical), a perspectiva do TRN32S."
 
-#: harwood/tasks/plot.py:282
+#: harwood/tasks/plot.py:294
 msgid "SRFACE's floating horizon: the lines drawn from the side nearest the eye, each only where it rises above, or falls below, all drawn before it -- what a ridge hides is not drawn."
 msgstr "O horizonte flutuante do SRFACE: as linhas desenhadas a partir do lado mais próximo do olho, cada uma só onde fica acima, ou abaixo, de tudo o que veio antes -- o que uma crista esconde não é desenhado."
 
-#: harwood/tasks/plot.py:321
+#: harwood/tasks/plot.py:333
 msgid "Perspective view of an image as a surface."
 msgstr "Vista em perspectiva de uma imagem como superfície."
 
@@ -14521,15 +14756,6 @@ msgstr "{0} x {1} setas são demais para se enxergar"
 #: harwood/tasks/plotvector.py:623
 msgid "give one in some, as 'u.fits[*:8,*:8]' and 'v.fits[*:8,*:8]'"
 msgstr "use uma a cada tantas, como 'u.fits[*:8,*:8]' e 'v.fits[*:8,*:8]'"
-
-#: harwood/tasks/plotvector.py:94
-#: harwood/tasks/tv.py:1033
-msgid "there is no graph to draw over"
-msgstr "não há gráfico sobre o qual desenhar"
-
-#: harwood/tasks/plotvector.py:94
-msgid "draw one first, without --append"
-msgstr "desenhe um antes, sem --append"
 
 #: harwood/tasks/polyphot.py:101
 msgid "Fit a gaussian, round or elliptical, or moments to each star."
@@ -17065,14 +17291,6 @@ msgstr "use logical, physical ou world."
 #: harwood/tasks/utilities.py:422
 msgid "check its name."
 msgstr "confira o nome dele."
-
-#: harwood/tasks/utilities.py:435
-msgid "There is no window to read the cursor from"
-msgstr "Não há janela de onde ler o cursor"
-
-#: harwood/tasks/utilities.py:435
-msgid "run it where there is a screen, or give the reads with --cursor."
-msgstr "rode onde houver uma tela, ou dê as leituras com --cursor."
 
 #: harwood/tasks/utilities.py:86
 #, python-brace-format

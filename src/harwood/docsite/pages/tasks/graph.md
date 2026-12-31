@@ -28,6 +28,7 @@ three: no ticks and no rounding). An H or M format multiplies a window given by 
   the list is over.
 * `--lintran` maps x from p1..p2 onto q1..q2 (p1 = p2 = 0: pixels 1 to n),
   `--transpose` swaps x and y.
+* `--append` draws over the last graph, in its axes, whichever task drew it.
 * `--wcs logical|physical|world`: an image's coordinates, and its label and format.
 
 The plot goes to the window when there is a screen, and to an SVG in the run's
@@ -38,8 +39,8 @@ one number in an x,y list ("only 1 arg"); a comment must start in the first colu
 a comma ends a number (`10,7` is 10); `1d1` is sexagesimal, 1:01. A name that is
 not a text file is an image, so a list that is not there is "Cannot open image".
 
-Not ported: `--overplot` and `--append`, which draw on IRAF's graphics device
-(give every curve to one graph); the viewport and `--fill` are the device's. On 77
+Not ported: `--overplot`, which draws other axes over the last graph (give every
+curve to one graph, or use `--append`); the viewport and `--fill` are the device's. On 77
 cases -- lists, standard input, images projected onto each axis, every mark, the
 histograms, windows, log axes, styles -- what graph says, the window and every
 point it draws are IRAF 2.18's metacode.

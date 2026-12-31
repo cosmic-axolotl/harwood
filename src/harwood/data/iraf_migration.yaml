@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 334, partial: 0, planned: 43, replaced: 75, wontport: 162
+#   available: 343, partial: 0, planned: 34, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -593,7 +593,8 @@ tasks:
     note: "tolerance and triangles, refpoints, IRAF's parameters and output file, checked byte for byte against IRAF's; no interactive tie points"}
 
   # --- combine (core, 10 tasks) ---------------------------------
-  average: {pkg: lists, domain: combine, status: planned, milestone: later}
+  average: {pkg: lists, domain: combine, status: available, milestone: later, harwood: average,
+    note: "average.cl: the same line; add and sub go on with the last sample; the sums are exact where doubles lose the scatter, and a list that begins with a word does not hang it"}
   combine: {pkg: imred.ccdred, domain: combine, status: available, milestone: mvp, harwood: combine,
     note: "ccdred's combine as a preset of imcombine, with ccdtype, subsets and ccdred's scaling"}
   crcombine: {pkg: imred.crutil, domain: combine, status: available, milestone: later, harwood: crcombine,
@@ -814,7 +815,7 @@ tasks:
   gkimosaic: {pkg: plot, domain: display, status: wontport,
     note: "GKI metacode and plotter devices: legacy graphics (S2)"}
   graph: {pkg: plot, domain: display, status: available, milestone: later, harwood: graph,
-    note: "t_graph.x ported with im_projection, plt_wcs, hgpline and GIO's gascale, grscale and glabax's window (fp_nondegenr, elog, gtickr's rounding): lists of every kind of line, standard input, images projected onto any axis in logical, physical and world, marks and sizes read from a list, lhist and bhist, line types and colours, lintran and transpose -- what it says, the window and every point drawn identical to IRAF 2.18's metacode on 77 cases. Standard input is read when the input is empty, - or STDIN (IRAF reads it whenever it is redirected); overplot and append need IRAF's device and are refused; the viewport and fill are the device's"}
+    note: "t_graph.x ported with im_projection, plt_wcs, hgpline and GIO's gascale, grscale and glabax's window (fp_nondegenr, elog, gtickr's rounding): lists of every kind of line, standard input, images projected onto any axis in logical, physical and world, marks and sizes read from a list, lhist and bhist, line types and colours, lintran and transpose -- what it says, the window and every point drawn identical to IRAF 2.18's metacode on 77 cases. Standard input is read when the input is empty, - or STDIN (IRAF reads it whenever it is redirected); append draws over the last graph; overplot, other axes over it, is refused; the viewport and fill are the device's"}
   hafton: {pkg: plot, domain: display, status: wontport, note: "GKI metacode and plotter devices: legacy graphics (S2)"}
   imdkern: {pkg: plot, domain: display, status: wontport,
     note: "GKI metacode and plotter devices: legacy graphics (S2)"}
@@ -850,7 +851,8 @@ tasks:
     note: "raster and text-image conversion: any image library does this. For pictures of an image as displayed (PNG, JPEG, TIFF, WebP), harwood has impicture"}
   rgbto8: {pkg: proto.color, domain: display, status: wontport,
     note: "raster and text-image conversion: any image library does this. For pictures of an image as displayed (PNG, JPEG, TIFF, WebP), harwood has impicture"}
-  rgcursor: {pkg: lists, domain: display, status: planned, milestone: later}
+  rgcursor: {pkg: lists, domain: display, status: available, milestone: later, harwood: rgcursor,
+    note: "the reads as rcursor.x writes them, from the last graph in the window or from a file"}
   rimcursor: {pkg: lists, domain: display, status: available, milestone: mvp, harwood: rimcursor,
     note: "IRAF's lines from a list of reads, and from the window's cursor"}
   sgidecode: {pkg: plot, domain: display, status: wontport,
@@ -1323,7 +1325,8 @@ tasks:
 
   # --- fitting-lists (later, 20 tasks) --------------------------
   bases: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
-  columns: {pkg: lists, domain: fitting-lists, status: planned, milestone: later}
+  columns: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: columns,
+    note: "columns.x: identical; the number of columns may be left out; it does not write over files"}
   curfit: {pkg: utilities, domain: fitting-lists, status: available, milestone: mvp, harwood: curfit,
     note: "IRAF's digits in real and double; the session in the icfit panel or from a cursor file, held to IRAF's text"}
   detab: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
@@ -1333,18 +1336,24 @@ tasks:
   joinlines: {pkg: proto, domain: fitting-lists, status: available, milestone: later, harwood: joinlines,
     note: "t_joinlines.x: identical; lines are not cut unless maxchars is given"}
   lcase: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
-  lintran: {pkg: lists, domain: fitting-lists, status: planned, milestone: later}
+  lintran: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: lintran,
+    note: "lintran.x: identical where the number fits in its field (IRAF writes ** or drops digits); the angle in double precision"}
   polyfit: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
-  raverage: {pkg: lists, domain: fitting-lists, status: planned, milestone: later}
+  raverage: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: raverage,
+    note: "raverage.cl: the same digits, sort's order among ties too; INDEF is left out, and a list of one column is sorted from a pipe too"}
   split: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
   surfit: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
-  table: {pkg: lists, domain: fitting-lists, status: planned, milestone: later}
-  tokens: {pkg: lists, domain: fitting-lists, status: planned, milestone: later}
+  table: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: table,
+    note: "table.x and strtbl.x: identical"}
+  tokens: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: tokens,
+    note: "tokens.x and ctotok.x: identical; comments of many lines end, and an empty string is empty"}
   translit: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
   ucase: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
-  unique: {pkg: lists, domain: fitting-lists, status: planned, milestone: later}
+  unique: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: unique,
+    note: "unique.x: identical"}
   urand: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
-  words: {pkg: lists, domain: fitting-lists, status: planned, milestone: later}
+  words: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: words,
+    note: "words.x and ctowrd.x: identical; a quote left open does not take the end of the line"}
 
   # --- niches (out, 25 tasks) -----------------------------------
   binpairs: {pkg: nproto, domain: niches, status: wontport,
