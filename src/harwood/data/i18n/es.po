@@ -2121,48 +2121,75 @@ msgstr "interrumpir la tarea"
 msgid "bins [ranges], show, and /gtools"
 msgstr "bins [intervalos], show, y /gtools"
 
-#: harwood/core/mef.py:154
+#: harwood/core/mef.py:138
+#, python-brace-format
+msgid "{0}: read without its bad pixel mask. BPM names '{1}', which was not found, so none of its pixels counts as bad."
+msgstr "{0}: leída sin su máscara de píxeles malos. BPM apunta a '{1}', que no se encontró, así que ningún píxel cuenta como malo."
+
+#: harwood/core/mef.py:138
+msgid "put the mask beside the image, or take BPM out of the header with hedit"
+msgstr "ponga la máscara junto a la imagen, o quite BPM de la cabecera con hedit"
+
+#: harwood/core/mef.py:143
+#, python-brace-format
+msgid "{0}: read without its bad pixel mask. Of the image and '{1}', one was transposed or turned and the other was not."
+msgstr "{0}: leída sin su máscara de píxeles malos. De la imagen y '{1}', una fue transpuesta o girada y la otra no."
+
+#: harwood/core/mef.py:143
+msgid "turn the mask the same way with imtranspose, and name the new one in BPM with hedit"
+msgstr "transponga la máscara de la misma manera con imtranspose, y ponga el nombre de la nueva en BPM con hedit"
+
+#: harwood/core/mef.py:149
+#, python-brace-format
+msgid "{0}: read without its bad pixel mask. '{1}', which BPM names, could not be used with it."
+msgstr "{0}: leída sin su máscara de píxeles malos. '{1}', a la que apunta BPM, no se pudo usar con ella."
+
+#: harwood/core/mef.py:149
+msgid "see why with `harwood fixpix IMAGE BPM`"
+msgstr "vea el motivo con `harwood fixpix IMAGE BPM`"
+
+#: harwood/core/mef.py:179
 #, python-brace-format
 msgid "'{0}' holds no image."
 msgstr "'{0}' no tiene imagen."
 
-#: harwood/core/mef.py:154
+#: harwood/core/mef.py:179
 msgid "check the file: every HDU in it is empty."
 msgstr "compruebe el archivo: todos sus HDU están vacíos."
 
-#: harwood/core/mef.py:239
+#: harwood/core/mef.py:271
 #, python-brace-format
 msgid "--uncertainty '{0}' is not one harwood writes."
 msgstr "--uncertainty '{0}' no es uno que harwood escriba."
 
-#: harwood/core/mef.py:239
+#: harwood/core/mef.py:271
 msgid "give VAR (the variance), ERR (its square root) or UNCERT (astropy's CCDData layout)."
 msgstr "dé VAR (la varianza), ERR (su raíz cuadrada) o UNCERT (el formato CCDData de astropy)."
 
-#: harwood/core/mef.py:243
+#: harwood/core/mef.py:275
 #, python-brace-format
 msgid "--format '{0}' is not one harwood writes."
 msgstr "--format '{0}' no es uno que harwood escriba."
 
-#: harwood/core/mef.py:243
+#: harwood/core/mef.py:275
 msgid "give harwood (SCI, VAR and DQ) or iraf (one HDU, as IRAF reads)."
 msgstr "dé harwood (SCI, VAR y DQ) o iraf (un HDU, como lo lee IRAF)."
 
-#: harwood/core/mef.py:339
+#: harwood/core/mef.py:371
 #, python-brace-format
 msgid "IRAF keeps one image per file, and this has {0} planes."
 msgstr "IRAF guarda una imagen por archivo, y esta tiene {0} planos."
 
-#: harwood/core/mef.py:339
+#: harwood/core/mef.py:371
 msgid "write each plane on its own -- image.fits[SCI,1], [SCI,2] -- or keep harwood's format, which holds them all."
 msgstr "escriba cada plano por separado -- imagen.fits[SCI,1], [SCI,2] -- o mantenga el formato de harwood, que los guarda todos."
 
-#: harwood/core/mef.py:383
+#: harwood/core/mef.py:415
 #, python-brace-format
 msgid "--format iraf wrote {0} as IRAF reads it, without {1}: IRAF has nowhere to keep it."
 msgstr "--format iraf escribió {0} como lo lee IRAF, sin {1}: IRAF no tiene dónde guardarlo."
 
-#: harwood/core/mef.py:383
+#: harwood/core/mef.py:415
 msgid "keep a copy in harwood's format (leave --format out) if the uncertainties will be needed again."
 msgstr "guarde una copia en el formato de harwood (sin --format) si va a necesitar las incertidumbres otra vez."
 
@@ -2638,20 +2665,20 @@ msgstr "escriba un rango por eje, p. ej. [*:4,*:4] o [100:200,*]"
 msgid "ranges are first:last, first:last:step, *, -* or *:step"
 msgstr "los rangos son primero:último, primero:último:paso, *, -* o *:paso"
 
-#: harwood/core/pixmask.py:195
+#: harwood/core/pixmask.py:199
 msgid "the image and the mask have a relative rotation: one was transposed or turned and the other was not"
 msgstr "la imagen y la máscara tienen una rotación relativa: una fue transpuesta o girada y la otra no"
 
-#: harwood/core/pixmask.py:195
+#: harwood/core/pixmask.py:199
 msgid "turn the mask the same way with imtranspose; if it was made on this very frame, forget the turn with `wcsreset IMAGE physical`"
 msgstr "transponga la máscara de la misma manera con imtranspose; si se hizo sobre este mismo cuadro, borre la transposición con `wcsreset IMAGE physical`"
 
-#: harwood/core/pixmask.py:212
+#: harwood/core/pixmask.py:217
 #, python-brace-format
 msgid "the mask is {0}-dimensional and the image {1}"
 msgstr "la máscara tiene {0} dimensiones y la imagen {1}"
 
-#: harwood/core/pixmask.py:212
+#: harwood/core/pixmask.py:217
 msgid "use a mask made for this image"
 msgstr "use una máscara hecha para esta imagen"
 

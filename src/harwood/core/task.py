@@ -27,7 +27,7 @@ from typing import Annotated, Any, ClassVar, Generic, TypeVar
 
 from pydantic import BaseModel, BeforeValidator, Field
 
-from . import provenance
+from . import advice, provenance
 
 # astropy says it for every HIERARCH keyword copied, and an ESO header has hundreds: it is
 # the standard's own way of writing them, and nothing for anyone to do.
@@ -217,11 +217,20 @@ class Task(ABC, Generic[P]):
         token = provenance.set_call_stamp(f"harwood.{self.name} {params.model_dump_json()}")
         stamp = provenance.current_stamp() or ""
 
+        # A task that runs another says what both of them read without a mask.
+        outer = advice.LOST_MASKS.get()
+        lost = {} if outer is None else outer
+        reading = advice.LOST_MASKS.set(lost)
         started = time.perf_counter()
         try:
             result = self.execute(params)  # type: ignore[arg-type]
         finally:
+            advice.LOST_MASKS.reset(reading)
             provenance.reset_call_stamp(token)
+        if outer is None and lost:
+            from . import mef
+
+            result.warnings = [*result.warnings, *mef.lost_masks(lost)]
         result.duration_s = time.perf_counter() - started
         result.history.insert(0, stamp)
         return result

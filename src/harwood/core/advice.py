@@ -29,6 +29,7 @@ The three levels mean different things and the distinction is worth keeping:
 
 from __future__ import annotations
 
+from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Literal, NoReturn
 
@@ -84,6 +85,11 @@ class Advice:
         advice mentions something means the advice, not one field of it.
         """
         return str(text) in self.message or str(text) in self.fix
+
+
+#: (mask, why) -> the images opened without the mask their BPM names, while a task runs;
+#: core.mef fills it and Task.run says it
+LOST_MASKS: ContextVar[dict | None] = ContextVar("lost_masks", default=None)
 
 
 def note(message: str, fix: str = "") -> Advice:

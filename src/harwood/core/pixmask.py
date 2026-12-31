@@ -174,6 +174,10 @@ def _axis(part: str, size: int, text: str) -> tuple[int, int, int]:
     return a, b, c
 
 
+class TurnedError(ValueError):
+    """The image was transposed or turned over and its mask was not, or the other way."""
+
+
 def relative(mask_header: Any, header: Any, naxis: int) -> tuple[np.ndarray, np.ndarray]:
     """(scale, shift) per axis from the image's pixels to the mask's, through the physical
     ones: mask = scale * image + shift. Two frames transposed alike have both; when one is
@@ -195,7 +199,8 @@ def relative(mask_header: Any, header: Any, naxis: int) -> tuple[np.ndarray, np.
         advice.fail("the image and the mask have a relative rotation: one was transposed or "
                     "turned and the other was not",
                     "turn the mask the same way with imtranspose; if it was made on "
-                    "this very frame, forget the turn with `wcsreset IMAGE physical`")
+                    "this very frame, forget the turn with `wcsreset IMAGE physical`",
+                    TurnedError)
     return np.diag(both).copy(), mltv - both @ iltv
 
 

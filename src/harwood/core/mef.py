@@ -128,6 +128,31 @@ def merged(primary, plane):
 
 # --------------------------------------------------------------------- reading
 
+def lost_masks(lost: dict) -> list[advice.Advice]:
+    """A warning for each mask that a header's BPM names and that was not used, however many
+    images name it."""
+    said = []
+    for (mask, why), images in lost.items():
+        who = next(iter(images)) + (f" (+{len(images) - 1})" if len(images) > 1 else "")
+        if why == "missing":
+            said.append(advice.warn(
+                f"{who}: read without its bad pixel mask. BPM names '{mask}', which was not "
+                "found, so none of its pixels counts as bad.",
+                "put the mask beside the image, or take BPM out of the header with hedit"))
+        elif why == "turned":
+            said.append(advice.warn(
+                f"{who}: read without its bad pixel mask. Of the image and '{mask}', one was "
+                "transposed or turned and the other was not.",
+                "turn the mask the same way with imtranspose, and name the new one in BPM "
+                "with hedit"))
+        else:
+            said.append(advice.warn(
+                f"{who}: read without its bad pixel mask. '{mask}', which BPM names, could "
+                "not be used with it.",
+                "see why with `harwood fixpix IMAGE BPM`"))
+    return said
+
+
 def read(path: Path | str, workdir: Path | str = ".") -> Image:
     """Any of the layouts section 12 accepts, as an Image whose variance is
     a variance whatever the file held."""
@@ -161,14 +186,21 @@ def read(path: Path | str, workdir: Path | str = ".") -> Image:
         from . import pixmask
 
         # Beside the image first, where --format iraf puts it, then here. A
-        # mask that is in neither does not stop the image being read: the
-        # task that needs it will say so.
+        # mask that is in neither, or is not this image's, does not stop the
+        # image being read: the task says so when it ends.
+        why = None
         for where in (Path(spec.path).parent, Path(workdir)):
             try:
                 mask = pixmask.read("BPM", header, sci.shape, where)
                 break
-            except (FileNotFoundError, ValueError, OSError):
-                continue
+            except FileNotFoundError:
+                why = why or "missing"
+            except (ValueError, OSError) as error:
+                why = "turned" if isinstance(error, pixmask.TurnedError) else "unread"
+        else:
+            lost = advice.LOST_MASKS.get()
+            if lost is not None:
+                lost.setdefault((str(header["BPM"]).strip(), why), {})[str(spec)] = None
     quality = dq.empty(sci.shape)
     if mask is not None:
         quality[mask != 0] |= dq.BAD_PIXEL

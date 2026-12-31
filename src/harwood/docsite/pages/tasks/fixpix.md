@@ -49,6 +49,10 @@ headers say so (`LTMi_j`). When only one of them was, no task applies it, and th
 what to do. IRAF's `fixpix` refuses as well, but its `mimstatistics` takes the mask pixel by
 pixel; and on a frame both transposed and turned over, IRAF's `fixpix` changes nothing.
 
+Tasks that carry a DQ take the mask named by `BPM` in the header without being asked. If it
+is not found, or is not turned like the image, they go on without it and a warning says so,
+once for each mask.
+
 ```example
 title: Repair the pixels the cosmic rays hit
 after: reduced

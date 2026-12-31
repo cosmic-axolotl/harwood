@@ -111,3 +111,29 @@ def test_implot_draws_a_turned_frame_along_the_axis_that_moves(flip, window, the
     assert sorted(engine.plot.window[:2]) == list(window)
     engine.key(" ", 12 if not flip else 19, 0)
     assert "pixel=[12,20]" in engine.messages[-1] and there in engine.messages[-1]
+
+
+def _with_bpm(folder, count, mask, cards=None):
+    for n in range(count):
+        header = _header(BPM=mask, **(cards or {}))
+        fits.PrimaryHDU(np.ones((30, 30), np.float32), header).writeto(folder / f"i{n}.fits")
+    return ",".join(f"i{n}.fits" for n in range(count))
+
+
+@pytest.mark.parametrize("mask, cards, said", [
+    ("nowhere.pl", {}, "'nowhere.pl', which was not found"),
+    ("bad.fits", dict(LTM2_1=1.0, LTM1_2=1.0), "one was transposed or turned"),
+    ("cube.fits", {}, "could not be used"),
+    ("bad.fits", {}, None)])
+def test_a_mask_the_header_names_and_that_is_not_used_is_said_once(
+        tmp_path, monkeypatch, mask, cards, said):
+    monkeypatch.chdir(tmp_path)
+    fits.PrimaryHDU(np.eye(30, dtype=np.int16)).writeto("bad.fits")
+    fits.PrimaryHDU(np.zeros((2, 30, 30), np.int16)).writeto("cube.fits")
+    images = _with_bpm(tmp_path, 3, mask, cards)
+    warnings = [str(w) for w in get_task("imtranspose").run(
+        input=images, output="t0.fits,t1.fits,t2.fits").warnings]
+    if said is None:
+        assert warnings == []
+    else:
+        assert len(warnings) == 1 and said in warnings[0] and "i0.fits (+2)" in warnings[0]
