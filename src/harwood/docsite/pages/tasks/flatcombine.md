@@ -32,3 +32,7 @@ zero.
 
 It writes ccdred's IMCOMBINE log to `logfile`, and with `--verbose` on the terminal, as
 [zerocombine](task:zerocombine) does; `--process` runs ccdproc over the inputs first.
+
+IRAF combines raw integer images in integers: each pixel, once scaled, loses its fraction, and the
+flat comes out about half an ADU low. Here it does not. Flats already through ccdproc are real, and
+come out the same in both.

@@ -90,6 +90,7 @@ _MODULES = (
     "harwood.tasks.lists",
     "harwood.tasks.texttools",
     "harwood.tasks.fitlists",
+    "harwood.tasks.quadred",
     "harwood.tasks.rvsao",
     "harwood.tasks.starfinder",
     "harwood.tasks.rv",

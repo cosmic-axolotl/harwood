@@ -2912,6 +2912,117 @@ msgstr "{0} tiene {1} valores, y no el {2}"
 msgid "the number in brackets is the aperture, from 1"
 msgstr "el número entre corchetes es el de la apertura, desde 1"
 
+#: harwood/core/quadgeom.py:103
+#, python-brace-format
+msgid "NAMPSYX is '{0}', which is not two counts"
+msgstr "NAMPSYX es '{0}', que no son dos cuentas"
+
+#: harwood/core/quadgeom.py:103
+msgid "it holds the number of amplifiers along y and along x, as '2 2'; fix it with harwood hedit"
+msgstr "guarda el número de amplificadores a lo largo de y y de x, como '2 2'; corríjala con harwood hedit"
+
+#: harwood/core/quadgeom.py:107
+#, python-brace-format
+msgid "NAMPSYX says {0} by {1} amplifiers, and this reads up to {2}"
+msgstr "NAMPSYX dice {0} por {1} amplificadores, y aquí se leen hasta {2}"
+
+#: harwood/core/quadgeom.py:107
+#: harwood/core/quadgeom.py:155
+msgid "a mosaic with one extension for each amplifier goes through ccdproc, extension by extension"
+msgstr "un mosaico con una extensión para cada amplificador pasa por ccdproc, extensión por extensión"
+
+#: harwood/core/quadgeom.py:128
+msgid "this header has a trim and a bias section for each amplifier, so one for the whole image has no place"
+msgstr "esta cabecera tiene una sección de recorte y una de bias para cada amplificador, así que una de toda la imagen no tiene lugar"
+
+#: harwood/core/quadgeom.py:128
+msgid "leave --trimsec and --biassec out; --xtrim1, --ytrim1, --xskip1 and the others move the margins of all of them"
+msgstr "deje fuera --trimsec y --biassec; --xtrim1, --ytrim1, --xskip1 y las demás mueven los márgenes de todos"
+
+#: harwood/core/quadgeom.py:135
+msgid "the header gives sections for the whole image only, and with two amplifiers one above the other they do not say what each one read"
+msgstr "la cabecera solo da las secciones de toda la imagen, y con dos amplificadores uno encima del otro no dicen lo que leyó cada uno"
+
+#: harwood/core/quadgeom.py:135
+msgid "write the sections of each amplifier: AMPLIST '11 21' and ASEC11, DSEC11, TSEC11, BSEC11, CSEC11 and the same for 21"
+msgstr "escriba las secciones de cada amplificador: AMPLIST '11 21' y ASEC11, DSEC11, TSEC11, BSEC11, CSEC11, y las mismas para 21"
+
+#: harwood/core/quadgeom.py:155
+#, python-brace-format
+msgid "AMPLIST names {0} amplifiers, and this reads up to {1}"
+msgstr "AMPLIST nombra {0} amplificadores, y aquí se leen hasta {1}"
+
+#: harwood/core/quadgeom.py:165
+#, python-brace-format
+msgid "ASEC{0} is {1}, outside this image of {2} by {3}"
+msgstr "ASEC{0} es {1}, fuera de esta imagen de {2} por {3}"
+
+#: harwood/core/quadgeom.py:165
+msgid "the image was cut after it was read, or the keyword is wrong: use the frame as it came, or fix it with harwood hedit"
+msgstr "la imagen se recortó después de leída, o la palabra clave está mal: use la imagen como vino, o corríjala con harwood hedit"
+
+#: harwood/core/quadgeom.py:171
+#, python-brace-format
+msgid "the header names {0} amplifiers ({1}) and arranges {2} by {3}"
+msgstr "la cabecera nombra {0} amplificadores ({1}) y dispone {2} por {3}"
+
+#: harwood/core/quadgeom.py:171
+msgid "AMPLIST and NAMPSYX have to agree; fix them with harwood hedit"
+msgstr "AMPLIST y NAMPSYX tienen que concordar; corríjalas con harwood hedit"
+
+#: harwood/core/quadgeom.py:214
+#, python-brace-format
+msgid "the image is {0} by {1}, which {2} by {3} amplifiers do not share evenly"
+msgstr "la imagen tiene {0} por {1}, que {2} por {3} amplificadores no se reparten por igual"
+
+#: harwood/core/quadgeom.py:214
+msgid "use the frame as it came from the detector, before any cut"
+msgstr "use la imagen como vino del detector, antes de cualquier recorte"
+
+#: harwood/core/quadgeom.py:272
+msgid "this image was trimmed as a whole, and its header does not say where each amplifier's part ends"
+msgstr "esta imagen se recortó entera, y su cabecera no dice dónde termina la parte de cada amplificador"
+
+#: harwood/core/quadgeom.py:272
+msgid "start from the raw frame with harwood quadproc, which keeps ASEC11 and the others up to date"
+msgstr "empiece desde la imagen cruda con harwood quadproc, que mantiene ASEC11 y las demás al día"
+
+#: harwood/core/quadgeom.py:302
+#, python-brace-format
+msgid "nothing is left of the overscan of amplifier {0}"
+msgstr "no queda nada del overscan del amplificador {0}"
+
+#: harwood/core/quadgeom.py:302
+msgid "give a smaller --xskip1 and --xskip2"
+msgstr "dé --xskip1 y --xskip2 menores"
+
+#: harwood/core/quadgeom.py:316
+#, python-brace-format
+msgid "nothing is left of the data of amplifier {0}"
+msgstr "no queda nada de los datos del amplificador {0}"
+
+#: harwood/core/quadgeom.py:316
+msgid "give smaller trims: they are counted in pixels"
+msgstr "dé recortes menores: se cuentan en píxeles"
+
+#: harwood/core/quadgeom.py:392
+#, python-brace-format
+msgid "the parts {0} do not make a whole image"
+msgstr "las partes {0} no forman una imagen entera"
+
+#: harwood/core/quadgeom.py:392
+msgid "each amplifier's part has to be there, as quadsplit wrote it"
+msgstr "la parte de cada amplificador tiene que estar ahí, como la escribió quadsplit"
+
+#: harwood/core/quadgeom.py:400
+#, python-brace-format
+msgid "part {0} is {1} by {2}, and beside the others it should be {3} by {4}"
+msgstr "la parte {0} tiene {1} por {2}, y junto a las otras debería tener {3} por {4}"
+
+#: harwood/core/quadgeom.py:400
+msgid "the parts were not trimmed alike: start again from quadsplit"
+msgstr "las partes no se recortaron igual: empiece otra vez desde quadsplit"
+
 #: harwood/core/ranges.py:66
 #, python-brace-format
 msgid "range file '{0}' does not exist"
@@ -5869,310 +5980,328 @@ msgstr "Ajusta las líneas de bias y quita el bias de cada columna."
 msgid "write --{0} as '[x1:x2,y1:y2]', inside the image's {1} x {2} pixels"
 msgstr "escriba --{0} como '[x1:x2,y1:y2]', dentro de los {1} x {2} píxeles de la imagen"
 
-#: harwood/tasks/ccdred.py:1171
+#: harwood/tasks/ccdred.py:1120
+#, python-brace-format
+msgid "the header has no {0}, and says that more than one amplifier read this image"
+msgstr "la cabecera no tiene {0}, y dice que más de un amplificador leyó esta imagen"
+
+#: harwood/tasks/ccdred.py:1120
+msgid "use harwood quadproc, which takes the same parameters and corrects the part of each amplifier with its own sections"
+msgstr "use harwood quadproc, que acepta los mismos parámetros y corrige la parte de cada amplificador con sus propias secciones"
+
+#: harwood/tasks/ccdred.py:1242
 #, python-brace-format
 msgid "{0} flag missing from the {1} image {2}, so it was not used."
 msgstr "falta la marca {0} en la imagen de {1} {2}, así que no se usó."
 
-#: harwood/tasks/ccdred.py:1171
+#: harwood/tasks/ccdred.py:1242
 #, python-brace-format
 msgid "mark it with `hedit {0} {1} --value yes --add` if it is what mk{2}cor makes."
 msgstr "márquela con `hedit {0} {1} --value yes --add` si es lo que hace mk{2}cor."
 
-#: harwood/tasks/ccdred.py:1594
+#: harwood/tasks/ccdred.py:1669
 #, python-brace-format
 msgid "graphics '{0}': harwood fits the overscan by hand in its window, stdgraph"
 msgstr "graphics '{0}': harwood ajusta el overscan a mano en su ventana, stdgraph"
 
-#: harwood/tasks/ccdred.py:1594
+#: harwood/tasks/ccdred.py:1669
 msgid "give --graphics stdgraph, or --cursor with a file of keys to fit without the window"
 msgstr "dé --graphics stdgraph, o --cursor con un archivo de teclas para ajustar sin la ventana"
 
-#: harwood/tasks/ccdred.py:1823
+#: harwood/tasks/ccdred.py:1898
 msgid "Choose the header translation this reduction uses."
 msgstr "Elegir la traducción de cabecera que usa esta reducción."
 
-#: harwood/tasks/ccdred.py:1830
+#: harwood/tasks/ccdred.py:1905
 msgid "A translation file says which keyword holds the filter, and what each IMAGETYP value means. Without one, harwood reads the common keywords and reports anything else as unknown."
 msgstr "Un archivo de traducción dice qué palabra clave guarda el filtro, y qué significa cada valor de IMAGETYP. Sin uno, harwood lee las palabras clave comunes e informa cualquier otra cosa como desconocida."
 
-#: harwood/tasks/ccdred.py:1834
+#: harwood/tasks/ccdred.py:1909
 msgid "It goes in the project file rather than a setting on the machine, so the reduction carries its own conventions and someone else can repeat it."
 msgstr "Va en el archivo del proyecto en vez de en un ajuste de la máquina, para que la reducción lleve sus propias convenciones y otra persona pueda repetirla."
 
-#: harwood/tasks/ccdred.py:1893
+#: harwood/tasks/ccdred.py:1968
 #, python-brace-format
 msgid "{0} of the instrument's settings have no harwood counterpart and were not applied; the table says why"
 msgstr "{0} de los ajustes del instrumento no tienen equivalente en harwood y no se aplicaron; la tabla dice por qué"
 
-#: harwood/tasks/ccdred.py:1893
+#: harwood/tasks/ccdred.py:1968
 msgid "nothing to do for the reduction: the table says what each was for"
 msgstr "nada que hacer para la reducción: la tabla dice para qué servía cada uno"
 
-#: harwood/tasks/ccdred.py:2040
+#: harwood/tasks/ccdred.py:2115
 msgid "List images as the reduction sees them: type, subset, what is done."
 msgstr "Listar imágenes como las ve la reducción: tipo, subconjunto, lo que ya se hizo."
 
-#: harwood/tasks/ccdred.py:2044
+#: harwood/tasks/ccdred.py:2119
 msgid "This is the check to run before ccdproc: if a frame comes back 'unknown', ccdproc will not know what to do with it either, and the translation file is what to fix."
 msgstr "Esta es la comprobación a hacer antes de ccdproc: si un cuadro vuelve 'unknown', ccdproc tampoco sabrá qué hacer con él, y lo que hay que arreglar es el archivo de traducción."
 
-#: harwood/tasks/ccdred.py:2096
+#: harwood/tasks/ccdred.py:2171
 #, python-brace-format
 msgid "{0} image(s) came back 'unknown'. ccdproc will refuse them too, so they would drop out of the reduction silently."
 msgstr "{0} imagen(es) volvieron 'unknown'. ccdproc también las rechazará, así que saldrían de la reducción en silencio."
 
-#: harwood/tasks/ccdred.py:2096
+#: harwood/tasks/ccdred.py:2171
 #, python-brace-format
 msgid "add the missing IMAGETYP value to the '{0}' translation, or pick another with 'harwood setinstrument'. 'harwood imheader <image> IMAGETYP' shows what the frames actually say."
 msgstr "agregue el valor de IMAGETYP que falta a la traducción '{0}', o elija otra con 'harwood setinstrument'. 'harwood imheader <imagen> IMAGETYP' muestra lo que dicen realmente los cuadros."
 
-#: harwood/tasks/ccdred.py:2186
+#: harwood/tasks/ccdred.py:2261
 msgid "Group CCD images into lists by position, title, date, type or subset."
 msgstr "Agrupar imágenes de CCD en listas por posición, título, fecha, tipo o subconjunto."
 
-#: harwood/tasks/ccdred.py:2194
+#: harwood/tasks/ccdred.py:2269
 msgid "A night is easier to reduce as lists: the flats of one filter, the frames of one field, one date at a time."
 msgstr "Una noche es más fácil de reducir en listas: los flats de un filtro, los cuadros de un campo, una fecha a la vez."
 
-#: harwood/tasks/ccdred.py:2197
+#: harwood/tasks/ccdred.py:2272
 msgid "Each file lists one group's images, one per line, for any task's @list input."
 msgstr "Cada archivo lista las imágenes de un grupo, una por línea, para la entrada @lista de cualquier tarea."
 
-#: harwood/tasks/ccdred.py:2248
+#: harwood/tasks/ccdred.py:2323
 #, python-brace-format
 msgid "{0}: {1} -- not grouped"
 msgstr "{0}: {1} -- no agrupada"
 
-#: harwood/tasks/ccdred.py:2248
+#: harwood/tasks/ccdred.py:2323
 msgid "check the header with 'harwood imheader', or the keyword names in the instrument translation"
 msgstr "compruebe la cabecera con 'harwood imheader', o los nombres de las palabras clave en la traducción del instrumento"
 
-#: harwood/tasks/ccdred.py:2269
+#: harwood/tasks/ccdred.py:2344
 #, python-brace-format
 msgid "{0} already exists; the names are added to it, as IRAF does"
 msgstr "{0} ya existe; los nombres se agregan a él, como en IRAF"
 
-#: harwood/tasks/ccdred.py:2269
+#: harwood/tasks/ccdred.py:2344
 #, python-brace-format
 msgid "delete {0} first to start the list afresh"
 msgstr "borre {0} antes para empezar la lista de cero"
 
-#: harwood/tasks/ccdred.py:2273
+#: harwood/tasks/ccdred.py:2348
 #, python-brace-format
 msgid "{0} already listed {1} of these images ({2}{3}): they were not added again, where IRAF would list them twice"
 msgstr "{0} ya tenía {1} de estas imágenes ({2}{3}): no se agregaron de nuevo, mientras que IRAF las listaría dos veces"
 
-#: harwood/tasks/ccdred.py:2273
+#: harwood/tasks/ccdred.py:2348
 #, python-brace-format
 msgid "nothing, unless the list should start afresh: then delete {0}"
 msgstr "nada, a menos que la lista deba empezar de cero: entonces borre {0}"
 
-#: harwood/tasks/ccdred.py:2336
-#: harwood/tasks/ccdred.py:2341
+#: harwood/tasks/ccdred.py:2411
+#: harwood/tasks/ccdred.py:2416
 msgid "Parameter value is not a number"
 msgstr "Parameter value is not a number"
 
-#: harwood/tasks/ccdred.py:2336
-#: harwood/tasks/ccdred.py:2341
+#: harwood/tasks/ccdred.py:2411
+#: harwood/tasks/ccdred.py:2416
 #, python-brace-format
 msgid "give a number for {0}"
 msgstr "dé un número para {0}"
 
-#: harwood/tasks/ccdred.py:2365
+#: harwood/tasks/ccdred.py:2440
 msgid "Edit CCD image headers through the instrument's translation."
 msgstr "Edita cabeceras de imágenes CCD mediante la traducción del instrumento."
 
-#: harwood/tasks/ccdred.py:2371
+#: harwood/tasks/ccdred.py:2446
 msgid "ccdred's name, not the keyword: the translation says which keyword and, for an image type, how this instrument writes it."
 msgstr "El nombre de ccdred, no la palabra clave: la traducción dice cuál palabra clave y, para un tipo de imagen, cómo lo escribe este instrumento."
 
-#: harwood/tasks/ccdred.py:2402
+#: harwood/tasks/ccdred.py:2477
 msgid "An image of the bad pixels from a bad pixel file."
 msgstr "Una imagen de los píxeles malos a partir de un archivo de píxeles malos."
 
-#: harwood/tasks/ccdred.py:2406
+#: harwood/tasks/ccdred.py:2481
 msgid "To see the bad pixels against the data, blink one against the other, or to carry them through arithmetic."
 msgstr "Para ver los píxeles malos contra los datos, alternar uno con otro, o llevarlos por la aritmética."
 
-#: harwood/tasks/ccdred.py:2421
+#: harwood/tasks/ccdred.py:2496
 msgid "check the bad pixel file's name"
 msgstr "compruebe el nombre del archivo de píxeles malos"
 
-#: harwood/tasks/ccdred.py:2504
+#: harwood/tasks/ccdred.py:2579
 msgid "A bad pixel mask from a flat field or a ratio of flats."
 msgstr "Una máscara de píxeles malos a partir de un flat o de un cociente de flats."
 
-#: harwood/tasks/ccdred.py:2508
+#: harwood/tasks/ccdred.py:2583
 msgid "A ratio of two flats at different levels leaves only what does not flat field, and what stands out from it is really bad."
 msgstr "Un cociente de dos flats a niveles distintos deja solo lo que no se corrige con flat, y lo que se destaca de eso es malo de verdad."
 
-#: harwood/tasks/ccdred.py:2512
+#: harwood/tasks/ccdred.py:2587
 msgid "A mask, to give to fixpix or ccdproc."
 msgstr "Una máscara, para dar a fixpix o a ccdproc."
 
-#: harwood/tasks/ccdred.py:2522
+#: harwood/tasks/ccdred.py:2597
 #: harwood/tasks/immatch.py:913
 #, python-brace-format
 msgid "{0} is not two-dimensional"
 msgstr "{0} no es bidimensional"
 
-#: harwood/tasks/ccdred.py:2522
+#: harwood/tasks/ccdred.py:2597
 msgid "give a frame, or a section of one"
 msgstr "dé un cuadro, o una sección de uno"
 
-#: harwood/tasks/ccdred.py:2525
+#: harwood/tasks/ccdred.py:2600
 #, python-brace-format
 msgid "{0} is smaller than the box for the sigma, {1}x{2}"
 msgstr "{0} es menor que la caja del sigma, {1}x{2}"
 
-#: harwood/tasks/ccdred.py:2525
+#: harwood/tasks/ccdred.py:2600
 msgid "use a larger frame, or a smaller --ncsig and --nlsig"
 msgstr "use un cuadro mayor, o --ncsig y --nlsig menores"
 
-#: harwood/tasks/ccdred.py:2558
+#: harwood/tasks/ccdred.py:2633
 msgid "Review and edit instrument translation files."
 msgstr "Revisar y editar archivos de traducción del instrumento."
 
-#: harwood/tasks/ccdred.py:2563
+#: harwood/tasks/ccdred.py:2638
 msgid "A wrong keyword here is a frame processed as what it is not."
 msgstr "Una palabra clave errónea aquí es un cuadro procesado como lo que no es."
 
-#: harwood/tasks/ccdred.py:363
+#: harwood/tasks/ccdred.py:365
 msgid "Process CCD images: overscan, trim, bias, dark, flat, illumination, fringe."
 msgstr "Procesar imágenes de CCD: overscan, recorte, bias, dark, flat, iluminación, franjas."
 
-#: harwood/tasks/ccdred.py:388
+#: harwood/tasks/ccdred.py:390
 #, python-brace-format
 msgid "Every frame is classified by its IMAGETYP, translated through the '{0}' instrument file. That is what lets the calibrations be found rather than named."
 msgstr "Cada cuadro se clasifica por su IMAGETYP, traducido por el archivo de instrumento '{0}'. Eso es lo que permite encontrar las calibraciones en vez de nombrarlas."
 
-#: harwood/tasks/ccdred.py:402
+#: harwood/tasks/ccdred.py:404
 #, python-brace-format
 msgid "No --{0} was given, so the {1} frame was taken from the input list by its image type. It is corrected first, then used."
 msgstr "No se dio --{0}, así que el cuadro de {1} se tomó de la lista de entrada por su tipo de imagen. Se corrige primero, después se usa."
 
-#: harwood/tasks/ccdred.py:409
+#: harwood/tasks/ccdred.py:411
 msgid "Flats are matched to frames by subset -- the filter, or whatever else separates one set of flats from another. A V frame gets the V flat without anyone saying so."
 msgstr "Los flats se emparejan con los cuadros por subconjunto -- el filtro, o lo que sea que separe un conjunto de flats de otro. Un cuadro en V recibe el flat V sin que nadie lo diga."
 
-#: harwood/tasks/ccdred.py:460
+#: harwood/tasks/ccdred.py:462
 msgid "Writing in place is safe here only because every step applied is marked in the header, so running again corrects nothing twice. The originals are gone either way."
 msgstr "Escribir en el lugar solo es seguro aquí porque cada paso aplicado queda marcado en la cabecera, así que ejecutarlo otra vez no corrige nada dos veces. Los originales se pierden de todos modos."
 
-#: harwood/tasks/ccdred.py:460
+#: harwood/tasks/ccdred.py:462
 msgid "Nowhere was named, so the run gets its own dated directory and the frames keep their names. What made them is written beside them, in run.yaml."
 msgstr "No se dio un destino, así que la ejecución tiene su propia carpeta con fecha y los cuadros mantienen sus nombres. Lo que los hizo queda escrito junto a ellos, en run.yaml."
 
-#: harwood/tasks/ccdred.py:486
+#: harwood/tasks/ccdred.py:488
 #: harwood/tasks/crutil.py:499
 #: harwood/tasks/fluxcal.py:209
 #, python-brace-format
 msgid "cursor file '{0}' does not exist"
 msgstr "el archivo de cursor '{0}' no existe"
 
-#: harwood/tasks/ccdred.py:486
+#: harwood/tasks/ccdred.py:488
 msgid "write one key a line, 'x y 1 key' or ':command', each fit up to its q; or use --interactive for the window"
 msgstr "escriba una tecla por línea, 'x y 1 tecla' o ':comando', cada ajuste hasta su q; o use --interactive para la ventana"
 
-#: harwood/tasks/ccdred.py:492
+#: harwood/tasks/ccdred.py:494
 #: harwood/tasks/longslit.py:425
 #: harwood/tasks/longslit.py:711
 #, python-brace-format
 msgid "answers file '{0}' does not exist"
 msgstr "el archivo de respuestas '{0}' no existe"
 
-#: harwood/tasks/ccdred.py:492
+#: harwood/tasks/ccdred.py:494
 #: harwood/tasks/longslit.py:425
 #: harwood/tasks/onedtools.py:3220
 msgid "write one answer a line: no, yes, NO or YES"
 msgstr "escriba una respuesta por línea: no, yes, NO o YES"
 
-#: harwood/tasks/ccdred.py:579
+#: harwood/tasks/ccdred.py:521
+#, python-brace-format
+msgid "{0}{1}: the header says more than one amplifier read this image, and ccdproc treats it as one."
+msgstr "{0}{1}: la cabecera dice que más de un amplificador leyó esta imagen, y ccdproc la trata como uno solo."
+
+#: harwood/tasks/ccdred.py:521
+msgid "use harwood quadproc, which takes the same parameters and corrects the part of each amplifier with its own overscan."
+msgstr "use harwood quadproc, que acepta los mismos parámetros y corrige la parte de cada amplificador con su propio overscan."
+
+#: harwood/tasks/ccdred.py:604
 #, python-brace-format
 msgid "no gain for {0} of {1} image(s) ({2}{3}), so no variance was written for them: it cannot be known without one."
 msgstr "sin ganancia para {0} de {1} imagen(es) ({2}{3}), así que no se escribió varianza para ellas: no se puede conocer sin ella."
 
-#: harwood/tasks/ccdred.py:579
+#: harwood/tasks/ccdred.py:604
 msgid "give --gain (electrons per ADU) and --readnoise, or the header keywords that hold them; the instrument's sheet or the observatory's web page has them."
 msgstr "dé --gain (electrones por ADU) y --readnoise, o las palabras clave de la cabecera que los guardan; la ficha del instrumento o la página del observatorio los tienen."
 
-#: harwood/tasks/ccdred.py:587
+#: harwood/tasks/ccdred.py:612
 #, python-brace-format
 msgid "{0} image(s) were corrected in place. The header marks mean running again corrects nothing twice, but the originals are gone."
 msgstr "{0} imagen(es) se corrigieron en el lugar. Las marcas de la cabecera hacen que ejecutarlo otra vez no corrija nada dos veces, pero los originales se perdieron."
 
-#: harwood/tasks/ccdred.py:587
+#: harwood/tasks/ccdred.py:612
 msgid "give --output next time so the raw frames survive. To get them back now you would have to copy them from the archive again."
 msgstr "dé --output la próxima vez para que sobrevivan los cuadros crudos. Para recuperarlos ahora habría que copiarlos otra vez del archivo."
 
-#: harwood/tasks/ccdred.py:670
+#: harwood/tasks/ccdred.py:695
 #, python-brace-format
 msgid "Can't delete or make backup of original image {0}: {1} is not a directory"
 msgstr "Can't delete or make backup of original image {0}: {1} no es un directorio"
 
-#: harwood/tasks/ccdred.py:670
+#: harwood/tasks/ccdred.py:695
 msgid "make the directory the backup prefix names, or give a prefix such as B for Bobj001.fits"
 msgstr "cree el directorio que nombra el prefijo del backup, o dé un prefijo como B para Bobj001.fits"
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "Bad columns and hot pixels carry no information, and a bad column running through a star ruins its photometry silently. Each bad region is replaced by interpolating across its narrowest side, as IRAF does -- a bad column along the rows, a bad row along the columns -- which makes the image look right without making the data real, so the mask travels with the frame."
 msgstr "Las columnas malas y los píxeles calientes no llevan información, y una columna mala que atraviesa una estrella arruina su fotometría en silencio. Cada región mala se reemplaza interpolando por su lado más estrecho, como hace IRAF -- una columna mala a lo largo de las filas, una fila mala a lo largo de las columnas --, lo que hace que la imagen parezca correcta sin volver reales los datos, así que la máscara viaja con el cuadro."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "The overscan is a strip of pixels the detector reads out without exposing them, so it carries the electronic offset the amplifier adds to every pixel and nothing else. That offset drifts during a readout, so it is fitted as a function of row rather than averaged to one number, and the fit is subtracted from the whole frame."
 msgstr "El overscan es una franja de píxeles que el detector lee sin exponer, así que lleva el desplazamiento electrónico que el amplificador suma a todo píxel y nada más. Ese desplazamiento deriva durante la lectura, así que se ajusta como función de la fila en vez de promediarse en un número, y el ajuste se resta del cuadro entero."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "The edges of a CCD are not illuminated: the overscan strip, and usually a row or two at each border that the shutter or the mask clips. Keeping them means every later statistic is computed over pixels that never saw sky."
 msgstr "Los bordes de un CCD no se iluminan: la franja de overscan, y por lo general una o dos filas en cada borde que recortan el obturador o la máscara. Conservarlos hace que toda estadística posterior se calcule sobre píxeles que nunca vieron cielo."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "Even with the overscan removed, the bias has structure that varies from pixel to pixel and not from row to row -- fixed pattern in the amplifier and the clocking. A bias frame is a zero-second exposure, so it holds that pattern and nothing else; subtracting it removes what the overscan fit could not see."
 msgstr "Aun sin el overscan, el bias tiene estructura que varía de píxel a píxel y no de fila a fila -- patrón fijo del amplificador y del reloj. Un cuadro de bias es una exposición de cero segundos, así que guarda ese patrón y nada más; restarlo quita lo que el ajuste del overscan no podía ver."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "Thermal electrons accumulate in each pixel whether or not light falls on it, at a rate that depends on the temperature and varies across the chip. The dark frame measures that rate, and is scaled to this exposure's time before subtraction -- twice the exposure, twice the dark."
 msgstr "Los electrones térmicos se acumulan en cada píxel caiga luz en él o no, a un ritmo que depende de la temperatura y varía por el chip. El cuadro de dark mide ese ritmo, y se escala al tiempo de esta exposición antes de restarlo -- el doble de exposición, el doble de dark."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "Above its full well a pixel stops counting, and its value is a floor, not a measurement. It is flagged in the DQ while the frame is raw -- after the bias and the flat are off, the level it hit is no longer the number the detector reported."
 msgstr "Por encima del pozo lleno un píxel deja de contar, y su valor es un piso, no una medida. Se marca en el DQ mientras el cuadro está crudo -- después de quitar el bias y el flat, el nivel que alcanzó ya no es el número que informó el detector."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "With the overscan and the bias subtracted, what is left in a pixel counts the electrons it collected -- star, sky and dark current. Their number fluctuates as Poisson says, and the amplifier adds its read noise, so the variance is data/gain + (readnoise/gain)^2, in ADU^2. From here on it travels with the data: the dark and the flat add their own."
 msgstr "Con el overscan y el bias restados, lo que queda en un píxel cuenta los electrones que recogió -- estrella, cielo y corriente oscura. Su número fluctúa como dice Poisson, y el amplificador suma su ruido de lectura, así que la varianza es data/gain + (readnoise/gain)^2, en ADU^2. De aquí en adelante viaja con los datos: el dark y el flat suman la suya."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "A flat is about to be divided into every frame of the night, so a pixel near zero in it -- a dead column, a vignetted corner -- would turn into an enormous value in each of them. IRAF raises anything below minreplace to it when it processes a flat, and so does harwood."
 msgstr "Un flat se va a dividir en cada cuadro de la noche, así que un píxel cerca de cero en él -- una columna muerta, una esquina viñeteada -- se volvería un valor enorme en cada uno. IRAF sube todo lo que está debajo de minreplace hasta ese valor cuando procesa un flat, y harwood también."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "Pixels do not respond equally: quantum efficiency varies across the chip, dust on the window shadows it, and the optics vignette the corners. A flat field is a uniformly lit exposure, so it measures the response of every pixel relative to the rest. Dividing by it, normalised to one, turns counts into a quantity proportional to the light that arrived."
 msgstr "Los píxeles no responden igual: la eficiencia cuántica varía por el chip, el polvo en la ventana hace sombra, y la óptica viñetea las esquinas. Un flat es una exposición iluminada de manera uniforme, así que mide la respuesta de cada píxel respecto del resto. Dividir por él, normalizado a uno, convierte cuentas en una magnitud proporcional a la luz que llegó."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "A dome flat is lit differently from the sky, by a pattern that is smooth across the chip. An illumination image holds that pattern, usually from dark-sky flats, and dividing by it, normalised by its mean, flattens the sky."
 msgstr "Un flat de cúpula se ilumina de manera distinta que el cielo, con un patrón suave por el chip. Una imagen de iluminación guarda ese patrón, por lo general de flats de cielo oscuro, y dividir por ella, normalizada por su media, aplana el cielo."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "In the red, night-sky lines interfere in the thin chip and print a pattern that adds to the sky and does not divide. A fringe image holds it for some exposure, and it is subtracted scaled by the exposure times."
 msgstr "En el rojo, las líneas del cielo nocturno interfieren en el chip delgado e imprimen un patrón que se suma al cielo y no divide. Una imagen de franjas lo guarda para alguna exposición, y se resta escalado por los tiempos de exposición."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "A zero's structure can run only along the readout, the same for every line. Averaging across that axis leaves the structure and removes the noise of all those pixels."
 msgstr "La estructura de un zero solo puede correr a lo largo de la lectura, la misma en cada línea. Promediar en ese eje deja la estructura y quita el ruido de todos esos píxeles."
 
-#: harwood/tasks/ccdred.py:681
+#: harwood/tasks/ccdred.py:706
 msgid "A scanned detector moves the charge while it exposes, so each pixel of the image was seen by several real pixels, and the calibrations have to be made the same way: a moving average over the scan, or a single line for a scan as long as the exposure."
 msgstr "Un detector de barrido mueve la carga mientras expone, así que cada píxel de la imagen fue visto por varios píxeles reales, y las calibraciones tienen que hacerse de la misma manera: una media móvil sobre el barrido, o una sola línea para un barrido tan largo como la exposición."
 
-#: harwood/tasks/ccdred.py:855
+#: harwood/tasks/ccdred.py:894
 #, python-brace-format
 msgid "{0} is a cube of {1}; ccdproc corrects planes"
 msgstr "{0} es un cubo de {1}; ccdproc corrige planos"
 
-#: harwood/tasks/ccdred.py:855
+#: harwood/tasks/ccdred.py:894
 #, python-brace-format
 msgid "name one plane, e.g. '{0}[*,*,1]', or copy each one out first: harwood imcopy '{1}[*,*,1]' plane1.fits"
 msgstr "indique un plano, por ejemplo '{0}[*,*,1]', o copie cada uno antes: harwood imcopy '{1}[*,*,1]' plane1.fits"
@@ -8092,19 +8221,19 @@ msgstr "Exposure time for {0} not found."
 msgid "name its keyword with --exposure"
 msgstr "indique la palabra clave con --exposure"
 
-#: harwood/tasks/imcombine.py:1064
+#: harwood/tasks/imcombine.py:1067
 msgid "Combine bias frames. Preset of imcombine."
 msgstr "Combinar cuadros de bias. Preajuste de imcombine."
 
-#: harwood/tasks/imcombine.py:1070
+#: harwood/tasks/imcombine.py:1073
 msgid "Combine dark frames, scaled by exposure time. Preset of imcombine."
 msgstr "Combinar cuadros de dark, escalados por el tiempo de exposición. Preajuste de imcombine."
 
-#: harwood/tasks/imcombine.py:1076
+#: harwood/tasks/imcombine.py:1079
 msgid "Combine flat fields, one per filter, scaled to a common level. Preset of imcombine."
 msgstr "Combinar flats, uno por filtro, escalados a un nivel común. Preajuste de imcombine."
 
-#: harwood/tasks/imcombine.py:1085
+#: harwood/tasks/imcombine.py:1088
 msgid "ccdred's combine: images of a type, by subset if asked, with ccdred's scaling. Preset of imcombine."
 msgstr "El combine de ccdred: imágenes de un tipo, por subconjunto si se pide, con la escala de ccdred. Preajuste de imcombine."
 
@@ -8204,38 +8333,38 @@ msgstr "El cuadro combinado lleva tarjetas IMCMB con el nombre de cada entrada, 
 msgid "Combine images pixel by pixel, with rejection."
 msgstr "Combinar imágenes píxel a píxel, con rechazo."
 
-#: harwood/tasks/imcombine.py:484
+#: harwood/tasks/imcombine.py:486
 #, python-brace-format
 msgid "{0} has no grow or weight in IRAF -- ccdred's combine is called with grow=0 and weight=no"
 msgstr "{0} no tiene grow ni peso en IRAF -- el combine de ccdred se llama con grow=0 y weight=no"
 
-#: harwood/tasks/imcombine.py:484
+#: harwood/tasks/imcombine.py:486
 msgid "use imcombine for those, with this preset's other values"
 msgstr "use imcombine para esos, con los demás valores de este preajuste"
 
-#: harwood/tasks/imcombine.py:725
+#: harwood/tasks/imcombine.py:727
 msgid "can't project one dimensional images"
 msgstr "can't project one dimensional images"
 
-#: harwood/tasks/imcombine.py:725
+#: harwood/tasks/imcombine.py:727
 msgid "--project is for a cube"
 msgstr "--project es para un cubo"
 
-#: harwood/tasks/imcombine.py:799
+#: harwood/tasks/imcombine.py:801
 #, python-brace-format
 msgid "an image has no keyword {0}"
 msgstr "una imagen no tiene la palabra clave {0}"
 
-#: harwood/tasks/imcombine.py:799
+#: harwood/tasks/imcombine.py:801
 msgid "give the number, or a keyword every image has"
 msgstr "dé el número, o una palabra clave que tengan todas las imágenes"
 
-#: harwood/tasks/imcombine.py:919
+#: harwood/tasks/imcombine.py:921
 #, python-brace-format
 msgid "{0} of the {1} images carry no variance ({2}{3}), so the combined one has none either."
 msgstr "{0} de las {1} imágenes no tienen varianza ({2}{3}), así que la combinada tampoco tiene."
 
-#: harwood/tasks/imcombine.py:919
+#: harwood/tasks/imcombine.py:921
 msgid "give them one: ccdproc writes it when it knows the gain."
 msgstr "deles una: ccdproc la escribe cuando conoce la ganancia."
 
@@ -15673,6 +15802,192 @@ msgstr "La primera línea de un catálogo de texto es #K IRAF, y una tabla es FI
 #, python-brace-format
 msgid "list file '{0}' does not exist"
 msgstr "el archivo de lista '{0}' no existe"
+
+#: harwood/tasks/quadred.py:1031
+msgid "Combine zeros read out by several amplifiers. Preset of imcombine."
+msgstr "Combina ceros leídos por varios amplificadores. Preajuste de imcombine."
+
+#: harwood/tasks/quadred.py:1035
+msgid "Combine darks read out by several amplifiers, scaled by exposure time. Preset of imcombine."
+msgstr "Combina darks leídos por varios amplificadores, escalados por el tiempo de exposición. Preajuste de imcombine."
+
+#: harwood/tasks/quadred.py:1040
+msgid "Combine flats read out by several amplifiers, one for each filter. Preset of imcombine."
+msgstr "Combina flats leídos por varios amplificadores, uno para cada filtro. Preajuste de imcombine."
+
+#: harwood/tasks/quadred.py:122
+msgid "Process images read out by several amplifiers, each with its overscan."
+msgstr "Procesa imágenes leídas por varios amplificadores, cada uno con su overscan."
+
+#: harwood/tasks/quadred.py:182
+#, python-brace-format
+msgid "{0}: the header has no trim section for amplifier {1}, as when it was not read"
+msgstr "{0}: la cabecera no tiene sección de recorte para el amplificador {1}, como cuando no se leyó"
+
+#: harwood/tasks/quadred.py:182
+msgid "without one of its parts the image cannot be put together: process the parts there are, from harwood quadsplit, with ccdproc"
+msgstr "sin una de sus partes la imagen no se puede recomponer: procese las partes que hay, de harwood quadsplit, con ccdproc"
+
+#: harwood/tasks/quadred.py:349
+msgid "Take an image apart, one image for each amplifier that read it."
+msgstr "Desarma una imagen, una imagen para cada amplificador que la leyó."
+
+#: harwood/tasks/quadred.py:376
+#, python-brace-format
+msgid "{0} already there, and --no-clobber keeps it"
+msgstr "{0} ya existe, y --no-clobber la conserva"
+
+#: harwood/tasks/quadred.py:376
+msgid "leave --no-clobber out to write over it, or give another --output"
+msgstr "quite --no-clobber para escribir encima, o dé otro --output"
+
+#: harwood/tasks/quadred.py:381
+#, python-brace-format
+msgid "no part was written for amplifier {0}: it has no trim section in the header, as when it was not read."
+msgstr "no se escribió ninguna parte para el amplificador {0}: no tiene sección de recorte en la cabecera, como cuando no se leyó."
+
+#: harwood/tasks/quadred.py:381
+msgid "if it was, write its TSEC keyword with harwood hedit and split again."
+msgstr "si se leyó, escriba su palabra clave TSEC con harwood hedit y separe otra vez."
+
+#: harwood/tasks/quadred.py:41
+msgid "Each amplifier adds its own bias level and has its own gain, so the image is taken apart, each part corrected with its own overscan, and put together again. From then on it is one image of the chip, and the bias, the dark and the flat are done to it whole."
+msgstr "Cada amplificador suma su propio nivel de bias y tiene su propia ganancia, así que la imagen se desarma, cada parte se corrige con su propio overscan y todo se vuelve a armar. De ahí en adelante es una sola imagen del chip, y el bias, el dark y el flat se le hacen entera."
+
+#: harwood/tasks/quadred.py:41
+msgid "One image for each amplifier, with the sections of its part in the header, is what any task that knows of one amplifier can work on."
+msgstr "Una imagen para cada amplificador, con las secciones de su parte en la cabecera, es algo en lo que puede trabajar cualquier tarea que conoce un solo amplificador."
+
+#: harwood/tasks/quadred.py:41
+msgid "The parts go side by side by their labels, and the header says where each one is."
+msgstr "Las partes van lado a lado según sus nombres, y la cabecera dice dónde está cada una."
+
+#: harwood/tasks/quadred.py:41
+msgid "In electrons the parts of the image are on the same scale: a step between them that is not in the sky is a gain that is off."
+msgstr "En electrones las partes de la imagen están en la misma escala: un escalón entre ellas que no está en el cielo es una ganancia equivocada."
+
+#: harwood/tasks/quadred.py:41
+msgid "The header has the sections of each amplifier, or those of the whole image, which are shared among them."
+msgstr "La cabecera tiene las secciones de cada amplificador, o las de toda la imagen, que se reparten entre ellos."
+
+#: harwood/tasks/quadred.py:41
+msgid "The place given for the first amplifier, as far from the corner where each one starts to read: the same pixels of the readout for them all."
+msgstr "El lugar dado para el primer amplificador, a la misma distancia de la esquina donde cada uno empieza a leer: los mismos píxeles de la lectura para todos."
+
+#: harwood/tasks/quadred.py:41
+msgid "The noise of the light grows as the square root of the electrons and the read noise does not, so the difference of two equal flats, less that of two zeros, says how many electrons a count is. The differences leave out whatever is the same in both."
+msgstr "El ruido de la luz crece con la raíz cuadrada de los electrones y el de lectura no, así que la diferencia de dos flats iguales, menos la de dos ceros, dice cuántos electrones vale una cuenta. Las diferencias dejan fuera todo lo que es igual en ambos."
+
+#: harwood/tasks/quadred.py:41
+msgid "A stuck bit, a gain that is off or an amplifier that saturates before the others shows in the shape of its histogram beside theirs."
+msgstr "Un bit trabado, una ganancia equivocada o un amplificador que satura antes que los otros se ve en la forma de su histograma junto a los demás."
+
+#: harwood/tasks/quadred.py:432
+msgid "Join the parts of an image that quadsplit took apart."
+msgstr "Une las partes de una imagen que quadsplit separó."
+
+#: harwood/tasks/quadred.py:445
+#, python-brace-format
+msgid "there is no part of {0}"
+msgstr "no hay ninguna parte de {0}"
+
+#: harwood/tasks/quadred.py:445
+#, python-brace-format
+msgid "they are {0}.11.fits, {1}.12.fits and so on, as harwood quadsplit writes them"
+msgstr "son {0}.11.fits, {1}.12.fits y así sucesivamente, como las escribe harwood quadsplit"
+
+#: harwood/tasks/quadred.py:475
+#, python-brace-format
+msgid "{0} is there, and joining the parts would write over it"
+msgstr "{0} existe, y unir las partes escribiría encima de ella"
+
+#: harwood/tasks/quadred.py:475
+#, python-brace-format
+msgid "give --output another name, --backup B to keep the original as B{0}, or --inplace to lose it"
+msgstr "dé otro nombre en --output, --backup B para guardar la original como B{0}, o --inplace para perderla"
+
+#: harwood/tasks/quadred.py:575
+msgid "Multiply or divide the part of each amplifier by its own factor."
+msgstr "Multiplica o divide la parte de cada amplificador por su propio factor."
+
+#: harwood/tasks/quadred.py:587
+msgid "one of the factors to divide by is zero"
+msgstr "uno de los factores por los que dividir es cero"
+
+#: harwood/tasks/quadred.py:587
+msgid "give the gain of each amplifier, as harwood gainmeasure finds it"
+msgstr "dé la ganancia de cada amplificador, como la encuentra harwood gainmeasure"
+
+#: harwood/tasks/quadred.py:708
+msgid "Write the sections of an image that each amplifier read."
+msgstr "Escribe las secciones de una imagen que leyó cada amplificador."
+
+#: harwood/tasks/quadred.py:731
+#, python-brace-format
+msgid "{0}{1}: no {2} in the place asked for."
+msgstr "{0}{1}: no hay {2} en el lugar pedido."
+
+#: harwood/tasks/quadred.py:731
+msgid "a trimmed image has no overscan left; and a section is counted in the pixels of the whole image."
+msgstr "una imagen recortada ya no tiene overscan; y una sección se cuenta en los píxeles de toda la imagen."
+
+#: harwood/tasks/quadred.py:773
+msgid "Gain and read noise of each amplifier, from two flats and two zeros."
+msgstr "Ganancia y ruido de lectura de cada amplificador, a partir de dos flats y dos ceros."
+
+#: harwood/tasks/quadred.py:789
+#, python-brace-format
+msgid "{0} is not of the size of {1}"
+msgstr "{0} no es del tamaño de {1}"
+
+#: harwood/tasks/quadred.py:789
+msgid "give four raw images of the same detector and readout"
+msgstr "dé cuatro imágenes crudas del mismo detector y de la misma lectura"
+
+#: harwood/tasks/quadred.py:814
+#, python-brace-format
+msgid "no amplifier has data in {0}"
+msgstr "ningún amplificador tiene datos en {0}"
+
+#: harwood/tasks/quadred.py:814
+#, python-brace-format
+msgid "the first one's is {0}"
+msgstr "los del primero son {0}"
+
+#: harwood/tasks/quadred.py:822
+#, python-brace-format
+msgid "no gain for amplifier {0}: the difference of the flats is no noisier than that of the zeros."
+msgstr "sin ganancia para el amplificador {0}: la diferencia de los flats no tiene más ruido que la de los ceros."
+
+#: harwood/tasks/quadred.py:822
+msgid "give two different exposures, with thousands of counts in the flats and none saturated."
+msgstr "dé dos exposiciones distintas, con miles de cuentas en los flats y ninguna saturada."
+
+#: harwood/tasks/quadred.py:855
+#, python-brace-format
+msgid "no {0} in {1}"
+msgstr "no hay {0} en {1}"
+
+#: harwood/tasks/quadred.py:855
+msgid "a trimmed image has no overscan left; use --window datasec"
+msgstr "una imagen recortada ya no tiene overscan; use --window datasec"
+
+#: harwood/tasks/quadred.py:866
+msgid "Statistics of the part of an image that each amplifier read."
+msgstr "Estadísticas de la parte de una imagen que leyó cada amplificador."
+
+#: harwood/tasks/quadred.py:931
+msgid "Histograms of the parts of an image that each amplifier read."
+msgstr "Histogramas de las partes de una imagen que leyó cada amplificador."
+
+#: harwood/tasks/quadred.py:952
+#, python-brace-format
+msgid "amplifier {0} has no data range in {1}"
+msgstr "el amplificador {0} no tiene intervalo de datos en {1}"
+
+#: harwood/tasks/quadred.py:952
+msgid "every pixel there has the same value; give --z1 and --z2 around it"
+msgstr "todos los píxeles ahí tienen el mismo valor; dé --z1 y --z2 alrededor de él"
 
 #: harwood/tasks/rskysub.py:113
 #, python-brace-format

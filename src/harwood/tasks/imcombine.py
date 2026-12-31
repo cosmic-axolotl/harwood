@@ -310,6 +310,8 @@ class ImCombine(Task[ImCombineParams]):
     Params = ImCombineParams
     #: Which IRAF's scaling: images.imcombine's, or ccdred's combine (presets).
     flavor = "imcombine"
+    #: What --process runs over the images first: zerocombine.cl's ccdproc, or quadproc.
+    processor = "ccdproc"
 
     presets: dict[str, dict[str, Any]] = {
         # IRAF's own, from ccdred's zerocombine.cl, darkcombine.cl, flatcombine.cl.
@@ -397,7 +399,7 @@ class ImCombine(Task[ImCombineParams]):
             # zerocombine.cl's: ccdproc (ims, output="", ccdtype=ccdtype, noproc=no)
             from ..core.runner import run as run_task
 
-            run_task("ccdproc", input=[str(s) for s in specs], inplace=True,
+            run_task(self.processor, input=[str(s) for s in specs], inplace=True,
                      ccdtype=params.ccdtype)
         self._printed = []
         groups = _group(specs, params)
@@ -635,8 +637,8 @@ class ImCombine(Task[ImCombineParams]):
             darks = [float(h.get("DARKTIME", t)) for h, t in zip(headers, times,
                                                                    strict=True)]
             weights, scales = scaling.weights, scaling.scales
-            header[params.exposure_key] = float(sum(weights * np.array(times) / scales))
-            header["DARKTIME"] = float(sum(weights * np.array(darks) / scales))
+            header[params.exposure_key] = _seven(sum(weights * np.array(times) / scales))
+            header["DARKTIME"] = _seven(sum(weights * np.array(darks) / scales))
         history = [
             f"imcombine: combine={params.combine} reject={params.reject} "
             f"lsigma={params.lsigma} hsigma={params.hsigma}",
@@ -1044,7 +1046,8 @@ class CcdCombineParams(ImCombineParams):
                            "unless asked: it rewrites the inputs.")
 
 
-def _make_preset(name: str, doc: str, defaults: dict[str, Any]):
+def _make_preset(name: str, doc: str, defaults: dict[str, Any], package: str = "ccdred",
+                 processor: str = "ccdproc", params: type = CcdCombineParams):
     """Register one of IRAF's *combine names as a preset of the engine.
 
     Section 3.2, "packages as presets": the user types the name they know and
@@ -1055,9 +1058,9 @@ def _make_preset(name: str, doc: str, defaults: dict[str, Any]):
     return register(type(
         name.title().replace("_", ""),
         (ImCombine,),
-        {"name": name, "package": "ccdred", "description": doc, "iraf": name,
-         "Params": CcdCombineParams, "presets": {}, "defaults": defaults,
-         "flavor": "ccdred"},
+        {"name": name, "package": package, "description": doc, "iraf": name,
+         "Params": params, "presets": {}, "defaults": defaults,
+         "flavor": "ccdred", "processor": processor},
     ))
 
 
@@ -1369,6 +1372,11 @@ def _group(specs, params) -> dict:
                                    file=getattr(params, "ssfile", subset_file.FILE))
         groups = {known.get(key, key): members for key, members in groups.items()}
     return groups
+
+
+def _seven(value) -> float:
+    """A real as IRAF writes it in a card, with seven digits: 60, not 60.000002."""
+    return float(f"{float(value):.7g}")
 
 
 def _with_subset(output, subset: str) -> Path:

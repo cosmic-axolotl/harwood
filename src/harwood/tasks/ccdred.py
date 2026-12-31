@@ -82,6 +82,8 @@ class _Run:
         #: what IRAF prints on the standard output (the prompts), and the plots written
         self.said: list[str] = []
         self.plots: list = []
+        #: frames already part of the way, in memory, in place of their files (quadproc)
+        self.ready: dict[str, _Frame] = {}
 
     def ask(self, prompt: str) -> str:
         """xt_answer: no, yes, NO or YES by minimum match; anything else, or the end of
@@ -496,9 +498,31 @@ class CcdProc(Task[CcdProcParams]):
             run.replies = iter(())      # nothing to answer with: yes stays yes
         token = _RUN.set(run)
         try:
-            return self._execute(params, specs, survey)
+            return self._execute(params, specs, self._first(params, specs, survey))
         finally:
             _RUN.reset(token)
+
+    def _first(self, params, specs, survey) -> dict:
+        """What comes before ccdproc's own steps, for the tasks made of it."""
+        return survey
+
+    def _doubts(self, params, survey) -> list:
+        """A frame read out by several amplifiers has an overscan for each of them, and
+        ccdproc would subtract one from them all."""
+        from ..core import quadgeom
+
+        if not (params.overscan or params.trim):
+            return []
+        several = [str(spec) for spec in survey["targets"]
+                   if quadgeom.readouts(_peek(spec), survey["instrument"]) > 1
+                   and not _already(_peek(spec), "trim")]
+        if not several:
+            return []
+        return [advice.warn(
+            f"{', '.join(several[:3])}{'...' if len(several) > 3 else ''}: the header says "
+            "more than one amplifier read this image, and ccdproc treats it as one.",
+            "use harwood quadproc, which takes the same parameters and corrects the part of "
+            "each amplifier with its own overscan.")]
 
     def _execute(self, params, specs, survey) -> TaskResult:
         import time
@@ -533,24 +557,25 @@ class CcdProc(Task[CcdProcParams]):
         # safe to run over a calibration that is already corrected.
         prepared = _prepare_calibrations(survey, params)
 
-        outputs, all_steps, history, warnings = [], [], [], []
+        outputs, all_steps, history = [], [], []
+        warnings = self._doubts(params, survey)
         no_gain = []
         for spec, destination in zip(targets, destinations, strict=True):
             began = iraf_clock(time.time())
             frame = _Frame.load(spec)
             _RUN.get().current = str(spec)
             header = frame.header
-            steps: list[Step] = []
             calibration = _calibration_for(header, survey, params)
             calibration = {key: prepared.get(str(value), value)
                            for key, value in calibration.items()}
 
             kind = survey["kinds"].get(spec, "object")
-            steps.extend(_process(frame, params, survey["instrument"], calibration, kind=kind,
-                                  warnings=warnings))
+            steps = _process(frame, params, survey["instrument"], calibration, kind=kind,
+                             warnings=warnings)
             if frame.var is None:
                 no_gain.append(Path(str(spec)).name)
             _finish(frame, kind, steps, params)
+            steps = _with_before(frame, steps)
             data = frame.data
             header = frame.header
 
@@ -778,6 +803,13 @@ def _survey(specs, params) -> dict:
             "counts": dict(Counter(kinds.values()))}
 
 
+def _needed(survey) -> set:
+    """The steps some image of the run goes through. A run over flats alone needs no flat,
+    which may not have been made yet."""
+    return {step for spec in survey["targets"]
+            for step in BY_TYPE.get(survey["kinds"][spec], ALL_STEPS)}
+
+
 def _prepare_calibrations(survey, params) -> dict:
     """Put the calibration frames through what they need first, as ccdcheck and ccdproc do
     inside set_zero, set_dark and set_flat: each by its own type, whatever its header says,
@@ -787,12 +819,12 @@ def _prepare_calibrations(survey, params) -> dict:
     """
 
     done: dict = {"_steps": [], "_warnings": []}
-    candidates = []
-    if params.zerocor and survey["zero"]:
+    candidates, needed = [], _needed(survey)
+    if params.zerocor and "zerocor" in needed and survey["zero"]:
         candidates.append(("zero", survey["zero"]))
-    if params.darkcor and survey["dark"]:
+    if params.darkcor and "darkcor" in needed and survey["dark"]:
         candidates.append(("dark", survey["dark"]))
-    if params.flatcor:
+    if params.flatcor and "flatcor" in needed:
         if params.flat:
             candidates.append(("flat", params.flat))
         candidates.extend(("flat", path) for path in survey["flats"].values())
@@ -809,6 +841,7 @@ def _prepare_calibrations(survey, params) -> dict:
         steps = _process(frame, params, survey["instrument"], calibration, kind=kind,
                          warnings=done["_warnings"])
         _finish(frame, kind, steps, params)
+        steps = _with_before(frame, steps)
         # what IRAF logs of it, when it processes it on the way: under its own name,
         # just before the first frame that uses it says so
         frame.steps = list(steps)
@@ -844,11 +877,17 @@ class _Frame:
     # The axes one pixel long above the plane (NAXIS3 = 1, as SOAR's Goodman
     # and other cameras write), taken off to work and put back on the output.
     stacked: tuple = ()
+    # The steps quadproc did to each amplifier's part before the whole's, and their flags.
+    before: tuple = ()
+    did: frozenset = frozenset()
 
     @classmethod
     def load(cls, spec) -> _Frame:
         from ..core import mef
 
+        run = _RUN.get()
+        if run is not None and str(spec) in run.ready:
+            return run.ready[str(spec)].copied()
         data, header, var, quality = mef.load(spec)
         stacked = tuple(data.shape[:-2])
         if any(n != 1 for n in stacked):
@@ -862,6 +901,15 @@ class _Frame:
 
         return cls(plane(data), header, plane(var), plane(quality).copy(),
                    Path(str(getattr(spec, "path", spec))), stacked=stacked)
+
+    def copied(self) -> _Frame:
+        """One to work on, this one left as it is."""
+        import copy
+
+        new = copy.copy(self)
+        new.data, new.header, new.dq = self.data.copy(), self.header.copy(), self.dq.copy()
+        new.var = None if self.var is None else self.var.copy()
+        return new
 
     def restacked(self, array):
         """`array` with the axes the input had above the plane put back."""
@@ -930,6 +978,7 @@ def _process(frame: _Frame, params, inst, calibration: dict,
     trimming = "trim" in allowed and params.trim
     if trimming and not _already(header, "trim"):
         if not trimsec:
+            _several_amplifiers(header, "TRIMSEC")
             raise ValueError(
                 "trim was asked for but no section was given and the header has no TRIMSEC. "
                 "Pass --trimsec '[1:2048,1:2048]'.")
@@ -1063,6 +1112,23 @@ def _process(frame: _Frame, params, inst, calibration: dict,
     return steps
 
 
+def _several_amplifiers(header, missing: str) -> None:
+    """A frame with sections for each amplifier has none for the whole."""
+    from ..core import quadgeom
+
+    if quadgeom.readouts(header) > 1:
+        advice.fail(f"the header has no {missing}, and says that more than one amplifier "
+                    "read this image",
+                    "use harwood quadproc, which takes the same parameters and corrects the "
+                    "part of each amplifier with its own sections")
+
+
+def _with_before(frame: _Frame, steps: list[Step]) -> list[Step]:
+    """The steps, after those quadproc did to the parts, and without their being skipped
+    the second time."""
+    return [*frame.before, *(s for s in steps if not (s.skipped and s.action in frame.did))]
+
+
 def _finish(frame: _Frame, kind: str, steps: list[Step], params) -> None:
     """What is left after the lines: a flat raises what is below minreplace, so that
     dividing by it can never divide by noise or zero; it and what has no known type take
@@ -1098,8 +1164,13 @@ def _finish(frame: _Frame, kind: str, steps: list[Step], params) -> None:
         total = np.float32(0.0)
         for line in inner:
             total = np.float32(total + ccdsections.asum(line))
-        mean = np.float32(np.float32(total / np.float32(inner.shape[1]))
-                          / np.float32(inner.shape[0]))
+        if frame.did:
+            # quadproc joins the parts and writes the header after: the mean is out of date
+            # by then, and ccdmean takes it again, with one division
+            mean = np.float32(total / np.float32(inner.size))
+        else:
+            mean = np.float32(np.float32(total / np.float32(inner.shape[1]))
+                              / np.float32(inner.shape[0]))
         frame.header["CCDMEAN"] = (_real_card(mean), "mean of the image after ccdproc")
         frame.header["CCDMEANT"] = (iraf_clock(time.time()),
                                     "when CCDMEAN was computed, IRAF's clock")
@@ -1343,6 +1414,9 @@ def _peek(spec):
     """Read one header, without the pixels."""
     from ..core import images
 
+    run = _RUN.get()
+    if run is not None and str(spec) in run.ready:
+        return run.ready[str(spec)].header
     return images.read_header(spec)
 
 
@@ -1472,6 +1546,7 @@ def _overscan(data, header, params, sec, section):
     if _already(header, "overscan"):
         return None, Step("overscan", skipped=True, reason="OVERSCAN already in the header")
     if not section:
+        _several_amplifiers(header, "BIASSEC")
         raise ValueError(
             "overscan was asked for but no section was given and the header has no BIASSEC. "
             "Pass --biassec '[2049:2080,*]'."

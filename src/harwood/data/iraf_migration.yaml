@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 353, partial: 0, planned: 24, replaced: 75, wontport: 162
+#   available: 364, partial: 0, planned: 13, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -649,7 +649,8 @@ tasks:
     note: "IRAF's pixels (14 cases), interactive too; slits go into one flat, which IRAF 2.18 refuses, and minflat holds in every line"}
   flatten: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: flatten,
     note: "imarith's division, minflat and the log as IRAF's; without output it does not write over the images"}
-  gainmeasure: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
+  gainmeasure: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: gainmeasure,
+    note: "IRAF's numbers in the same pixels; IRAF's section is displaced when the header has one for each amplifier"}
   hdfit: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,
     note: "photographic plate density-to-intensity: out of scope"}
   hdshift: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,
@@ -672,16 +673,26 @@ tasks:
     note: "IRAF's pixels and log; without output it does not write over the images"}
   normflat: {pkg: imred.generic, domain: ccd-reduction, status: available, milestone: later, harwood: normflat,
     note: "IRAF's pixels and log; low pixels are exactly 1 and are out of the mean, as its manual says"}
-  qdarkcombine: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
-  qflatcombine: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
-  qhistogram: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
-  qstatistics: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
-  quadjoin: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
-  quadproc: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
-  quadscale: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
-  quadsections: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
-  quadsplit: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
-  qzerocombine: {pkg: imred.quadred, domain: ccd-reduction, status: planned, milestone: later}
+  qdarkcombine: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: qdarkcombine,
+    note: "preset of imcombine; IRAF's pixels and log"}
+  qflatcombine: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: qflatcombine,
+    note: "preset of imcombine; raw integers are not cut when scaled, as in IRAF"}
+  qhistogram: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: qhistogram,
+    note: "IRAF's bins; the graphs on one page, each in its place on the chip"}
+  qstatistics: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: qstatistics,
+    note: "imstatistics over quadsections, IRAF's numbers"}
+  quadjoin: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: quadjoin,
+    note: "IRAF's image; it does not write over the original unasked"}
+  quadproc: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: quadproc,
+    note: "IRAF's pixels, headers and log for 2x2, 1x2 and 2x1 readouts and both kinds of header; the margins, which IRAF ignores, are obeyed"}
+  quadscale: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: quadscale,
+    note: "IRAF's pixels; IRAF's dies on four amplifiers"}
+  quadsections: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: quadsections,
+    note: "IRAF's sections; reflect and duplicate without IRAF's displacement"}
+  quadsplit: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: quadsplit,
+    note: "IRAF's parts; the uncertainty and the quality go along"}
+  qzerocombine: {pkg: imred.quadred, domain: ccd-reduction, status: available, milestone: later, harwood: qzerocombine,
+    note: "preset of imcombine; IRAF's pixels and log"}
   selftest: {pkg: imred.dtoi, domain: ccd-reduction, status: wontport,
     note: "photographic plate density-to-intensity: out of scope"}
   shutcor: {pkg: obsutil, domain: ccd-reduction, status: available, milestone: later, harwood: shutcor,

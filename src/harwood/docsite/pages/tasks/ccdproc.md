@@ -180,6 +180,12 @@ and the dead pixels of the flat. Calibrations' DQ joins the frame's.
 reads -- one HDU, the DQ as a `BPM` mask -- for frames going back to IRAF;
 see [coming from IRAF](page:iraf/migration).
 
+## Several amplifiers
+
+An image read out by two or four amplifiers has an overscan for each of them, and one level taken
+from all would be wrong. ccdproc warns when the header says so.
+[quadproc](task:quadproc) takes the same parameters and does each part with its own.
+
 ## Headers from other instruments
 
 The keywords are read through an instrument translation: which keyword

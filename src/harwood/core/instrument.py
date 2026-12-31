@@ -125,6 +125,8 @@ class Instrument:
         for that reason.
         """
         raw = self.value(header, "subset")
+        if raw is None and "subset" not in self.keywords:
+            raw = header.get("SUBSET")      # IRAF's own name for it, with no translation
         return "" if raw in (None, "") else str(raw).strip()
 
     def describe(self) -> str:
