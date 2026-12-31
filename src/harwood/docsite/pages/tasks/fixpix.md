@@ -44,6 +44,11 @@ becomes a *bad pixel*): it looks right and is not a measurement. Its
 variance is interpolated the same way as its value, the noise a pixel there
 would have had.
 
+A mask follows a frame that was transposed or turned over, if it was turned too: both
+headers say so (`LTMi_j`). When only one of them was, no task applies it, and the message says
+what to do. IRAF's `fixpix` refuses as well, but its `mimstatistics` takes the mask pixel by
+pixel; and on a frame both transposed and turned over, IRAF's `fixpix` changes nothing.
+
 ```example
 title: Repair the pixels the cosmic rays hit
 after: reduced

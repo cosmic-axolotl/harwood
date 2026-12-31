@@ -2638,12 +2638,20 @@ msgstr "escreva um intervalo por eixo, p. ex. [*:4,*:4] ou [100:200,*]"
 msgid "ranges are first:last, first:last:step, *, -* or *:step"
 msgstr "os intervalos são primeiro:último, primeiro:último:passo, *, -* ou *:passo"
 
-#: harwood/core/pixmask.py:196
+#: harwood/core/pixmask.py:195
+msgid "the image and the mask have a relative rotation: one was transposed or turned and the other was not"
+msgstr "a imagem e a máscara têm uma rotação relativa: uma foi transposta ou virada e a outra não"
+
+#: harwood/core/pixmask.py:195
+msgid "turn the mask the same way with imtranspose; if it was made on this very frame, forget the turn with `wcsreset IMAGE physical`"
+msgstr "transponha a máscara do mesmo jeito com o imtranspose; se ela foi feita sobre este mesmo quadro, apague a transposição com `wcsreset IMAGE physical`"
+
+#: harwood/core/pixmask.py:212
 #, python-brace-format
 msgid "the mask is {0}-dimensional and the image {1}"
 msgstr "a máscara tem {0} dimensões e a imagem {1}"
 
-#: harwood/core/pixmask.py:196
+#: harwood/core/pixmask.py:212
 msgid "use a mask made for this image"
 msgstr "use uma máscara feita para esta imagem"
 
@@ -13388,68 +13396,68 @@ msgstr "dê um número ou um mapa"
 msgid "give a map this task wrote, or a number"
 msgstr "dê um mapa que esta tarefa gravou, ou um número"
 
-#: harwood/tasks/objmasks.py:258
+#: harwood/tasks/objmasks.py:251
 msgid "name a plane of it: cube.fits[*,*,1]"
 msgstr "indique um plano: cube.fits[*,*,1]"
 
-#: harwood/tasks/objmasks.py:268
+#: harwood/tasks/objmasks.py:261
 #, python-brace-format
 msgid "Can't open map ({0})"
 msgstr "Can't open map ({0})"
 
-#: harwood/tasks/objmasks.py:268
+#: harwood/tasks/objmasks.py:261
 msgid "give an exposure map or a number"
 msgstr "dê um mapa de exposição ou um número"
 
-#: harwood/tasks/objmasks.py:327
+#: harwood/tasks/objmasks.py:320
 #, python-brace-format
 msgid "{0}: a pixel list holds one mask, and {1} has several images"
 msgstr "{0}: uma lista de pixels guarda uma máscara só, e {1} tem várias imagens"
 
-#: harwood/tasks/objmasks.py:327
+#: harwood/tasks/objmasks.py:320
 msgid "give a name that ends in .fits"
 msgstr "dê um nome que termine em .fits"
 
-#: harwood/tasks/objmasks.py:338
+#: harwood/tasks/objmasks.py:331
 msgid "neither --hdetect nor --ldetect: nothing to look for"
 msgstr "nem --hdetect nem --ldetect: nada a procurar"
 
-#: harwood/tasks/objmasks.py:338
+#: harwood/tasks/objmasks.py:331
 msgid "leave --hdetect on, or add --ldetect"
 msgstr "deixe --hdetect ligado, ou acrescente --ldetect"
 
-#: harwood/tasks/objmasks.py:341
+#: harwood/tasks/objmasks.py:334
 msgid "--blksize 0 is no size"
 msgstr "--blksize 0 não é um tamanho"
 
-#: harwood/tasks/objmasks.py:341
+#: harwood/tasks/objmasks.py:334
 msgid "-10 is ten blocks across; 200 is 200 pixels"
 msgstr "-10 são dez blocos de lado a lado; 200 são 200 pixels"
 
-#: harwood/tasks/objmasks.py:357
+#: harwood/tasks/objmasks.py:350
 #, python-brace-format
 msgid "--{0} {1} would be written once for each image"
 msgstr "--{0} {1} seria gravado uma vez para cada imagem"
 
-#: harwood/tasks/objmasks.py:357
+#: harwood/tasks/objmasks.py:350
 msgid "give as many names as there are images"
 msgstr "dê tantos nomes quantas são as imagens"
 
-#: harwood/tasks/objmasks.py:364
+#: harwood/tasks/objmasks.py:357
 #, python-brace-format
 msgid "the mask would be written over {0}"
 msgstr "a máscara seria gravada em cima de {0}"
 
-#: harwood/tasks/objmasks.py:364
+#: harwood/tasks/objmasks.py:357
 msgid "give the mask another name"
 msgstr "dê outro nome para a máscara"
 
-#: harwood/tasks/objmasks.py:378
+#: harwood/tasks/objmasks.py:371
 #, python-brace-format
 msgid "{0}% of {1} is masked: the sky was not found, or its sigma is too small"
 msgstr "{0}% de {1} está mascarado: o céu não foi encontrado, ou o sigma dele é pequeno demais"
 
-#: harwood/tasks/objmasks.py:378
+#: harwood/tasks/objmasks.py:371
 msgid "look at the maps (--skys, --sigmas), and try larger blocks: --blksize -3"
 msgstr "olhe os mapas (--skys, --sigmas) e tente blocos maiores: --blksize -3"
 

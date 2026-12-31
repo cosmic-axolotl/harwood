@@ -174,13 +174,29 @@ def _axis(part: str, size: int, text: str) -> tuple[int, int, int]:
     return a, b, c
 
 
-def _lterm(header: Any, naxis: int) -> tuple[np.ndarray, np.ndarray]:
-    """(LTM diagonal, LTV): logical = LTM * physical + LTV, per axis."""
-    ltm = np.array([float(header.get(f"LTM{i}_{i}", 1.0)) if header is not None else 1.0
-                    for i in range(1, naxis + 1)])
-    ltv = np.array([float(header.get(f"LTV{i}", 0.0)) if header is not None else 0.0
-                    for i in range(1, naxis + 1)])
-    return ltm, ltv
+def relative(mask_header: Any, header: Any, naxis: int) -> tuple[np.ndarray, np.ndarray]:
+    """(scale, shift) per axis from the image's pixels to the mask's, through the physical
+    ones: mask = scale * image + shift. Two frames transposed alike have both; when one is
+    turned and the other is not, IRAF refuses, and so does this."""
+    from . import mwcs
+
+    def terms(cards):
+        if cards is None:
+            return np.eye(naxis), np.zeros(naxis)
+        return (mwcs.lterm(cards, naxis, lambda h, key, default: float(h.get(key, default))),
+                np.array([float(cards.get(f"LTV{i}", 0.0)) for i in range(1, naxis + 1)]))
+
+    (mltm, mltv), (iltm, iltv) = terms(mask_header), terms(header)
+    if not any(np.count_nonzero(m - np.diag(np.diag(m))) for m in (mltm, iltm)):
+        scale = np.diag(mltm) / np.diag(iltm)
+        return scale, mltv - np.diag(mltm) * iltv / np.diag(iltm)
+    both = mltm @ np.linalg.inv(iltm)
+    if np.abs(both - np.diag(np.diag(both))).max() >= 5e-7:
+        advice.fail("the image and the mask have a relative rotation: one was transposed or "
+                    "turned and the other was not",
+                    "turn the mask the same way with imtranspose; if it was made on "
+                    "this very frame, forget the turn with `wcsreset IMAGE physical`")
+    return np.diag(both).copy(), mltv - both @ iltv
 
 
 def match(mask: np.ndarray, mask_header: Any, header: Any,
@@ -195,11 +211,7 @@ def match(mask: np.ndarray, mask_header: Any, header: Any,
     if mask.ndim != naxis:
         advice.fail(f"the mask is {mask.ndim}-dimensional and the image {naxis}",
                     "use a mask made for this image")
-    mltm, mltv = _lterm(mask_header, naxis)
-    iltm, iltv = _lterm(header, naxis)
-    # image logical -> physical -> mask logical, per axis: m = scale * l + shift
-    scale = mltm / iltm
-    shift = mltv - mltm * iltv / iltm
+    scale, shift = relative(mask_header, header, naxis)
     scale = np.round(scale * 1e6) / 1e6
     shift = np.round(shift * 1e6) / 1e6
     if np.all(scale == 1) and np.all(shift == 0) and mask.shape == tuple(shape):

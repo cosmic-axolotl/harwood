@@ -135,11 +135,8 @@ class Implot:
             return pixels.astype(f32)
         if self.apertures is not None:
             return self._spectrum_coords(axis, pixels, other)
-        ltm = float(h.get(f"LTM{axis}_{axis}", 1.0))
-        ltv = float(h.get(f"LTV{axis}", 0.0))
-        physical = (pixels - ltv) / ltm
-        has_wcs = any(f"{key}{axis}" in h for key in ("CRVAL", "CRPIX", "CDELT", "CTYPE")) \
-            or f"CD{axis}_{axis}" in h
+        physical = (pixels - float(h.get(f"LTV{axis}", 0.0))) / self._runs(axis)[1]
+        has_wcs = self._has_world(axis)
         if self.wcs == "physical" or not has_wcs:
             # Without a world system in the header, IRAF's world is the physical.
             return physical.astype(f32)
@@ -147,6 +144,21 @@ class Implot:
         crpix = float(h.get(f"CRPIX{axis}", 0.0))
         cd = float(h.get(f"CD{axis}_{axis}", h.get(f"CDELT{axis}", 1.0)))
         return (crval + (pixels - crpix) * cd).astype(f32)
+
+    def _has_world(self, axis: int = 1) -> bool:
+        h = self.header
+        return any(f"{key}{axis}" in h for key in ("CRVAL", "CRPIX", "CDELT", "CTYPE")) \
+            or f"CD{axis}_{axis}" in h
+
+    def _runs(self, axis: int) -> tuple[int, float]:
+        """The physical axis that runs along an axis of the image, and how many pixels one
+        of its own is: the other one, in a transposed frame. IRAF takes the axis of the same
+        number, which stands still there, and draws the whole line at one place."""
+        from . import mwcs
+
+        ltm = mwcs.lterm(self.header, 2, lambda h, key, default: float(h.get(key, default)))
+        along = axis - 1 if ltm[axis - 1, axis - 1] else 2 - axis
+        return along + 1, ltm[axis - 1, along]
 
     def _aperture(self, line: float):
         """The aperture a line (or the middle of averaged lines) is, as the
@@ -417,6 +429,9 @@ class Implot:
         else:
             cx = float(self._coords(1, np.array([col]), line)[0])
             cy = float(self._coords(2, np.array([line]), col)[0])
+            if (self.wcs == "physical" or not self._has_world()) \
+                    and self.apertures is None and self._runs(1)[0] == 2:
+                cx, cy = cy, cx                 # by the physical axes' own numbers
             if self.wcs == "physical":
                 text = (f"pixel=[{col},{line}], physical=[{round(cx)},{round(cy)}], "
                         f"value={value}")

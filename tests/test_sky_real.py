@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from astropy.io import fits
 
-from harwood.core import longslit, mwcs, pixels
+from harwood.core import implot, longslit, mwcs, pixels, pixmask
 from harwood.core.registry import get_task
 
 
@@ -64,3 +64,50 @@ def test_a_registration_onto_another_piece_of_sky_is_said(tmp_path, monkeypatch)
             for ref in ("near", "far")}
     assert said["near"] == []
     assert len(said["far"]) == 1 and "no part of a.fits" in str(said["far"][0])
+
+
+def _turned(array, flip=False):
+    """imtranspose of a frame, or of its [*,-*], with the cards IRAF gives it."""
+    if flip:
+        return array[::-1].T, _header(LTM2_1=-1.0, LTM1_2=1.0, LTV1=float(len(array) + 1))
+    return array.T, _header(LTM2_1=1.0, LTM1_2=1.0)
+
+
+def _mask():
+    mask = np.zeros((30, 40), np.int32)
+    mask[9:11, 19], mask[24, 4:7] = 1, 2
+    return mask
+
+
+def test_a_mask_turned_like_its_image_falls_on_the_same_pixels():
+    mask, plain = _mask(), fits.Header()
+    for flip in (False, True):
+        image, header = _turned(mask, flip)
+        turned, cards = _turned(mask)
+        np.testing.assert_array_equal(pixmask.match(turned, cards, header, image.shape), image)
+    # and a section of the turned frame, as IRAF 2.18's fixpix has it
+    cut, header = _turned(mask[2:, 4:])
+    header["LTV1"], header["LTV2"] = -2.0, -4.0
+    np.testing.assert_array_equal(pixmask.match(turned, cards, header, cut.shape), cut)
+    np.testing.assert_array_equal(pixmask.match(mask, plain, plain, mask.shape), mask)
+
+
+def test_a_mask_that_was_not_turned_with_its_image_is_refused():
+    mask = _mask()[:, :30]
+    image, header = _turned(mask)
+    for left, right in ((None, header), (header, None), (fits.Header(), header)):
+        with pytest.raises(Exception, match="relative rotation"):
+            pixmask.match(mask, left, right, image.shape)
+
+
+@pytest.mark.parametrize("flip, window, there", [
+    (False, (1, 30), "physical=[20,12]"), (True, (1, 30), "physical=[20,19]")])
+def test_implot_draws_a_turned_frame_along_the_axis_that_moves(flip, window, there):
+    """IRAF 2.18 prints the same pairs, in the order of the physical axes, but draws the
+    line at one physical x."""
+    data, header = _turned(np.arange(1200, dtype=np.float32).reshape(30, 40), flip)
+    engine = implot.Implot(["turned"], line=20, wcs="physical",
+                           reader=lambda name: (data, header))
+    assert sorted(engine.plot.window[:2]) == list(window)
+    engine.key(" ", 12 if not flip else 19, 0)
+    assert "pixel=[12,20]" in engine.messages[-1] and there in engine.messages[-1]

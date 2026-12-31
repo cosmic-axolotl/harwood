@@ -57,3 +57,7 @@ graphics metacode, the same plots: windows, labels, curves, marks and the dashed
 lines of `p`. `p` prints its four lines at once, where IRAF's `/` walks through them.
 
 Contours and surfaces are IRAF's `contour` and `surface`, separate tasks.
+
+In a transposed frame, `physical` counts along the axis that moves. IRAF takes the axis of the
+same number, which stands still there, and draws the whole line at one place. The pair
+`physical=[x,y]` is in the order of the original frame, as IRAF's.

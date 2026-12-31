@@ -185,7 +185,7 @@ class Objmasks(Task[ObjmasksParams]):
         is to be written."""
         import numpy as np
 
-        from ..core import images, iraffmt, objmasks
+        from ..core import images, iraffmt, objmasks, pixmask
 
         name = name.strip()
         if name.startswith("!"):
@@ -210,14 +210,7 @@ class Objmasks(Task[ObjmasksParams]):
             advice.fail(f"{spec} is not a 2-D image", "give a map this task wrote, or a "
                                                       "number")
         # The image's pixels to the physical ones, and those to the map's.
-        scale, shift = [], []
-        for axis in (1, 2):
-            im, iv = (float(header.get(k, d)) for k, d in ((f"LTM{axis}_{axis}", 1.0),
-                                                           (f"LTV{axis}", 0.0)))
-            mm, mv = (float(above.get(k, d)) for k, d in ((f"LTM{axis}_{axis}", 1.0),
-                                                          (f"LTV{axis}", 0.0)))
-            scale.append(mm / im)
-            shift.append(mv - mm * iv / im)
+        scale, shift = (list(map(float, v)) for v in pixmask.relative(above, header, 2))
         return (objmasks.block_map(np.asarray(pixels, np.float32), scale, shift, shape,
                                    every),
                 f"input @: {name}")
