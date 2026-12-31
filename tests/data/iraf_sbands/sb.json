@@ -1,7 +1,7 @@
 {
  "flux": [
   "",
-  "# SBANDS: Community IRAF V2.18.1 costamands@costa.mands Thu 07:46:16 05-Nov-2026",
+  "# SBANDS: Community IRAF V2.18.1 user@host Thu 07:46:16 05-Nov-2026",
   "#   bands = bands.dat, norm = yes, mag = no",
   "#       band     filter wavelength      width",
   "#      band1       none      4100.        20.",
@@ -39,7 +39,7 @@
  ],
  "nonorm": [
   "",
-  "# SBANDS: Community IRAF V2.18.1 costamands@costa.mands Thu 07:46:16 05-Nov-2026",
+  "# SBANDS: Community IRAF V2.18.1 user@host Thu 07:46:16 05-Nov-2026",
   "#   bands = bands.dat, norm = no, mag = no",
   "#       band     filter wavelength      width",
   "#      band1       none      4100.        20.",
@@ -77,7 +77,7 @@
  ],
  "mag": [
   "",
-  "# SBANDS: Community IRAF V2.18.1 costamands@costa.mands Thu 07:46:16 05-Nov-2026",
+  "# SBANDS: Community IRAF V2.18.1 user@host Thu 07:46:16 05-Nov-2026",
   "#   bands = bands.dat, norm = yes, mag = yes, magzero = 20.00",
   "#       band     filter wavelength      width",
   "#      band1       none      4100.        20.",

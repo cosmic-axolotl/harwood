@@ -2,7 +2,7 @@
 "fitcoords/default": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -18,7 +18,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -105,7 +105,7 @@
 "fitcoords/legendre": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -121,7 +121,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -184,7 +184,7 @@
 "fitcoords/low": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -200,7 +200,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -255,7 +255,7 @@
 "fitcoords/physical": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arcl.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -278,7 +278,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arcl.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -365,7 +365,7 @@
 "fitcoords/axis1": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arct.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -381,7 +381,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arct.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -452,7 +452,7 @@
 "fitcoords/combine": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is both.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -476,7 +476,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is both.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -564,7 +564,7 @@
 "fitcoords/fitname": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is farc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -580,7 +580,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is farc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -667,7 +667,7 @@
 "fitcoords/deletions": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -683,7 +683,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -770,7 +770,7 @@
 "fitcoords/single": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is one.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -786,7 +786,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is one.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -841,7 +841,7 @@
 "fitcoords/twice": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -855,7 +855,7 @@
 "    (1, 1) = 6300.004  (61, 1) = 6297.203",
 "    (1, 301) = 6652.58  (61, 301) = 6646.497",
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -871,7 +871,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -885,7 +885,7 @@
 "    (1, 1) = 6300.004  (61, 1) = 6297.203",
 "    (1, 301) = 6652.58  (61, 301) = 6646.497",
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -995,7 +995,7 @@
 "fitcoords/missing": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is gal.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -1004,7 +1004,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is gal.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -1030,7 +1030,7 @@
 "fitcoords/extension": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.fits.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -1039,7 +1039,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Longslit coordinate fit name is arc.fits.",
 "  Longslit database is database.",
 "  Features from images:",
@@ -1065,7 +1065,7 @@
 "transform/flux": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1078,7 +1078,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1192,7 +1192,7 @@
 "transform/noflux_linear": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform arc to o.",
 "  User coordinate transformations:",
 "    arc",
@@ -1204,7 +1204,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform arc to o.",
 "  User coordinate transformations:",
 "  Interpolation is linear.",
@@ -1317,7 +1317,7 @@
 "transform/nearest": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1330,7 +1330,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1444,7 +1444,7 @@
 "transform/poly3": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1457,7 +1457,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1571,7 +1571,7 @@
 "transform/poly5": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1584,7 +1584,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1698,7 +1698,7 @@
 "transform/blank": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1711,7 +1711,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1825,7 +1825,7 @@
 "transform/edges": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1838,7 +1838,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1952,7 +1952,7 @@
 "transform/ylog": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -1965,7 +1965,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2079,7 +2079,7 @@
 "transform/ny": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2092,7 +2092,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2206,7 +2206,7 @@
 "transform/dy": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2219,7 +2219,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2333,7 +2333,7 @@
 "transform/y2_from": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2346,7 +2346,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2460,7 +2460,7 @@
 "transform/y1_given": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2473,7 +2473,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2587,7 +2587,7 @@
 "transform/ylog_dy": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2600,7 +2600,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2714,7 +2714,7 @@
 "transform/x_axis": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2727,7 +2727,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2841,7 +2841,7 @@
 "transform/axis1": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform arct to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2854,7 +2854,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform arct to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2952,7 +2952,7 @@
 "transform/physical": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform arcl to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -2966,7 +2966,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform arcl to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -3080,7 +3080,7 @@
 "transform/two_fits": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -3094,7 +3094,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -3244,7 +3244,7 @@
 "transform/two_images": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -3255,7 +3255,7 @@
 "    x1 =         1., x2 =        61., dx =         1., nx =   61, xlog = no",
 "    y1 =      6297., y2 =      6653., dy =      1.185, ny =  301, ylog = no",
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform arc to o2.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -3267,7 +3267,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -3277,7 +3277,7 @@
 "    x1 =         1., x2 =        61., dx =         1., nx =   61, xlog = no",
 "    y1 =      6297., y2 =      6653., dy =      1.185, ny =  301, ylog = no",
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform arc to o2.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -3422,7 +3422,7 @@
 "transform/integer": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gali to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -3435,7 +3435,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gali to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -3549,7 +3549,7 @@
 "transform/masks": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Transform mask bpm.fits to mo.fits[pl,type=mask].",
 "  Conserve flux per pixel.",
@@ -3563,7 +3563,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Transform mask bpm.fits to mo.fits[pl,type=mask].",
 "  Conserve flux per pixel.",
@@ -3708,7 +3708,7 @@
 "transform/mask_out": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Output mask is mo.fits[pl,type=mask].",
 "  Conserve flux per pixel.",
@@ -3722,7 +3722,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Output mask is mo.fits[pl,type=mask].",
 "  Conserve flux per pixel.",
@@ -3867,7 +3867,7 @@
 "transform/twice": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -3880,7 +3880,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -4017,7 +4017,7 @@
 "transform/single": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -4030,7 +4030,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform gal to o.",
 "  Conserve flux per pixel.",
 "  User coordinate transformations:",
@@ -4112,7 +4112,7 @@
 "transform/wcs_linear": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform w to o.",
 "  Conserve flux per pixel.",
 "  Transforming using image WCS.",
@@ -4124,7 +4124,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform w to o.",
 "  Conserve flux per pixel.",
 "  Transforming using image WCS.",
@@ -4269,7 +4269,7 @@
 "transform/wcs_default": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform w to o.",
 "  Conserve flux per pixel.",
 "  Transforming using image WCS.",
@@ -4281,7 +4281,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform w to o.",
 "  Conserve flux per pixel.",
 "  Transforming using image WCS.",
@@ -4426,7 +4426,7 @@
 "transform/wcs_log": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform w to o.",
 "  Transforming using image WCS.",
 "  Interpolation is spline3.",
@@ -4437,7 +4437,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform w to o.",
 "  Transforming using image WCS.",
 "  Interpolation is spline3.",
@@ -4581,7 +4581,7 @@
 "transform/wcs_x": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform w to o.",
 "  Conserve flux per pixel.",
 "  Transforming using image WCS.",
@@ -4593,7 +4593,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform w to o.",
 "  Conserve flux per pixel.",
 "  Transforming using image WCS.",
@@ -4738,7 +4738,7 @@
 "transform/wcs_section": {
 "said": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform ws to o.",
 "  Conserve flux per pixel.",
 "  Transforming using image WCS.",
@@ -4750,7 +4750,7 @@
 ],
 "logfile": [
 "",
-"Community IRAF V2.18.1 costamands@costa.mands Tue 21:15:45 10-Nov-2026",
+"Community IRAF V2.18.1 user@host Tue 21:15:45 10-Nov-2026",
 "  Transform ws to o.",
 "  Conserve flux per pixel.",
 "  Transforming using image WCS.",

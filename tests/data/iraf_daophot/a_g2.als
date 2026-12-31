@@ -1,5 +1,5 @@
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:20:56                hh:mm:ss   %-23s     
 #K PACKAGE    = daophot                 name       %-23s     

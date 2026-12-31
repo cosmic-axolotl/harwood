@@ -1,4 +1,4 @@
-Community IRAF V2.18.1 costamands@costa.mands Tue 13:54:39 20-Oct-2026
+Community IRAF V2.18.1 user@host Tue 13:54:39 20-Oct-2026
 Sensitivity function for aperture 1:
 Fitting function is spline3 of order 6 with 13 points and RMS of 0.0007.
        Image Airmass  Points   Shift RMS Fit   Dev 1   Dev 2   Dev 3
@@ -19,7 +19,7 @@ Fitting function is spline3 of order 6 with 13 points and RMS of 0.0007.
  4260.00  38.776  38.776 -0.0001  0.0000     1  0.2917  0.0000
  4280.00  38.868  38.868  0.0000  0.0000     1  0.2865  0.0000
 
-Community IRAF V2.18.1 costamands@costa.mands Tue 13:54:39 20-Oct-2026
+Community IRAF V2.18.1 user@host Tue 13:54:39 20-Oct-2026
 Sensitivity function for aperture 2:
 Fitting function is spline3 of order 6 with 13 points and RMS of 0.0003.
        Image Airmass  Points   Shift RMS Fit   Dev 1   Dev 2   Dev 3
@@ -40,7 +40,7 @@ Fitting function is spline3 of order 6 with 13 points and RMS of 0.0003.
  4260.00  38.632  38.632  0.0000  0.0000     1  0.2917  0.0000
  4280.00  38.666  38.666 -0.0000  0.0000     1  0.2865  0.0000
 
-Community IRAF V2.18.1 costamands@costa.mands Tue 13:54:39 20-Oct-2026
+Community IRAF V2.18.1 user@host Tue 13:54:39 20-Oct-2026
 Sensitivity function for aperture 3:
 Fitting function is spline3 of order 6 with 13 points and RMS of 0.0001.
        Image Airmass  Points   Shift RMS Fit   Dev 1   Dev 2   Dev 3

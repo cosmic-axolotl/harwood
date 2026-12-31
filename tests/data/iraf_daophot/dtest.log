@@ -3,8 +3,8 @@ INITIALIZE THE DAOPHOT PACKAGE
 TESTING THE DAOFIND TASK
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K USER       = costamands              name       %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K USER       = user                    name       %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = apphot                  name       %-23s     
@@ -57,8 +57,8 @@ TESTING THE DAOFIND TASK
 TESTING THE PHOT TASK
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K USER       = costamands              name       %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K USER       = user                    name       %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = apphot                  name       %-23s     
@@ -195,8 +195,8 @@ dtest                  35.980    42.038    10    dtest.coo.1            10     \
 TESTING THE PSTSELECT TASK
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K USER       = costamands              name       %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K USER       = user                    name       %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = apphot                  name       %-23s     
@@ -273,8 +273,8 @@ ORIGIN  = 'NOAO-IRAF FITS Image Kernel July 2003' / FITS file originator
 IRAF-TLM= '2026-12-03T23:37:44' / Time of last modification
 OBJECT  = 'PSF for image: dtest' / Name of the object observed
 IRAF    = 'CommunityIRAFV2.18.1'
-HOST    = 'costa.mands'
-USER    = 'costamands'
+HOST    = 'host       '
+USER    = 'user      '
 DATE    = '2026-12-03T23:37:44'
 TIME    = '20:37:44'
 PACKAGE = 'daophot '
@@ -307,8 +307,8 @@ Y1      =               42.038
 MAG1    =               16.581
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K USER       = costamands              name       %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K USER       = user                    name       %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = daophot                 name       %-23s     
@@ -334,8 +334,8 @@ MAG1    =               16.581
 9        1     28.961    33.911    17.806      101.5507                         
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K USER       = costamands              name       %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K USER       = user                    name       %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = daophot                 name       %-23s     
@@ -363,7 +363,7 @@ TESTING THE PEAK TASK
 
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = daophot                 name       %-23s     
@@ -433,8 +433,8 @@ TESTING THE GROUP TASK
 Total of 10 stars in 6 groups
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K USER       = costamands              name       %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K USER       = user                    name       %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = daophot                 name       %-23s     
@@ -480,8 +480,8 @@ Selecting group:      5  of      1 star(s)
 Selecting group:      6  of      1 star(s)
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K USER       = costamands              name       %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K USER       = user                    name       %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = daophot                 name       %-23s     
@@ -520,8 +520,8 @@ TESTING THE NSTAR TASK
 
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K USER       = costamands              name       %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K USER       = user                    name       %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = daophot                 name       %-23s     
@@ -586,7 +586,7 @@ TESTING THE ALLSTAR TASK (CACHE=YES)
 
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = daophot                 name       %-23s     
@@ -654,7 +654,7 @@ TESTING THE ALLSTAR TASK (CACHE=NO)
 
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = daophot                 name       %-23s     
@@ -750,8 +750,8 @@ IRAF-MAX=           5.351335E2  /  DATA MAX
 IRAF-MIN=           7.100896E1  /  DATA MIN
 
 #K IRAF       = CommunityIRAFV2.18.1    version    %-23s     
-#K USER       = costamands              name       %-23s     
-#K HOST       = costa.mands             computer   %-23s     
+#K USER       = user                    name       %-23s     
+#K HOST       = host                    computer   %-23s     
 #K DATE       = 2026-12-03              yyyy-mm-dd %-23s     
 #K TIME       = 20:37:44                hh:mm:ss   %-23s     
 #K PACKAGE    = daophot                 name       %-23s     
