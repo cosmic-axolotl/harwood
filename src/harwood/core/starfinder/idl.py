@@ -29,6 +29,12 @@ def f4(value):
 
 def iround(value):
     """IDL's ROUND: half away from zero, a LONG (an int64 here)."""
+    if isinstance(value, (float, int, np.floating, np.integer)):
+        v = float(value)
+        if not math.isfinite(v):
+            raise FloatingPointError("ROUND of a value that is not finite")
+        k = math.floor(abs(v) + 0.5)
+        return -k if v < 0 else k
     a = np.asarray(value, dtype=np.float64)
     if not np.all(np.isfinite(a)):
         # IDL's ROUND of NaN is a nonsense integer that makes the next subscript fail; the
@@ -225,6 +231,63 @@ def _cubic_weights(d, g):
     return c0, c1, c2, c3
 
 
+#: Without numba the kernel's loops would crawl: numpy does the same sums, whole arrays.
+COMPILED = jit.available()
+_weights = jit.jit(_cubic_weights)
+
+
+@jit.jit
+def _cubic_axis(at, n, g):
+    """For each position along an axis of n pixels: its four neighbours and their weights."""
+    index = np.empty((4, at.size), np.int64)
+    weight = np.empty((4, at.size))
+    for i in range(at.size):
+        k = int(np.floor(min(max(at[i], 0.0), float(n - 1))))
+        for d in range(4):
+            index[d, i] = min(max(k + d - 1, 0), n - 1)
+        w0, w1, w2, w3 = _weights(at[i] - index[1, i], g)
+        weight[0, i], weight[1, i], weight[2, i], weight[3, i] = w0, w1, w2, w3
+    return index, weight
+
+
+@jit.jit
+def _cubic_kernel(data, xs, ys, g):
+    """The cubic convolution along x of each row, then along y. The four terms are added in
+    interpolate_grid's order: the last bit depends on it."""
+    ny, nx = data.shape
+    xi, cx = _cubic_axis(xs, nx, g)
+    yi, cy = _cubic_axis(ys, ny, g)
+    along = np.empty((ny, xs.size))
+    for j in range(ny):
+        for i in range(xs.size):
+            along[j, i] = (cx[1, i] * data[j, xi[1, i]] + cx[2, i] * data[j, xi[2, i]]
+                           + cx[0, i] * data[j, xi[0, i]] + cx[3, i] * data[j, xi[3, i]])
+    out = np.empty((ys.size, xs.size))
+    for j in range(ys.size):
+        j0, j1, j2, j3 = yi[0, j], yi[1, j], yi[2, j], yi[3, j]
+        c0, c1, c2, c3 = cy[0, j], cy[1, j], cy[2, j], cy[3, j]
+        for i in range(xs.size):
+            out[j, i] = (c1 * along[j1, i] + c2 * along[j2, i] + c0 * along[j0, i]
+                         + c3 * along[j3, i])
+    return out
+
+
+def _cubic(data, xs, ys, g):
+    if COMPILED and np.isfinite(xs).all() and np.isfinite(ys).all():
+        return _cubic_kernel(data, xs, ys, g)
+    ny, nx = data.shape
+    ix = np.floor(np.clip(xs, 0, nx - 1)).astype(np.int64)
+    iy = np.floor(np.clip(ys, 0, ny - 1)).astype(np.int64)
+    xi = [np.clip(ix + d, 0, nx - 1) for d in (-1, 0, 1, 2)]
+    yi = [np.clip(iy + d, 0, ny - 1) for d in (-1, 0, 1, 2)]
+    cx = _cubic_weights(xs - xi[1], g)
+    cy = _cubic_weights(ys - yi[1], g)
+    along = (cx[1] * data[:, xi[1]] + cx[2] * data[:, xi[2]] + cx[0] * data[:, xi[0]]
+             + cx[3] * data[:, xi[3]])
+    return (cy[1][:, None] * along[yi[1]] + cy[2][:, None] * along[yi[2]]
+            + cy[0][:, None] * along[yi[0]] + cy[3][:, None] * along[yi[3]])
+
+
 def interpolate_grid(a, x, y, cubic: float | None = None, missing=None):
     """INTERPOLATE(Array, X, Y, /GRID[, CUBIC=g][, MISSING=m]): bilinear, or cubic
     convolution with parameter g, worked in double as IDL documents it, the neighbours
@@ -239,21 +302,7 @@ def interpolate_grid(a, x, y, cubic: float | None = None, missing=None):
         ys = np.clip(ys, 0, ny - 1)
     data = a.astype(np.float64)
     if cubic is not None:
-        g = float(cubic)
-        ix = np.floor(np.clip(xs, 0, nx - 1)).astype(np.int64)
-        iy = np.floor(np.clip(ys, 0, ny - 1)).astype(np.int64)
-        xi = [np.clip(ix + d, 0, nx - 1) for d in (-1, 0, 1, 2)]
-        yi = [np.clip(iy + d, 0, ny - 1) for d in (-1, 0, 1, 2)]
-        cx0, cx1, cx2, cx3 = _cubic_weights(xs - xi[1], g)
-        cy0, cy1, cy2, cy3 = _cubic_weights(ys - yi[1], g)
-        rows = []
-        for yy in yi:
-            r = data[yy]
-            rows.append(cx1 * r[:, xi[1]] + cx2 * r[:, xi[2]] + cx0 * r[:, xi[0]]
-                        + cx3 * r[:, xi[3]])
-        r0, r1, r2, r3 = rows
-        out = (cy1[:, None] * r1 + cy2[:, None] * r2 + cy0[:, None] * r0
-               + cy3[:, None] * r3)
+        out = _cubic(data, xs, ys, float(cubic))
     else:
         cx = np.clip(xs, 0, nx - 1)
         cy = np.clip(ys, 0, ny - 1)

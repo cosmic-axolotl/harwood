@@ -8,6 +8,7 @@ inclusive, as IDL's are.
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 import numpy as np
 
@@ -243,8 +244,18 @@ def plane(c, cx, cy, sx, sy=None):
     """PLANE: c + cx x + cy y on an sx x sy grid."""
     if sy is None:
         sy = sx
-    p = c + cx * idl.outer(idl.findgen(sx), np.ones(sy, dtype=F4))
-    return p + cy * idl.outer(np.ones(sx, dtype=F4), idl.findgen(sy))
+    x, y = _grid(int(sx), int(sy))
+    p = c + cx * x
+    return p + cy * y
+
+
+@lru_cache(maxsize=64)
+def _grid(sx, sy):
+    """Each pixel's x and y; kept, so not to be written on."""
+    x = idl.outer(idl.findgen(sx), np.ones(sy, dtype=F4))
+    y = idl.outer(np.ones(sx, dtype=F4), idl.findgen(sy))
+    x.flags.writeable = y.flags.writeable = False
+    return x, y
 
 
 def frequency(n):

@@ -204,3 +204,19 @@ def test_the_background_is_estimated_without_the_stars_known(tmp_path, monkeypat
     assert not [w for w in result.warnings if "negative" in str(w) or "upside" in str(w)]
     made = np.squeeze(fits.getdata("psf.fits"))
     assert made.max() == pytest.approx((psf / psf.sum()).max(), rel=0.1)
+
+
+@pytest.mark.parametrize("shift", [(0.0, 0.31), (-0.5, 0.499), (7.2, -3.6)])
+def test_the_compiled_interpolation_is_numpys_to_the_last_bit(monkeypatch, shift):
+    from harwood.core.starfinder import idl
+
+    if not idl.COMPILED:
+        pytest.skip("numba is not here")
+    data = np.random.default_rng(3).normal(100, 30, (23, 31)).astype(np.float32)
+    x, y = np.arange(31.0) - shift[0], np.arange(23.0) - shift[1]
+    for missing in (None, 0.0):
+        fast = idl.interpolate_grid(data, x, y, cubic=-0.5, missing=missing)
+        with monkeypatch.context() as patch:
+            patch.setattr(idl, "COMPILED", False)
+            slow = idl.interpolate_grid(data, x, y, cubic=-0.5, missing=missing)
+        np.testing.assert_array_equal(fast, slow)

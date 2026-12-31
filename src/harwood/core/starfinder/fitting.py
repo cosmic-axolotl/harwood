@@ -167,12 +167,17 @@ def fs_deparam(p, nstar, b_nterms):
     return x, y, f, b
 
 
-def fs_center_derivative(image, freq, siz):
-    """The derivative of a shifted image with respect to its shift, by Fourier: 2 pi / siz
-    times the transform times the frequency, times -i, transformed back."""
+def fs_center_derivatives(stack, x_frequency, y_frequency):
+    """The derivatives of shifted images with respect to their shift, by Fourier: 2 pi / size
+    times the transform times the frequency, times -i, transformed back -> (stars, 2, ny,
+    nx), along x and along y. One transform forward serves both."""
     from .shift import _fft
 
-    d = (F4(2) * F4(np.pi) / F4(siz)) * _fft(image) * freq
+    sy, sx = stack.shape[-2:]
+    ft = _fft(stack)[:, None]
+    scale = F4(2) * F4(np.pi)
+    d = np.concatenate([(scale / F4(sx)) * ft * x_frequency,
+                        (scale / F4(sy)) * ft * y_frequency], axis=1)
     d = (d.imag - 1j * d.real).astype(np.complex64)
     return _fft(d, inverse=True).real.astype(F4)
 
@@ -215,13 +220,11 @@ def _fs_iacobi(p, d: _FitData, fluxopt):
     npar = (nstar if fluxopt else 3 * nstar) + d.b_nterms
     n_pix = sx * sy
     jac = np.zeros((npar, n_pix), F4)
-    for n in range(nstar):
-        jac[n] = d.psf_stack[n].reshape(-1)
-        if not fluxopt:
-            der = fs_center_derivative(d.psf_stack[n], d.x_frequency, sx)
-            jac[nstar + 2 * n] = (p[n] * der).reshape(-1)
-            der = fs_center_derivative(d.psf_stack[n], d.y_frequency, sy)
-            jac[nstar + 2 * n + 1] = (p[n] * der).reshape(-1)
+    jac[:nstar] = d.psf_stack.reshape(nstar, n_pix)
+    if not fluxopt:
+        der = fs_center_derivatives(d.psf_stack, d.x_frequency, d.y_frequency)
+        jac[nstar:3 * nstar] = (np.asarray(p[:nstar])[:, None, None, None] * der).reshape(
+            2 * nstar, n_pix)
     k = nstar if fluxopt else 3 * nstar
     if d.b_nterms:
         jac[k] = 1

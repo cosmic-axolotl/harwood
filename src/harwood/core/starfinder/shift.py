@@ -82,7 +82,8 @@ def _fft(a, inverse=False):
     to single: FFTW's own single-precision rounding is not reproduced.)"""
     a = np.asarray(a)
     single = a.dtype in (np.float32, np.complex64)
-    out = np.fft.ifft2(a) * a.size if inverse else np.fft.fft2(a) / a.size
+    size = a.shape[-2] * a.shape[-1]                 # a stack: each image by itself
+    out = np.fft.ifft2(a) * size if inverse else np.fft.fft2(a) / size
     return out.astype(np.complex64) if single else out
 
 
