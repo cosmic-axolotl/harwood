@@ -2894,6 +2894,7 @@ msgid "int(...) and real(...) change the kind of a value"
 msgstr "int(...) y real(...) cambian el tipo de un valor"
 
 #: harwood/core/ptools.py:448
+#: harwood/tasks/texttools.py:85
 #, python-brace-format
 msgid "{0} is not an integer"
 msgstr "{0} no es un entero"
@@ -7289,6 +7290,154 @@ msgstr "los órdenes de {0} no tienen todos la misma longitud"
 msgid "extract them again, without linearizing: an echelle solution is a function of the pixel of the detector"
 msgstr "extráigalos de nuevo, sin linealizar: una solución de echelle es función del píxel del detector"
 
+#: harwood/tasks/fitlists.py:104
+#, python-brace-format
+msgid "Not enough data for fit: order={0}, items={1}"
+msgstr "No hay datos suficientes para el ajuste: orden={0}, elementos={1}"
+
+#: harwood/tasks/fitlists.py:104
+msgid "give a lower order: it needs more points, with different x, than the order"
+msgstr "dé un orden menor: hacen falta más puntos, con x diferentes, que el orden"
+
+#: harwood/tasks/fitlists.py:110
+#, python-brace-format
+msgid "{0}: the curve goes through every point, so nothing is left to say how good it is"
+msgstr "{0}: la curva pasa por todos los puntos, y no queda nada para decir si es buena"
+
+#: harwood/tasks/fitlists.py:110
+msgid "give a lower order, or more points"
+msgstr "dé un orden menor, o más puntos"
+
+#: harwood/tasks/fitlists.py:114
+#, python-brace-format
+msgid "{0}: this fit was done in double precision, for IRAF's single is not enough here"
+msgstr "{0}: este ajuste se hizo en doble precisión, porque la simple de IRAF no basta aquí"
+
+#: harwood/tasks/fitlists.py:114
+msgid "expect other numbers from IRAF; with a large x, take a constant from it before the fit"
+msgstr "espere otros números de IRAF; con x grande, réstele una constante antes del ajuste"
+
+#: harwood/tasks/fitlists.py:165
+msgid "Fit a surface to points x, y, z."
+msgstr "Ajusta una superficie a puntos x, y, z."
+
+#: harwood/tasks/fitlists.py:19
+msgid "The coefficients that make the sum of the squares of the residuals smallest. The second line has the error of each."
+msgstr "Los coeficientes que hacen mínima la suma de los cuadrados de los residuos. La segunda línea tiene el error de cada uno."
+
+#: harwood/tasks/fitlists.py:19
+msgid "Every point counts the same, and the errors come from the scatter about the curve."
+msgstr "Todos los puntos cuentan igual, y los errores vienen de la dispersión alrededor de la curva."
+
+#: harwood/tasks/fitlists.py:19
+msgid "A point counts by one over the square of its error, and the errors of the coefficients come from those of the points."
+msgstr "Un punto cuenta uno sobre el cuadrado de su error, y los errores de los coeficientes vienen de los errores de los puntos."
+
+#: harwood/tasks/fitlists.py:19
+msgid "The error of a point is taken as the square root of y, as in a count of photons."
+msgstr "El error de un punto se toma como la raíz cuadrada de y, como en un conteo de fotones."
+
+#: harwood/tasks/fitlists.py:19
+msgid "A polynomial in x and y through points anywhere in the plane, for what changes over a field: a focus, a zero point, a distortion."
+msgstr "Un polinomio en x e y por puntos en cualquier lugar del plano, para lo que cambia a lo largo del campo: un foco, un punto cero, una distorsión."
+
+#: harwood/tasks/fitlists.py:19
+msgid "The surface at other places, inside the limits of the fit."
+msgstr "La superficie en otros lugares, dentro de los límites del ajuste."
+
+#: harwood/tasks/fitlists.py:19
+msgid "The surface at a grid of points, with their x and y in the header."
+msgstr "La superficie en una cuadrícula de puntos, con su x y su y en la cabecera."
+
+#: harwood/tasks/fitlists.py:190
+#: harwood/tasks/lists.py:249
+#: harwood/tasks/pexamine.py:245
+#, python-brace-format
+msgid "{0} already exists"
+msgstr "{0} ya existe"
+
+#: harwood/tasks/fitlists.py:190
+msgid "delete it, or give another --image"
+msgstr "borre el archivo, o dé otro --image"
+
+#: harwood/tasks/fitlists.py:194
+#: harwood/tasks/fitlists.py:99
+#, python-brace-format
+msgid "{0}: lines without the numbers were left out: {1}"
+msgstr "{0}: se dejaron fuera líneas sin los números: {1}"
+
+#: harwood/tasks/fitlists.py:194
+msgid "each line has x, y and z, and a weight if there is one"
+msgstr "cada línea tiene x, y y z, y un peso si lo hay"
+
+#: harwood/tasks/fitlists.py:198
+#, python-brace-format
+msgid "{0} has no points"
+msgstr "{0} no tiene puntos"
+
+#: harwood/tasks/fitlists.py:198
+msgid "give lines with x, y and z"
+msgstr "dé líneas con x, y y z"
+
+#: harwood/tasks/fitlists.py:200
+msgid "points without an error in the fourth column were given an error of 1"
+msgstr "los puntos sin error en la cuarta columna recibieron un error de 1"
+
+#: harwood/tasks/fitlists.py:200
+msgid "give the error of each z, or take --weighting uniform"
+msgstr "dé el error de cada z, o use --weighting uniform"
+
+#: harwood/tasks/fitlists.py:214
+msgid "no point is inside the limits"
+msgstr "ningún punto está dentro de los límites"
+
+#: harwood/tasks/fitlists.py:214
+msgid "look at --xmin to --zmax: a point has to be inside all of them"
+msgstr "revise de --xmin a --zmax: un punto tiene que estar dentro de todos"
+
+#: harwood/tasks/fitlists.py:227
+msgid "the points, or the limits, have no width in x or in y"
+msgstr "los puntos, o los límites, no tienen ancho en x o en y"
+
+#: harwood/tasks/fitlists.py:227
+msgid "give points that are not on one line, or --xmin, --xmax, --ymin and --ymax"
+msgstr "dé puntos que no estén en una sola línea, o --xmin, --xmax, --ymin y --ymax"
+
+#: harwood/tasks/fitlists.py:232
+#, python-brace-format
+msgid "{0} points do not decide the {1} terms of the surface"
+msgstr "{0} puntos no bastan para los {1} términos de la superficie"
+
+#: harwood/tasks/fitlists.py:232
+msgid "give a lower --xorder or --yorder, or --xterms none"
+msgstr "dé un --xorder o --yorder menor, o --xterms none"
+
+#: harwood/tasks/fitlists.py:258
+#, python-brace-format
+msgid "{0} places are outside the limits of the fit"
+msgstr "{0} lugares están fuera de los límites del ajuste"
+
+#: harwood/tasks/fitlists.py:258
+msgid "they were left out; to go past the points, give --xmin, --xmax, --ymin and --ymax, and do not trust it far from them"
+msgstr "se dejaron fuera; para ir más allá de los puntos, dé --xmin, --xmax, --ymin y --ymax, y no confíe en la superficie lejos de ellos"
+
+#: harwood/tasks/fitlists.py:75
+msgid "Fit a polynomial to a list of points."
+msgstr "Ajusta un polinomio a una lista de puntos."
+
+#: harwood/tasks/fitlists.py:94
+#, python-brace-format
+msgid "{0}: {1} points with an error of zero were left out"
+msgstr "{0}: se dejaron fuera {1} puntos con error cero"
+
+#: harwood/tasks/fitlists.py:94
+msgid "give each point its error in the third column, or take --weighting uniform"
+msgstr "dé el error de cada punto en la tercera columna, o use --weighting uniform"
+
+#: harwood/tasks/fitlists.py:99
+msgid "each line has x and y, and with --weighting instrumental the error of y"
+msgstr "cada línea tiene x e y, y con --weighting instrumental el error de y"
+
 #: harwood/tasks/fluxcal.py:146
 msgid "Measure a flux standard in bands, against its known flux."
 msgstr "Medir una estándar de flujo en bandas, contra su flujo conocido."
@@ -10890,13 +11039,6 @@ msgstr "{0} no tiene líneas con datos"
 #: harwood/tasks/lists.py:243
 msgid "check the file: comments and blank lines do not count"
 msgstr "revise el archivo: los comentarios y las líneas en blanco no cuentan"
-
-#: harwood/tasks/lists.py:249
-#: harwood/tasks/pexamine.py:245
-#: harwood/tasks/plotvector.py:370
-#, python-brace-format
-msgid "{0} already exists"
-msgstr "{0} ya existe"
 
 #: harwood/tasks/lists.py:249
 msgid "give another --outroot, or delete it"
@@ -15222,6 +15364,7 @@ msgid "give the three"
 msgstr "dé los tres"
 
 #: harwood/tasks/protools.py:55
+#: harwood/tasks/texttools.py:42
 msgid "check the name, or give STDIN for a pipe"
 msgstr "revise el nombre, o dé STDIN para una tubería"
 
@@ -16864,6 +17007,147 @@ msgstr "Píxeles malos reemplazados por la mediana de los buenos a su alrededor.
 #: harwood/tasks/starfinder.py:992
 msgid "the mask is not of the image's size"
 msgstr "la máscara no es del tamaño de la imagen"
+
+#: harwood/tasks/texttools.py:122
+#, python-brace-format
+msgid "'{0}' is not a list of tab stops"
+msgstr "'{0}' no es una lista de paradas de tabulación"
+
+#: harwood/tasks/texttools.py:122
+msgid "give the columns, as '5 9 20', or the first and the step, as '9 +8'"
+msgstr "dé las columnas, como '5 9 20', o la primera y el paso, como '9 +8'"
+
+#: harwood/tasks/texttools.py:136
+msgid "Turn the tabs of a text into blanks."
+msgstr "Cambia las tabulaciones de un texto por espacios."
+
+#: harwood/tasks/texttools.py:144
+msgid "Turn the blanks of a text into tabs where they fit."
+msgstr "Cambia los espacios de un texto por tabulaciones donde caben."
+
+#: harwood/tasks/texttools.py:170
+msgid "delete it, or give the files one at a time with > and another name"
+msgstr "borre el archivo, o dé los archivos de uno en uno, con > y otro nombre"
+
+#: harwood/tasks/texttools.py:189
+msgid "A text in lower case."
+msgstr "Un texto en minúsculas."
+
+#: harwood/tasks/texttools.py:197
+msgid "A text in upper case."
+msgstr "Un texto en mayúsculas."
+
+#: harwood/tasks/texttools.py:20
+msgid "A negative number is written as the computer keeps it, in two's complement: what is under unsigned is what those bits are without a sign."
+msgstr "Un número negativo se escribe como lo guarda la computadora, en complemento a dos: en unsigned está lo que valen esos bits sin signo."
+
+#: harwood/tasks/texttools.py:20
+msgid "A tab goes to the next stop, wherever that is, so columns that are straight in one program are not in another. Blanks are the same everywhere."
+msgstr "Una tabulación va hasta la próxima parada, esté donde esté, y por eso columnas rectas en un programa no lo son en otro. Los espacios son iguales en todas partes."
+
+#: harwood/tasks/texttools.py:20
+msgid "Blanks that go up to a stop are one tab, and the text looks the same where the stops are the same."
+msgstr "Los espacios que llegan a una parada se vuelven una tabulación, y el texto se ve igual donde las paradas son las mismas."
+
+#: harwood/tasks/texttools.py:20
+msgid "Letter by letter, with nothing else changed."
+msgstr "Letra por letra, sin cambiar nada más."
+
+#: harwood/tasks/texttools.py:20
+msgid "Each character of the first set becomes the one in its place in the second, and the last of these serves for all that are left."
+msgstr "Cada carácter del primer conjunto se vuelve el que está en el mismo lugar del segundo, y el último de este sirve para todos los que sobran."
+
+#: harwood/tasks/texttools.py:20
+msgid "The characters of the set go, and the others close up."
+msgstr "Los caracteres del conjunto salen, y los demás se juntan."
+
+#: harwood/tasks/texttools.py:20
+msgid "The pieces put together again, in the order of their numbers, are the file."
+msgstr "Los pedazos juntos de nuevo, en el orden de sus números, son el archivo."
+
+#: harwood/tasks/texttools.py:20
+msgid "The same seed gives the same numbers, here and in IRAF, so a test made with them can be made again."
+msgstr "La misma semilla da los mismos números, aquí y en IRAF, y así una prueba hecha con ellos se puede repetir."
+
+#: harwood/tasks/texttools.py:224
+msgid "Change some characters of a text into others, or take them out."
+msgstr "Cambia algunos caracteres de un texto por otros, o los quita."
+
+#: harwood/tasks/texttools.py:237
+msgid "no character to change"
+msgstr "ningún carácter que cambiar"
+
+#: harwood/tasks/texttools.py:237
+msgid "give them in from_string, as a-z"
+msgstr "dé los caracteres en from_string, como a-z"
+
+#: harwood/tasks/texttools.py:239
+msgid "there is nothing to change them into"
+msgstr "falta decir por qué cambiarlos"
+
+#: harwood/tasks/texttools.py:239
+msgid "give to_string after from_string, or --delete to take them out"
+msgstr "dé to_string después de from_string, o --delete para quitar los caracteres"
+
+#: harwood/tasks/texttools.py:269
+msgid "Split a large file into smaller ones."
+msgstr "Divide un archivo grande en otros menores."
+
+#: harwood/tasks/texttools.py:287
+msgid "check the name of the file"
+msgstr "revise el nombre del archivo"
+
+#: harwood/tasks/texttools.py:292
+msgid "give another name for the pieces, or delete the old ones"
+msgstr "dé otro nombre para los pedazos, o borre los antiguos"
+
+#: harwood/tasks/texttools.py:316
+#, python-brace-format
+msgid "{0} did not fit in {1} files"
+msgstr "{0} no cupo en {1} archivos"
+
+#: harwood/tasks/texttools.py:316
+msgid "the end of it is in none: delete the pieces and give more --maxfiles, or longer pieces"
+msgstr "el final no está en ninguno: borre los pedazos y dé un --maxfiles mayor, o pedazos más largos"
+
+#: harwood/tasks/texttools.py:343
+msgid "Random numbers, all values being as likely."
+msgstr "Números aleatorios, con todos los valores igualmente probables."
+
+#: harwood/tasks/texttools.py:358
+#, python-brace-format
+msgid "the seed {0} is past 32 bits"
+msgstr "la semilla {0} pasa de 32 bits"
+
+#: harwood/tasks/texttools.py:358
+msgid "give one up to 2147483647"
+msgstr "dé una hasta 2147483647"
+
+#: harwood/tasks/texttools.py:74
+msgid "An integer in decimal, hexadecimal, octal and binary."
+msgstr "Un entero en decimal, hexadecimal, octal y binario."
+
+#: harwood/tasks/texttools.py:85
+msgid "write it as 256, or 100x in hexadecimal, or 400b in octal"
+msgstr "escriba 256, o 100x en hexadecimal, o 400b en octal"
+
+#: harwood/tasks/texttools.py:89
+#, python-brace-format
+msgid "{0} is past 32 bits"
+msgstr "{0} pasa de 32 bits"
+
+#: harwood/tasks/texttools.py:89
+msgid "give a number from -2147483648 to 4294967295"
+msgstr "dé un número de -2147483648 a 4294967295"
+
+#: harwood/tasks/texttools.py:94
+#, python-brace-format
+msgid "{0} does not fit in {1} bits"
+msgstr "{0} no cabe en {1} bits"
+
+#: harwood/tasks/texttools.py:94
+msgid "the bits are only the last ones: leave --nbyte out"
+msgstr "los bits son solo los últimos: quite --nbyte"
 
 #: harwood/tasks/timeseries.py:107
 #, python-brace-format

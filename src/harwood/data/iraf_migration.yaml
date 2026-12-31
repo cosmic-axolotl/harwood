@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 343, partial: 0, planned: 34, replaced: 75, wontport: 162
+#   available: 353, partial: 0, planned: 24, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -1324,34 +1324,44 @@ tasks:
     note: "astropy.table plus ECSV replace the t* family"}
 
   # --- fitting-lists (later, 20 tasks) --------------------------
-  bases: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
+  bases: {pkg: utilities, domain: fitting-lists, status: available, milestone: later, harwood: bases,
+    note: "bases.cl: identical from 0 up; the bits of negative numbers are right in 32 bits"}
   columns: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: columns,
     note: "columns.x: identical; the number of columns may be left out; it does not write over files"}
   curfit: {pkg: utilities, domain: fitting-lists, status: available, milestone: mvp, harwood: curfit,
     note: "IRAF's digits in real and double; the session in the icfit panel or from a cursor file, held to IRAF's text"}
-  detab: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
-  entab: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
+  detab: {pkg: utilities, domain: fitting-lists, status: available, milestone: later, harwood: detab,
+    note: "t_detab.x: identical; a tab past the last stop is one blank"}
+  entab: {pkg: utilities, domain: fitting-lists, status: available, milestone: later, harwood: entab,
+    note: "t_entab.x: identical"}
   fields: {pkg: proto, domain: fitting-lists, status: available, milestone: later, harwood: fields,
     note: "fields.x: identical"}
   joinlines: {pkg: proto, domain: fitting-lists, status: available, milestone: later, harwood: joinlines,
     note: "t_joinlines.x: identical; lines are not cut unless maxchars is given"}
-  lcase: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
+  lcase: {pkg: utilities, domain: fitting-lists, status: available, milestone: later, harwood: lcase,
+    note: "t_lcase.x: identical; accented letters too"}
   lintran: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: lintran,
     note: "lintran.x: identical where the number fits in its field (IRAF writes ** or drops digits); the angle in double precision"}
-  polyfit: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
+  polyfit: {pkg: utilities, domain: fitting-lists, status: available, milestone: later, harwood: polyfit,
+    note: "t_polyfit.x and pfregres.f: the same digits where single precision is enough, and double where it is not"}
   raverage: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: raverage,
     note: "raverage.cl: the same digits, sort's order among ties too; INDEF is left out, and a list of one column is sorted from a pipe too"}
-  split: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
-  surfit: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
+  split: {pkg: utilities, domain: fitting-lists, status: available, milestone: later, harwood: split,
+    note: "t_split.x: identical for text; other files are counted in bytes"}
+  surfit: {pkg: utilities, domain: fitting-lists, status: available, milestone: later, harwood: surfit,
+    note: "t_surfit.x: the same digits; instrumental weights are from the fourth column, as the help says"}
   table: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: table,
     note: "table.x and strtbl.x: identical"}
   tokens: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: tokens,
     note: "tokens.x and ctotok.x: identical; comments of many lines end, and an empty string is empty"}
-  translit: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
-  ucase: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
+  translit: {pkg: utilities, domain: fitting-lists, status: available, milestone: later, harwood: translit,
+    note: "t_translit.x: identical with the sets in the order of ASCII; here they go in the order given"}
+  ucase: {pkg: utilities, domain: fitting-lists, status: available, milestone: later, harwood: ucase,
+    note: "t_ucase.x: identical; accented letters too"}
   unique: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: unique,
     note: "unique.x: identical"}
-  urand: {pkg: utilities, domain: fitting-lists, status: planned, milestone: later}
+  urand: {pkg: utilities, domain: fitting-lists, status: available, milestone: later, harwood: urand,
+    note: "t_urand.x: the same numbers"}
   words: {pkg: lists, domain: fitting-lists, status: available, milestone: later, harwood: words,
     note: "words.x and ctowrd.x: identical; a quote left open does not take the end of the line"}
 
