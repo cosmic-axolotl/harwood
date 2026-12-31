@@ -957,7 +957,8 @@ class Calibrate(Task[CalibrateParams]):
                 "--no-flux, to get a physical flux."))
 
         destination = params.output or output.named_for(params.input, ".f.fits")
-        extra = header.copy()          # IRAF: NEW_COPY of the input
+        extra = (header.copy() if spectrum.count(params.input)      # IRAF: NEW_COPY
+                 else spectrum.without_dispersion(header))
         unit = (flux.FNU_UNIT if params.fnu else flux.FLUX_UNIT) if params.flux else "counts"
         extra["BUNIT"] = (unit, "what the flux column is in")
         for keyword in ("EX-FLAG", "CA-FLAG"):

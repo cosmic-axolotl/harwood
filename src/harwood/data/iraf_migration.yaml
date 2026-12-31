@@ -22,7 +22,7 @@
 #
 # Counts: 614 distinct task names across 53 packages. These are
 # recomputed by tests/test_core.py, so a stale comment fails the suite.
-#   available: 364, partial: 0, planned: 13, replaced: 75, wontport: 162
+#   available: 377, partial: 0, planned: 0, replaced: 75, wontport: 162
 #   milestone mvp: 57 (57 of them running), later: 322
 #
 # `milestone` stays on a task after it is built, so that progress
@@ -1156,11 +1156,16 @@ tasks:
     note: "t_tweak.x: the calibration by aperture, the cross-correlation, the least-RMS search of shift and scale carried from spectrum to spectrum, Beer's law with the airmasses, threshold, normalization, the log; 22 sessions held to IRAF 2.18's to the bit; by eye, twk_fit's graphs, keys and colon commands in the window or from a cursor file, 19 sessions held to IRAF's text, pixels and metacode. An invalid :sample, which IRAF takes and loses the RMS by, is refused"}
 
   # --- spec-pipelines (later, 20 tasks) -------------------------
-  addsets: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  batchred: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  bswitch: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  coefs: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  coincor: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
+  addsets: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: addsets,
+    note: "t_addsets.x: IRAF's pixels and lines; the left-over group, where IRAF dies, is written; ITIME and EXPTIME kept in step with EXPOSURE"}
+  batchred: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: batchred,
+    note: "a file of harwood commands for standard, sensfunc, bswitch, calibrate and addsets, the numbers worked out from the headers; the reduction held to IRAF's fluxes"}
+  bswitch: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: bswitch,
+    note: "t_bswitch.x: quadruples or any number of each, extinction, weights, subsets, statistics: IRAF's pixels and text; the object's header kept when the last spectrum is a sky, and an object without its sky left out"}
+  coefs: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: coefs,
+    note: "IRAF's database record; dispcor with it gives IRAF's pixels"}
+  coincor: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: coincor,
+    note: "coincor.x to the bit: the IIDS's dead time and power law, and the photometer's; in place only with --inplace"}
   do3fiber: {pkg: imred.kpnocoude, domain: spec-pipelines, status: available, milestone: later, harwood: do3fiber,
     note: "IRAF's whole reductions (4 cases): the star between two lamp fibres, apertures recentred or edited by object; with two arcs each keeps its own shift, which IRAF loses; the frames are only read"}
   doargus: {pkg: imred.argus, domain: spec-pipelines, status: available, milestone: later, harwood: doargus,
@@ -1175,14 +1180,22 @@ tasks:
     note: "dofibers with the fibres named by the header's SLFIB and arcreplace; IRAF's whole reductions (4 cases) and an exposure of the Coma cluster from WIYN"}
   doslit: {pkg: imred.specred, domain: spec-pipelines, status: available, milestone: later, harwood: doslit,
     note: "IRAF's whole reductions (18 cases): extraction, arcs, dispersion, extinction and flux; the frames are only read, and what changed is made again"}
-  extinct: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  flatdiv: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  flatfit: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  powercor: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  process: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  slist1d: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  subsets: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
-  sums: {pkg: imred.iids, domain: spec-pipelines, status: planned, milestone: later}
+  extinct: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: extinct,
+    note: "bswitch's extinction alone, one for one; IRAF's pixels"}
+  flatdiv: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: flatdiv,
+    note: "IRAF's pixels; without CO-FLAG IRAF skips the dead time, and here it is corrected"}
+  flatfit: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: flatfit,
+    note: "t_flatfit.x: IRAF's pixels, its keys and status lines, in the window or from a cursor file"}
+  powercor: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: powercor,
+    note: "coincor with the IIDS's mode; IRAF's pixels"}
+  process: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: process,
+    note: "runs what batchred wrote, only tasks of harwood's, and stops at the first that fails"}
+  slist1d: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: slist1d,
+    note: "IRAF's lines, short and long"}
+  subsets: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: subsets,
+    note: "IRAF's pixels and lines"}
+  sums: {pkg: imred.iids, domain: spec-pipelines, status: available, milestone: later, harwood: sums,
+    note: "IRAF's dies in 64-bit machines (segmentation violation); held to the same sums by its addsets"}
 
   # --- radial-velocity (later, 6 tasks) ------------------------
   continpars: {pkg: rv, domain: radial-velocity, status: replaced,

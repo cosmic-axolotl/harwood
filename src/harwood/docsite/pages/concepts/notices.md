@@ -41,11 +41,10 @@ sentence is not enough -- hidden by default, never unavailable.
 ## A name harwood does not run
 
 An IRAF task that harwood does not have gets an answer, not *command not
-found*: whether it is planned, replaced by something else, or not ported
-and why. A typo gets the nearest names.
+found*: what replaces it, or why it was not ported. A typo gets the nearest names.
 
 ```example
 title: An IRAF name
-run: harwood help batchred
+run: harwood help rfits
 fails: true
 ```

@@ -1607,6 +1607,43 @@ msgstr "show, features, read, add, write, nsum, match, minsep, zwidth, labels, f
 msgid "The fit turns back on itself between the lines: lower the order (:order), or delete (d) the line where the residuals jump."
 msgstr "El ajuste vuelve sobre sí mismo entre las líneas: baja el orden (:order) o borra (d) la línea donde saltan los residuos."
 
+#: harwood/core/idsrecords.py:245
+#: harwood/core/idsrecords.py:254
+msgid "Cannot fit data -- too many points rejected"
+msgstr "No se pueden ajustar los datos -- demasiados puntos rechazados"
+
+#: harwood/core/idsrecords.py:245
+#: harwood/core/idsrecords.py:254
+msgid "raise --lower and --upper, or lower --order, --ngrow or --niter."
+msgstr "aumente --lower y --upper, o reduzca --order, --ngrow o --niter."
+
+#: harwood/core/idsrecords.py:303
+msgid "the fit is zero at some pixels, and --div-min is not above zero"
+msgstr "el ajuste es cero en algunos píxeles, y --div-min no es mayor que cero"
+
+#: harwood/core/idsrecords.py:303
+msgid "give a --div-min above zero, 1 for one."
+msgstr "dé un --div-min mayor que cero, 1 por ejemplo."
+
+#: harwood/core/idsrecords.py:33
+#: harwood/core/odrecords.py:122
+msgid "Too many records"
+msgstr "Too many records"
+
+#: harwood/core/idsrecords.py:33
+#: harwood/core/odrecords.py:122
+#, python-brace-format
+msgid "give at most {0} record numbers."
+msgstr "dé como máximo {0} números de registro."
+
+#: harwood/core/idsrecords.py:37
+msgid "Bad range specification"
+msgstr "Especificación de intervalo no válida"
+
+#: harwood/core/idsrecords.py:37
+msgid "a step (the number after x) has to be 1 or more."
+msgstr "el paso (el número después de la x) tiene que ser 1 o más."
+
 #: harwood/core/igsfit.py:73
 msgid "the values of the nearest point"
 msgstr "los valores del punto más cercano"
@@ -2206,15 +2243,6 @@ msgstr "queda poco cielo para medirlo de nuevo sin los objetos: los mapas son lo
 msgid "use larger blocks, --blksize -3"
 msgstr "use bloques mayores, --blksize -3"
 
-#: harwood/core/odrecords.py:122
-msgid "Too many records"
-msgstr "Too many records"
-
-#: harwood/core/odrecords.py:122
-#, python-brace-format
-msgid "give at most {0} record numbers."
-msgstr "dé como máximo {0} números de registro."
-
 #: harwood/core/odrecords.py:80
 msgid "Bad record specification"
 msgstr "Bad record specification"
@@ -2306,6 +2334,7 @@ msgid "IRAF's list of keys"
 msgstr "la lista de teclas de IRAF"
 
 #: harwood/core/pdm.py:45
+#: harwood/tasks/iids.py:550
 #: harwood/viewer/sensfunc_panel.py:20
 msgid "done"
 msgstr "listo"
@@ -3177,6 +3206,7 @@ msgstr "la cabecera necesita EXPTIME, ITIME o EXPOSURE."
 
 #: harwood/core/sensfunc.py:1188
 #: harwood/core/stdstar.py:604
+#: harwood/tasks/iids.py:605
 msgid "Interrupt"
 msgstr "Interrupt"
 
@@ -3406,12 +3436,12 @@ msgstr "use uno de esos números."
 
 #: harwood/core/spectrum.py:203
 #, python-brace-format
-msgid "'{0}' holds no extracted spectra. harwood writes one table per aperture, named {1}; this file has none."
-msgstr "'{0}' no tiene espectros extraídos. harwood escribe una tabla por apertura, llamada {1}; este archivo no tiene ninguna."
+msgid "'{0}' holds no extracted spectra. harwood writes one table per aperture, named {1}, and reads IRAF's onedspec, equispec and multispec images; this file is none of them."
+msgstr "'{0}' no tiene espectros extraídos. harwood escribe una tabla por apertura, llamada {1}, y lee las imágenes onedspec, equispec y multispec de IRAF; este archivo no es nada de eso."
 
 #: harwood/core/spectrum.py:203
-msgid "run apall on the frame to extract it. If this file came from IRAF as multispec, it needs converting first."
-msgstr "ejecute apall sobre el cuadro para extraerlo. Si este archivo vino de IRAF como multispec, hay que convertirlo antes."
+msgid "run apall on the frame to extract it."
+msgstr "ejecute apall en la imagen para extraer el espectro."
 
 #: harwood/core/splot.py:53
 msgid "cursor position and the spectrum there"
@@ -8220,6 +8250,671 @@ msgstr "Exposure time for {0} not found."
 #: harwood/tasks/generic.py:97
 msgid "name its keyword with --exposure"
 msgstr "indique la palabra clave con --exposure"
+
+#: harwood/tasks/iids.py:1012
+#, python-brace-format
+msgid "{0} are not of one exposure ({1} to {2} s), and the pairs are subtracted as counts"
+msgstr "{0} no tienen la misma exposición ({1} a {2} s), y los pares se restan en cuentas"
+
+#: harwood/tasks/iids.py:1012
+msgid "give --no-ids-mode, which divides each by its exposure first."
+msgstr "dé --no-ids-mode, que antes divide cada uno por su exposición."
+
+#: harwood/tasks/iids.py:1052
+#, python-brace-format
+msgid "aperture {0}: {1} had no partner and is not in the sum"
+msgstr "apertura {0}: {1} quedó sin pareja y no está en la suma"
+
+#: harwood/tasks/iids.py:1052
+msgid "check the records: each object needs its sky by the same aperture."
+msgstr "revise los registros: cada objeto necesita su cielo en la misma apertura."
+
+#: harwood/tasks/iids.py:1063
+#, python-brace-format
+msgid "aperture {0}: no spectrum has counts between {1} and {2}, so none has any weight and the sum is zero"
+msgstr "apertura {0}: ningún espectro tiene cuentas entre {1} y {2}, así que ninguno tiene peso y la suma es cero"
+
+#: harwood/tasks/iids.py:1063
+msgid "give other --wave1 and --wave2, or no --weighting."
+msgstr "dé otros --wave1 y --wave2, o no use --weighting."
+
+#: harwood/tasks/iids.py:107
+#, python-brace-format
+msgid "{0} has {1} spectra and only the first was used"
+msgstr "{0} tiene {1} espectros y solo se usó el primero"
+
+#: harwood/tasks/iids.py:107
+msgid "write one spectrum to a file, with scopy, to have the others too."
+msgstr "escriba un espectro por archivo, con scopy, para tener también los otros."
+
+#: harwood/tasks/iids.py:1083
+#, python-brace-format
+msgid "aperture {0} has only skies: what was written is their sum"
+msgstr "la apertura {0} solo tiene cielos: lo que se escribió es su suma"
+
+#: harwood/tasks/iids.py:1083
+msgid "nothing, if that is what you meant; if not, check OFLAG."
+msgstr "nada, si es lo que quería; si no, revise OFLAG."
+
+#: harwood/tasks/iids.py:1142
+msgid "Take from the objects the sky seen by the same aperture."
+msgstr "Resta de los objetos el cielo visto por la misma apertura."
+
+#: harwood/tasks/iids.py:1147
+#, python-brace-format
+msgid "{0} {1}"
+msgstr "{0} {1}"
+
+#: harwood/tasks/iids.py:1150
+msgid "The air takes more light from what is seen lower in the sky, and more from the blue: each spectrum is corrected at its own airmass, before they are put together."
+msgstr "El aire quita más luz a lo que está más bajo en el cielo, y más al azul: cada espectro se corrige con su propia masa de aire, antes de juntarlos."
+
+#: harwood/tasks/iids.py:1158
+msgid "A spectrum taken through cloud has the same sky noise and less light: weighed by its counts, it spoils the sum less."
+msgstr "Un espectro tomado a través de nubes tiene el mismo ruido de cielo y menos luz: pesado por sus cuentas, estropea menos la suma."
+
+#: harwood/tasks/iids.py:116
+#, python-brace-format
+msgid "{0} and those with it are not of one length ({1} to {2} pixels): only what they all have was kept"
+msgstr "{0} y los que van con él no tienen la misma longitud ({1} a {2} píxeles): solo quedó lo que todos tienen"
+
+#: harwood/tasks/iids.py:116
+msgid "check that they are of the same instrument and setting."
+msgstr "compruebe que son del mismo instrumento y de la misma configuración."
+
+#: harwood/tasks/iids.py:1163
+msgid "One spectrum for each aperture, with the exposure of its objects."
+msgstr "Un espectro para cada apertura, con la exposición de sus objetos."
+
+#: harwood/tasks/iids.py:1174
+#, python-brace-format
+msgid "[{0}] Image not found or header info not available"
+msgstr "[{0}] Imagen no encontrada o sin información de cabecera"
+
+#: harwood/tasks/iids.py:1174
+msgid "check the root and the numbers: a pair with one missing would leave the others out of step."
+msgstr "revise la raíz y los números: un par al que le falte uno dejaría a los otros fuera de paso."
+
+#: harwood/tasks/iids.py:1190
+msgid "no aperture had an object and a sky, and nothing was written"
+msgstr "ninguna apertura tenía un objeto y un cielo, y no se escribió nada"
+
+#: harwood/tasks/iids.py:1190
+msgid "check OFLAG (1 object, 0 sky) and BEAM-NUM, with slist1d."
+msgstr "revise OFLAG (1 objeto, 0 cielo) y BEAM-NUM, con slist1d."
+
+#: harwood/tasks/iids.py:1203
+msgid "Correct spectra for the light the atmosphere takes."
+msgstr "Corrige espectros de la luz que quita la atmósfera."
+
+#: harwood/tasks/iids.py:1208
+msgid "Each pixel by 10 to the 0.4 times its extinction and the airmass: the spectrum as it would be above the air."
+msgstr "Cada píxel por 10 elevado a 0.4 veces su extinción y la masa de aire: el espectro como sería por encima del aire."
+
+#: harwood/tasks/iids.py:1212
+msgid "One for one, with EX-FLAG 0, so that it is not done twice."
+msgstr "Uno por uno, con EX-FLAG 0, para que no se haga dos veces."
+
+#: harwood/tasks/iids.py:1225
+#, python-brace-format
+msgid "{0} already had its extinction corrected (EX-FLAG 0): it was copied"
+msgstr "{0} ya tenía la extinción corregida (EX-FLAG 0): se copió"
+
+#: harwood/tasks/iids.py:1225
+msgid "nothing, unless the flag is wrong; hedit can change it."
+msgstr "nada, a menos que la marca esté mal; hedit puede cambiarla."
+
+#: harwood/tasks/iids.py:123
+#, python-brace-format
+msgid "{0} and those with it do not start at one wavelength with one step, and they are put together pixel by pixel"
+msgstr "{0} y los que van con él no empiezan en la misma longitud de onda con el mismo paso, y se juntan píxel a píxel"
+
+#: harwood/tasks/iids.py:123
+msgid "put them on one grid first, with dispcor, or use scombine, which takes the wavelengths into account."
+msgstr "póngalos antes en la misma malla, con dispcor, o use scombine, que tiene en cuenta las longitudes de onda."
+
+#: harwood/tasks/iids.py:1246
+msgid "List spectra kept one to a file: object or sky, exposure, flags."
+msgstr "Lista espectros guardados uno por archivo: objeto o cielo, exposición, marcas."
+
+#: harwood/tasks/iids.py:1250
+msgid "o or s, object or sky (OFLAG), the exposure, the pixels and the title. With --long-header, the place, the times and the flags too: -1 is a step that was not done."
+msgstr "o o s, objeto o cielo (OFLAG), la exposición, los píxeles y el título. Con --long-header, también el lugar, las horas y las marcas: -1 es un paso que no se hizo."
+
+#: harwood/tasks/iids.py:1328
+msgid "Take the dispersion the mountain left in the header to the database."
+msgstr "Lleva a la base de datos la dispersión que el telescopio dejó en la cabecera."
+
+#: harwood/tasks/iids.py:1332
+msgid "The reduction at the telescope left its Legendre terms in the header, DF1, DF2 and on, as many as DF-FLAG says."
+msgstr "La reducción hecha en el telescopio dejó sus términos de Legendre en la cabecera, DF1, DF2 y así sucesivamente, tantos como dice DF-FLAG."
+
+#: harwood/tasks/iids.py:1336
+msgid "As identify would have written them, for pixels 1 to 1024, so that refspectra and dispcor can use them."
+msgstr "Como los habría escrito identify, para los píxeles 1 a 1024, para que refspectra y dispcor puedan usarlos."
+
+#: harwood/tasks/iids.py:134
+#, python-brace-format
+msgid "{0} is already there"
+msgstr "{0} ya existe"
+
+#: harwood/tasks/iids.py:134
+msgid "give another root, another --start-rec, or --clobber to write over it."
+msgstr "dé otra raíz, otro --start-rec, o --clobber para escribir encima."
+
+#: harwood/tasks/iids.py:1354
+#, python-brace-format
+msgid "{0}: DF-FLAG says {1} terms and DF{2} is not in the header"
+msgstr "{0}: DF-FLAG dice {1} términos y DF{2} no está en la cabecera"
+
+#: harwood/tasks/iids.py:1354
+msgid "correct the header with hedit, or identify an arc instead."
+msgstr "corrija la cabecera con hedit, o identifique un arco."
+
+#: harwood/tasks/iids.py:1362
+#, python-brace-format
+msgid "{0} already has a solution by harwood's identify"
+msgstr "{0} ya tiene una solución del identify de harwood"
+
+#: harwood/tasks/iids.py:1362
+msgid "delete it first, if the header's is the one you want."
+msgstr "bórrela antes, si la que quiere es la de la cabecera."
+
+#: harwood/tasks/iids.py:1378
+#, python-brace-format
+msgid "{0} has no dispersion in its header (DF-FLAG {1})"
+msgstr "{0} no tiene dispersión en la cabecera (DF-FLAG {1})"
+
+#: harwood/tasks/iids.py:1378
+msgid "identify an arc of the same night, with identify, and use that."
+msgstr "identifique un arco de la misma noche, con identify, y use ese."
+
+#: harwood/tasks/iids.py:1444
+msgid "Write the commands that reduce a night of IIDS or IRS spectra."
+msgstr "Escribe los comandos que reducen una noche de espectros del IIDS o del IRS."
+
+#: harwood/tasks/iids.py:1463
+msgid "A command a line, to be read and changed before it is run with process, or by the shell."
+msgstr "Un comando por línea, para leerlo y cambiarlo antes de ejecutarlo con process, o desde el shell."
+
+#: harwood/tasks/iids.py:1473
+#, python-brace-format
+msgid "A batch file already exists ({0})"
+msgstr "Ya existe un archivo de comandos ({0})"
+
+#: harwood/tasks/iids.py:1473
+msgid "give --append to add these commands to it, or --clobber to start again."
+msgstr "dé --append para añadir estos comandos, o --clobber para empezar de nuevo."
+
+#: harwood/tasks/iids.py:1482
+msgid "no standard stars were given"
+msgstr "no se dio ninguna estrella estándar"
+
+#: harwood/tasks/iids.py:1482
+msgid "give --stars, 'hz44=1-4;feige34=9-12', or --no-standard if the sensitivity is known."
+msgstr "dé --stars, 'hz44=1-4;feige34=9-12', o --no-standard si la sensibilidad ya se conoce."
+
+#: harwood/tasks/iids.py:1488
+#, python-brace-format
+msgid "'{0}' is not a star and its records"
+msgstr "'{0}' no es una estrella y sus registros"
+
+#: harwood/tasks/iids.py:1488
+msgid "write the name in the calibration directory, = and the numbers: hz44=1-4."
+msgstr "escriba el nombre que tiene en el directorio de calibración, = y los números: hz44=1-4."
+
+#: harwood/tasks/iids.py:1503
+msgid "no records were given"
+msgstr "no se dio ningún registro"
+
+#: harwood/tasks/iids.py:1503
+msgid "give the numbers of the objects after the roots, 1-8;9-16 for two runs of bswitch."
+msgstr "dé los números de los objetos después de las raíces, 1-8;9-16 para dos ejecuciones de bswitch."
+
+#: harwood/tasks/iids.py:1547
+#, python-brace-format
+msgid "not found: {0}"
+msgstr "no encontrado: {0}"
+
+#: harwood/tasks/iids.py:1547
+msgid "check the root and the record numbers; the commands are written from the headers."
+msgstr "revise la raíz y los números de los registros; los comandos se escriben a partir de las cabeceras."
+
+#: harwood/tasks/iids.py:1579
+msgid "Run the commands batchred wrote."
+msgstr "Ejecuta los comandos que escribió batchred."
+
+#: harwood/tasks/iids.py:1590
+#, python-brace-format
+msgid "there is no {0}"
+msgstr "no existe {0}"
+
+#: harwood/tasks/iids.py:1590
+msgid "write it with batchred."
+msgstr "escríbalo con batchred."
+
+#: harwood/tasks/iids.py:1598
+#, python-brace-format
+msgid "{0}, line {1}: {2}"
+msgstr "{0}, línea {1}: {2}"
+
+#: harwood/tasks/iids.py:1598
+msgid "close the quotes."
+msgstr "cierre las comillas."
+
+#: harwood/tasks/iids.py:1601
+#, python-brace-format
+msgid "{0}, line {1} is not a task of harwood's: {2}"
+msgstr "{0}, línea {1}, no es una tarea de harwood: {2}"
+
+#: harwood/tasks/iids.py:1601
+msgid "leave in the file only harwood's tasks and their parameters, one a line; the shell can run the rest."
+msgstr "deje en el archivo solo tareas de harwood y sus parámetros, una por línea; el shell puede ejecutar el resto."
+
+#: harwood/tasks/iids.py:1610
+msgid "As it is in the file."
+msgstr "Como está en el archivo."
+
+#: harwood/tasks/iids.py:1641
+#, python-brace-format
+msgid "line {0} of {1} failed: {2}: {3}"
+msgstr "la línea {0} de {1} falló: {2}: {3}"
+
+#: harwood/tasks/iids.py:1641
+#, python-brace-format
+msgid "see {0}; correct it, and take from the file the lines that were done before running it again."
+msgstr "vea {0}; corríjalo, y quite del archivo las líneas que ya se hicieron antes de ejecutarlo de nuevo."
+
+#: harwood/tasks/iids.py:223
+msgid "Add a string of spectra a few at a time."
+msgstr "Suma una serie de espectros, unos cuantos cada vez."
+
+#: harwood/tasks/iids.py:228
+msgid "Counts add up, and so do their exposures. A flux is the same however long it was looked at, so spectra in flux (CA-FLAG 0) are averaged, the longer exposures weighing more."
+msgstr "Las cuentas se suman, y sus exposiciones también. Un flujo es el mismo por mucho que se mire, así que los espectros en flujo (CA-FLAG 0) se promedian, y las exposiciones más largas pesan más."
+
+#: harwood/tasks/iids.py:233
+msgid "With the header of the last spectrum of each group and the exposure of them all."
+msgstr "Con la cabecera del último espectro de cada grupo y la exposición de todos."
+
+#: harwood/tasks/iids.py:253
+#, python-brace-format
+msgid "the last spectrum was made of {0}, not {1}: there were no more records"
+msgstr "el último espectro se hizo con {0}, no con {1}: no había más registros"
+
+#: harwood/tasks/iids.py:253
+msgid "check the record numbers, or --subset, if that is not what you meant."
+msgstr "revise los números de los registros, o --subset, si no es lo que quería."
+
+#: harwood/tasks/iids.py:267
+#, python-brace-format
+msgid "{0} to {1}: some are in flux and some in counts"
+msgstr "{0} a {1}: algunos están en flujo y otros en cuentas"
+
+#: harwood/tasks/iids.py:267
+msgid "calibrate them all, or none, before they are added."
+msgstr "calíbrelos todos, o ninguno, antes de sumarlos."
+
+#: harwood/tasks/iids.py:27
+msgid "One spectrum to a file, named by a root and a number of four figures: n and 1-4 are n.0001 to n.0004. The numbers are taken in the order they are given."
+msgstr "Un espectro por archivo, con el nombre hecho de una raíz y un número de cuatro cifras: n y 1-4 son n.0001 a n.0004. Los números se toman en el orden en que se dan."
+
+#: harwood/tasks/iids.py:27
+msgid "While the detector deals with one photon it does not see the next, so the brighter the light the more counts are missing. The correction is worked out from the rate, counts over exposure, and has to come before anything that changes the counts."
+msgstr "Mientras el detector se ocupa de un fotón no ve el siguiente; cuanto más fuerte la luz, más cuentas faltan. La corrección se calcula con la tasa, cuentas por exposición, y tiene que ir antes de cualquier cosa que cambie las cuentas."
+
+#: harwood/tasks/iids.py:27
+msgid "What is left of a lamp's spectrum once its smooth shape is divided out is how the sensitivity goes from one pixel to the next."
+msgstr "Lo que queda del espectro de una lámpara al dividirlo por su forma suave es cómo varía la sensibilidad de un píxel a otro."
+
+#: harwood/tasks/iids.py:27
+msgid "Each aperture has its own response, so the sky to take from an object is the one the same aperture saw, before or after: the telescope is moved to put the object now in one, now in the other."
+msgstr "Cada apertura tiene su propia respuesta, así que el cielo que se resta de un objeto es el que vio la misma apertura, antes o después: el telescopio se mueve para poner el objeto ya en una, ya en la otra."
+
+#: harwood/tasks/iids.py:27
+msgid "They are divided by their exposures first, taken from each other as rates, and given back the exposure of the objects all together, so that the counts still say how much noise there is."
+msgstr "Primero se dividen por sus exposiciones, se restan como tasas, y reciben de vuelta la exposición de los objetos todos juntos, para que las cuentas sigan diciendo cuánto ruido hay."
+
+#: harwood/tasks/iids.py:277
+#, python-brace-format
+msgid "{0} to {1} have no exposure to be weighed by"
+msgstr "{0} a {1} no tienen exposición que sirva de peso"
+
+#: harwood/tasks/iids.py:277
+msgid "correct EXPOSURE with hedit, or give --no-weighting."
+msgstr "corrija EXPOSURE con hedit, o dé --no-weighting."
+
+#: harwood/tasks/iids.py:299
+msgid "Subtract the second spectrum of each pair from the first."
+msgstr "Resta del primero el segundo espectro de cada par."
+
+#: harwood/tasks/iids.py:304
+msgid "Pixel by pixel, as they are: the exposures are not taken into account, so the two should be of one."
+msgstr "Píxel a píxel, como están: las exposiciones no se tienen en cuenta, así que las dos deben ser iguales."
+
+#: harwood/tasks/iids.py:307
+msgid "With the header of the first."
+msgstr "Con la cabecera del primero."
+
+#: harwood/tasks/iids.py:324
+#, python-brace-format
+msgid "{0} has {1} s and {2} {3} s, and they were subtracted as they are"
+msgstr "{0} tiene {1} s y {2} tiene {3} s, y se restaron como están"
+
+#: harwood/tasks/iids.py:324
+msgid "divide each by its exposure first, or use bswitch, which works in counts per second."
+msgstr "divida antes cada uno por su exposición, o use bswitch, que trabaja en cuentas por segundo."
+
+#: harwood/tasks/iids.py:342
+#, python-brace-format
+msgid "{0} was left without its pair, and nothing was written for it"
+msgstr "{0} quedó sin su pareja, y no se escribió nada para él"
+
+#: harwood/tasks/iids.py:342
+msgid "give an even number of records, the one to subtract after each."
+msgstr "dé un número par de registros, el que se resta después de cada uno."
+
+#: harwood/tasks/iids.py:356
+msgid "Add up the objects and the skies of each aperture."
+msgstr "Suma los objetos y los cielos de cada apertura."
+
+#: harwood/tasks/iids.py:361
+msgid "Two sums for each aperture, four for the IIDS: what each saw of the object and what it saw of the sky."
+msgstr "Dos sumas para cada apertura, cuatro para el IIDS: lo que cada una vio del objeto y lo que vio del cielo."
+
+#: harwood/tasks/iids.py:364
+msgid "The aperture's sky, then its objects, then the next aperture."
+msgstr "El cielo de la apertura, luego sus objetos, luego la siguiente apertura."
+
+#: harwood/tasks/iids.py:396
+#, python-brace-format
+msgid "{0}: Invalid aperture number ({1})"
+msgstr "{0}: Número de apertura no válido ({1})"
+
+#: harwood/tasks/iids.py:396
+#, python-brace-format
+msgid "BEAM-NUM goes from 0 to {0}; correct it with hedit."
+msgstr "BEAM-NUM va de 0 a {0}; corríjalo con hedit."
+
+#: harwood/tasks/iids.py:410
+#, python-brace-format
+msgid "{0} has an exposure of {1} s, and the counts missed cannot be worked out without one"
+msgstr "{0} tiene una exposición de {1} s, y sin ella no se pueden calcular las cuentas perdidas"
+
+#: harwood/tasks/iids.py:410
+msgid "correct EXPOSURE with hedit and do it again."
+msgstr "corrija EXPOSURE con hedit y hágalo de nuevo."
+
+#: harwood/tasks/iids.py:415
+#, python-brace-format
+msgid "{0} already had the scanner's dead time corrected (CO-FLAG 0), and has the photometer's now on top of it"
+msgstr "{0} ya tenía corregido el tiempo muerto del IIDS (CO-FLAG 0), y ahora tiene encima el del fotómetro"
+
+#: harwood/tasks/iids.py:415
+msgid "use --ccmode iids, which goes on from where it was, unless you mean both."
+msgstr "use --ccmode iids, que sigue desde donde estaba, a menos que quiera los dos."
+
+#: harwood/tasks/iids.py:421
+#, python-brace-format
+msgid "{0} does not say its exposure, and 1 s was taken: the counts missed come from the rate, and will be wrong"
+msgstr "{0} no dice su exposición, y se tomó 1 s: las cuentas perdidas salen de la tasa, y estarán mal"
+
+#: harwood/tasks/iids.py:421
+msgid "put EXPOSURE in the header with hedit and do it again."
+msgstr "ponga EXPOSURE en la cabecera con hedit y hágalo de nuevo."
+
+#: harwood/tasks/iids.py:432
+#, python-brace-format
+msgid "{0}: {1} pixels have more counts than the dead time lets through, and were left without the dead time's correction"
+msgstr "{0}: {1} píxeles tienen más cuentas de las que deja pasar el tiempo muerto, y quedaron sin la corrección del tiempo muerto"
+
+#: harwood/tasks/iids.py:432
+msgid "check --deadtime and the exposure; such pixels are saturated."
+msgstr "revise --deadtime y la exposición; esos píxeles están saturados."
+
+#: harwood/tasks/iids.py:453
+msgid "Correct spectra for the counts missed in the detector's dead time."
+msgstr "Corrige espectros de las cuentas perdidas en el tiempo muerto del detector."
+
+#: harwood/tasks/iids.py:463
+msgid "With CO-FLAG saying which correction was done, so that it is not done twice."
+msgstr "Con CO-FLAG diciendo qué corrección se hizo, para que no se haga dos veces."
+
+#: harwood/tasks/iids.py:468
+msgid "no output root was given"
+msgstr "no se dio ninguna raíz de salida"
+
+#: harwood/tasks/iids.py:468
+msgid "give one after the records, or --inplace to correct the spectra where they are."
+msgstr "dé una después de los registros, o --inplace para corregir los espectros donde están."
+
+#: harwood/tasks/iids.py:511
+msgid "Correct IIDS spectra for the dead time and the power law of its counts."
+msgstr "Corrige espectros del IIDS del tiempo muerto y de la ley de potencia de sus cuentas."
+
+#: harwood/tasks/iids.py:550
+msgid "errors"
+msgstr "errores"
+
+#: harwood/tasks/iids.py:550
+#: harwood/viewer/sensfunc_panel.py:20
+msgid "fit"
+msgstr "ajuste"
+
+#: harwood/tasks/iids.py:550
+msgid "order"
+msgstr "orden"
+
+#: harwood/tasks/iids.py:550
+msgid "lower sigma"
+msgstr "sigma inferior"
+
+#: harwood/tasks/iids.py:550
+msgid "upper sigma"
+msgstr "sigma superior"
+
+#: harwood/tasks/iids.py:550
+msgid "both sigmas"
+msgstr "los dos sigmas"
+
+#: harwood/tasks/iids.py:550
+msgid "start again"
+msgstr "empezar de nuevo"
+
+#: harwood/tasks/iids.py:550
+msgid "iterate"
+msgstr "iterar"
+
+#: harwood/tasks/iids.py:550
+msgid "iterate n times"
+msgstr "iterar n veces"
+
+#: harwood/tasks/iids.py:550
+msgid "help"
+msgstr "ayuda"
+
+#: harwood/tasks/iids.py:550
+msgid "keys"
+msgstr "teclas"
+
+#: harwood/tasks/iids.py:550
+msgid "interrupt"
+msgstr "interrumpir"
+
+#: harwood/tasks/iids.py:605
+msgid "nothing was written for this aperture nor for those after it; run it again when you are ready."
+msgstr "no se escribió nada para esta apertura ni para las siguientes; ejecútelo de nuevo cuando quiera."
+
+#: harwood/tasks/iids.py:653
+msgid "write one key a line, 'x y wcs key', or leave it out for the window."
+msgstr "escriba una tecla por línea, 'x y wcs tecla', o déjelo fuera para usar la ventana."
+
+#: harwood/tasks/iids.py:669
+msgid "Add lamp spectra by aperture and divide each sum by a smooth fit."
+msgstr "Suma espectros de lámpara por apertura y divide cada suma por un ajuste suave."
+
+#: harwood/tasks/iids.py:677
+msgid "The more counts in the lamp, the less noise the flat puts in what is divided by it."
+msgstr "Cuantas más cuentas tiene la lámpara, menos ruido pone el flat en lo que se divide por él."
+
+#: harwood/tasks/iids.py:685
+msgid "The sum over the fit, one for each aperture, numbered as it is."
+msgstr "La suma dividida por el ajuste, una para cada apertura, con su número."
+
+#: harwood/tasks/iids.py:737
+#, python-brace-format
+msgid "aperture {0}: the fit left out {1} of {2} pixels, which is many for a lamp"
+msgstr "apertura {0}: el ajuste dejó fuera {1} de {2} píxeles, que es mucho para una lámpara"
+
+#: harwood/tasks/iids.py:737
+msgid "look at it with --interact; a higher --order or fewer rounds (--niter) may follow the lamp better."
+msgstr "mire el ajuste con --interact; un --order mayor o menos rondas (--niter) pueden seguir mejor la lámpara."
+
+#: harwood/tasks/iids.py:764
+msgid "there is no screen to show the fit on: it went to a file, and was accepted as it is"
+msgstr "no hay pantalla donde mostrar el ajuste: fue a un archivo, y se aceptó como está"
+
+#: harwood/tasks/iids.py:764
+msgid "give the keys in a file, with --cursor, or change --order, --lower and --upper."
+msgstr "dé las teclas en un archivo, con --cursor, o cambie --order, --lower y --upper."
+
+#: harwood/tasks/iids.py:790
+msgid "Divide spectra by the flat of their aperture."
+msgstr "Divide espectros por el flat de su apertura."
+
+#: harwood/tasks/iids.py:798
+#, python-brace-format
+msgid "Each aperture by its own flat (BEAM-NUM): {0}"
+msgstr "Cada apertura por su propio flat (BEAM-NUM): {0}"
+
+#: harwood/tasks/iids.py:800
+msgid "With QD-FLAG 0, so that it is not done twice. A spectrum that is skipped keeps its number, so that the names still match."
+msgstr "Con QD-FLAG 0, para que no se haga dos veces. Un espectro omitido conserva su número, para que los nombres sigan coincidiendo."
+
+#: harwood/tasks/iids.py:822
+#, python-brace-format
+msgid "{0} has {1} pixels and its flat {2}: only the first {3} were kept"
+msgstr "{0} tiene {1} píxeles y su flat {2}: solo quedaron los primeros {3}"
+
+#: harwood/tasks/iids.py:822
+msgid "check that the flat is of the same setting."
+msgstr "compruebe que el flat es de la misma configuración."
+
+#: harwood/tasks/iids.py:853
+#, python-brace-format
+msgid "there is no flat for aperture {0} ({1})"
+msgstr "no hay flat para la apertura {0} ({1})"
+
+#: harwood/tasks/iids.py:853
+msgid "make it with flatfit, from lamp spectra of every aperture, and give its output root."
+msgstr "hágalo con flatfit, con espectros de lámpara de todas las aperturas, y dé su raíz de salida."
+
+#: harwood/tasks/iids.py:858
+#, python-brace-format
+msgid "{0} is zero at {1} pixels, and there the spectra were left as they are"
+msgstr "{0} es cero en {1} píxeles, y en ellos los espectros quedaron como estaban"
+
+#: harwood/tasks/iids.py:858
+msgid "look at the flat, with splot; a pixel with no light has no flat."
+msgstr "mire el flat, con splot; un píxel sin luz no tiene flat."
+
+#: harwood/tasks/iids.py:902
+msgid "the extinction cannot be corrected without its table"
+msgstr "no se puede corregir la extinción sin su tabla"
+
+#: harwood/tasks/iids.py:902
+msgid "give --extinction, onedstds$ctioextinct.dat for one, or --no-extinct."
+msgstr "dé --extinction, onedstds$ctioextinct.dat por ejemplo, o --no-extinct."
+
+#: harwood/tasks/iids.py:919
+#, python-brace-format
+msgid "{0}: Spectrum not dispersion corrected"
+msgstr "{0}: Espectro sin corrección de dispersión"
+
+#: harwood/tasks/iids.py:919
+msgid "put it on a linear scale of wavelength first, with dispcor."
+msgstr "póngalo antes en una escala lineal de longitud de onda, con dispcor."
+
+#: harwood/tasks/iids.py:922
+#, python-brace-format
+msgid "{0}: Spectrum already beam-switched"
+msgstr "{0}: El espectro ya pasó por bswitch"
+
+#: harwood/tasks/iids.py:922
+msgid "give the spectra as they were before bswitch; BS-FLAG in the header says it was done."
+msgstr "dé los espectros como eran antes de bswitch; BS-FLAG en la cabecera dice que ya se hizo."
+
+#: harwood/tasks/iids.py:926
+#, python-brace-format
+msgid "{0} has no exposure time, and the rates need it"
+msgstr "{0} no tiene tiempo de exposición, y las tasas lo necesitan"
+
+#: harwood/tasks/iids.py:926
+msgid "put EXPTIME in the header with hedit."
+msgstr "ponga EXPTIME en la cabecera con hedit."
+
+#: harwood/tasks/iids.py:929
+#, python-brace-format
+msgid "{0}: Illegal beam number ({1})"
+msgstr "{0}: Número de apertura ilegal ({1})"
+
+#: harwood/tasks/iids.py:929
+#, python-brace-format
+msgid "BEAM-NUM goes from 0 to {0}."
+msgstr "BEAM-NUM va de 0 a {0}."
+
+#: harwood/tasks/iids.py:933
+#, python-brace-format
+msgid "{0} starts at {1}, which is not Angstroms, and the extinction table is in them"
+msgstr "{0} empieza en {1}, que no está en Angstroms, y la tabla de extinción sí"
+
+#: harwood/tasks/iids.py:933
+msgid "put the wavelengths in Angstroms, with dispcor, or give --no-extinct."
+msgstr "ponga las longitudes de onda en Angstroms, con dispcor, o dé --no-extinct."
+
+#: harwood/tasks/iids.py:950
+#, python-brace-format
+msgid "{0} has no AIRMASS, and there is no site to work it out for"
+msgstr "{0} no tiene AIRMASS, y no hay un lugar para el que calcularla"
+
+#: harwood/tasks/iids.py:950
+msgid "give --observatory, or run setairmass first. 'harwood observatory' lists the sites."
+msgstr "dé --observatory, o ejecute setairmass antes. 'harwood observatory' lista los lugares."
+
+#: harwood/tasks/iids.py:964
+#, python-brace-format
+msgid "{0} has no AIRMASS, nor the RA, DEC and HA (or ST) to work it out from"
+msgstr "{0} no tiene AIRMASS, ni RA, DEC y HA (o ST) para calcularla"
+
+#: harwood/tasks/iids.py:964
+msgid "run setairmass, or put AIRMASS there with hedit."
+msgstr "ejecute setairmass, o ponga AIRMASS en la cabecera con hedit."
+
+#: harwood/tasks/iids.py:97
+#, python-brace-format
+msgid "{0} could not be opened, and was left out{1}"
+msgstr "{0} no se pudo abrir, y quedó fuera{1}"
+
+#: harwood/tasks/iids.py:97
+msgid "check the root and the numbers; 'harwood slist1d' lists what there is."
+msgstr "revise la raíz y los números; 'harwood slist1d' lista lo que hay."
+
+#: harwood/tasks/iids.py:980
+#, python-brace-format
+msgid "{0} is neither object nor sky (OFLAG {1}), and was left out"
+msgstr "{0} no es ni objeto ni cielo (OFLAG {1}), y quedó fuera"
+
+#: harwood/tasks/iids.py:980
+msgid "set OFLAG to 1 for an object and 0 for a sky, with hedit."
+msgstr "ponga OFLAG 1 en un objeto y 0 en un cielo, con hedit."
+
+#: harwood/tasks/iids.py:988
+msgid "Spectra are not in quadruples"
+msgstr "Los espectros no están en cuádruplos"
+
+#: harwood/tasks/iids.py:988
+msgid "each aperture needs a sky for each object, as they were taken; check the records, or give --no-ids-mode, which takes any number of each."
+msgstr "cada apertura necesita un cielo para cada objeto, en el orden en que se tomaron; revise los registros, o dé --no-ids-mode, que acepta cualquier número de cada uno."
 
 #: harwood/tasks/imcombine.py:1067
 msgid "Combine bias frames. Preset of imcombine."
@@ -18244,10 +18939,6 @@ msgstr "compuesto"
 #: harwood/viewer/sensfunc_panel.py:20
 msgid "residual extinction"
 msgstr "extinción residual"
-
-#: harwood/viewer/sensfunc_panel.py:20
-msgid "fit"
-msgstr "ajuste"
 
 #: harwood/viewer/sensfunc_panel.py:20
 msgid "original"

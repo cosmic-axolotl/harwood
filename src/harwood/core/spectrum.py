@@ -167,7 +167,7 @@ def read(path: Path | str, number: int | None = None) -> list[Aperture]:
 
     path_text = str(path)
     with fits.open(path_text, memmap=False) as hdul:
-        found, present = [], []
+        found, present = _of_iraf(path_text, hdul, number)
         for hdu in hdul:
             if hdu.header.get("EXTNAME", "").upper() != EXTNAME:
                 continue
@@ -202,10 +202,78 @@ def read(path: Path | str, number: int | None = None) -> list[Aperture]:
                 "use one of those numbers.")
         advice.fail(
             f"'{path}' holds no extracted spectra. harwood writes one table "
-            f"per aperture, named {EXTNAME}; this file has none.",
-            "run apall on the frame to extract it. If this file came from "
-            "IRAF as multispec, it needs converting first.")
+            f"per aperture, named {EXTNAME}, and reads IRAF's onedspec, equispec and "
+            "multispec images; this file is none of them.",
+            "run apall on the frame to extract it.")
     return found
+
+
+def _of_iraf(path: str, hdul, number: int | None) -> tuple[list[Aperture], list[int]]:
+    """The apertures of a spectrum as IRAF writes them, an image: one line of pixels, or
+    a line for each aperture (equispec, multispec), apall's other bands with them. A frame,
+    whatever its header says of wavelengths, is not one: nothing in it is an aperture."""
+    import numpy as np
+
+    from . import shdr
+
+    hdu = hdul[0]
+    shape = tuple(getattr(hdu, "shape", None) or ())
+    if not shape or hdu.header.get("NAXIS", 0) == 0 or min(shape) < 1:
+        return [], []
+    header = hdu.header
+    system = shdr.attributes(header, 0).get("system", "world")
+    if len(shape) > 1 and system not in ("equispec", "multispec"):
+        return [], []
+    smw = shdr.open_smw(header, tuple(reversed(shape)))
+    if smw.format == shdr.ND:
+        return [], []
+    data = np.asarray(hdu.data)
+    planes = data.reshape((-1,) + data.shape[-2:]) if data.ndim > 1 else data[None, None]
+    columns = {}
+    for band in range(1, planes.shape[0] + 1):
+        what = str(header.get(f"BANDID{band}", "")).split(" ")[0].lower()
+        name = {"raw": "raw", "background": "sky", "sigma": "error"}.get(what)
+        if name and band > 1:
+            columns[name] = planes[band - 1]
+    found, present = [], []
+    for line in range(1, smw.nspec + 1):
+        sh = shdr.shdr_open(smw, None, path, line, 1, None)
+        present.append(sh.ap)
+        if number is not None and sh.ap != number:
+            continue
+        wavelength = None
+        if sh.dc != shdr.DCNO:
+            if shdr._convertible(sh.mwun, sh.un):
+                sh.set_units("angstroms")
+            wavelength = np.array([sh.lw(float(i)) for i in range(1, sh.sn + 1)])
+        use = slice(sh.np1 - 1, sh.np2)
+        low, high = sh.aplow[0], sh.aphigh[0]
+        known = low is not None and high is not None and np.isfinite([low, high]).all()
+        centre = (low + high) / 2 if known else 0.0
+        found.append(Aperture(
+            number=sh.ap, centre=centre, low=low - centre if known else 0.0,
+            high=high - centre if known else 0.0, pixel=np.arange(1.0, sh.sn + 1),
+            flux=planes[0][line - 1][use].astype(float), wavelength=wavelength,
+            title=sh.title, beam=sh.beam, redshift=sh.spec.z if sh.spec else 0.0,
+            **{name: plane[line - 1][use].astype(float) for name, plane in columns.items()}))
+    return found, present
+
+
+#: What of a header says where an image's pixels are in wavelength, and which of its lines
+#: is what aperture: a table of harwood's has them as columns, and keywords left behind
+#: would say it a second time.
+_OF_THE_IMAGE = ("CTYPE", "CRVAL", "CRPIX", "CDELT", "CUNIT", "CD1_", "CD2_", "CD3_", "LTM",
+                 "LTV", "WAT0_", "WAT1_", "WAT2_", "WAT3_", "WCSDIM", "WAXMAP", "APNUM",
+                 "APID", "BANDID")
+
+
+def without_dispersion(header):
+    """The header of an IRAF spectrum, for the table of apertures made from it."""
+    out = header.copy()
+    for key in list(out):
+        if key.startswith(_OF_THE_IMAGE):
+            out.remove(key, ignore_missing=True)
+    return out
 
 
 def count(path: Path | str) -> int:

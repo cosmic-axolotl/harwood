@@ -166,7 +166,8 @@ def test_the_missing_tasks_are_there_when_asked_for(browser):
     from harwood.core import migration
 
     missing, package = next((name, entry["pkg"]) for name, entry in migration.tasks().items()
-                            if entry["status"] == "planned" and "." in entry["pkg"])
+                            if entry["status"] in ("wontport", "replaced")
+                            and str(entry["pkg"]).startswith("imred."))
     browser.go(package if package.startswith("images.") else f"noao.{package}")
     shown = {card.name for card in _cards(browser)}
     browser.missing_box.setChecked(True)

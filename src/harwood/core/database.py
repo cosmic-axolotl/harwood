@@ -329,6 +329,10 @@ def read_iraf_all(path: Path) -> list[Solution]:
     return records
 
 
+#: The curve's type, the first number curfit saves it with.
+_KINDS = {1: "chebyshev", 2: "legendre", 3: "spline3", 4: "spline1"}
+
+
 def _iraf_record(path: Path, lines: list[str]) -> Solution | None:
     image = path.name[2:] if path.name.startswith("id") else path.name
     name = image
@@ -389,7 +393,11 @@ def _iraf_record(path: Path, lines: list[str]) -> Solution | None:
         header[keyword] = value
 
     if not features:
-        return None
+        if len(coefficients) < 5 or int(coefficients[0]) not in _KINDS:
+            return None
+        # a curve and no lines: coefs writes one, from the terms an IIDS header has
+        header.setdefault("function", _KINDS[int(coefficients[0])])
+        header.setdefault("order", str(int(coefficients[1])))
     root = header.get("id", image)
     section = name[len(root):] if name.startswith(root) else ""
     aperture = header.get("aperture")

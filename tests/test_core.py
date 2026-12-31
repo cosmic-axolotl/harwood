@@ -313,7 +313,8 @@ def test_presets_are_the_same_engine():
 
 def test_migration_map_answers_for_a_task_harwood_does_not_run():
     assert "not be ported" in migration.explain("rfits")
-    assert "after the MVP" in migration.explain("batchred")
+    assert "is replaced" in migration.explain("filtpars")
+    assert migration.explain("batchred") is None, "the last one that was planned"
     assert migration.explain("daofind") is None
     assert migration.explain("sensfunc") is None, "it runs now; the registry answers"
 

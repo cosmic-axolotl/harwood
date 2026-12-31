@@ -1,0 +1,3099 @@
+{
+"addsets": {
+"out": "[n.0001] added\n[n.0002] added\nwriting [o.0001]: star 1\n[n.0003] added\n[n.0004] added\nwriting [o.0002]: star 2\n[n.0005] added\n[n.0006] added\nwriting [o.0003]: star 3\n[n.0007] added\n[n.0008] added\nwriting [o.0004]: star 4\n",
+"end": "sflip         sums\n      coefs         flatfit       reidentify    sinterp       \n\niids> addsets n 1-8 o start_rec=1 >>& addsets.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.2000000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.3,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"o.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4000000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"o.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.5,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+}
+}
+},
+"addsets3": {
+"out": "[n.0001] added\n[n.0002] added\n[n.0003] added\nwriting [o.0011]: star 2\n[n.0004] added\n[n.0005] added\n[n.0006] added\nwriting [o.0012]: star 3\n",
+"end": "reidentify    sinterp       \n\niids> addsets n 1-8 o start_rec=11 subset=3 >>& addsets3.out\n\u0007ERROR: New copy of a non-image (o.0013)\u0007\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0011.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 180.0,
+"ITIME": 60.0,
+"AIRMASS": 1.25,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"o.0012.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 180.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4000000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+}
+}
+},
+"addsets_cal": {
+"out": "[c.0001] added\n[c.0002] added\nwriting [o.0001]: cal 2\n[c.0003] added\n[c.0004] added\nwriting [o.0002]: cal 4\n[c.0001] added\n[c.0002] added\nwriting [p.0001]: cal 2\n[c.0003] added\n[c.0004] added\nwriting [p.0002]: cal 4\n[c.0001] added\nwriting [q.0001]: cal 1\n[c.0002] added\nwriting [q.0002]: cal 2\n[c.0003] added\nwriting [q.0003]: cal 3\n[c.0004] added\nwriting [q.0004]: cal 4\n",
+"end": "sets c 1-4 p start_rec=1 weighting- >>& addsets_cal.out\niids> sleep 1\niids> addsets c 1-4 q start_rec=1 subset=1 >>& addsets_cal.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 2",
+"BEAM-NUM": 1,
+"EXPOSURE": 120.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 4",
+"BEAM-NUM": 1,
+"EXPOSURE": 105.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0
+}
+},
+"p.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 2",
+"BEAM-NUM": 1,
+"EXPOSURE": 120.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0
+}
+},
+"p.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 4",
+"BEAM-NUM": 1,
+"EXPOSURE": 105.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0
+}
+},
+"q.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 1",
+"BEAM-NUM": 0,
+"EXPOSURE": 30.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0
+}
+},
+"q.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 2",
+"BEAM-NUM": 1,
+"EXPOSURE": 90.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0
+}
+},
+"q.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 3",
+"BEAM-NUM": 0,
+"EXPOSURE": 60.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0
+}
+},
+"q.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 4",
+"BEAM-NUM": 1,
+"EXPOSURE": 45.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0
+}
+}
+}
+},
+"addsets_order": {
+"out": "[n.0003] added\n[n.0001] added\nwriting [o.0001]: star 1\n[n.0001] added\n[n.0005] added\nwriting [o.0002]: star 3\nWarning: Cannot open image (n.0099)\n[n.0001] added\n[n.0002] added\nwriting [p.0001]: star 1\n",
+"end": "ds> addsets n 3,1,5-1x4 o start_rec=1 >>& addsets_order.out\niids> sleep 1\niids> addsets n 1,99,2 p start_rec=1 >>& addsets_order.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.35,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"p.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.2000000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+}
+}
+},
+"subsets": {
+"out": "[n.0001] added\n[n.0002] subtracted\nwriting [o.0005]: star 1\n[n.0003] added\n[n.0004] subtracted\nwriting [o.0006]: star 2\n[n.0005] added\n[n.0006] subtracted\nwriting [o.0007]: star 3\n[n.0007] added\n[n.0008] subtracted\nwriting [o.0008]: star 4\n[n.0001] added\n[n.0002] subtracted\nwriting [p.0001]: star 1\n[n.0003] added\nUnfulfilled pair ignored\n[n.0001.fits] added\n[n.0002.fits] subtracted\nwriting [q.0001]: star 1\n[n.0003.fits] added\n[n.0004.fits] subtracted\nwriting [q.0002]: star 2\n[n.0005.fits] added\n[n.0006.fits] subtracted\nwriting [q.0003]: star 3\n[n.0007.fits] added\n[n.0008.fits] subtracted\nwriting [q.0004]: star 4\n",
+"end": "> sleep 1\niids> subsets n 1-3 p start_rec=1 >>& subsets.out\niids> sleep 1\niids> subsets n.000*.fits \"\" q start_rec=1 >>& subsets.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0005.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"o.0006.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.25,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"o.0007.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.35,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"o.0008.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4500000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"p.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"q.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"q.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.25,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"q.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.35,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"q.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4500000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+}
+}
+},
+"sums": {
+"out": "[n.0003] added\n[n.0005] added\nwriting [s.0001]: star 3\n[n.0001] added\n[n.0007] added\nwriting [s.0002]: star 4\n[n.0002] added\n[n.0008] added\nwriting [s.0003]: star 4\n[n.0004] added\n[n.0006] added\nwriting [s.0004]: star 3\n",
+"end": "& sums.out\niids> sleep 1\niids> addsets n 2,8 s start_rec=3 >>& sums.out\niids> sleep 1\niids> addsets n 4,6 s start_rec=4 >>& sums.out\niids> sleep 1\niids> logout\n",
+"images": {
+"s.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.35,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"s.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4500000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"s.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.5,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"s.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4000000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+}
+}
+},
+"sums_dies": {
+"out": "",
+"end": "        flatfit       reidentify    sinterp       \n\niids> sums n 1-8 o start_rec=1 >>& sums_dies.out\n\u0007ERROR: segmentation violation\u0007\niids> sleep 1\niids> logout\n",
+"images": {}
+},
+"coefs": {
+"out": "[w.0001] 4 coefficients written\n[w.0002] 2 coefficients written\n[w.0003] 0 coefficients written\n[w.0001] 4 coefficients written\n",
+"end": "oefs         flatfit       reidentify    sinterp       \n\niids> coefs w 1-3 >>& coefs.out\niids> sleep 1\niids> coefs w 1 >>& coefs.out\niids> sleep 1\niids> logout\n",
+"images": {},
+"files": {
+"database/idw.0001": "# Thu 09:40:08 31-Dec-2026\nbegin\tidentify w.0001\n\tid\tw.0001\n\ttask\tidentify\n\timage\tw.0001\n\tcoefficients\t8\n\t\t2\n\t\t4\n\t\t1\n\t\t1024\n\t\t 5200.1235\n\t\t  900.5679\n\t\t   -3.2500\n\t\t    0.1235\n\n# Thu 09:40:09 31-Dec-2026\nbegin\tidentify w.0001\n\tid\tw.0001\n\ttask\tidentify\n\timage\tw.0001\n\tcoefficients\t8\n\t\t2\n\t\t4\n\t\t1\n\t\t1024\n\t\t 5200.1235\n\t\t  900.5679\n\t\t   -3.2500\n\t\t    0.1235\n\n",
+"database/idw.0002": "# Thu 09:40:08 31-Dec-2026\nbegin\tidentify w.0002\n\tid\tw.0002\n\ttask\tidentify\n\timage\tw.0002\n\tcoefficients\t6\n\t\t2\n\t\t2\n\t\t1\n\t\t1024\n\t\t 6100.5000\n\t\t 1200.2500\n\n"
+}
+},
+"coefs_dispcor": {
+"out": "[w.0001] 4 coefficients written\n[w.0002] 2 coefficients written\nw.0001: REFSPEC1 = 'w.0001 1.'\no.0001: ap = 1, w1 =    4400., w2 =    6000., dw =      20., nw = 81\nw.0002: REFSPEC1 = 'w.0002 1.'\no.0002: ap = 1, w1 =    4400., w2 =    6000., dw =      20., nw = 81\n",
+"end": ">>& coefs_dispcor.out\niids> sleep 1\niids> hedit w.0002 REFSPEC1 w.0002 add+ ver- show- >>& coefs_dispcor.out\niids> sleep 1\niids> onedspec >>& coefs_dispcor.out\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 81,
+"OBJECT": "arc 1",
+"DF-FLAG": 4,
+"DF1": 5200.1234,
+"DF2": 900.56789,
+"DF3": -3.25,
+"DF4": 0.12349,
+"APNUM1": "1 1",
+"WCSDIM": 1,
+"CTYPE1": "LINEAR",
+"CRVAL1": 4400.0,
+"CRPIX1": 1.0,
+"CDELT1": 20.0,
+"CD1_1": 20.0,
+"LTM1_1": 1.0,
+"WAT0_001": "system=equispec",
+"WAT1_001": "wtype=linear label=Wavelength units=angstroms",
+"DC-FLAG": 0,
+"DCLOG1": "REFSPEC1 = w.0001"
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 81,
+"OBJECT": "arc 2",
+"DF-FLAG": 2,
+"DF1": 6100.5,
+"DF2": 1200.25,
+"APNUM1": "1 1",
+"WCSDIM": 1,
+"CTYPE1": "LINEAR",
+"CRVAL1": 4400.0,
+"CRPIX1": 1.0,
+"CDELT1": 20.0,
+"CD1_1": 20.0,
+"LTM1_1": 1.0,
+"WAT0_001": "system=equispec",
+"WAT1_001": "wtype=linear label=Wavelength units=angstroms",
+"DC-FLAG": 0,
+"DCLOG1": "REFSPEC1 = w.0002"
+}
+},
+"w.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "arc 1",
+"DF-FLAG": 4,
+"DF1": 5200.1234,
+"DF2": 900.56789,
+"DF3": -3.25,
+"DF4": 0.12349,
+"REFSPEC1": "w.0001"
+}
+},
+"w.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "arc 2",
+"DF-FLAG": 2,
+"DF1": 6100.5,
+"DF2": 1200.25,
+"REFSPEC1": "w.0002"
+}
+}
+},
+"files": {
+"database/idw.0001": "# Thu 09:40:10 31-Dec-2026\nbegin\tidentify w.0001\n\tid\tw.0001\n\ttask\tidentify\n\timage\tw.0001\n\tcoefficients\t8\n\t\t2\n\t\t4\n\t\t1\n\t\t1024\n\t\t 5200.1235\n\t\t  900.5679\n\t\t   -3.2500\n\t\t    0.1235\n\n",
+"database/idw.0002": "# Thu 09:40:10 31-Dec-2026\nbegin\tidentify w.0002\n\tid\tw.0002\n\ttask\tidentify\n\timage\tw.0002\n\tcoefficients\t6\n\t\t2\n\t\t2\n\t\t1\n\t\t1024\n\t\t 6100.5000\n\t\t 1200.2500\n\n"
+}
+},
+"coincor": {
+"out": "[n.0001.fits] --> [o.0001.fits] star 1\n[n.0002.fits] --> [o.0002.fits] star 1\n[n.0003.fits] --> [o.0003.fits] star 2\n[n.0001.fits] --> [p.0001.fits] star 1\n[n.0002.fits] --> [p.0002.fits] star 1\n[n.0003.fits] --> [p.0003.fits] star 2\n[n.0001.fits] --> [q.0001.fits] star 1\n[n.0002.fits] --> [q.0002.fits] star 1\n[n.0003.fits] --> [q.0003.fits] star 2\n[o.0001.fits] already coincidence corrected\n[d.0001.fits] --> [s.0001.fits] divided\n[d.0002.fits] already coincidence corrected\n[d.0003.fits] --> [s.0002.fits] dead time only\n[d.0004.fits] --> [s.0003.fits] saturated\n[n.0004.fits] --> [n.0004.fits] star 2\n",
+"end": "1 >>& coincor.out\niids> sleep 1\niids> coincor d 1-4 s start_rec=1 >>& coincor.out\niids> sleep 1\niids> coincor n 4 \"\" >>& coincor.out\niids> sleep 1\niids> logout\n",
+"images": {
+"d.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "divided",
+"QD-FLAG": 0,
+"EXPOSURE": 20.0
+}
+},
+"d.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "power law too",
+"CO-FLAG": 1,
+"EXPOSURE": 20.0
+}
+},
+"d.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "dead time only",
+"CO-FLAG": 0,
+"EXPOSURE": 20.0
+}
+},
+"d.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "saturated",
+"EXPOSURE": 20.0
+}
+},
+"n.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"n.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.2000000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"n.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.25,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"n.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.3,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 1
+}
+},
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 1
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.2000000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 1
+}
+},
+"o.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.25,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 1
+}
+},
+"p.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 0
+}
+},
+"p.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.2000000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 0
+}
+},
+"p.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.25,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 0
+}
+},
+"q.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 2
+}
+},
+"q.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.2000000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 2
+}
+},
+"q.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.25,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 2
+}
+},
+"s.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "divided",
+"QD-FLAG": 0,
+"EXPOSURE": 20.0,
+"CO-FLAG": 1
+}
+},
+"s.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "dead time only",
+"CO-FLAG": 1,
+"EXPOSURE": 20.0
+}
+},
+"s.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "saturated",
+"EXPOSURE": 20.0,
+"CO-FLAG": 1
+}
+}
+}
+},
+"powercor": {
+"out": "[d.0001.fits] --> [o.0001.fits] divided\n[d.0002.fits] already coincidence corrected\n[d.0003.fits] --> [o.0002.fits] dead time only\n[d.0004.fits] --> [o.0003.fits] saturated\n[n.0001.fits] --> [p.0001.fits] star 1\n",
+"end": "    \n\niids> powercor d 1-4 o start_rec=1 >>& powercor.out\niids> sleep 1\niids> powercor n 1 p start_rec=1 power=1.02 >>& powercor.out\niids> sleep 1\niids> logout\n",
+"images": {
+"d.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "divided",
+"QD-FLAG": 0,
+"EXPOSURE": 20.0
+}
+},
+"d.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "power law too",
+"CO-FLAG": 1,
+"EXPOSURE": 20.0
+}
+},
+"d.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "dead time only",
+"CO-FLAG": 0,
+"EXPOSURE": 20.0
+}
+},
+"d.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "saturated",
+"EXPOSURE": 20.0
+}
+},
+"n.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0"
+}
+},
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "divided",
+"QD-FLAG": 0,
+"EXPOSURE": 20.0,
+"CO-FLAG": 1
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "dead time only",
+"CO-FLAG": 1,
+"EXPOSURE": 20.0
+}
+},
+"o.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "saturated",
+"EXPOSURE": 20.0,
+"CO-FLAG": 1
+}
+},
+"p.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"CO-FLAG": 1
+}
+}
+}
+},
+"flatfit": {
+"out": "Accumulating spectra --\n[f.0001] added to aperture 0\n[f.0002] added to aperture 1\n[f.0003] added to aperture 0\n[f.0004] added to aperture 1\nFit for aperture 0 --> [o.0000]\nFit for aperture 1 --> [o.0001]\n",
+"end": "  sflip         sums\n      coefs         flatfit       reidentify    sinterp       \n\niids> flatfit f 1-4 o interact- >>& flatfit.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0000.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 6
+}
+},
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 6
+}
+}
+}
+},
+"flatfit_leg": {
+"out": "Accumulating spectra --\n[f.0001] added to aperture 0\n[f.0002] added to aperture 1\n[f.0003] added to aperture 0\n[f.0004] added to aperture 1\nFit for aperture 0 --> [o.0000]\nFit for aperture 1 --> [o.0001]\n",
+"end": "p       \n\niids> flatfit f 1-4 o interact- coincor- function=legendre order=3 niter=4 lower=1.5 upper=2.5 ngrow=1 >>& flatfit_leg.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0000.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 3
+}
+},
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 3
+}
+}
+}
+},
+"flatfit_sp3": {
+"out": "Accumulating spectra --\n[f.0001] added to aperture 0\n[f.0002] added to aperture 1\n[f.0003] added to aperture 0\n[f.0004] added to aperture 1\nFit for aperture 0 --> [o.0000]\nFit for aperture 1 --> [o.0001]\n",
+"end": "it       reidentify    sinterp       \n\niids> flatfit f 1-4 o interact- coincor- function=spline3 order=4 niter=2 >>& flatfit_sp3.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0000.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 4
+}
+},
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 4
+}
+}
+}
+},
+"flatfit_sp1": {
+"out": "Accumulating spectra --\n[d.0002] added to aperture 0\n[d.0003] added to aperture 0\n[d.0004] added to aperture 0\nFit for aperture 0 --> [p.0000]\n",
+"end": "o match, or ambiguous abbreviation (spline1)\u0007\niids> sleep 1\niids> flatfit d 2-4 p interact- ccmode=photo order=1 >>& flatfit_sp1.out\niids> sleep 1\niids> logout\n",
+"images": {
+"p.0000.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:power law too",
+"EXPOSURE": 60.0,
+"QF-FLAG": 1
+}
+}
+}
+},
+"flatfit_keys": {
+"out": "Accumulating spectra --\n[f.0001] added to aperture 0\n[f.0002] added to aperture 1\n[f.0003] added to aperture 0\n[f.0004] added to aperture 1\nFit type: Chebyshev    order:  6    rms: 182.98   points: 94 out of 96Fit type: Chebyshev    order:  6    rms:  0.006   points: 94 out of 96e=err plot  f=data plot  o=order  l=lower sigma  u=upper sigma  s=both sigmasFit type: Chebyshev    order:  6    rms: 182.98   points: 94 out of 96Fit type: Chebyshev    order:  4    rms: 183.68   points: 94 out of 96Fit type: Chebyshev    order:  4    rms: 173.84   points: 92 out of 96Fit type: Chebyshev    order:  4    rms: 153.54   points: 85 out of 96Fit type: Chebyshev    order:  4    rms: 145.21   points: 82 out of 96Fit type: Chebyshev    order:  4    rms: 132.63   points: 77 out of 96Fit type: Chebyshev    order:  4    rms: 124.91   points: 73 out of 96Fit type: Chebyshev    order:  4    rms: 183.68   points: 94 out of 96Fit for aperture 0 --> [o.0000]\nFit for aperture 1 --> [o.0001]\n",
+"end": "\niids> flatfit f 1-4 o interact+ cursor=keys coincor- new_order=4 new_lower=1.7 new_upper=2.2 new_niter=2 >>& flatfit_keys.out >G mc\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0000.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 4
+}
+},
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 4
+}
+}
+}
+},
+"flatfit_keys2": {
+"out": "Accumulating spectra --\n[f.0001] added to aperture 0\n[f.0002] added to aperture 1\n[f.0003] added to aperture 0\n[f.0004] added to aperture 1\nFit type: Chebyshev    order:  6    rms: 176.69   points: 90 out of 96Fit type: Chebyshev    order:  6    rms: 171.64   points: 87 out of 96Fit type: Chebyshev    order:  6    rms:  0.005   points: 87 out of 96Fit type: Chebyshev    order:  6    rms:  0.005   points: 84 out of 96Fit for aperture 0 --> [o.0000]\nFit for aperture 1 --> [o.0001]\n",
+"end": "latfit       reidentify    sinterp       \n\niids> flatfit f 1-4 o interact+ cursor=keys2 coincor- ngrow=1 >>& flatfit_keys2.out >G mc\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0000.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 6
+}
+},
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 6
+}
+}
+}
+},
+"flatfit_all": {
+"out": "Accumulating spectra --\n[f.0001] added to aperture 0\n[f.0002] added to aperture 1\n[f.0003] added to aperture 0\n[f.0004] added to aperture 1\nFit type: Chebyshev    order:  6    rms: 182.98   points: 94 out of 96Fit type: Chebyshev    order:  6    rms: 178.86   points: 93 out of 96Fit type: Chebyshev    order:  6    rms:  0.006   points: 93 out of 96Fit type: Chebyshev    order:  6    rms:  0.006   points: 93 out of 96Fit for aperture 0 --> [o.0000]\nFit type: Chebyshev    order:  6    rms:  0.005   points: 90 out of 96Fit for aperture 1 --> [o.0001]\n",
+"end": " reidentify    sinterp       \n\niids> flatfit f 1-4 o interact+ all_interact+ cursor=keys2 coincor- lower=3 >>& flatfit_all.out >G mc\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0000.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 6
+}
+},
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Normalized flat:quartz 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 200.0,
+"QF-FLAG": 6
+}
+}
+}
+},
+"flatdiv": {
+"out": "writing [o.0001]: star 1\nwriting [o.0002]: star 1\nwriting [o.0003]: star 2\nwriting [o.0004]: star 2\nwriting [p.0001]: star 1\nwriting [p.0002]: star 1\nwriting [p.0003]: star 2\n[d.0001] already divided - ignored\nwriting [q.0002]: power law too\nwriting [q.0003]: dead time only\nwriting [r.0001]: two lines\nwriting [s.0001]: star 1\nWarning: Cannot open image (n.0099)\nwriting [s.0003]: star 1\nwriting [n.0005]: star 3\nwriting [n.0006]: star 3\n",
+"end": "iids> sleep 1\niids> flatdiv n 1,99,2 s 1 g coincor- >>& flatdiv.out\niids> sleep 1\niids> flatdiv n 5-6 n 5 g coincor- >>& flatdiv.out\niids> sleep 1\niids> logout\n",
+"images": {
+"n.0005.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.35,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0
+}
+},
+"n.0006.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 90,
+"OBJECT": "star 3",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4000000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0
+}
+},
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0,
+"CO-FLAG": 1
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 90,
+"OBJECT": "star 1",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.2000000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0,
+"CO-FLAG": 1
+}
+},
+"o.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.25,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0,
+"CO-FLAG": 1
+}
+},
+"o.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 90,
+"OBJECT": "star 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.3,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0,
+"CO-FLAG": 1
+}
+},
+"p.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0
+}
+},
+"p.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 90,
+"OBJECT": "star 1",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.2000000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0
+}
+},
+"p.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.25,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0
+}
+},
+"q.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "power law too",
+"CO-FLAG": 1,
+"EXPOSURE": 20.0,
+"QD-FLAG": 0
+}
+},
+"q.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "dead time only",
+"CO-FLAG": 1,
+"EXPOSURE": 20.0,
+"QD-FLAG": 0
+}
+},
+"r.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 2,
+"NAXIS1": 96,
+"NAXIS2": 2,
+"OBJECT": "two lines",
+"EXPOSURE": 12.5,
+"QD-FLAG": 0,
+"CO-FLAG": 1
+}
+},
+"s.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0
+}
+},
+"s.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 90,
+"OBJECT": "star 1",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.2000000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"QD-FLAG": 0
+}
+}
+}
+},
+"bswitch": {
+"out": "[n.0001] added\n[n.0002] added\n[n.0003] added\n[n.0004] added\n[n.0005] added\n[n.0006] added\n[n.0007] added\n[n.0008] added\nwriting: [o.0001] star 4\nwriting: [o.0002] star 3\n",
+"end": "tra    sflip         sums\n      coefs         flatfit       reidentify    sinterp       \n\niids> bswitch n 1-8 o 1 st >>& bswitch.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4500000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 120.0,
+"EX-FLAG": 0
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4000000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 120.0,
+"EX-FLAG": 0
+}
+}
+},
+"files": {
+"st": "Thu 09:40:11 31-Dec-2026\n\nObject statistics for beam 0 -->[o.0001]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =      1161.\n  1        0.70    [n.0001]\n  2        1.00    [n.0007]\n\n\nObject statistics for beam 1 -->[o.0002]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =      1166.\n  1        1.00    [n.0004]\n  2        0.71    [n.0006]\n\n\n"
+}
+},
+"bswitch_weight": {
+"out": "[n.0001] added\n[n.0002] added\n[n.0003] added\n[n.0004] added\n[n.0005] added\n[n.0006] added\n[n.0007] added\n[n.0008] added\nwriting: [o.0001] star 4\nwriting: [o.0002] star 3\n",
+"end": "      flatfit       reidentify    sinterp       \n\niids> bswitch n 1-8 o 1 st weighting+ wave1=4300 wave2=5200 >>& bswitch_weight.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4500000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 120.0,
+"EX-FLAG": 0
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4000000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 120.0,
+"EX-FLAG": 0
+}
+}
+},
+"files": {
+"st": "Thu 09:40:17 31-Dec-2026\n\n--> Using weighted averages <--\n\nObject statistics for beam 0 -->[o.0001]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =       569.\n  1        0.69    [n.0001]\n  2        1.00    [n.0007]\n\n\nObject statistics for beam 1 -->[o.0002]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =       563.\n  1        1.00    [n.0004]\n  2        0.73    [n.0006]\n\n\n"
+}
+},
+"bswitch_subset": {
+"out": "[n.0001] added\n[n.0002] added\n[n.0003] added\n[n.0004] added\nwriting: [o.0001] star 1\nwriting: [o.0002] star 2\n[n.0005] added\n[n.0006] added\n[n.0007] added\n[n.0008] added\nwriting: [o.0003] star 4\nwriting: [o.0004] star 3\n[n.0001] added\n[n.0002] added\n[n.0003] added\n[n.0004] added\nwriting: [p.0001] star 1\nwriting: [p.0002] star 2\n[n.0005] added\n[n.0006] added\nNon-equal number of obj-sky observations beam: 1 - residual: 1\nwriting: [p.0003] star 3\n",
+"end": "\niids> bswitch n 1-8 o 1 st subset=4 >>& bswitch_subset.out\niids> sleep 1\niids> bswitch n 1-6 p 1 st subset=4 >>& bswitch_subset.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.3,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"o.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4500000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"o.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4000000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"p.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"p.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.3,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"p.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4000000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+}
+},
+"files": {
+"st": "Thu 09:40:16 31-Dec-2026\n\nObject statistics for beam 0 -->[o.0001]\nTitle: star 1\nObs  Relative CPS   Image            Peak CPS =       818.\n  1        1.00    [n.0001]\n\n\nObject statistics for beam 1 -->[o.0002]\nTitle: star 1\nObs  Relative CPS   Image            Peak CPS =      1166.\n  1        1.00    [n.0004]\n\n\nThu 09:40:16 31-Dec-2026\n\nObject statistics for beam 0 -->[o.0003]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =      1161.\n  1        1.00    [n.0007]\n\n\nObject statistics for beam 1 -->[o.0004]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =       824.\n  1        1.00    [n.0006]\n\n\nThu 09:40:17 31-Dec-2026\n\nObject statistics for beam 0 -->[p.0001]\nTitle: star 1\nObs  Relative CPS   Image            Peak CPS =       818.\n  1        1.00    [n.0001]\n\n\nObject statistics for beam 1 -->[p.0002]\nTitle: star 1\nObs  Relative CPS   Image            Peak CPS =      1166.\n  1        1.00    [n.0004]\n\n\nThu 09:40:17 31-Dec-2026\n\n\n\nObject statistics for beam 1 -->[p.0003]\nTitle: star 1\nObs  Relative CPS   Image            Peak CPS =      1166.\n  1        1.00    [n.0006]\n\n\n"
+}
+},
+"bswitch_noext": {
+"out": "[n.0001] added\n[n.0002] added\n[n.0003] added\n[n.0004] added\nwriting: [o.0001] star 1\nwriting: [o.0002] star 2\n",
+"end": "      sums\n      coefs         flatfit       reidentify    sinterp       \n\niids> bswitch n 1-4 o 1 \"\" extinct- >>& bswitch_noext.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": -1
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.3,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": -1
+}
+}
+}
+},
+"bswitch_sep": {
+"out": "[n.0001] added\n[n.0002] added\n[n.0003] added\n[n.0004] added\n[n.0005] added\n[n.0006] added\n[n.0007] added\n[n.0008] added\nwriting: [o.0001] star 4\nwriting: [o.0002] star 4\n[n.0001] added\n[n.0002] added\n[n.0003] added\n[n.0004] added\n[n.0005] added\n[n.0006] added\n[n.0007] added\n[n.0008] added\nwriting: [p.0001] star 4\nwriting: [p.0002] star 4\n[n.0003] added\n[n.0004] added\n[n.0005] added\n[n.0006] added\nwriting: [q.0001] star 3\nwriting: [q.0002] star 3\n",
+"end": "bswitch n 1-8 p 1 st ids_mode- weighting+ >>& bswitch_sep.out\niids> sleep 1\niids> bswitch n 3-6 q 1 st ids_mode- >>& bswitch_sep.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4500000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 120.0,
+"EX-FLAG": 0
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.5,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 120.0,
+"EX-FLAG": 0
+}
+},
+"p.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4500000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 120.0,
+"EX-FLAG": 0
+}
+},
+"p.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.5,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 120.0,
+"EX-FLAG": 0
+}
+},
+"q.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.35,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 120.0,
+"EX-FLAG": 0
+}
+},
+"q.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4000000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 120.0,
+"EX-FLAG": 0
+}
+}
+},
+"files": {
+"st": "Thu 09:40:13 31-Dec-2026\n\nObject statistics for beam 0 -->[o.0001]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =      2883.\n  1        0.82    [n.0001]\n  2        1.00    [n.0007]\nSky statistics for beam 0\nObs  Relative CPS   Peak CPS =      1722.\n  1        0.90\n  2        1.00\n\n\nObject statistics for beam 1 -->[o.0002]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =      2789.\n  1        0.94    [n.0004]\n  2        1.00    [n.0006]\nSky statistics for beam 1\nObs  Relative CPS   Peak CPS =      1965.\n  1        0.74\n  2        1.00\n\n\nThu 09:40:14 31-Dec-2026\n\n--> Using weighted averages <--\n\nObject statistics for beam 0 -->[p.0001]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =      2883.\n  1        0.82    [n.0001]\n  2        1.00    [n.0007]\nSky statistics for beam 0\nObs  Relative CPS   Peak CPS =      1722.\n  1        0.90\n  2        1.00\n\n\nObject statistics for beam 1 -->[p.0002]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =      2789.\n  1        0.94    [n.0004]\n  2        1.00    [n.0006]\nSky statistics for beam 1\nObs  Relative CPS   Peak CPS =      1965.\n  1        0.74\n  2        1.00\n\n\nThu 09:40:15 31-Dec-2026\n\nSky statistics for beam 0\nObs  Relative CPS   Peak CPS =      1722.\n  1        0.90\n  2        1.00\n\n\nObject statistics for beam 1 -->[q.0002]\nTitle: star 3\nObs  Relative CPS   Image            Peak CPS =      2789.\n  1        0.94    [n.0004]\n  2        1.00    [n.0006]\n\n\n"
+}
+},
+"bswitch_airmass": {
+"out": "# BSWITCH: Observatory parameters for Cerro Tololo Interamerican Observatory\n#\tlatitude = -30.16527778\n[m.0001] added\n[m.0002] added\n[m.0003] added\n[m.0004] added\nwriting: [o.0001] field 3\nwriting: [o.0002] field 4\n# BSWITCH: Observatory parameters for Cerro Tololo Interamerican Observatory\n#\tlatitude = -30.16527778\n[m.0001] added\n[m.0002] added\nwriting: [p.0001] field 1\nwriting: [p.0002] field 2\n",
+"end": "s> bswitch m 1-4 o 1 st ids_mode- >>& bswitch_airmass.out\niids> sleep 1\niids> bswitch m 1-2 p 1 st ids_mode- >>& bswitch_airmass.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "field 3",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPTIME": 60.0,
+"OBSERVAT": "ctio",
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"BS-FLAG": 1,
+"EX-FLAG": 0
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "field 4",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPTIME": 60.0,
+"OBSERVAT": "ctio",
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"BS-FLAG": 1,
+"EX-FLAG": 0
+}
+},
+"p.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "field 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPTIME": 30.0,
+"OBSERVAT": "ctio",
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EX-FLAG": 0
+}
+},
+"p.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "field 2",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPTIME": 30.0,
+"OBSERVAT": "ctio",
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EX-FLAG": 0
+}
+}
+},
+"files": {
+"st": "# BSWITCH: Observatory parameters for Cerro Tololo Interamerican Observatory\n#\tlatitude = -30.16527778\nThu 09:40:16 31-Dec-2026\n\nObject statistics for beam 0 -->[o.0001]\nTitle: field 3\nObs  Relative CPS   Image            Peak CPS =      4002.\n  1        1.00    [m.0001]\nSky statistics for beam 0\nObs  Relative CPS   Peak CPS =       716.\n  1        1.00\n\n\nObject statistics for beam 1 -->[o.0002]\nTitle: field 3\nObs  Relative CPS   Image            Peak CPS =      2004.\n  1        1.00    [m.0004]\nSky statistics for beam 1\nObs  Relative CPS   Peak CPS =      1413.\n  1        1.00\n\n\n# BSWITCH: Observatory parameters for Cerro Tololo Interamerican Observatory\n#\tlatitude = -30.16527778\nThu 09:40:17 31-Dec-2026\n\nObject statistics for beam 0 -->[p.0001]\nTitle: field 1\nObs  Relative CPS   Image            Peak CPS =      4002.\n  1        1.00    [m.0001]\n\n\nSky statistics for beam 1\nObs  Relative CPS   Peak CPS =      1413.\n  1        1.00\n\n\n"
+}
+},
+"bswitch_done": {
+"out": "[c.0001] added\n[c.0002] added\n[c.0003] added\n[c.0004] added\nwriting: [o.0001] cal 3\nwriting: [o.0002] cal 4\n",
+"end": "      sums\n      coefs         flatfit       reidentify    sinterp       \n\niids> bswitch c 1-4 o 1 st ids_mode- >>& bswitch_done.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 3",
+"BEAM-NUM": 0,
+"EXPOSURE": 60.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"BS-FLAG": 1,
+"EXPTIME": 90.0
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 4",
+"BEAM-NUM": 1,
+"EXPOSURE": 45.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"BS-FLAG": 1,
+"EXPTIME": 135.0
+}
+}
+},
+"files": {
+"st": "Thu 09:40:12 31-Dec-2026\n\nObject statistics for beam 0 -->[o.0001]\nTitle: cal 3\nObs  Relative CPS   Image            Peak CPS =      5715.\n  1        1.00    [c.0001]\n  2        0.50    [c.0003]\n\n\nObject statistics for beam 1 -->[o.0002]\nTitle: cal 3\nObs  Relative CPS   Image            Peak CPS =      3800.\n  1        0.50    [c.0002]\n  2        1.00    [c.0004]\n\n\n"
+}
+},
+"bswitch_pairs": {
+"out": "[b.0001] added\n",
+"end": " flatfit       reidentify    sinterp       \n\niids> bswitch b 1-2 o 1 st >>& bswitch_pairs.out\n\u0007ERROR: Spectra are not in quadruples\u0007\niids> sleep 1\niids> logout\n",
+"images": {},
+"files": {
+"st": ""
+}
+},
+"bswitch_pixels": {
+"out": "",
+"end": "atfit       reidentify    sinterp       \n\niids> bswitch b 3 o 1 st >>& bswitch_pixels.out\n\u0007ERROR: Spectrum not dispersion corrected\u0007\niids> sleep 1\niids> logout\n",
+"images": {},
+"files": {
+"st": ""
+}
+},
+"bswitch_twice": {
+"out": "",
+"end": "  flatfit       reidentify    sinterp       \n\niids> bswitch b 4 o 1 st >>& bswitch_twice.out\n\u0007ERROR: Spectrum already beam-switched\u0007\niids> sleep 1\niids> logout\n",
+"images": {},
+"files": {
+"st": ""
+}
+},
+"extinct": {
+"out": "[n.0001] added\n[n.0002] added\nwriting: [o.0001] star 1\nwriting: [o.0002] star 1\n[n.0003] added\n[n.0004] added\nwriting: [o.0003] star 2\nwriting: [o.0004] star 2\n[c.0001] added\n[c.0002] added\nwriting: [p.0001] cal 1\nwriting: [p.0002] cal 2\n",
+"end": "it       reidentify    sinterp       \n\niids> extinct n 1-4 o 1 >>& extinct.out\niids> sleep 1\niids> extinct c 1-2 p 1 >>& extinct.out\niids> sleep 1\niids> logout\n",
+"images": {
+"o.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"o.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 1,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.2000000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"o.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 0,
+"OFLAG": 0,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.25,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"o.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.3,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"p.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 1",
+"BEAM-NUM": 0,
+"EXPOSURE": 30.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"EXPTIME": 30.0
+}
+},
+"p.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "cal 2",
+"BEAM-NUM": 1,
+"EXPOSURE": 90.0,
+"CA-FLAG": 0,
+"EX-FLAG": 0,
+"AIRMASS": 1.2,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"EXPTIME": 90.0
+}
+}
+}
+},
+"slist1d": {
+"out": "[n.0001]:o   60s   96pts   star 1\n[n.0002]:s   60s   96pts   star 1\n[n.0003]:s   60s   96pts   star 2\n[n.0004]:o   60s   96pts   star 2\n[n.0005]:s   60s   96pts   star 3\n[n.0006]:o   60s   96pts   star 3\n[n.0007]:o   60s   96pts   star 4\n[n.0008]:s   60s   96pts   star 4\n[n.0002]   96pts star 1\noflag = SKY,    beam_number = 1,\nairmass = 1.200,        W0 = 4000.000,   WPC = 20.,      ITM = 60.00,\nNP1 = 1, NP2 = 96,    UT = 5:10:20.0,   ST = 12:30:00.0,\nHA = 0:30:00.00,        RA = 12:00:00.00,   DEC = 20:15:30.0,\ndf = -1, sm = -1, qf = -1, dc = 0, qd = -1, ex = -1, bs = -1, ca = -1, co = -1\n\n[n.0003]   96pts star 2\noflag = SKY,    beam_number = 0,\nairmass = 1.250,        W0 = 4000.000,   WPC = 20.,      ITM = 60.00,\nNP1 = 1, NP2 = 96,    UT = 5:10:20.0,   ST = 12:30:00.0,\nHA = 0:30:00.00,        RA = 12:00:00.00,   DEC = 20:15:30.0,\ndf = -1, sm = -1, qf = -1, dc = 0, qd = -1, ex = -1, bs = -1, ca = -1, co = -1\n\n[n.0008]   96pts star 4\noflag = SKY,    beam_number = 1,\nairmass = 1.500,        W0 = 4000.000,   WPC = 20.,      ITM = 60.00,\nNP1 = 1, NP2 = 96,    UT = 5:10:20.0,   ST = 12:30:00.0,\nHA = 0:30:00.00,        RA = 12:00:00.00,   DEC = 20:15:30.0,\ndf = -1, sm = -1, qf = -1, dc = 0, qd = -1, ex = -1, bs = -1, ca = -1, co = -1\n\n[c.0001]   96pts cal 1\noflag = OBJECT, beam_number = 0,\nairmass = 1.200,        W0 = 4000.000,   WPC = 20.,      ITM = 30.00,\nNP1 = 1, NP2 = 96,    UT = INDEF,   ST = INDEF,\nHA = INDEF,        RA = INDEF,   DEC = INDEF,\ndf = -1, sm = -1, qf = -1, dc = 0, qd = -1, ex = 0, bs = -1, ca = 0, co = -1\n\n[m.0001]   96pts field 1\noflag = OBJECT, beam_number = 0,\nairmass = INDEF,        W0 = 4000.000,   WPC = 20.,      ITM = 30.00,\nNP1 = 1, NP2 = 96,    UT = 5:10:20.0,   ST = 12:30:00.0,\nHA = 0:30:00.00,        RA = 12:00:00.00,   DEC = 20:15:30.0,\ndf = -1, sm = -1, qf = -1, dc = 0, qd = -1, ex = -1, bs = -1, ca = -1, co = -1\n\n[t.0001]   96pts two lines\noflag = OBJECT, beam_number = 0,\nairmass = INDEF,        W0 = 1.000,   WPC = 1.,      ITM = 12.50,\nNP1 = 1, NP2 = 96,    UT = INDEF,   ST = INDEF,\nHA = INDEF,        RA = INDEF,   DEC = INDEF,\ndf = -1, sm = -1, qf = -1, dc = -1, qd = -1, ex = -1, bs = -1, ca = -1, co = -1\n\n[t.0001]   96pts two lines\noflag = OBJECT, beam_number = 0,\nairmass = INDEF,        W0 = 1.000,   WPC = 1.,      ITM = 12.50,\nNP1 = 1, NP2 = 96,    UT = INDEF,   ST = INDEF,\nHA = INDEF,        RA = INDEF,   DEC = INDEF,\ndf = -1, sm = -1, qf = -1, dc = -1, qd = -1, ex = -1, bs = -1, ca = -1, co = -1\n\n[t.0001]:o  12.50s   96pts 2spectra   two lines\n[d.0001]:o   20s   96pts   divided\n[d.0002]:o   20s   96pts   power law too\n[w.0001]:o INDEFs   96pts   arc 1\n[w.0002]:o INDEFs   96pts   arc 2\n[b.0003]:o   10s   96pts   pixels\nWarning: Cannot open image (b.0099)\n",
+"end": "> slist1d t 1 >>& slist1d.out\niids> sleep 1\niids> slist1d d,w 1-2 >>& slist1d.out\niids> sleep 1\niids> slist1d b 99,3 >>& slist1d.out\niids> sleep 1\niids> logout\n",
+"images": {}
+},
+"batch": {
+"out": "n.0001(0): star 1\nn.0004(1): star 2\nSensitivity function for aperture 0 --> sens.0000\nSensitivity function for aperture 1 --> sens.0001\n[n.0001] added\n[n.0002] added\n[n.0003] added\n[n.0004] added\nwriting: [bo.0001] star 1\nwriting: [bo.0002] star 2\n[n.0005] added\n[n.0006] added\n[n.0007] added\n[n.0008] added\nwriting: [bo.0003] star 4\nwriting: [bo.0004] star 3\nco.0001: star 1\n  Flux calibration applied\nco.0002: star 2\n  Flux calibration applied\nco.0003: star 4\n  Flux calibration applied\nco.0004: star 3\n  Flux calibration applied\n[co.0001] added\n[co.0002] added\nwriting [ao.0001]: star 2\n[co.0003] added\n[co.0004] added\nwriting [ao.0002]: star 3\n",
+"end": "ate bo co 1-4 extinct- flux+ sensitivity=sens >>& batch.out\niids> sleep 1\niids> addsets co 1-4 ao start_rec=1 subset=2 >>& batch.out\niids> sleep 1\niids> logout\n",
+"images": {
+"ao.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"OFLAG": 1,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.3,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0,
+"APNUM1": "1 1",
+"DC-FLAG": 0,
+"WCSDIM": 1,
+"LTM1_1": 1.0,
+"WAT0_001": "system=equispec",
+"WAT1_001": "wtype=linear label=lambda",
+"CA-FLAG": 0,
+"BUNIT": "erg/cm2/s/A"
+}
+},
+"ao.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"OFLAG": 1,
+"EXPOSURE": 120.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0,
+"APNUM1": "1 1",
+"DC-FLAG": 0,
+"WCSDIM": 1,
+"LTM1_1": 1.0,
+"WAT0_001": "system=equispec",
+"WAT1_001": "wtype=linear label=lambda",
+"CA-FLAG": 0,
+"BUNIT": "erg/cm2/s/A"
+}
+},
+"bo.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.1500000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"bo.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.3,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"bo.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"BEAM-NUM": 0,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4500000000000002,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"bo.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"BEAM-NUM": 1,
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4000000000000001,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"DC-FLAG": 0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0
+}
+},
+"co.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 1",
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.15,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0,
+"APNUM1": "0 0",
+"DC-FLAG": 0,
+"WCSDIM": 1,
+"LTM1_1": 1.0,
+"WAT0_001": "system=equispec",
+"WAT1_001": "wtype=linear label=lambda",
+"CA-FLAG": 0,
+"BUNIT": "erg/cm2/s/A"
+}
+},
+"co.0002.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 2",
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.3,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0,
+"APNUM1": "1 1",
+"DC-FLAG": 0,
+"WCSDIM": 1,
+"LTM1_1": 1.0,
+"WAT0_001": "system=equispec",
+"WAT1_001": "wtype=linear label=lambda",
+"CA-FLAG": 0,
+"BUNIT": "erg/cm2/s/A"
+}
+},
+"co.0003.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 4",
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.45,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0,
+"APNUM1": "0 0",
+"DC-FLAG": 0,
+"WCSDIM": 1,
+"LTM1_1": 1.0,
+"WAT0_001": "system=equispec",
+"WAT1_001": "wtype=linear label=lambda",
+"CA-FLAG": 0,
+"BUNIT": "erg/cm2/s/A"
+}
+},
+"co.0004.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "star 3",
+"OFLAG": 1,
+"EXPOSURE": 60.0,
+"ITIME": 60.0,
+"AIRMASS": 1.4,
+"CTYPE1": "LAMBDA",
+"CRPIX1": 1.0,
+"CRVAL1": 4000.0,
+"CDELT1": 20.0,
+"CD1-1": 20.0,
+"UT": "05:10:20.0",
+"ST": "12:30:00.0",
+"RA": "12:00:00.0",
+"DEC": "20:15:30.0",
+"HA": "00:30:00.0",
+"BS-FLAG": 1,
+"EXPTIME": 60.0,
+"EX-FLAG": 0,
+"APNUM1": "1 1",
+"DC-FLAG": 0,
+"WCSDIM": 1,
+"LTM1_1": 1.0,
+"WAT0_001": "system=equispec",
+"WAT1_001": "wtype=linear label=lambda",
+"CA-FLAG": 0,
+"BUNIT": "erg/cm2/s/A"
+}
+},
+"sens.0000.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Sensitivity function for aperture 0",
+"APNUM1": "0 0",
+"DC-FLAG": 0,
+"WCSDIM": 1,
+"CTYPE1": "LINEAR",
+"CRVAL1": 4000.0,
+"CRPIX1": 1.0,
+"CDELT1": 20.0,
+"CD1_1": 20.0,
+"LTM1_1": 1.0,
+"WAT0_001": "system=equispec",
+"WAT1_001": "wtype=linear label=Wavelength units=Angstroms"
+}
+},
+"sens.0001.fits": {
+"bitpix": -32,
+"cards": {
+"NAXIS": 1,
+"NAXIS1": 96,
+"OBJECT": "Sensitivity function for aperture 1",
+"APNUM1": "1 1",
+"DC-FLAG": 0,
+"WCSDIM": 1,
+"CTYPE1": "LINEAR",
+"CRVAL1": 4000.0,
+"CRPIX1": 1.0,
+"CDELT1": 20.0,
+"CD1_1": 20.0,
+"LTM1_1": 1.0,
+"WAT0_001": "system=equispec",
+"WAT1_001": "wtype=linear label=Wavelength units=Angstroms"
+}
+}
+},
+"files": {
+"stats": "Community IRAF V2.18.1 user@host Thu 09:40:15 31-Dec-2026\nSensitivity function for aperture 0:\nFitting function is chebyshev of order 3 with 10 points and RMS of 0.0339.\n       Image Airmass  Points   Shift RMS Fit   Dev 1   Dev 2   Dev 3\n      n.0001   1.150      10  0.0000  0.0322 -0.0000 -0.0026  0.0019\n\n  Lambda     Fit     Avg   Resid  SD Avg     N     Ext    Dext\n 4036.00  30.531  30.494 -0.0367  0.0000     1  0.3530  0.0000\n 4167.00  30.743  30.739 -0.0039  0.0000     1  0.3150  0.0000\n 4255.00  30.878  30.919  0.0407  0.0000     1  0.2930  0.0000\n 4464.00  31.175  31.234  0.0589  0.0000     1  0.2500  0.0000\n 4566.00  31.308  31.287 -0.0212  0.0000     1  0.2310  0.0000\n 4785.00  31.566  31.521 -0.0454  0.0000     1  0.2020  0.0000\n 5000.00  31.784  31.778 -0.0062  0.0000     1  0.1800  0.0000\n 5263.00  32.002  32.027  0.0245  0.0000     1  0.1610  0.0000\n 5556.00  32.183  32.160 -0.0234  0.0000     1  0.1480  0.0000\n 5840.00  32.296  32.309  0.0128  0.0000     1  0.1370  0.0000\n\nCommunity IRAF V2.18.1 user@host Thu 09:40:15 31-Dec-2026\nSensitivity function for aperture 1:\nFitting function is chebyshev of order 3 with 10 points and RMS of 0.0529.\n       Image Airmass  Points   Shift RMS Fit   Dev 1   Dev 2   Dev 3\n      n.0004   1.300      10  0.0000  0.0502  0.0022  0.0081 -0.0077\n\n  Lambda     Fit     Avg   Resid  SD Avg     N     Ext    Dext\n 4036.00  30.897  30.942  0.0454  0.0000     1  0.3530  0.0000\n 4167.00  31.117  31.079 -0.0377  0.0000     1  0.3150  0.0000\n 4255.00  31.257  31.256 -0.0012  0.0000     1  0.2930  0.0000\n 4464.00  31.565  31.473 -0.0922  0.0000     1  0.2500  0.0000\n 4566.00  31.702  31.731  0.0286  0.0000     1  0.2310  0.0000\n 4785.00  31.969  32.057  0.0881  0.0000     1  0.2020  0.0000\n 5000.00  32.193  32.208  0.0154  0.0000     1  0.1800  0.0000\n 5263.00  32.416  32.352 -0.0641  0.0000     1  0.1610  0.0000\n 5556.00  32.599  32.615  0.0162  0.0000     1  0.1480  0.0000\n 5840.00  32.710  32.711  0.0015  0.0000     1  0.1370  0.0000\n\nThu 09:40:16 31-Dec-2026\n\nObject statistics for beam 0 -->[bo.0001]\nTitle: star 1\nObs  Relative CPS   Image            Peak CPS =       818.\n  1        1.00    [n.0001]\n\n\nObject statistics for beam 1 -->[bo.0002]\nTitle: star 1\nObs  Relative CPS   Image            Peak CPS =      1166.\n  1        1.00    [n.0004]\n\n\nThu 09:40:17 31-Dec-2026\n\nObject statistics for beam 0 -->[bo.0003]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =      1161.\n  1        1.00    [n.0007]\n\n\nObject statistics for beam 1 -->[bo.0004]\nTitle: star 4\nObs  Relative CPS   Image            Peak CPS =       824.\n  1        1.00    [n.0006]\n\n\n"
+}
+}
+}

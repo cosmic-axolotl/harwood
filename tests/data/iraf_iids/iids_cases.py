@@ -1,0 +1,61 @@
+"""What tests/data/iraf_iids/run.py had IRAF do, a case at a time."""
+
+CASES = {
+    "addsets": ["addsets n 1-8 o start_rec=1"],
+    "addsets3": ["addsets n 1-8 o start_rec=11 subset=3"],
+    "addsets_cal": ["addsets c 1-4 o start_rec=1", "addsets c 1-4 p start_rec=1 weighting-",
+                    "addsets c 1-4 q start_rec=1 subset=1"],
+    "addsets_order": ["addsets n 3,1,5-1x4 o start_rec=1", "addsets n 1,99,2 p start_rec=1"],
+    "subsets": ["subsets n 1-8 o start_rec=5", "subsets n 1-3 p start_rec=1",
+                'subsets n.000*.fits "" q start_rec=1'],
+    # sums dies of a segmentation violation in every 64-bit IRAF: the same sums by addsets
+    "sums": ["addsets n 3,5 s start_rec=1", "addsets n 1,7 s start_rec=2",
+             "addsets n 2,8 s start_rec=3", "addsets n 4,6 s start_rec=4"],
+    "sums_dies": ["sums n 1-8 o start_rec=1"],
+    "coefs": ["coefs w 1-3", "coefs w 1"],
+    "coefs_dispcor": ["coefs w 1-2", "hedit w.0001 REFSPEC1 w.0001 add+ ver- show-",
+                      "hedit w.0002 REFSPEC1 w.0002 add+ ver- show-",
+                      # the package's own dispcor stops for want of a parameter, blank
+                      "onedspec", "dispcor w.0001,w.0002 o.0001,o.0002 linearize+ w1=4400 "
+                      "w2=6000 dw=20 nw=INDEF confirm- global- samedisp-"],
+    "coincor": ["coincor n 1-3 o start_rec=1", "coincor n 1-3 p start_rec=1 power=1.",
+                "coincor n 1-3 q start_rec=1 ccmode=photo deadtime=0.0007",
+                "coincor o 1 r start_rec=1", "coincor d 1-4 s start_rec=1",
+                'coincor n 4 ""'],
+    "powercor": ["powercor d 1-4 o start_rec=1", "powercor n 1 p start_rec=1 power=1.02"],
+    "flatfit": ["flatfit f 1-4 o interact-"],
+    "flatfit_leg": ["flatfit f 1-4 o interact- coincor- function=legendre order=3 niter=4 "
+                    "lower=1.5 upper=2.5 ngrow=1"],
+    "flatfit_sp3": ["flatfit f 1-4 o interact- coincor- function=spline3 order=4 niter=2"],
+    "flatfit_sp1": ["flatfit f 1-4 o interact- coincor- function=spline1 order=5 lower=0 "
+                    "upper=0", "flatfit d 2-4 p interact- ccmode=photo order=1"],
+    "flatfit_keys": ["flatfit f 1-4 o interact+ cursor=keys coincor- new_order=4 "
+                     "new_lower=1.7 new_upper=2.2 new_niter=2"],
+    "flatfit_keys2": ["flatfit f 1-4 o interact+ cursor=keys2 coincor- ngrow=1"],
+    "flatfit_all": ["flatfit f 1-4 o interact+ all_interact+ cursor=keys2 coincor- lower=3"],
+    "flatdiv": ["flatdiv n 1-4 o 1 g", "flatdiv n 1-3 p 1 g coincor-",
+                "flatdiv d 1-3 q 1 g", "flatdiv t 1 r 1 g", "flatdiv n 1,99,2 s 1 g coincor-",
+                "flatdiv n 5-6 n 5 g coincor-"],
+    "bswitch": ["bswitch n 1-8 o 1 st"],
+    "bswitch_weight": ["bswitch n 1-8 o 1 st weighting+ wave1=4300 wave2=5200"],
+    "bswitch_subset": ["bswitch n 1-8 o 1 st subset=4", "bswitch n 1-6 p 1 st subset=4"],
+    "bswitch_noext": ['bswitch n 1-4 o 1 "" extinct-'],
+    "bswitch_sep": ["bswitch n 1-8 o 1 st ids_mode-",
+                    "bswitch n 1-8 p 1 st ids_mode- weighting+",
+                    "bswitch n 3-6 q 1 st ids_mode-"],
+    "bswitch_airmass": ["bswitch m 1-4 o 1 st ids_mode-", "bswitch m 1-2 p 1 st ids_mode-"],
+    "bswitch_done": ["bswitch c 1-4 o 1 st ids_mode-"],
+    "bswitch_pairs": ["bswitch b 1-2 o 1 st"],
+    "bswitch_pixels": ["bswitch b 3 o 1 st"],
+    "bswitch_twice": ["bswitch b 4 o 1 st"],
+    "extinct": ["extinct n 1-4 o 1", "extinct c 1-2 p 1"],
+    "slist1d": ["slist1d n 1-8", "slist1d n 8,2-3 long+", "slist1d c,m,t 1 long+",
+                "slist1d t 1", "slist1d d,w 1-2", "slist1d b 99,3"],
+    "batch": ["standard n 1-4 std star_name=hz44 beam_switch+ samestar+ "
+              "bandwidth=INDEF bandsep=INDEF interact-",
+              "sensfunc std sens logfile=stats function=chebyshev order=3 interact-",
+              "bswitch n 1-4 bo start_rec=1 stats=stats",
+              "bswitch n 5-8 bo start_rec=3 stats=stats",
+              "calibrate bo co 1-4 extinct- flux+ sensitivity=sens",
+              "addsets co 1-4 ao start_rec=1 subset=2"],
+}
