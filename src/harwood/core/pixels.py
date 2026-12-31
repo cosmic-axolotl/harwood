@@ -170,6 +170,9 @@ def section_header(header, geometry) -> None:
     """Move the WCS with a section, as IRAF's imcopy does: the reference
     pixel to (CRPIX - first) / step + 1, the CD column (or CDELT) scaled by
     the step, and the logical system (LTV, LTM) with it."""
+    from .mwcs import lterm
+
+    scales = lterm(header, len(geometry), lambda h, key, default: h.get(key, default))
     for axis, (first, step) in enumerate(geometry, 1):
         if first == 1 and step == 1:
             continue
@@ -186,9 +189,9 @@ def section_header(header, geometry) -> None:
         ltv = header.get(f"LTV{axis}", 0.0) / step + 1 - first / step
         if ltv != 0 or f"LTV{axis}" in header:
             header[f"LTV{axis}"] = ltv
-        ltm = header.get(f"LTM{axis}_{axis}", 1.0) / step
-        if ltm != 1 or f"LTM{axis}_{axis}" in header:
-            header[f"LTM{axis}_{axis}"] = ltm
+        for i, value in enumerate(scales[axis - 1], 1):
+            if value != 0 and (value / step != (i == axis) or f"LTM{i}_{axis}" in header):
+                header[f"LTM{i}_{axis}"] = float(value / step)
 
 
 def section_slices(section: str | None, shape: tuple[int, ...]) -> tuple[slice | int, ...]:

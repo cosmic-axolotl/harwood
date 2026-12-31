@@ -79,3 +79,21 @@ def test_wregister_is_iraf_s(tag, here):
     assert not Path("wregister.db").exists()
     assert _lines("\n".join(r.stdout).replace("\\", "/")) == \
         _lines((REF / "iraf" / f"{tag}.out").read_text())
+
+
+def test_two_at_once_in_a_folder_do_not_share_their_files(here):
+    """Four wregister at once on M92 gave one the transformation of another, in silence."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from harwood.tasks import immatch
+
+    with ThreadPoolExecutor(8) as pool:
+        names = list(pool.map(lambda _: immatch._claimed("wregister.db", "tmpdb"), range(8)))
+    assert names.count("wregister.db") == 1
+    Path("imxymatch.1").write_text("another's")
+    Path("wregister.db").write_text("another's")
+    r = get_task("wregister").run(dict(input=["in1.fits"], reference=["ref.fits"],
+                                       output="moved.fits"))
+    assert "wregister.db" not in r.stdout[-1]
+    for name in ("imxymatch.1", "wregister.db"):
+        assert Path(name).read_text() == "another's"

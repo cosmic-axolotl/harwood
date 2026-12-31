@@ -39,11 +39,25 @@ def transform(header, system: str, logical: np.ndarray) -> np.ndarray:
     raise ValueError(f"no coordinate system '{system}'")
 
 
+def lterm(header, n: int, number=None) -> np.ndarray:
+    """The matrix of LTM, as mw_openim fills in what the header leaves out: with no LTM at
+    all, nothing moves; with some, those missing are zero -- IRAF does not write the zeros
+    of a transposed image -- and an axis with none of its own is left as it is."""
+    number = number or _number
+    if not any(f"LTM{j + 1}_{i + 1}" in header for i in range(n) for j in range(n)):
+        return np.eye(n)
+    ltm = np.array([[number(header, f"LTM{j + 1}_{i + 1}", 0.0) for j in range(n)]
+                    for i in range(n)])
+    for axis in range(n):
+        if not ltm[:, axis].any():
+            ltm[axis, axis] = 1.0
+    return ltm
+
+
 def logical_of_physical(header, physical: np.ndarray) -> np.ndarray:
     """physical[axis] in logical: LTM times it, plus LTV."""
     n = physical.shape[0]
-    ltm = np.array([[_number(header, f"LTM{j + 1}_{i + 1}", float(i == j)) for j in range(n)]
-                    for i in range(n)])
+    ltm = lterm(header, n)
     ltv = np.array([_number(header, f"LTV{i + 1}", 0.0) for i in range(n)])
     return _vmul(ltm, physical) + ltv
 
@@ -91,10 +105,7 @@ def _number(header, key: str, default: float) -> float:
 
 def _physical(header, logical: np.ndarray) -> np.ndarray:
     n = logical.shape[0]
-    ltm = np.eye(n)
-    for i in range(n):
-        for j in range(n):
-            ltm[i, j] = _number(header, f"LTM{j + 1}_{i + 1}", ltm[i, j])
+    ltm = lterm(header, n)
     ltv = np.array([_number(header, f"LTV{i + 1}", 0.0) for i in range(n)])
     offset = logical - ltv[:, None]
     if np.array_equal(ltm, np.diag(np.diag(ltm))):
@@ -143,8 +154,7 @@ def _compiled(header, n: int, projected=()) -> tuple[np.ndarray, np.ndarray, np.
     crval = np.array([_number(header, f"CRVAL{i + 1}", 0.0) for i in range(n)])
     # mw_sctran's order: IRAF keeps these in physical pixels, and its compiled
     # transform is M times the pixel, plus LTV; the last digits depend on it.
-    ltm = np.array([[_number(header, f"LTM{j + 1}_{i + 1}", float(i == j)) for j in range(n)]
-                    for i in range(n)])
+    ltm = lterm(header, n)
     ltv = np.array([_number(header, f"LTV{i + 1}", 0.0) for i in range(n)])
     inverse = np.linalg.inv(ltm)
     matrix = _mmul(cd, ltm)

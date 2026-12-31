@@ -189,8 +189,9 @@ def _section(image: str, shape: tuple[int, int]) -> tuple[int, int]:
 def _ltm(header) -> tuple[np.ndarray, np.ndarray]:
     """mw_gltermr with fc_getcoords' corrections: a transposed frame's matrix
     turned back to diagonal, any other rotation dropped."""
-    ltm = np.array([[float(header.get("LTM1_1", 1.0)), float(header.get("LTM1_2", 0.0))],
-                    [float(header.get("LTM2_1", 0.0)), float(header.get("LTM2_2", 1.0))]])
+    from . import mwcs
+
+    ltm = mwcs.lterm(header, 2, lambda h, key, default: float(h.get(key, default))).T
     ltv = np.array([float(header.get("LTV1", 0.0)), float(header.get("LTV2", 0.0))])
     if ltm[0, 0] == 0.0 and ltm[1, 1] == 0.0:
         ltm = np.array([[ltm[1, 0], 0.0], [0.0, ltm[0, 1]]])

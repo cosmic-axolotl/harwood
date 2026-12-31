@@ -443,6 +443,22 @@ def _minmax(xref, yref, s: Surfaces):
     return f32(xmin), f32(xmax), f32(ymin), f32(ymax)
 
 
+def touches(geo: Geo, s: Surfaces, ncols_in: int, nlines_in: int, n: int = 200) -> bool:
+    """Whether some of the output falls inside the input image, looking at n x n places."""
+    def places(size, vmin, vmax, lo, hi, scale):
+        ref = _ref(geo, size, size, vmin, vmax, f32(lo), f32(hi), scale)
+        return ref[np.unique(np.linspace(0, size - 1, min(n, size)).astype(int))]
+
+    x = places(geo.ncols, geo.xmin, geo.xmax, s.sx1.xmin, s.sx1.xmax, geo.xscale)
+    for y in places(geo.nlines, geo.ymin, geo.ymax, s.sx1.ymin, s.sx1.ymax, geo.yscale):
+        line = np.full(x.size, y, dtype=f32)
+        xin, yin = _vector(s.sx1, s.sx2, x, line), _vector(s.sy1, s.sy2, x, line)
+        if ((xin >= 0.5) & (xin <= ncols_in + 0.5) & (yin >= 0.5)
+                & (yin <= nlines_in + 0.5)).any():
+            return True
+    return False
+
+
 def _jfactor(sx1, sy1) -> f32:
     """geo_jfactor: the Jacobian at the centre (and, as IRAF has it, at ymin)."""
     xval = f32(f32(sx1.xmin + sx1.xmax) / f32(2.0))

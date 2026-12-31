@@ -23,5 +23,7 @@ IRAF 2.18 ran the six orders on four world systems, and other cases of types,
 sections and lists: pixels bit for bit and the same world coordinates. One
 thing differs on purpose. For the orders 231 and 312 IRAF writes the inverse
 order in the physical system (`LTMi_j`), so its physical coordinates are on the
-wrong axes; harwood writes the right one. IRAF's `len_blk`, the size of its
+wrong axes; harwood writes the right one. In a real cube, of
+the MaNGA survey, IRAF's `listpixels` finds the original pixel in harwood's file and not in its
+own. IRAF's `len_blk`, the size of its
 memory blocks, does not exist here.

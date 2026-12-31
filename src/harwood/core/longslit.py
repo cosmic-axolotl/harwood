@@ -53,9 +53,12 @@ def dispersion_axis(header, given: int | None) -> int:
         raise LongslitError("the dispersion axis is not known: the image has no "
                             "DISPAXIS")
     laxis = paxis
-    if header is not None and float(header.get("LTM1_1", 1.0)) == 0.0 and \
-            float(header.get("LTM2_2", 1.0)) == 0.0:
-        laxis = paxis % 2 + 1
+    if header is not None:
+        from . import mwcs
+
+        ltm = mwcs.lterm(header, 2, lambda h, key, default: float(h.get(key, default)))
+        if ltm[0, 0] == 0.0 and ltm[1, 1] == 0.0:
+            laxis = paxis % 2 + 1
     return laxis
 
 

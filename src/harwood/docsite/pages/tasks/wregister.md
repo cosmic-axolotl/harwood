@@ -12,3 +12,6 @@ Transforming image iicrs.fits to image iicrs_w.fits
 
 The pixels are IRAF's. The grid and fit parameters are wcsmap's; the
 interpolation and output ones are geotran's.
+
+If no part of the input falls in the reference, a warning says so. The output is then only the
+edge of the input repeated, which looks like an image; IRAF writes it without a word.

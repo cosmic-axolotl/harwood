@@ -899,7 +899,7 @@ class Geotran(Task[GeotranParams]):
             advice.fail("no transform named", "give the record geomap wrote: its "
                         "coordinate list's name, unless transforms was set there")
         say = [""] if params.verbose else []
-        outputs, history = [], []
+        outputs, history, warnings = [], [], []
         record = None
         names = (list(params.input) if len(params.input) == len(specs)
                  else [str(getattr(sp, "path", sp)) for sp in specs])
@@ -944,6 +944,12 @@ class Geotran(Task[GeotranParams]):
             except (G.GeotranError, ValueError) as err:
                 advice.fail(f"{src}: {err}", "check the database, the record and the "
                             "output geometry")
+            if not G.touches(geo, s, nc, nl):
+                warnings.append(advice.warn(
+                    f"{dst}: no part of {src} falls in it. What it holds is the edge of the "
+                    f"input repeated, or the constant, by --boundary {params.boundary}.",
+                    "check that the two images show the same piece of sky, and the equinox "
+                    "and system of their coordinates"))
             header = header.copy()
             G.update_header(header, geo, s)
             line = (f"{self.name}: {src} -> {dst}, "
@@ -960,7 +966,7 @@ class Geotran(Task[GeotranParams]):
             outputs.append(path)
             history.append(line)
         return TaskResult(outputs=outputs, history=history, steps=self.plan(params),
-                          stdout=["\n".join(say)] if say else [])
+                          stdout=["\n".join(say)] if say else [], warnings=warnings)
 
     @staticmethod
     def written(pixtype: str, params) -> str:
@@ -1813,10 +1819,21 @@ def _mktemp(prefix: str) -> str:
     return f"{prefix}{os.getpid()}"
 
 
+def _claimed(name: str, prefix: str) -> str:
+    """The name IRAF's script uses, or a temporary one when it is taken. The empty file is
+    made in the same step that looks, so two commands at once in a folder never share it: IRAF
+    looks first and writes later, and one could register with the other's transformation."""
+    try:
+        with open(name, "x", encoding="utf-8"):
+            return name
+    except FileExistsError:
+        return _mktemp(prefix)
+
+
 def _grid_and_fit(params, inputs, references, database, transforms, results):
     """wcsxymatch (skyxymatch for the sky scripts) into imxymatch.N, geomap
     into the database; the files go."""
-    tcoords = _mktemp("imxymatch") if Path("imxymatch.1").exists() else "imxymatch"
+    tcoords = _claimed("imxymatch.1", "imxymatch").removesuffix(".1")
     coords = [f"{tcoords}.{i}" for i in range(1, len(inputs) + 1)]
     common = dict(input=inputs, reference=references, output=coords, coords="grid",
                   xmin=params.xmin, xmax=params.xmax, ymin=params.ymin, ymax=params.ymax,
@@ -1893,7 +1910,7 @@ class WregisterParams(_RegisterParams, _WcsGridParams):
 def _register(params, dbname: str) -> TaskResult:
     """wregister.cl and sregister.cl: the grid matched and fitted into a
     temporary database, geotran, then wcscopy when wcsinherit."""
-    database = _mktemp("tmpdb") if Path(dbname).exists() else dbname
+    database = _claimed(dbname, "tmpdb")
     try:
         fit = _grid_and_fit(params, params.input, params.reference, database,
                             list(params.input), [])

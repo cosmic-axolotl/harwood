@@ -465,8 +465,7 @@ def _compiled_real(header, n: int, wcs: str):
     from . import mwcs
 
     num = mwcs._number
-    ltm = np.array([[num(header, f"LTM{j + 1}_{i + 1}", float(i == j)) for j in range(n)]
-                    for i in range(n)])
+    ltm = mwcs.lterm(header, n)
     ltv = np.array([num(header, f"LTV{i + 1}", 0.0) for i in range(n)])
     inverse = np.linalg.inv(ltm)
     full = inverse.copy()
